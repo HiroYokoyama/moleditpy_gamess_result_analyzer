@@ -78,7 +78,9 @@ class _SpectraParsingMixin:
                 None,
             )
             if column:
-                for mode, value in zip(current, _floats(stripped.split(":", 1)[1]) or []):
+                for mode, value in zip(
+                    current, _floats(stripped.split(":", 1)[1]) or []
+                ):
                     mode[column[0]] = value * column[1]
                 continue
             if not current:
@@ -232,7 +234,10 @@ class _SpectraParsingMixin:
         # the run this summary closes belong to its states.
         first = 0
         for i in range(start - 1, -1, -1):
-            if "DONE WITH TD-DFT" in self.lines[i] or "SUMMARY OF TDDFT RESULTS" in self.lines[i]:
+            if (
+                "DONE WITH TD-DFT" in self.lines[i]
+                or "SUMMARY OF TDDFT RESULTS" in self.lines[i]
+            ):
                 first = i + 1
                 break
         current = None
@@ -265,7 +270,11 @@ class _SpectraParsingMixin:
                 continue
             match = re.match(r"^CI STATE NUMBER=\s*(\d+)\s+(\d+)", text)
             if match:
-                pair, energies, ev = (int(match.group(1)), int(match.group(2))), None, None
+                pair, energies, ev = (
+                    (int(match.group(1)), int(match.group(2))),
+                    None,
+                    None,
+                )
                 continue
             match = re.match(r"^STATE ENERGIES\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)", text)
             if match:

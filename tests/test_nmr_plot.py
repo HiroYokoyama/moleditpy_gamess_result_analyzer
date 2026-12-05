@@ -20,7 +20,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(__file__))
-import gui_harness  # noqa: E402
+import gui_harness
 
 # Load the nmr_analysis module through the harness (which also loads the
 # nmr_plot and nmr_export siblings as package members).
@@ -636,5 +636,3 @@ class TestOnPeakClick(_DialogBase):
 
 if __name__ == "__main__":
     unittest.main()
-
-

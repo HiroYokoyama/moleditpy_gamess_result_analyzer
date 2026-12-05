@@ -16,7 +16,11 @@ _BOND = re.compile(r"(\d+)\s+(\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)")
 _S2 = re.compile(rf"S-SQUARED\s*=\s*{_NUMBER}")
 _DISPERSION = re.compile(rf"GRIMME'S DISPERSION ENERGY\s*=\s*{_NUMBER}")
 _ESP_RADII = re.compile(r"^\s*PTSEL\s*=|PTSEL=(\S+)")
-_ESP_NAMES = {"CHELPG": "CHELPG", "CONNOLLY": "Connolly ESP", "GEODESIC": "Geodesic ESP"}
+_ESP_NAMES = {
+    "CHELPG": "CHELPG",
+    "CONNOLLY": "Connolly ESP",
+    "GEODESIC": "Geodesic ESP",
+}
 
 
 class _PropertyParsingMixin:
@@ -83,7 +87,11 @@ class _PropertyParsingMixin:
             ("MP2 Correlation", re.compile(rf"\bE\(2\)=\s*{_NUMBER}"), False),
             ("MP2 Total", re.compile(rf"\bE\(MP2\)=\s*{_NUMBER}"), False),
             ("SCS-MP2 Total", re.compile(rf"\bSCS-MP2=\s*{_NUMBER}"), False),
-            ("MP2 Correlation", re.compile(rf"MBPT\(2\) ENERGY:.*CORR\.E=\s*{_NUMBER}"), False),
+            (
+                "MP2 Correlation",
+                re.compile(rf"MBPT\(2\) ENERGY:.*CORR\.E=\s*{_NUMBER}"),
+                False,
+            ),
             ("MP2 Total", re.compile(rf"MBPT\(2\) ENERGY:\s*{_NUMBER}"), False),
             ("CCSD Total", re.compile(rf"CCSD\s+ENERGY:\s*{_NUMBER}"), False),
             ("CCSD(T) Total", re.compile(rf"CCSD\(T\) ENERGY:\s*{_NUMBER}"), False),
@@ -162,9 +170,7 @@ class _PropertyParsingMixin:
         orbitals = []
         for j in range(start + 1, len(self.lines)):
             line = self.lines[j]
-            if "NBO analysis completed" in line or (
-                orbitals and "Total Lewis" in line
-            ):
+            if "NBO analysis completed" in line or (orbitals and "Total Lewis" in line):
                 break
             m = pattern.match(line)
             if m:
@@ -587,7 +593,6 @@ class _PropertyParsingMixin:
 
         for orb in orbitals:
             orb["hybrids"] = hybrids.get(orb["index"], [])
-
 
     def parse_charges(self):
         """Mulliken and Lowdin charges, and any fitted ESP charges."""

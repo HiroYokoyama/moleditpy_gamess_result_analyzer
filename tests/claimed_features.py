@@ -36,7 +36,12 @@ CLAIMS = [
 
 # (fixture, slot, controls that must be there, controls that must not).
 CONTROLS = [
-    ("water_opt_freq", "show_trajectory", {"Play", "Save GIF"}, {"Load MEP TRJ", "Scan Points", "Coordinate"}),
+    (
+        "water_opt_freq",
+        "show_trajectory",
+        {"Play", "Save GIF"},
+        {"Load MEP TRJ", "Scan Points", "Coordinate"},
+    ),
     ("h2co_tddft", "show_tddft", {"Export Sticks (CSV)"}, {"CD", "Absorption"}),
     ("methanol_nmr", "show_nmr", {"Export CSV"}, {"Simulate Coupling"}),
     ("water_raman", "show_freq", {"Open IR/Raman Spectrum..."}, {"Show Dipole Change"}),

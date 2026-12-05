@@ -362,7 +362,6 @@ class TDDFTDialog(QDialog):
             # panel used to be the only place showing "0.0000 eV".
             energy_ev = 1239.84193 / energy_nm
 
-
         # ── State header ──
         self._info_placeholder.hide()
         self._lbl_state.setText(f"Excited State {state}")
@@ -634,7 +633,9 @@ class TDDFTDialog(QDialog):
             with open(path, "w", encoding="utf-8") as f:
                 # --- Header ---
                 f.write("=" * 80 + "\n")
-                f.write("             GAMESS TD-DFT / TDA EXCITATION SPECTRUM ANALYSIS\n")
+                f.write(
+                    "             GAMESS TD-DFT / TDA EXCITATION SPECTRUM ANALYSIS\n"
+                )
                 f.write("=" * 80 + "\n")
                 f.write(
                     f"Generated on: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
@@ -682,8 +683,7 @@ class TDDFTDialog(QDialog):
                     if isinstance(transitions, list):
                         if not transitions:
                             f.write("    (No transition details available)\n")
-                        for trans in transitions:
-                            f.write(f"    {trans}\n")
+                        f.writelines(f"    {trans}\n" for trans in transitions)
                     else:
                         f.write(f"    {transitions}\n")
 

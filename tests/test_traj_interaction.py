@@ -13,7 +13,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(__file__))
-import gui_harness  # noqa: E402
+import gui_harness
 
 TR = gui_harness.load_isolated("traj_analysis")
 
@@ -77,8 +77,6 @@ class _TrajCase(unittest.TestCase):
 
 
 class TestAutoLoad(_TrajCase):
-
-
     def test_ambiguous_candidates_are_not_guessed_between(self):
         self._write_trj("a_MEP_trj.xyz")
         self._write_trj("b_MEP_trj.xyz")
@@ -87,7 +85,6 @@ class TestAutoLoad(_TrajCase):
             with patch.object(TR.QTimer, "singleShot"):
                 dlg.run_auto_load()
         load.assert_not_called()
-
 
     def test_a_trajectory_that_already_has_geometry_is_left_alone(self):
         dlg = self._make(_full_steps(), base_dir=self.tmp)
@@ -114,7 +111,6 @@ class TestAutoLoad(_TrajCase):
 
 
 class TestManualLoad(_TrajCase):
-
     def test_cancelling_loads_nothing(self):
         dlg = self._make(_summary_steps(), base_dir=self.tmp)
         with patch.object(TR.QFileDialog, "getOpenFileName", return_value=("", "")):

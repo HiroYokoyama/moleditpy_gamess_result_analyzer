@@ -9,15 +9,30 @@ SAMPLES = os.path.join(os.path.dirname(__file__), "sample_outputs")
 _FORBIDDEN = {
     "Windows path": re.compile(r"[A-Za-z]:\\[A-Za-z0-9_.]"),
     "Unix path": re.compile(r"/(?:home|Users|scratch|work|tmp|opt|usr)/"),
-    "run script": re.compile(r"GAMESS execution script|ddikick|rungms|This job is running on host"),
-    "host note": re.compile(r"\b(?:ON HOST|NODE \d+ HOST|hostname)\b", re.I),
+    "run script": re.compile(
+        r"GAMESS execution script|ddikick|rungms|This job is running on host"
+    ),
+    "host note": re.compile(r"\b(?:ON HOST|NODE \d+ HOST|hostname)\b", re.IGNORECASE),
     "date": re.compile(r"\b\d\d:\d\d:\d\d \d\d-[A-Z]{3}-\d{4}\b"),
-    "weekday date": re.compile(r"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) "),
+    "weekday date": re.compile(
+        r"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) "
+    ),
     "timing": re.compile(r"TOTAL WALL CLOCK TIME|STEP CPU TIME"),
     "private address": re.compile(r"\b(?:192\.168|10\.\d+\.\d+)\.\d+\b"),
     "mail": re.compile(r"[\w.-]+@[\w-]+\.[\w.]+"),
 }
-_SAFE_MOLECULES = {"benzene", "h2co", "h2s", "hcn", "methanol", "methylene", "nh3", "o2", "sh", "water"}
+_SAFE_MOLECULES = {
+    "benzene",
+    "h2co",
+    "h2s",
+    "hcn",
+    "methanol",
+    "methylene",
+    "nh3",
+    "o2",
+    "sh",
+    "water",
+}
 
 
 def _samples():
@@ -50,7 +65,9 @@ class TestFixturePrivacy(unittest.TestCase):
             if "_block" in name:
                 continue  # an excerpt fixture, not a full log
             with self.subTest(fixture=name):
-                self.assertIn("GAMESS VERSION =", "".join(_read(name).splitlines(True)[:6]))
+                self.assertIn(
+                    "GAMESS VERSION =", "".join(_read(name).splitlines(True)[:6])
+                )
 
 
 if __name__ == "__main__":

@@ -120,19 +120,19 @@ except ImportError:
     Point3D = None
 
 # Imported Modules for Analysis
-from .mo_analysis import MODialog  # noqa: E402
-from .freq_analysis import FrequencyDialog  # noqa: E402
-from .traj_analysis import TrajectoryResultDialog  # noqa: E402
-from .force_analysis import ForceViewerDialog, ConvergenceGraphDialog  # noqa: E402
-from .charge_analysis import ChargeDialog  # noqa: E402
-from .dipole_analysis import DipoleDialog  # noqa: E402
-from .nmr_analysis import NMRDialog  # noqa: E402
-from .tddft_analysis import TDDFTDialog  # noqa: E402
-from .thermal_analysis import ThermalTableDialog  # noqa: E402
-from .scf_analysis import SCFTraceDialog  # noqa: E402
+from .mo_analysis import MODialog
+from .freq_analysis import FrequencyDialog
+from .traj_analysis import TrajectoryResultDialog
+from .force_analysis import ForceViewerDialog, ConvergenceGraphDialog
+from .charge_analysis import ChargeDialog
+from .dipole_analysis import DipoleDialog
+from .nmr_analysis import NMRDialog
+from .tddft_analysis import TDDFTDialog
+from .thermal_analysis import ThermalTableDialog
+from .scf_analysis import SCFTraceDialog
 
-from . import PLUGIN_VERSION  # noqa: E402
-import logging  # noqa: E402
+from . import PLUGIN_VERSION
+import logging
 
 
 class _DirectoryFilePicker(QDialog):
@@ -315,7 +315,9 @@ class GAMESSResultAnalyzerDialog(QDialog):
 
     def init_ui(self):
         """Build the menu bar, 3D viewer, file info panel and action buttons."""
-        self.setStyleSheet(f"GAMESSResultAnalyzerDialog {{ background-color: {THEME_WINDOW}; }}")
+        self.setStyleSheet(
+            f"GAMESSResultAnalyzerDialog {{ background-color: {THEME_WINDOW}; }}"
+        )
         layout = QVBoxLayout(self)
 
         # Menu Bar (added as widget since QDialog doesn't have native menu bar)
@@ -890,7 +892,10 @@ class GAMESSResultAnalyzerDialog(QDialog):
         start_dir = os.path.dirname(self.file_path) if self.file_path else ""
 
         path, _ = QFileDialog.getOpenFileName(
-            self, "Open GAMESS Output", start_dir, "GAMESS Output (*.log *.out);;All Files (*)"
+            self,
+            "Open GAMESS Output",
+            start_dir,
+            "GAMESS Output (*.log *.out);;All Files (*)",
         )
         if not path:
             return
@@ -1375,11 +1380,8 @@ class GAMESSResultAnalyzerDialog(QDialog):
         if getattr(self, "nmr_dlg", None) is not None and self.nmr_dlg is not None:
             if self.nmr_dlg.close() is False:
                 return
-        self.nmr_dlg = NMRDialog(
-            self, data, file_path=self.file_path
-        )
+        self.nmr_dlg = NMRDialog(self, data, file_path=self.file_path)
         self.nmr_dlg.show()
-
 
     def show_scf_trace(self):
         """Open the SCF Trace dialog on the parsed convergence iterations."""

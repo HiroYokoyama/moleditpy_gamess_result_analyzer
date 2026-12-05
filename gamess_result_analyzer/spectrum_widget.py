@@ -46,9 +46,7 @@ class SpectrumWidget(QWidget):
         self.data_list = data_list
         self.x_key = x_key
         self.y_key = y_key
-        self.y_key_sticks = (
-            None  # Key for stick data (if different from GAMESS curve)
-        )
+        self.y_key_sticks = None  # Key for stick data (if different from GAMESS curve)
         self.x_unit = x_unit
         self.y_unit = y_unit
         self.y_unit_sticks = "Intensity"  # Default for dual axis stick labels

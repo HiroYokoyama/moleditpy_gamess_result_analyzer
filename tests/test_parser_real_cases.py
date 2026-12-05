@@ -36,7 +36,9 @@ class TestAtomsNamedInWords(unittest.TestCase):
     """$DATA may call an atom OXYGEN or N1; most tables print that name."""
 
     def test_the_fixture_prints_the_names(self):
-        with open(os.path.join(_SAMPLES, "water_named_hessian.out"), encoding="utf-8") as f:
+        with open(
+            os.path.join(_SAMPLES, "water_named_hessian.out"), encoding="utf-8"
+        ) as f:
             self.assertIn("1 OXYGEN ", f.read())
 
     def test_gradient(self):
@@ -57,7 +59,9 @@ class TestAtomsNamedInWords(unittest.TestCase):
 
     def test_normal_modes_have_their_vectors(self):
         modes = _parse("water_named_hessian")["frequencies"]
-        self.assertEqual([round(m["freq"], 2) for m in modes], [2049.6, 4489.64, 4788.56])
+        self.assertEqual(
+            [round(m["freq"], 2) for m in modes], [2049.6, 4489.64, 4788.56]
+        )
         for mode in modes:
             self.assertEqual(len(mode["vector"]), 3)
             self.assertGreater(sum(abs(v) for row in mode["vector"] for v in row), 0.1)
@@ -76,7 +80,9 @@ class TestAtomsNamedInWords(unittest.TestCase):
 
     def test_names_ending_in_a_number(self):
         data = _parse("nh3_planar_hessian")
-        self.assertEqual([g["atom_sym"] for g in data["gradients"]], ["N", "H", "H", "H"])
+        self.assertEqual(
+            [g["atom_sym"] for g in data["gradients"]], ["N", "H", "H", "H"]
+        )
         self.assertEqual(len(data["charges"]["Mulliken"]), 4)
 
 
@@ -130,11 +136,15 @@ class TestOrbitalEnergyColumns(unittest.TestCase):
     def test_values_that_touch(self):
         row = "                65902.3036133655.2718281698.9341652464.5063***********"
         values = self.read(row, 5)
-        self.assertEqual(values[:4], [65902.3036, 133655.2718, 281698.9341, 652464.5063])
+        self.assertEqual(
+            values[:4], [65902.3036, 133655.2718, 281698.9341, 652464.5063]
+        )
         self.assertGreaterEqual(values[4], 999999.9999)
 
     def test_trailing_spaces_and_a_short_last_block(self):
-        self.assertEqual(self.read("                   -0.5932     0.1584  ", 2), [-0.5932, 0.1584])
+        self.assertEqual(
+            self.read("                   -0.5932     0.1584  ", 2), [-0.5932, 0.1584]
+        )
 
     def test_a_real_table_keeps_its_energies(self):
         orbitals = _parse("h2s_ecp_mo")["mo_coeffs"]
@@ -215,7 +225,9 @@ class TestFMO(unittest.TestCase):
 class TestPaths(unittest.TestCase):
     def test_irc_starts_at_the_saddle_point(self):
         steps = _parse("hcn_irc")["scan_steps"]
-        self.assertEqual([s["scan_coord"] for s in steps], [0.0, 0.29986, 0.59961, 0.89932])
+        self.assertEqual(
+            [s["scan_coord"] for s in steps], [0.0, 0.29986, 0.59961, 0.89932]
+        )
         self.assertAlmostEqual(steps[0]["energy"], -91.5648510305)
         self.assertAlmostEqual(steps[-1]["energy"], -91.5878383864)
         self.assertEqual([len(s["gradients"]) for s in steps], [0, 3, 3, 3])

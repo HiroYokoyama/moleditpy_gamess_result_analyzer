@@ -344,8 +344,7 @@ class BondAnalysisDialog(QDialog):
         if bending:
             rows = [
                 [
-                    f"{b['type']} "
-                    + "- ".join(f"{s} {n}" for s, n in b["atoms"]),
+                    f"{b['type']} " + "- ".join(f"{s} {n}" for s, n in b["atoms"]),
                     _dev(b["loc_theta"]),
                     _dev(b["loc_phi"]),
                     _dev(b["h1_theta"]),

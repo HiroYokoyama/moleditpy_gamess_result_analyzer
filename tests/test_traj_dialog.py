@@ -17,7 +17,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(__file__))
-import gui_harness  # noqa: E402
+import gui_harness
 
 T = gui_harness.load_isolated("traj_analysis")
 
@@ -383,7 +383,6 @@ class TestClosedDialogGuards(_TrajCase):
 
 
 class TestToggles(_TrajCase):
-
     def test_the_coordinate_axis_follows_the_radio_button(self):
         self.dlg.sender = lambda: None
         self.dlg.radio_coord.setChecked(True)
@@ -490,7 +489,6 @@ if __name__ == "__main__":
 
 
 class TestExternalTrajectoryWithoutEnergies(_TrajCase):
-
     def test_the_silent_auto_load_stays_silent(self):
         path = os.path.join(self.tmp, "noenergy.xyz")
         with open(path, "w", encoding="utf-8") as fh:
