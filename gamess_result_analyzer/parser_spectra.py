@@ -19,6 +19,8 @@ _TDDFT_ROW = re.compile(
     r"^\s*(\d+)\s+(\S+)\s+(-?\d+\.\d+)\s+(\d+\.\d+)"
     r"\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(\d+\.\d+)\s*$"
 )
+_TDDFT_MULT = re.compile(r"^\s*NSTATE=\s*\d+\s+IROOT\s*=\s*\d+\s+MULT\s*=\s*(\d+)")
+_TDDFT_REFERENCE = re.compile(r"TDDFT CALCULATION FOR SCFTYP=(\S+)")
 _STATE_DETAIL = re.compile(r"^\s*STATE #\s*(\d+)\s+ENERGY\s*=")
 _AMPLITUDE = re.compile(r"^\s*(\d+)\s+(\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$")
 _NMR_ATOM = re.compile(r"^\s*(\d+)\s+([A-Za-z]\S*)\s+X\s+-?\d")
@@ -211,6 +213,7 @@ class _SpectraParsingMixin:
         if start is None:
             self._read_transition_moments()
             return
+        mult = self._tddft_multiplicity(start)
         states = {}
         for line in self.lines[start:]:
             match = _TDDFT_ROW.match(line)
@@ -221,6 +224,7 @@ class _SpectraParsingMixin:
                 states[index] = {
                     "state": index,
                     "label": match.group(2),
+                    "mult": mult,
                     "energy_ev": ev,
                     "energy_nm": EV_NM / ev if ev else 0.0,
                     "energy_cm": ev * EV_TO_CM,
@@ -307,6 +311,26 @@ class _SpectraParsingMixin:
             }
         self.data["tddft"] = [states[k] for k in sorted(states)]
 
+    def _tddft_multiplicity(self, before):
+        """Multiplicity of the excited states summarised at line *before*.
+
+        A closed-shell run computes singlets or, with MULT=3, triplets; an
+        open-shell reference's states keep the ground multiplicity.
+        """
+        mult, reference = 1, "RHF"
+        for line in self.lines[:before]:
+            match = _TDDFT_MULT.match(line)
+            if match:
+                mult = int(match.group(1))
+            ref = _TDDFT_REFERENCE.search(line)
+            if ref:
+                reference = ref.group(1)
+            if line.strip() == "TRIPLET  = T":
+                mult = 3
+        if reference not in ("RHF", "RKS"):
+            return self.data.get("mult") or 1
+        return mult
+
     def parse_nmr(self):
         """GIAO isotropic shieldings; GAMESS does not compute J couplings."""
         self.data["nmr_shielding"] = []
@@ -339,3 +363,21 @@ class _SpectraParsingMixin:
             anisotropy = _NMR_ANISOTROPY.match(line)
             if anisotropy:
                 current["anisotropy"] = float(anisotropy.group(1))
+        self._flag_ghost_shieldings()
+
+    def _flag_ghost_shieldings(self):
+        """Mark ghost-centre shieldings and list them as NICS (-sigma) points."""
+        ghosts = self.data.get("atom_ghost") or []
+        coords = self.data.get("coords") or []
+        self.data["nics"] = []
+        for entry in self.data["nmr_shielding"]:
+            idx = entry["atom_idx"]
+            entry["ghost"] = 0 <= idx < len(ghosts) and ghosts[idx]
+            if entry["ghost"]:
+                self.data["nics"].append(
+                    {
+                        "atom_idx": idx,
+                        "nics": -entry["shielding"],
+                        "coords": coords[idx] if idx < len(coords) else None,
+                    }
+                )

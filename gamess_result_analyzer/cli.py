@@ -52,6 +52,16 @@ def parse_file(path):
     return parser.data
 
 
+def real_atoms(data):
+    """Symbols of the real atoms, and how many ghost centres were left out."""
+    atoms = data.get("atoms") or []
+    ghost = data.get("atom_ghost") or []
+    if len(ghost) != len(atoms):
+        return list(atoms), 0
+    kept = [sym for sym, is_ghost in zip(atoms, ghost) if not is_ghost]
+    return kept, len(atoms) - len(kept)
+
+
 def _formula(atoms):
     counts = Counter(atoms)
     order = [s for s in ("C", "H") if s in counts] if "C" in counts else []
@@ -88,11 +98,14 @@ def summary_lines(path, data):
         version = f"{PROGRAM} {version}"
     lines.append(f"Program:     {version}")
     lines.append(f"Status:      {data.get('termination_status') or 'unknown'}")
-    atoms = data.get("atoms") or []
-    if atoms:
+    atoms, ghosts = real_atoms(data)
+    if atoms or ghosts:
+        text = f"Molecule:    {_formula(atoms)}, {len(atoms)} atoms"
+        if ghosts:
+            text += f" (+{ghosts} ghost)"
         lines.append(
-            f"Molecule:    {_formula(atoms)}, {len(atoms)} atoms, "
-            f"charge {data.get('charge', 0)}, multiplicity {data.get('mult', 1)}"
+            f"{text}, charge {data.get('charge', 0)}, "
+            f"multiplicity {data.get('mult', 1)}"
         )
     if data.get("scf_energy") is not None:
         lines.append(f"SCF energy:  {data['scf_energy']:.10f} Eh")
@@ -132,9 +145,17 @@ def summary_lines(path, data):
         )
     excited = data.get("tddft") or data.get("excitation_energies") or []
     if excited:
-        lines.append(f"Excited:     {len(excited)} states")
+        mults = {s.get("mult") for s in excited if isinstance(s, dict)}
+        text = f"Excited:     {len(excited)} states"
+        if len(mults) == 1 and None not in mults:
+            text += f" (mult {mults.pop()})"
+        lines.append(text)
     if data.get("nmr_shielding"):
-        lines.append(f"NMR:         {len(data['nmr_shielding'])} shieldings")
+        nics = len(data.get("nics") or [])
+        text = f"NMR:         {len(data['nmr_shielding']) - nics} shieldings"
+        if nics:
+            text += f", {nics} NICS points (ghost atoms)"
+        lines.append(text)
     charges = data.get("charges") or {}
     if charges:
         lines.append("Charges:     " + ", ".join(charges))

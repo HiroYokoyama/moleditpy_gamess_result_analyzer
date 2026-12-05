@@ -262,6 +262,7 @@ class _StructureParsingMixin:
         if atoms:
             self.data["atoms"], self.data["coords"] = atoms, coords
             self._atom_names = names
+        self.data["atom_ghost"] = [sym == "X" for sym in self.data["atoms"]]
 
         self.data["termination_status"] = "Running"
         for line in reversed(self.lines):
