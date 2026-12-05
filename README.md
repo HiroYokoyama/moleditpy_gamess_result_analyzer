@@ -137,6 +137,16 @@ python -m gamess_result_analyzer parse job.log
 | `xyz FILE` | Writes the final structure as XYZ in Angstrom, with the SCF energy in the comment line. |
 | `xyz FILE --all` | Writes a multi-frame XYZ: the points of a scan or IRC, otherwise every optimisation cycle, each with its energy in the comment line. |
 
+**Ghost centres** (nuclear charge 0, e.g. NICS points) stay in `atoms` as
+`X` so indices keep matching the log; `atom_ghost` flags them, every
+`nmr_shielding` entry has `ghost`, and `nics` lists `{atom_idx, nics, coords}`
+with `nics` = −σ. The summary formula leaves them out, and the NMR window
+shows real nuclei only.
+
+**TD-DFT** states carry `mult`: the run's `$TDDFT MULT` (1, or 3 for a
+triplet run) for a closed-shell reference, the ground-state multiplicity for
+UHF/ROHF.
+
 Every command takes `-o PATH` to write a file instead of standard output.
 The exit status is 0 on success, 1 when the file cannot be read, is not GAMESS
 output or has nothing to write, and 2 for a usage error such as an unknown

@@ -1371,7 +1371,9 @@ class GAMESSResultAnalyzerDialog(QDialog):
     def show_nmr(self):
         """Open the NMR dialog on the parsed shielding and coupling data."""
         self.load_structure_3d()
-        data = self.parser.data.get("nmr_shielding", [])
+        data = [
+            e for e in self.parser.data.get("nmr_shielding", []) if not e.get("ghost")
+        ]
         if not data:
             QMessageBox.warning(
                 self, "No Info", "No NMR chemical shielding data found."

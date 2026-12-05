@@ -45,7 +45,9 @@ class GAMESSParser(
             "excitation_energies": [],  # TDDFT
             "dipole": None,
             "dipoles": None,
+            "atom_ghost": [],  # Parallel to atoms: True for ghost centres (charge 0)
             "nmr_shielding": [],
+            "nics": [],  # Ghost-centre NMR points: {atom_idx, nics, coords}
             "charges": {},  # Type -> List
             "nbo_orbitals": [],
             "nbo_perturbation": [],
