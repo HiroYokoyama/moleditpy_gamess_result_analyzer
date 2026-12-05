@@ -15,7 +15,7 @@ import unittest
 from unittest.mock import MagicMock
 
 sys.path.insert(0, os.path.dirname(__file__))
-import gui_harness  # noqa: E402
+import gui_harness
 
 _C = gui_harness.load_isolated("charge_analysis")
 GradientBar = _C.GradientBar
@@ -188,10 +188,12 @@ class TestChargeDialog(unittest.TestCase):
         self.assertIn(0, host.mw.view_3d_manager._plugin_color_overrides)
 
     def test_asymmetric_charges_share_zero_centered_color_domain(self):
-        charges = {"Mulliken": [
-            {"atom_idx": i, "atom_sym": "C", "charge": q}
-            for i, q in enumerate([-0.8, 0.2, 0.0])
-        ]}
+        charges = {
+            "Mulliken": [
+                {"atom_idx": i, "atom_sym": "C", "charge": q}
+                for i, q in enumerate([-0.8, 0.2, 0.0])
+            ]
+        }
         dlg, host = self._dialog(charges=charges)
         dlg.current_scheme = "Regression"
         dlg.schemes["Regression"] = ["red", "white", "blue"]

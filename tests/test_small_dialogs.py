@@ -19,7 +19,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(__file__))
-import gui_harness  # noqa: E402
+import gui_harness
 
 REF = gui_harness.load_isolated("nmr_custom_ref_dialog")
 DIP = gui_harness.load_isolated("dipole_analysis")
@@ -381,9 +381,10 @@ class TestCustomReferenceValidation(_TempModuleDir):
         for name in ("Custom", "No Reference"):
             dlg = self._dialog()
             dlg.edit_name.setText(name)
-            with patch.object(REF.QMessageBox, "warning") as warn, patch.object(
-                dlg, "accept"
-            ) as acc:
+            with (
+                patch.object(REF.QMessageBox, "warning") as warn,
+                patch.object(dlg, "accept") as acc,
+            ):
                 dlg.accept_reference()
             acc.assert_not_called()
             self.assertIn("reserved", warn.call_args[0][2])
@@ -397,9 +398,10 @@ class TestCustomReferenceValidation(_TempModuleDir):
         dlg.add_nucleus_row()
         dlg.nucleus_widgets[0][0].setCurrentText("H")
         dlg.nucleus_widgets[1][0].setCurrentText("1H")
-        with patch.object(REF.QMessageBox, "warning") as warn, patch.object(
-            dlg, "accept"
-        ) as acc:
+        with (
+            patch.object(REF.QMessageBox, "warning") as warn,
+            patch.object(dlg, "accept") as acc,
+        ):
             dlg.accept_reference()
         acc.assert_not_called()
         self.assertIn("multiple times", warn.call_args[0][2])
@@ -411,8 +413,9 @@ class TestSCFExportFailure(TestSCFTrace):
         with open(blocker, "w", encoding="utf-8") as fh:
             fh.write("x")
         bad = os.path.join(blocker, "scf.csv")  # a path under a file
-        with patch.object(
-            SCF.QFileDialog, "getSaveFileName", return_value=(bad, "")
-        ), patch.object(SCF.QMessageBox, "critical") as crit:
+        with (
+            patch.object(SCF.QFileDialog, "getSaveFileName", return_value=(bad, "")),
+            patch.object(SCF.QMessageBox, "critical") as crit,
+        ):
             self.dlg.export_csv()
         crit.assert_called_once()

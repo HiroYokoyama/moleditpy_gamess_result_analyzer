@@ -27,7 +27,6 @@ from PySide6.QtWidgets import (
     QButtonGroup,
 )
 from PySide6.QtCore import Qt, QTimer
-from .parser import GAMESSParser
 from .gif_export import Image, HAS_PIL, encode_frames_to_gif
 from .utils import (
     get_default_export_path,
@@ -53,7 +52,7 @@ class MplCanvas(FigureCanvasQTAgg):
         """Create the figure and single subplot backing this canvas."""
         self.fig = Figure(figsize=(width, height), dpi=dpi)
         self.axes = self.fig.add_subplot(111)
-        super(MplCanvas, self).__init__(self.fig)
+        super().__init__(self.fig)
 
 
 class TrajectoryResultDialog(QDialog):
@@ -145,7 +144,6 @@ class TrajectoryResultDialog(QDialog):
         # Load initial structure into the 3D view (slider starts at 0 and never
         # emits valueChanged, so on_step_changed would not fire otherwise).
         QTimer.singleShot(0, lambda: self.on_step_changed(self.slider.value()))
-
 
     def init_ui(self):
         """Build the step slider, view/energy/axis toggles and playback/export buttons."""

@@ -20,7 +20,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(__file__))
-import gui_harness  # noqa: E402
+import gui_harness
 
 T = gui_harness.load_isolated("tddft_analysis")
 
@@ -96,7 +96,6 @@ class TestConstruction(_TDDFTCase):
     def test_spectrum_plots_against_wavelength(self):
         self.assertEqual(self.dlg.spectrum.x_key, "energy_nm")
 
-
     def test_broadening_happens_in_energy_space(self):
         # sigma is entered in cm-1 while the axis is nm, so broadening must be
         # done in energy space to keep line shapes correct
@@ -147,7 +146,6 @@ class TestSwitchSpectrumType(_TDDFTCase):
         spec = self._configure(cd=False, gauge=0)
         self.assertEqual(spec.y_key_sticks, "osc_len")
 
-
     def test_arbitrary_units_pass_the_raw_value_through(self):
         spec = self._configure(cd=False, physical=False)
         self.assertAlmostEqual(spec.data_list[0]["processed_y"], 0.05)
@@ -155,7 +153,6 @@ class TestSwitchSpectrumType(_TDDFTCase):
     def test_physical_absorption_applies_the_epsilon_factor(self):
         spec = self._configure(cd=False, physical=True)
         self.assertAlmostEqual(spec.data_list[0]["processed_y"], 0.05 * ABS_FACTOR)
-
 
     def test_missing_intensity_key_falls_back_to_zero(self):
         exc = [{"state": 1, "energy_nm": 400.0, "energy_cm": 25000.0}]
@@ -184,7 +181,6 @@ class TestSwitchSpectrumType(_TDDFTCase):
     def test_physical_mode_enables_the_second_axis(self):
         spec = self._configure(physical=True)
         self.assertTrue(spec.use_dual_axis)
-
 
     def test_source_data_is_not_mutated(self):
         original = _excitations()
@@ -489,12 +485,14 @@ class TestExports(_TDDFTCase):
         self.context.show_status_message.assert_called()
 
     def test_save_csv_warns_on_failure(self):
-        with patch.object(
-            T.QFileDialog, "getSaveFileName", return_value=(self._out("s.csv"), "")
+        with (
+            patch.object(
+                T.QFileDialog, "getSaveFileName", return_value=(self._out("s.csv"), "")
+            ),
+            patch.object(self.dlg.spectrum, "save_csv", return_value=False),
         ):
-            with patch.object(self.dlg.spectrum, "save_csv", return_value=False):
-                with patch.object(T.QMessageBox, "warning") as warn:
-                    self.dlg.save_csv()
+            with patch.object(T.QMessageBox, "warning") as warn:
+                self.dlg.save_csv()
         warn.assert_called_once()
 
     def test_save_sticks_writes_one_row_per_state(self):
@@ -516,12 +514,14 @@ class TestExports(_TDDFTCase):
         self.assertEqual(xs, sorted(xs))
 
     def test_save_sticks_warns_on_failure(self):
-        with patch.object(
-            T.QFileDialog, "getSaveFileName", return_value=(self._out("x.csv"), "")
+        with (
+            patch.object(
+                T.QFileDialog, "getSaveFileName", return_value=(self._out("x.csv"), "")
+            ),
+            patch.object(self.dlg.spectrum, "save_sticks_csv", return_value=False),
         ):
-            with patch.object(self.dlg.spectrum, "save_sticks_csv", return_value=False):
-                with patch.object(T.QMessageBox, "warning") as warn:
-                    self.dlg.save_sticks()
+            with patch.object(T.QMessageBox, "warning") as warn:
+                self.dlg.save_sticks()
         warn.assert_called_once()
 
     def test_report_lists_every_state(self):
@@ -557,7 +557,6 @@ class TestExports(_TDDFTCase):
         with patch.object(T.QFileDialog, "getSaveFileName", return_value=(path, "")):
             dlg.save_gamess_report()
         self.assertIn("No transition details", open(path, encoding="utf-8").read())
-
 
     def test_report_skips_the_ground_state(self):
         exc = _excitations()

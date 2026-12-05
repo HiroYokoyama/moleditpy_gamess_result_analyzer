@@ -10,8 +10,8 @@ PLUGIN_SUPPORTED_PYTHON_VERSION = ">=3.9, <3.15"
 PLUGIN_DEPENDENCIES = ["rdkit", "PySide6-Essentials", "matplotlib", "Pillow"]
 PLUGIN_OPTIONAL_DEPENDENCIES = []
 
-from PySide6.QtWidgets import QApplication, QMessageBox  # noqa: E402
-import logging  # noqa: E402
+from PySide6.QtWidgets import QApplication, QMessageBox
+import logging
 
 _context = None  # Stored from initialize() so run() can use the registry API
 

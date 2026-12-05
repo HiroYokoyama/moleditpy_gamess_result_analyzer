@@ -63,7 +63,9 @@ def _load_init_module():
     init_src = os.path.normpath(
         os.path.join(_SRC_DIR, "gamess_result_analyzer", "__init__.py")
     )
-    spec = importlib.util.spec_from_file_location("gamess_result_analyzer_init", init_src)
+    spec = importlib.util.spec_from_file_location(
+        "gamess_result_analyzer_init", init_src
+    )
     mod = importlib.util.module_from_spec(spec)
     mod.__package__ = "gamess_result_analyzer"
     sys.modules["gamess_result_analyzer_init"] = mod
@@ -403,7 +405,9 @@ def _real_utils_module():
     of the real implementation. Tests that need the real dict-clearing
     behavior swap this module in for the duration of the test.
     """
-    path = os.path.normpath(os.path.join(_SRC_DIR, "gamess_result_analyzer", "utils.py"))
+    path = os.path.normpath(
+        os.path.join(_SRC_DIR, "gamess_result_analyzer", "utils.py")
+    )
     spec = importlib.util.spec_from_file_location("gamess_result_analyzer.utils", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -497,7 +501,9 @@ class TestReadGAMESSFile(unittest.TestCase):
         self.assertIn("TERMINATED", _init_mod._read_gamess_file(path, self.parent))
 
     def test_a_utf16_file_is_read(self):
-        path = self._write("utf16.out", "GAMESS TERMINATED NORMALLY\n", encoding="utf-16")
+        path = self._write(
+            "utf16.out", "GAMESS TERMINATED NORMALLY\n", encoding="utf-16"
+        )
         self.assertIn("TERMINATED", _init_mod._read_gamess_file(path, self.parent))
 
     def test_a_latin1_file_is_read(self):
@@ -576,7 +582,9 @@ class TestOpenGAMESSFileExistingWindow(unittest.TestCase):
         self.previous.close.assert_called_once()
         window = self.gui.GAMESSResultAnalyzerDialog.return_value
         self.assertIs(self.ctx.get_window("analyzer"), window)
-        self.assertIs(self.gui.GAMESSResultAnalyzerDialog.call_args.args[1], self.parser)
+        self.assertIs(
+            self.gui.GAMESSResultAnalyzerDialog.call_args.args[1], self.parser
+        )
         self.utils.clear_atom_color_overrides.assert_called_once()
         self.assertEqual(self.utils.sync_main_window_file.call_args.args[1], "new.out")
         window.show.assert_called_once()

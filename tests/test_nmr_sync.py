@@ -13,7 +13,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(__file__))
-import gui_harness  # noqa: E402
+import gui_harness
 
 N = gui_harness.load_isolated("nmr_analysis")
 NE = sys.modules[f"{N.__package__}.nmr_export"]  # copy_table now lives here
@@ -178,7 +178,6 @@ class TestTableControls(_SyncCase):
         with patch.object(NE.QApplication, "clipboard", return_value=MagicMock()):
             self.dlg.copy_table()
         self.context.show_status_message.assert_called()
-
 
     def test_it_is_skipped_before_the_control_exists(self):
         self.dlg.chk_real_spectrum = None

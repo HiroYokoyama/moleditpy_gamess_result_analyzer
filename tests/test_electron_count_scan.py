@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _parser_loader import load_standalone_parser  # noqa: E402
+from _parser_loader import load_standalone_parser
 
 _SAMPLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_outputs")
 _parser_mod = load_standalone_parser()

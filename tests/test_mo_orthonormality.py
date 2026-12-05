@@ -87,9 +87,12 @@ def _overlap_1d(la, lb, a, b, p, centre):
         for j in range(lb + 1):
             if (i + j) % 2 == 0:
                 total += (
-                    comb(la, i) * comb(lb, j) * (centre - a) ** (la - i)
+                    comb(la, i)
+                    * comb(lb, j)
+                    * (centre - a) ** (la - i)
                     * (centre - b) ** (lb - j)
-                    * _odd_double_factorial(i + j - 1) / (2 * p) ** ((i + j) // 2)
+                    * _odd_double_factorial(i + j - 1)
+                    / (2 * p) ** ((i + j) // 2)
                 )
     return total * sqrt(pi / p)
 

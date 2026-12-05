@@ -405,9 +405,9 @@ class NMRDialog(QDialog, _NMRMergeMixin, _NMRPlotMixin, _NMRExportMixin):
                 }
             """)
             btn.toggled.connect(
-                lambda checked, n=nucleus: self.on_nucleus_changed(n)
-                if checked
-                else None
+                lambda checked, n=nucleus: (
+                    self.on_nucleus_changed(n) if checked else None
+                )
             )
             self.nucleus_button_group.addButton(btn)
             self.nucleus_buttons[nucleus] = btn
@@ -615,9 +615,7 @@ class NMRDialog(QDialog, _NMRMergeMixin, _NMRPlotMixin, _NMRExportMixin):
 
         self.table = QTableWidget()
         self.table.setColumnCount(4)
-        self.table.setHorizontalHeaderLabels(
-            ["Idx", "Nucleus", "σ (ppm)", "δ (ppm)"]
-        )
+        self.table.setHorizontalHeaderLabels(["Idx", "Nucleus", "σ (ppm)", "δ (ppm)"])
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.table.horizontalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.Stretch
@@ -897,9 +895,7 @@ class NMRDialog(QDialog, _NMRMergeMixin, _NMRPlotMixin, _NMRExportMixin):
 
         # Built-ins come from the one shared table; a second hand-kept copy
         # here could drift out of sync with it.
-        is_default = current_ref in DEFAULT_REFERENCE_STANDARDS.get(
-            current_nucleus, {}
-        )
+        is_default = current_ref in DEFAULT_REFERENCE_STANDARDS.get(current_nucleus, {})
 
         # Prevent deletion of "Custom" placeholder AND "No Reference"
         if current_ref in ["Custom", "No Reference"]:
@@ -1116,7 +1112,6 @@ class NMRDialog(QDialog, _NMRMergeMixin, _NMRPlotMixin, _NMRExportMixin):
                 # Chemical shift: δ = δ_ref + (σ_ref - σ_sample)
                 delta_sample = self.delta_ref + (self.sigma_ref - sigma_sample)
                 self.table.setItem(r, 3, QTableWidgetItem(f"{delta_sample:.2f}"))
-
 
         self.plot_spectrum()
 

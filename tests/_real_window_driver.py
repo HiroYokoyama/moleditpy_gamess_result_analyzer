@@ -103,7 +103,11 @@ def _drain(app):
 def _controls(window):
     """The texts of a window's buttons and tabs, and the rows of its tables."""
     buttons = sorted(
-        {b.text().strip() for b in window.findChildren(QAbstractButton) if b.text().strip()}
+        {
+            b.text().strip()
+            for b in window.findChildren(QAbstractButton)
+            if b.text().strip()
+        }
     )
     tabs = []
     for widget in window.findChildren(QTabWidget):
@@ -141,7 +145,9 @@ def _press_everything(app, window, known):
 
 
 def main():
-    faulthandler.dump_traceback_later(int(os.environ.get("DRIVER_TIMEOUT", "240")), exit=True)
+    faulthandler.dump_traceback_later(
+        int(os.environ.get("DRIVER_TIMEOUT", "240")), exit=True
+    )
     package, request = sys.argv[1], json.loads(sys.argv[2])
     app = QApplication([])
     gui = importlib.import_module(package + ".gui")
@@ -149,9 +155,13 @@ def main():
     parser_cls = next(
         v
         for k, v in vars(parser_module).items()
-        if k.endswith("Parser") and isinstance(v, type) and v.__module__ == parser_module.__name__
+        if k.endswith("Parser")
+        and isinstance(v, type)
+        and v.__module__ == parser_module.__name__
     )
-    dialog_cls = next(v for k, v in vars(gui).items() if k.endswith("ResultAnalyzerDialog"))
+    dialog_cls = next(
+        v for k, v in vars(gui).items() if k.endswith("ResultAnalyzerDialog")
+    )
     dialog_cls.load_structure_3d = lambda self, *a, **k: None
 
     # Dialog settings land in the package folder; keep them out of the checkout.

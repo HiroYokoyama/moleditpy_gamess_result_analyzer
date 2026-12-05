@@ -948,7 +948,9 @@ class MODialog(QDialog):
 
         out_path = self.get_cube_path(display_id)
         if not out_path:
-            out_path = os.path.join(tempfile.gettempdir(), f"gamess_mo_{display_id}.cube")
+            out_path = os.path.join(
+                tempfile.gettempdir(), f"gamess_mo_{display_id}.cube"
+            )
         else:
             # Lazy directory creation: create it now if it doesn't exist
             out_dir = os.path.dirname(out_path)

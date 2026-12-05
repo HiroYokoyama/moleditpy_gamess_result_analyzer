@@ -141,8 +141,8 @@ def _install_stubs(force=False):
     _gamess_utils.get_default_export_path = (
         lambda base, suffix="_analyzed", extension="": ""
     )
-    _gamess_utils.normalize_atom_symbol = (
-        lambda raw: raw.strip().split(":")[0].capitalize()
+    _gamess_utils.normalize_atom_symbol = lambda raw: (
+        raw.strip().split(":")[0].capitalize()
     )
     _gamess_utils.determine_bonds_without_dummies = (
         lambda mol, charge=0, bond_orders=True: None  # no-op stub

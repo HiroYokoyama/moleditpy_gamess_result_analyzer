@@ -19,7 +19,7 @@ import unittest
 from unittest.mock import MagicMock
 
 sys.path.insert(0, os.path.dirname(__file__))
-import gui_harness  # noqa: E402
+import gui_harness
 
 
 def _assert_close(testcase, actual, expected, tol=1e-6):

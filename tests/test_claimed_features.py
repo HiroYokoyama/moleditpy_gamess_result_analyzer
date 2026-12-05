@@ -13,8 +13,8 @@ import unittest
 from unittest.mock import MagicMock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import gui_harness  # noqa: E402
-from claimed_features import BUTTONS, DISABLED  # noqa: E402
+import gui_harness
+from claimed_features import BUTTONS, DISABLED
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _SAMPLES = os.path.join(_ROOT, "tests", "sample_outputs")

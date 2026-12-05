@@ -91,7 +91,9 @@ class _ElectronicParsingMixin:
             match = re.match(r"^(SET|PAIR)\s+(\d+) HAS ORBS\s+([\d\s]+)$", text)
             if match:
                 target = sets if match.group(1) == "SET" else pairs
-                target[int(match.group(2))] = [int(n) - 1 for n in match.group(3).split()]
+                target[int(match.group(2))] = [
+                    int(n) - 1 for n in match.group(3).split()
+                ]
             if text == "F VECTOR (OCCUPANCIES)":
                 reading_f = True
                 continue
@@ -110,7 +112,9 @@ class _ElectronicParsingMixin:
         offset = len(sets) + 1
         for k, orbitals in pairs.items():
             for j, orbital in enumerate(orbitals):
-                occupations[orbital] = 2.0 * f_vector.get(offset + 2 * (k - 1) + j + 1, 0.0)
+                occupations[orbital] = 2.0 * f_vector.get(
+                    offset + 2 * (k - 1) + j + 1, 0.0
+                )
         for k, first, second in self._gvb_pair_occupations():
             if k in pairs and len(pairs[k]) == 2:
                 occupations[pairs[k][0]], occupations[pairs[k][1]] = first, second
@@ -253,7 +257,9 @@ class _ElectronicParsingMixin:
                         "coeffs": [],
                         "spin": spin,
                         "energy": None if occupations else energy,
-                        "occ": energy if occupations else self._occupation(column, spin),
+                        "occ": energy
+                        if occupations
+                        else self._occupation(column, spin),
                         "id": column,
                     }
                 expect_symmetry = True

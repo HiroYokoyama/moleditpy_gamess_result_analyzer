@@ -19,7 +19,7 @@ except ImportError:
     np = None
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import gui_harness  # noqa: E402
+import gui_harness
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _SAMPLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_outputs")
@@ -46,7 +46,9 @@ def _parse(name):
 
 class TestBasics(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(_parse("water_rhf_mo")["version"], "GAMESS 15 JUL 2024 (R2 Patch 1)")
+        self.assertEqual(
+            _parse("water_rhf_mo")["version"], "GAMESS 15 JUL 2024 (R2 Patch 1)"
+        )
 
     def test_scf_energy(self):
         self.assertAlmostEqual(_parse("water_rhf_mo")["scf_energy"], -76.0105049982)
@@ -61,7 +63,9 @@ class TestBasics(unittest.TestCase):
         self.assertEqual((data["charge"], data["mult"]), (0, 3))
 
     def test_normal_termination(self):
-        self.assertEqual(_parse("water_rhf_mo")["termination_status"], "Terminated normally")
+        self.assertEqual(
+            _parse("water_rhf_mo")["termination_status"], "Terminated normally"
+        )
 
     def test_a_job_that_stopped_on_an_error_is_reported(self):
         self.assertEqual(_parse("methanol_nmr_abnormal")["termination_status"], "ERROR")
@@ -72,7 +76,9 @@ class TestTrajectories(unittest.TestCase):
         data = _parse("water_opt_freq")
         self.assertEqual(len(data["scan_steps"]), 6)
         self.assertTrue(data["converged"])
-        self.assertAlmostEqual(data["scan_steps"][-1]["energy"], -76.0107465155, places=7)
+        self.assertAlmostEqual(
+            data["scan_steps"][-1]["energy"], -76.0107465155, places=7
+        )
 
     def test_an_optimization_out_of_steps_is_not_converged(self):
         self.assertFalse(_parse("water_failed_opt")["converged"])
@@ -111,10 +117,14 @@ class TestSpectra(unittest.TestCase):
         self.assertEqual([round(m["raman"], 3) for m in modes], [5.724, 75.517, 39.091])
 
     def test_a_frequency_job_without_raman_has_zero_activity(self):
-        self.assertTrue(all(m["raman"] == 0.0 for m in _parse("water_opt_freq")["frequencies"]))
+        self.assertTrue(
+            all(m["raman"] == 0.0 for m in _parse("water_opt_freq")["frequencies"])
+        )
 
     def test_a_raman_job_reports_the_energy_without_the_field(self):
-        self.assertAlmostEqual(_parse("water_raman")["scf_energy"], -76.0107465155, places=7)
+        self.assertAlmostEqual(
+            _parse("water_raman")["scf_energy"], -76.0107465155, places=7
+        )
 
     def test_thermochemistry_is_in_hartree_and_includes_the_zpe(self):
         data = _parse("water_opt_freq")
@@ -143,7 +153,9 @@ class TestSpectra(unittest.TestCase):
         last = next(i for i, l in enumerate(lines) if "DONE WITH TD-DFT" in l) + 1
         run = lines[first:last]
         # The earlier run gets an amplitude row the later one does not have.
-        earlier = [l.replace("8       9    0.999876", "7       9    0.999876") for l in run]
+        earlier = [
+            l.replace("8       9    0.999876", "7       9    0.999876") for l in run
+        ]
         parser = _load_module("parser").GAMESSParser()
         parser.load_from_memory(
             "\n".join(lines[:first] + earlier + run + lines[last:]), "repeated.out"
@@ -175,7 +187,9 @@ class TestSpectra(unittest.TestCase):
 
 class TestProperties(unittest.TestCase):
     def test_dipole(self):
-        self.assertAlmostEqual(_parse("water_rhf_mo")["dipole"]["magnitude_debye"], 2.226043)
+        self.assertAlmostEqual(
+            _parse("water_rhf_mo")["dipole"]["magnitude_debye"], 2.226043
+        )
 
     def test_dispersion_energy(self):
         self.assertAlmostEqual(_parse("water_d3")["dispersion"], -7.8838e-06)
@@ -189,7 +203,9 @@ class TestProperties(unittest.TestCase):
         mp2 = {c["label"]: c["value"] for c in _parse("water_mp2")["energy_components"]}
         self.assertAlmostEqual(mp2["MP2 Total"], -76.1966245295)
         self.assertAlmostEqual(mp2["SCS-MP2 Total"], -76.1925685335)
-        cc = {c["label"]: c["value"] for c in _parse("water_ccsdt")["energy_components"]}
+        cc = {
+            c["label"]: c["value"] for c in _parse("water_ccsdt")["energy_components"]
+        }
         self.assertAlmostEqual(cc["CCSD Total"], -76.2056655707)
         self.assertIn("CCSD(T) Total", cc)
 
@@ -203,7 +219,9 @@ class TestProperties(unittest.TestCase):
             for scheme, rows in charges.items():
                 with self.subTest(fixture=name, scheme=scheme):
                     self.assertEqual(len(rows), 3)
-                    self.assertAlmostEqual(sum(r["charge"] for r in rows), 0.0, delta=0.002)
+                    self.assertAlmostEqual(
+                        sum(r["charge"] for r in rows), 0.0, delta=0.002
+                    )
 
     def test_mayer_bond_orders(self):
         bonds = _parse("benzene_opt_hess")["mayer_bond_orders"]

@@ -206,7 +206,7 @@ class BasisSetEngine:
         self._prepare_definitions()
         self._precompute_shells()
 
-    def _normalization_prefactor(self, alpha, l, m, n):  # noqa: E741
+    def _normalization_prefactor(self, alpha, l, m, n):
         L = l + m + n
         fact = {0: 1, 1: 1, 2: 2, 3: 6, 4: 24, 5: 120}
         fact2 = {0: 1, 1: 2, 2: 24, 3: 720, 4: 40320, 5: 3628800}
@@ -349,7 +349,7 @@ class BasisSetEngine:
         self._add_f_shell_defs()
         self._add_g_shell_defs()
 
-    def _get_n_cart_part(self, l, m, n):  # noqa: E741
+    def _get_n_cart_part(self, l, m, n):
         """Angular part of the Cartesian GAMESS normalization.
 
         N_cart includes a factorial part: sqrt( (2l-1)!! (2m-1)!! (2n-1)!! / ... )
@@ -521,7 +521,7 @@ class BasisSetEngine:
             func_norm_coeffs = []
             for basis_func_def in defs:
                 comps_data = []
-                for weight, (l, m, n) in basis_func_def:  # noqa: E741
+                for weight, (l, m, n) in basis_func_def:
                     prim_norms = np.array(
                         [self._normalization_prefactor(a, l, m, n) for a in sh["exps"]]
                     )
@@ -588,7 +588,7 @@ class BasisSetEngine:
                 val_accum = np.zeros(grid_coords.shape[0])
 
                 for comp in basis_func_data:
-                    l, m, n = comp["l"], comp["m"], comp["n"]  # noqa: E741
+                    l, m, n = comp["l"], comp["m"], comp["n"]
                     coeffs_prim = comp["coeffs"]  # (K,)
 
                     # Radial contraction: sum( c_i * exp(-a_i * r2) )

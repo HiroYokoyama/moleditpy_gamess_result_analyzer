@@ -34,7 +34,11 @@ def _parse_text(text):
 
 def _rename_hydrogens(text, name):
     """The C2v water log with its hydrogens called *name* in $DATA."""
-    text = re.sub(r"(?m)^ H( +)1\.0 ", lambda m: f" {name}{' ' * max(1, len(m.group(1)) + 1 - len(name))}1.0 ", text)
+    text = re.sub(
+        r"(?m)^ H( +)1\.0 ",
+        lambda m: f" {name}{' ' * max(1, len(m.group(1)) + 1 - len(name))}1.0 ",
+        text,
+    )
     return re.sub(r"(?m)^ H$", f" {name}", text)
 
 

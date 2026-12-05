@@ -8,13 +8,127 @@ import math
 from .parser_properties import AU_TO_DEBYE
 
 #: Atomic symbols indexed by atomic number; 0 is a ghost/dummy centre.
-ELEMENTS = (
-    "X H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni "
-    "Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe "
-    "Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au "
-    "Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf "
-    "Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og"
-).split()
+ELEMENTS = [
+    "X",
+    "H",
+    "He",
+    "Li",
+    "Be",
+    "B",
+    "C",
+    "N",
+    "O",
+    "F",
+    "Ne",
+    "Na",
+    "Mg",
+    "Al",
+    "Si",
+    "P",
+    "S",
+    "Cl",
+    "Ar",
+    "K",
+    "Ca",
+    "Sc",
+    "Ti",
+    "V",
+    "Cr",
+    "Mn",
+    "Fe",
+    "Co",
+    "Ni",
+    "Cu",
+    "Zn",
+    "Ga",
+    "Ge",
+    "As",
+    "Se",
+    "Br",
+    "Kr",
+    "Rb",
+    "Sr",
+    "Y",
+    "Zr",
+    "Nb",
+    "Mo",
+    "Tc",
+    "Ru",
+    "Rh",
+    "Pd",
+    "Ag",
+    "Cd",
+    "In",
+    "Sn",
+    "Sb",
+    "Te",
+    "I",
+    "Xe",
+    "Cs",
+    "Ba",
+    "La",
+    "Ce",
+    "Pr",
+    "Nd",
+    "Pm",
+    "Sm",
+    "Eu",
+    "Gd",
+    "Tb",
+    "Dy",
+    "Ho",
+    "Er",
+    "Tm",
+    "Yb",
+    "Lu",
+    "Hf",
+    "Ta",
+    "W",
+    "Re",
+    "Os",
+    "Ir",
+    "Pt",
+    "Au",
+    "Hg",
+    "Tl",
+    "Pb",
+    "Bi",
+    "Po",
+    "At",
+    "Rn",
+    "Fr",
+    "Ra",
+    "Ac",
+    "Th",
+    "Pa",
+    "U",
+    "Np",
+    "Pu",
+    "Am",
+    "Cm",
+    "Bk",
+    "Cf",
+    "Es",
+    "Fm",
+    "Md",
+    "No",
+    "Lr",
+    "Rf",
+    "Db",
+    "Sg",
+    "Bh",
+    "Hs",
+    "Mt",
+    "Ds",
+    "Rg",
+    "Cn",
+    "Nh",
+    "Fl",
+    "Mc",
+    "Lv",
+    "Ts",
+    "Og",
+]
 
 BOHR_TO_ANGSTROM = 0.52917721067
 
@@ -43,7 +157,9 @@ _FMO_GRADIENT_ROW = re.compile(
 _IRC_POINT = re.compile(r"POINT\s+(\d+)\s+ON THE REACTION PATH")
 _IRC_STOTAL = re.compile(r"AT PATH DISTANCE STOTAL\s*=\s*(-?\d+\.\d+)")
 _IRC_ENERGY = re.compile(r"^\s*TOTAL ENERGY\s*=\s*(-?\d+\.\d+)\s+HARTREE")
-_NAMED_VECTOR = re.compile(r"^\s*([A-Za-z]\S*)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$")
+_NAMED_VECTOR = re.compile(
+    r"^\s*([A-Za-z]\S*)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$"
+)
 _MEX_STEP = re.compile(
     r"^\s*NSERCH:\s*(\d+)\s+E=\s*(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+GM=\s*(\d+\.\d+)\s+GR=\s*(\d+\.\d+)"
 )
@@ -80,7 +196,9 @@ class _StructureParsingMixin:
             if not match:
                 if started:
                     break
-                if line.strip() and not line.lstrip().startswith(("ATOM", "CHARGE", "---")):
+                if line.strip() and not line.lstrip().startswith(
+                    ("ATOM", "CHARGE", "---")
+                ):
                     break
                 continue
             started = True
@@ -136,7 +254,9 @@ class _StructureParsingMixin:
         if last_angs is not None:
             names, atoms, coords = self._read_named_geometry(last_angs)
         elif last_bohr is not None:
-            names, atoms, coords = self._read_named_geometry(last_bohr, BOHR_TO_ANGSTROM)
+            names, atoms, coords = self._read_named_geometry(
+                last_bohr, BOHR_TO_ANGSTROM
+            )
         else:
             names, atoms, coords = [], [], []
         if atoms:
@@ -158,7 +278,10 @@ class _StructureParsingMixin:
         self.data["all_gradients"] = []
         for i, line in enumerate(self.lines):
             text = line.strip()
-            if text.startswith("UNITS ARE HARTREE/BOHR") or text == "GRADIENT (HARTREE/BOHR)":
+            if (
+                text.startswith("UNITS ARE HARTREE/BOHR")
+                or text == "GRADIENT (HARTREE/BOHR)"
+            ):
                 block = self._read_gradient_block(i)
                 if block:
                     self.data["all_gradients"].append({"line": i, "grads": block})
@@ -288,7 +411,11 @@ class _StructureParsingMixin:
         first_point = next(i for i, l in enumerate(self.lines) if _IRC_POINT.search(l))
         if any("JUMPING OFF SADDLE POINT" in l for l in self.lines[:first_point]):
             energy = next(
-                (float(m.group(1)) for l in self.lines[:first_point] if (m := _FINAL.match(l))),
+                (
+                    float(m.group(1))
+                    for l in self.lines[:first_point]
+                    if (m := _FINAL.match(l))
+                ),
                 None,
             )
             atoms, coords = self._first_structure()
@@ -300,7 +427,9 @@ class _StructureParsingMixin:
                 continue
             stotal = energy = None
             atoms, coords, grads = [], [], []
-            for k in range(i + 1, min(i + 60 + 3 * len(self.data["atoms"]), len(self.lines))):
+            for k in range(
+                i + 1, min(i + 60 + 3 * len(self.data["atoms"]), len(self.lines))
+            ):
                 text = self.lines[k]
                 if _IRC_POINT.search(text):
                     break
@@ -316,7 +445,9 @@ class _StructureParsingMixin:
                     grads = self._named_vectors(k + 1)
             if stotal is not None and energy is not None and atoms:
                 steps.append(
-                    self._path_step(int(match.group(1)), energy, atoms, coords, grads, stotal)
+                    self._path_step(
+                        int(match.group(1)), energy, atoms, coords, grads, stotal
+                    )
                 )
 
     def _named_vectors(self, start):
@@ -354,7 +485,9 @@ class _StructureParsingMixin:
             except (IndexError, ValueError):
                 continue
             atoms, coords = [], []
-            for k in range(i + 3, min(i + 40 + len(self.data["atoms"]) * 4, len(self.lines))):
+            for k in range(
+                i + 3, min(i + 40 + len(self.data["atoms"]) * 4, len(self.lines))
+            ):
                 if "CARTESIAN COORDINATES (BOHR)" not in self.lines[k]:
                     continue
                 for row in self.lines[k + 1 :]:
@@ -373,7 +506,11 @@ class _StructureParsingMixin:
             if atoms:
                 energy = self._precise_energy(i, potential)
                 grads = next(
-                    (g["grads"] for g in self.data["all_gradients"] if i < g["line"] < end),
+                    (
+                        g["grads"]
+                        for g in self.data["all_gradients"]
+                        if i < g["line"] < end
+                    ),
                     [],
                 )
                 steps.append(
@@ -415,9 +552,21 @@ class _StructureParsingMixin:
                 type="opt_cycle",
                 energy_2=float(match.group(3)),
                 convergence={
-                    "Energy Difference": {"value": f"{gap:.8f}", "tolerance": "", "converged": ""},
-                    "Maximum Gradient": {"value": match.group(4), "tolerance": "", "converged": ""},
-                    "RMS Gradient": {"value": match.group(5), "tolerance": "", "converged": ""},
+                    "Energy Difference": {
+                        "value": f"{gap:.8f}",
+                        "tolerance": "",
+                        "converged": "",
+                    },
+                    "Maximum Gradient": {
+                        "value": match.group(4),
+                        "tolerance": "",
+                        "converged": "",
+                    },
+                    "RMS Gradient": {
+                        "value": match.group(5),
+                        "tolerance": "",
+                        "converged": "",
+                    },
                 },
             )
             del step["scan_coord"]
@@ -427,9 +576,11 @@ class _StructureParsingMixin:
 
     def _fmo_structure(self):
         """(atoms, coords in Angstrom) of the $FMOXYZ input echoed in the log."""
-        units = BOHR_TO_ANGSTROM if any(
-            re.search(r"UNITS\s*=\s*BOHR", l) for l in self.lines
-        ) else 1.0
+        units = (
+            BOHR_TO_ANGSTROM
+            if any(re.search(r"UNITS\s*=\s*BOHR", l) for l in self.lines)
+            else 1.0
+        )
         atoms, coords, reading = [], [], False
         for line in self.lines:
             if not line.lstrip().startswith("INPUT CARD>"):
@@ -452,7 +603,9 @@ class _StructureParsingMixin:
             if kind.replace(".", "", 1).isdigit():
                 atoms.append(symbol_for(int(float(kind))))
             else:
-                atoms.append(kind.capitalize() if kind.capitalize() in ELEMENTS else "X")
+                atoms.append(
+                    kind.capitalize() if kind.capitalize() in ELEMENTS else "X"
+                )
             coords.append(xyz)
         return atoms, coords
 

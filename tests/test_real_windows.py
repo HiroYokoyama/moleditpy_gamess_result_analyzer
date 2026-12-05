@@ -12,7 +12,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from claimed_features import CLAIMS, CONTROLS, TABS  # noqa: E402
+from claimed_features import CLAIMS, CONTROLS, TABS
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 #: Refusals a press is meant to get; anything else in a message box is a failure.
@@ -51,7 +51,9 @@ class TestRealWindows(unittest.TestCase):
             check=False,
         )
         if result.returncode == 77 and os.environ.get("REQUIRE_REAL_QT") != "1":
-            raise unittest.SkipTest("real Qt and the scientific packages are not installed")
+            raise unittest.SkipTest(
+                "real Qt and the scientific packages are not installed"
+            )
         if result.returncode != 0 or "REPORT:" not in result.stdout:
             raise AssertionError(result.stdout[-2000:] + result.stderr[-4000:])
         cls.report = json.loads(result.stdout.split("REPORT:", 1)[1])

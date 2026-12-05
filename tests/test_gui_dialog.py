@@ -16,7 +16,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(__file__))
-import gui_harness  # noqa: E402
+import gui_harness
 
 G = gui_harness.load_isolated("gui")
 
@@ -157,7 +157,6 @@ class TestButtonStates(_GuiCase):
     def test_an_optimisation_trajectory_enables_the_force_view(self):
         dlg = self._with(scan_steps=[{"energy": -1.0, "type": "opt_cycle"}])
         self.assertTrue(dlg.btn_forces.isEnabled())
-
 
     def test_gradients_enable_forces_even_for_neb(self):
         dlg = self._with(
@@ -333,20 +332,28 @@ class TestOpenDirectory(_GuiCase):
         picker = MagicMock()
         picker.exec.return_value = G.QDialog.DialogCode.Accepted
         picker.selected_path = chosen
-        with patch.object(G, "list_gamess_output_files", return_value=["a.out", "b.out"]):
-            with patch.object(G, "_DirectoryFilePicker", return_value=picker):
-                with patch.object(self.dlg, "load_file") as load:
-                    self.dlg._open_directory_path(self.tmp)
+        with (
+            patch.object(
+                G, "list_gamess_output_files", return_value=["a.out", "b.out"]
+            ),
+            patch.object(G, "_DirectoryFilePicker", return_value=picker),
+        ):
+            with patch.object(self.dlg, "load_file") as load:
+                self.dlg._open_directory_path(self.tmp)
         load.assert_called_once_with(chosen)
 
     def test_cancelling_the_picker_loads_nothing(self):
         picker = MagicMock()
         picker.exec.return_value = "rejected"
         picker.selected_path = None
-        with patch.object(G, "list_gamess_output_files", return_value=["a.out", "b.out"]):
-            with patch.object(G, "_DirectoryFilePicker", return_value=picker):
-                with patch.object(self.dlg, "load_file") as load:
-                    self.dlg._open_directory_path(self.tmp)
+        with (
+            patch.object(
+                G, "list_gamess_output_files", return_value=["a.out", "b.out"]
+            ),
+            patch.object(G, "_DirectoryFilePicker", return_value=picker),
+        ):
+            with patch.object(self.dlg, "load_file") as load:
+                self.dlg._open_directory_path(self.tmp)
         load.assert_not_called()
 
 
