@@ -156,6 +156,29 @@ class TestDipole(_TempModuleDir):
         self.assertFalse(self.dlg.chk_show.isChecked())
         self.assertIsNone(self.dlg.arrow_actor)
 
+    def test_the_arrow_is_not_reversed_and_is_centered_by_default(self):
+        self.assertFalse(self.dlg.chk_reverse.isChecked())
+        self.assertEqual(self.dlg.combo_anchor.currentData(), "centroid")
+        self.assertEqual(self.dlg.combo_place.currentData(), "center")
+
+    def test_a_saved_reverse_is_still_honoured(self):
+        DIP.save_section(
+            self.dlg.settings_file,
+            "dipole_settings",
+            {"reverse": True, "anchor": "mass", "placement": "head"},
+        )
+        dlg = DIP.DipoleDialog(self.host, self.dipole)
+        self.assertTrue(dlg.chk_reverse.isChecked())
+        self.assertEqual(dlg.combo_anchor.currentData(), "mass")
+        self.assertEqual(dlg.combo_place.currentData(), "head")
+
+    def test_an_unknown_saved_placement_keeps_the_default(self):
+        DIP.save_section(
+            self.dlg.settings_file, "dipole_settings", {"placement": "sideways"}
+        )
+        dlg = DIP.DipoleDialog(self.host, self.dipole)
+        self.assertEqual(dlg.combo_place.currentData(), "center")
+
     def test_enabling_the_arrow_adds_it_to_the_scene(self):
         self.dlg.chk_show.setChecked(True)
         self.dlg.update_view()
