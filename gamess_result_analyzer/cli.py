@@ -14,7 +14,7 @@ from collections import Counter
 
 from . import PLUGIN_VERSION
 from .loading import read_gamess_text
-from .parser import IMAGINARY_FREQ_THRESHOLD, GAMESSParser
+from .parser import GAMESSParser, classify_imaginary, format_imaginary
 
 PROGRAM = "GAMESS"
 _PACKAGE = __package__ or "gamess_result_analyzer"
@@ -131,12 +131,13 @@ def summary_lines(path, data):
         if kinds.get("opt_cycle") and not data.get("is_scan"):
             state = "converged" if _optimisation_converged(data) else "not converged"
             lines.append(f"Optimised:   {state}")
-    modes = [m for m in data.get("frequencies") or [] if m.get("freq")]
+    all_freqs = [m.get("freq", 0.0) for m in data.get("frequencies") or []]
+    modes = [f for f in all_freqs if f]
     if modes:
-        imaginary = [m["freq"] for m in modes if m["freq"] < -IMAGINARY_FREQ_THRESHOLD]
+        imaginary, soft = classify_imaginary(all_freqs)
         text = f"Frequencies: {len(modes)} modes, {len(imaginary)} imaginary"
         if imaginary:
-            text += f" (lowest {min(imaginary):.1f} cm-1)"
+            text += f" ({format_imaginary(imaginary, soft)})"
         lines.append(text)
     thermal = data.get("thermal") or {}
     if thermal.get("gibbs") is not None:

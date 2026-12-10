@@ -3,13 +3,20 @@
 from .parser_structure import _StructureParsingMixin
 from .parser_electronic import _ElectronicParsingMixin
 from .parser_properties import _PropertyParsingMixin, AU_TO_DEBYE
-from .parser_spectra import _SpectraParsingMixin, IMAGINARY_FREQ_THRESHOLD
+from .parser_spectra import (
+    _SpectraParsingMixin,
+    IMAGINARY_FREQ_THRESHOLD,
+    classify_imaginary,
+    format_imaginary,
+)
 
 __all__ = [
     "AU_TO_DEBYE",
     "IMAGINARY_FREQ_THRESHOLD",
     "GAMESSParser",
     "ParseCancelled",
+    "classify_imaginary",
+    "format_imaginary",
 ]
 
 

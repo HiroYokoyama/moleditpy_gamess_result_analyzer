@@ -2,7 +2,8 @@
 
 import re
 
-#: Below this magnitude an imaginary frequency is taken as numerical noise.
+#: Imaginary vibrations smaller than this (cm^-1) are counted but marked "soft":
+#: usually numerical noise (methyl rotors, grid, loose convergence).
 IMAGINARY_FREQ_THRESHOLD = 10.0
 
 KCAL_PER_HARTREE = 627.5094740631
@@ -26,6 +27,26 @@ _AMPLITUDE = re.compile(r"^\s*(\d+)\s+(\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$")
 _NMR_ATOM = re.compile(r"^\s*(\d+)\s+([A-Za-z]\S*)\s+X\s+-?\d")
 _NMR_ISOTROPIC = re.compile(r"^\s+(-?\d+\.\d+)\s*$")
 _NMR_ANISOTROPY = re.compile(r"^\s*\(\s*(-?\d+\.\d+)\s*\)\s*$")
+
+
+def classify_imaginary(freqs):
+    """Every negative vibration, as GAMESS prints it and cclib reports it; and the soft ones."""
+    imaginary = [f for f in freqs if f < 0]
+    soft = [f for f in imaginary if f > -IMAGINARY_FREQ_THRESHOLD]
+    return imaginary, soft
+
+
+def format_imaginary(imaginary, soft):
+    """'-521.4, -4.7 cm-1; 1 below 10 cm-1 (likely numerical noise)', or '' when there are none."""
+    if not imaginary:
+        return ""
+    text = ", ".join(f"{f:.1f}" for f in imaginary) + " cm-1"
+    if soft:
+        text += (
+            f"; {len(soft)} below {IMAGINARY_FREQ_THRESHOLD:.0f} cm-1"
+            " (likely numerical noise)"
+        )
+    return text
 
 
 def _floats(text):
@@ -197,11 +218,11 @@ class _SpectraParsingMixin:
         data["corr_zpe"] = zpe
         data["corr_total"] = total_e
         data["corr_thermal_total"] = total_e - zpe
-        data["imaginary_freq_count"] = sum(
-            1
-            for f in self.data.get("frequencies", [])
-            if f.get("freq", 0) < -IMAGINARY_FREQ_THRESHOLD
-        )
+        freqs = [f.get("freq", 0.0) for f in self.data.get("frequencies", [])]
+        imaginary, soft = classify_imaginary(freqs)
+        data["imaginary_freq_count"] = len(imaginary)
+        data["imaginary_freqs"] = imaginary
+        data["soft_imaginary_count"] = len(soft)
 
     def parse_tddft(self):
         """Excited states from the TD-DFT summary, with their orbital amplitudes."""

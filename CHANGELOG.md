@@ -2,6 +2,11 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## 1.5.0 — 2026-12-10
+
+- **Wrong results, 0.1.1 to 1.4.0: imaginary vibrations smaller than 10 cm-1 were not counted.** A small imaginary vibration (for example -4.7 cm-1) was dropped from `imaginary_freq_count`, from the CLI summary and from the status label, so a structure with a small imaginary mode was reported as a minimum. Every imaginary vibration is now counted, as cclib reports it. The modes GAMESS names in `MODES n TO m ARE TAKEN AS ROTATIONS AND TRANSLATIONS` are still left out by position, as before, so a small negative value among them is not counted. Recheck any minimum whose frequencies were read with an affected version.
+- New `thermal.imaginary_freqs` lists every imaginary frequency and `soft_imaginary_count` counts those above -10 cm-1. The CLI summary, the status label and the Thermochemistry window list the values and mark the small ones as likely numerical noise. `IMAGINARY_FREQ_THRESHOLD` now only sets that mark.
+
 ## 1.4.0 — 2026-12-05
 
 - TD-DFT: every excited state carries `mult`. A closed-shell reference gives the run's `$TDDFT MULT` (or 3 with `TRIPLET = T`); a UHF/ROHF reference gives the ground-state multiplicity. A run holds a single multiplicity, so the spectrum window is unchanged.
