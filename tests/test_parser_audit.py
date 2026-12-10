@@ -121,3 +121,28 @@ class TestLogStillBeingWritten(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSmallImaginaryMode(unittest.TestCase):
+    """water_opt_freq with one FREQUENCY value edited in memory to an imaginary
+    one; the fixture file itself is unchanged."""
+
+    def _edited(self, old, new):
+        text = _text("water_opt_freq")
+        row = text.find("FREQUENCY:", text.rfind("ARE TAKEN AS ROTATIONS"))
+        while old not in text[row : text.find("\n", row)]:
+            row = text.find("FREQUENCY:", row + 1)
+        end = text.find("\n", row)
+        return text[:row] + text[row:end].replace(old, new, 1) + text[end:]
+
+    def test_a_vibration_above_minus_ten_is_counted_and_listed(self):
+        data = _parse_text(self._edited("1826.54", "   4.70 I"))
+        thermal = data["thermal"]
+        self.assertEqual(thermal["imaginary_freq_count"], 1)
+        self.assertEqual(thermal["imaginary_freqs"], [-4.7])
+        self.assertEqual(thermal["soft_imaginary_count"], 1)
+
+    def test_a_mode_taken_as_rotation_or_translation_is_not_counted(self):
+        thermal = _parse_text(self._edited("4.68", "4.68 I"))["thermal"]
+        self.assertEqual(thermal["imaginary_freq_count"], 0)
+        self.assertEqual(thermal["imaginary_freqs"], [])
