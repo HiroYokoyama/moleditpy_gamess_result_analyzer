@@ -166,7 +166,7 @@ class TestPopulateList(_FreqCase):
     def test_listed_modes_keep_their_original_indices(self):
         self.dlg.populate_list()
         shown = [self.tree.topLevelItem(i).text(0) for i in range(9)]
-        self.assertEqual(shown, [str(i) for i in range(9)])
+        self.assertEqual(shown, [str(i + 1) for i in range(9)])
 
     def test_a_small_imaginary_mode_among_low_modes_is_listed_and_red(self):
         freqs = _frequencies()

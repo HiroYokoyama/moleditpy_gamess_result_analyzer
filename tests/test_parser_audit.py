@@ -146,3 +146,17 @@ class TestSmallImaginaryMode(unittest.TestCase):
         thermal = _parse_text(self._edited("4.68", "4.68 I"))["thermal"]
         self.assertEqual(thermal["imaginary_freq_count"], 0)
         self.assertEqual(thermal["imaginary_freqs"], [])
+
+
+class TestModeNumbers(unittest.TestCase):
+    """Each vibration keeps the number GAMESS prints above its FREQUENCY column."""
+
+    def test_rotations_inside_the_list_keep_the_numbering(self):
+        # MODES 2 TO 7 ARE TAKEN AS ROTATIONS AND TRANSLATIONS
+        modes = _parse_text(_text("nh3_planar_hessian"))["frequencies"]
+        self.assertEqual([m["number"] for m in modes], [1, 8, 9, 10, 11, 12])
+        self.assertEqual(modes[0]["freq"], -1117.93)
+
+    def test_leading_rotations_start_the_vibrations_at_seven(self):
+        modes = _parse_text(_text("water_opt_freq"))["frequencies"]
+        self.assertEqual([m["number"] for m in modes], [7, 8, 9])
