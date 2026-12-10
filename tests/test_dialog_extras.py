@@ -209,9 +209,12 @@ class TestFreqModeSelection(_FreqCase):
         self.dlg.select_mode_by_item(item)
         self.dlg.spectrum_win.spectrum.set_selected_item.assert_called_once_with(item)
 
-    def test_a_hidden_mode_leaves_the_selection_alone(self):
-        # modes 0-5 are the trivial ones and are not listed
+    def test_a_low_mode_is_listed_and_can_be_selected(self):
         self.dlg.select_mode_by_item({"_orig_idx": 2})
+        self.assertEqual(self.dlg.tree.currentItem().text(0), "2")
+
+    def test_a_mode_not_in_the_list_leaves_the_selection_alone(self):
+        self.dlg.select_mode_by_item({"_orig_idx": 99})
         self.assertIsNone(self.dlg.tree.currentItem())
 
     def test_choosing_a_row_records_the_current_mode(self):

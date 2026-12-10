@@ -3,7 +3,7 @@
 import re
 
 #: Imaginary vibrations smaller than this (cm^-1) are counted but marked "soft":
-#: usually numerical noise (methyl rotors, grid, loose convergence).
+#: often numerical noise (methyl rotors, grid, loose convergence), but not always.
 IMAGINARY_FREQ_THRESHOLD = 10.0
 
 KCAL_PER_HARTREE = 627.5094740631
@@ -37,14 +37,14 @@ def classify_imaginary(freqs):
 
 
 def format_imaginary(imaginary, soft):
-    """'-521.4, -4.7 cm-1; 1 below 10 cm-1 (likely numerical noise)', or '' when there are none."""
+    """'-521.4, -4.7 cm-1; 1 below 10 cm-1 (may be numerical noise; check the mode)', or '' when there are none."""
     if not imaginary:
         return ""
     text = ", ".join(f"{f:.1f}" for f in imaginary) + " cm-1"
     if soft:
         text += (
             f"; {len(soft)} below {IMAGINARY_FREQ_THRESHOLD:.0f} cm-1"
-            " (likely numerical noise)"
+            " (may be numerical noise; check the mode)"
         )
     return text
 

@@ -2,6 +2,11 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## 1.5.1 — 2026-12-10
+
+- **Frequencies window: real vibrations could be hidden, 1.5.0 and earlier.** The mode list hid the first six (or five) modes whenever all of them were within 20 cm-1, taking them for translations and rotations. The parser already removes the modes GAMESS takes as rotations and translations, so in a floppy molecule with five or more modes within 20 cm-1 real vibrations were hidden, a small imaginary one included. Every vibration is now listed.
+- The note on imaginary modes smaller than 10 cm-1 now reads "may be numerical noise; check the mode" instead of "likely numerical noise": a small imaginary mode is often noise, but only looking at the mode or reoptimising along it tells.
+
 ## 1.5.0 — 2026-12-10
 
 - **Wrong results, 0.1.1 to 1.4.0: imaginary vibrations smaller than 10 cm-1 were not counted.** A small imaginary vibration (for example -4.7 cm-1) was dropped from `imaginary_freq_count`, from the CLI summary and from the status label, so a structure with a small imaginary mode was reported as a minimum. Every imaginary vibration is now counted, as cclib reports it. The modes GAMESS names in `MODES n TO m ARE TAKEN AS ROTATIONS AND TRANSLATIONS` are still left out by position, as before, so a small negative value among them is not counted. Recheck any minimum whose frequencies were read with an affected version.

@@ -699,41 +699,14 @@ class FrequencyDialog(QDialog):
         self.load_settings()
 
     def populate_list(self):
-        """Fill the mode tree, hiding leading translation/rotation modes and colouring imaginary ones red."""
+        """Fill the mode tree with every vibration, colouring imaginary ones red."""
         self.tree.clear()
         a = self.spin_sf_a.value()
         b = self.spin_sf_b.value()
 
-        # Determine if we should hide first 6 (translation/rotation)
-        # Usually they are 0.00 or very small imaginary.
-        # Let's check the first few.
-        start_idx = 0
-        if len(self.frequencies) > 6:
-            # Check if first 6 are "small" (e.g. < 20 cm-1) - Non-Linear
-            is_trivial_6 = True
-            for k in range(6):
-                if abs(self.frequencies[k]["freq"]) > 20.0:
-                    is_trivial_6 = False
-                    break
-
-            if is_trivial_6:
-                start_idx = 6
-            else:
-                # Check if first 5 are "small" - Linear
-                is_trivial_5 = True
-                for k in range(5):
-                    if abs(self.frequencies[k]["freq"]) > 20.0:
-                        is_trivial_5 = False
-                        break
-                if is_trivial_5:
-                    start_idx = 5
-
         _imaginary_color = QColor("#cc0000")  # red for imaginary modes
 
         for i, f in enumerate(self.frequencies):
-            if i < start_idx:
-                continue
-
             raw_freq = f["freq"]  # unscaled — used to decide imaginary
             freq_val = raw_freq * a + b  # scaled — shown in the column
             # Columns: Mode | Scaled | Unscaled | IR | Raman

@@ -82,7 +82,7 @@ class _FakeTree:
 
 
 def _frequencies(n=None):
-    """Six near-zero trivial modes followed by three real vibrations."""
+    """Six near-zero modes, then three more; GAMESS lists only vibrations, so all nine are shown."""
     trivial = [
         {"freq": v, "ir": 0.0, "raman": 0.0, "vector": [[0.0, 0.0, 0.0]] * 3}
         for v in (0.01, 0.02, 0.03, 0.04, 0.05, 0.06)
@@ -158,22 +158,25 @@ class TestPopulateList(_FreqCase):
         F.QTreeWidgetItem = self._saved_item
         super().tearDown()
 
-    def test_six_trivial_modes_are_hidden(self):
+    def test_near_zero_modes_are_listed_too(self):
+        """The old rule hid the first six (or five) when all were within 20 cm-1."""
         self.dlg.populate_list()
-        self.assertEqual(self.tree.topLevelItemCount(), 3)
+        self.assertEqual(self.tree.topLevelItemCount(), 9)
 
     def test_listed_modes_keep_their_original_indices(self):
         self.dlg.populate_list()
-        shown = [self.tree.topLevelItem(i).text(0) for i in range(3)]
-        self.assertEqual(shown, ["6", "7", "8"])
+        shown = [self.tree.topLevelItem(i).text(0) for i in range(9)]
+        self.assertEqual(shown, [str(i) for i in range(9)])
 
-    def test_five_trivial_modes_are_hidden_for_a_linear_molecule(self):
+    def test_a_small_imaginary_mode_among_low_modes_is_listed_and_red(self):
         freqs = _frequencies()
-        freqs[5]["freq"] = 600.0  # only the first five are trivial
+        freqs[0]["freq"] = -4.7
         dlg = F.FrequencyDialog(self.mw, freqs, self.atoms, self.coords, self.context)
         dlg.tree = _FakeTree()
         dlg.populate_list()
-        self.assertEqual(dlg.tree.topLevelItemCount(), 4)
+        self.assertEqual(dlg.tree.topLevelItemCount(), 9)
+        self.assertEqual(dlg.tree.topLevelItem(0).text(2), "-4.70")
+        self.assertEqual(len(dlg.tree.topLevelItem(0).colors), 5)
 
     def test_nothing_is_hidden_when_no_modes_are_trivial(self):
         freqs = _frequencies()
@@ -196,34 +199,34 @@ class TestPopulateList(_FreqCase):
         self.dlg.spin_sf_a.setValue(0.95)
         self.dlg.spin_sf_b.setValue(0.0)
         self.dlg.populate_list()
-        self.assertEqual(self.tree.topLevelItem(1).text(2), "1600.00")
+        self.assertEqual(self.tree.topLevelItem(7).text(2), "1600.00")
 
     def test_scaled_column_applies_the_factor(self):
         self.dlg.spin_sf_a.setValue(0.95)
         self.dlg.spin_sf_b.setValue(0.0)
         self.dlg.populate_list()
-        self.assertEqual(self.tree.topLevelItem(1).text(1), "1520.00")
+        self.assertEqual(self.tree.topLevelItem(7).text(1), "1520.00")
 
     def test_scaled_column_applies_the_offset(self):
         self.dlg.spin_sf_a.setValue(1.0)
         self.dlg.spin_sf_b.setValue(-25.0)
         self.dlg.populate_list()
-        self.assertEqual(self.tree.topLevelItem(1).text(1), "1575.00")
+        self.assertEqual(self.tree.topLevelItem(7).text(1), "1575.00")
 
     def test_ir_and_raman_columns_are_filled(self):
         self.dlg.populate_list()
-        item = self.tree.topLevelItem(1)
+        item = self.tree.topLevelItem(7)
         self.assertEqual(item.text(3), "55.00")
         self.assertEqual(item.text(4), "3.00")
 
     def test_imaginary_modes_are_coloured(self):
         self.dlg.populate_list()
-        self.assertEqual(len(self.tree.topLevelItem(0).colors), 5)
+        self.assertEqual(len(self.tree.topLevelItem(6).colors), 5)
 
     def test_repopulating_clears_the_previous_rows(self):
         self.dlg.populate_list()
         self.dlg.populate_list()
-        self.assertEqual(self.tree.topLevelItemCount(), 3)
+        self.assertEqual(self.tree.topLevelItemCount(), 9)
 
 
 # ---------------------------------------------------------------------------
@@ -246,12 +249,12 @@ class TestScaling(_FreqCase):
         self.dlg.spin_sf_a.setValue(0.5)
         self.dlg.spin_sf_b.setValue(0.0)
         self.dlg.update_data()
-        self.assertEqual(self.tree.topLevelItem(1).text(1), "800.00")
+        self.assertEqual(self.tree.topLevelItem(7).text(1), "800.00")
 
     def test_update_data_leaves_the_unscaled_column_alone(self):
         self.dlg.spin_sf_a.setValue(0.5)
         self.dlg.update_data()
-        self.assertEqual(self.tree.topLevelItem(1).text(2), "1600.00")
+        self.assertEqual(self.tree.topLevelItem(7).text(2), "1600.00")
 
     def test_scaling_never_reclassifies_an_imaginary_mode(self):
         # A large positive offset makes the displayed value positive, but the
@@ -259,7 +262,7 @@ class TestScaling(_FreqCase):
         self.dlg.spin_sf_a.setValue(1.0)
         self.dlg.spin_sf_b.setValue(500.0)
         self.dlg.update_data()
-        item = self.tree.topLevelItem(0)
+        item = self.tree.topLevelItem(6)
         self.assertEqual(item.text(1), "379.50")
         self.assertEqual(len(item.colors), 5)
 
