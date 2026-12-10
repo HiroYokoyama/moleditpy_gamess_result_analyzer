@@ -80,7 +80,7 @@ class ImaginaryModes(unittest.TestCase):
         self.assertEqual(
             line,
             "Frequencies: 3 modes, 2 imaginary (-521.4, -4.7 cm-1; "
-            "1 below 10 cm-1 (likely numerical noise))",
+            "1 below 10 cm-1 (may be numerical noise; check the mode))",
         )
 
 
