@@ -475,6 +475,7 @@ class FrequencyDialog(QDialog):
         self.timer.timeout.connect(self.animate_frame)
         self.animation_step = 0
         self.current_mode_idx = -1
+        self._row_modes = {}
         self.vector_color = "orange"
         self.vector_res = 20
 
@@ -705,14 +706,17 @@ class FrequencyDialog(QDialog):
         b = self.spin_sf_b.value()
 
         _imaginary_color = QColor("#cc0000")  # red for imaginary modes
+        self._row_modes = {}
 
         for i, f in enumerate(self.frequencies):
             raw_freq = f["freq"]  # unscaled — used to decide imaginary
             freq_val = raw_freq * a + b  # scaled — shown in the column
+            label = str(f.get("number", i + 1))  # the program's own mode number
+            self._row_modes[label] = i
             # Columns: Mode | Scaled | Unscaled | IR | Raman
             item = QTreeWidgetItem(
                 [
-                    str(i),
+                    label,
                     f"{freq_val:.2f}",
                     f"{raw_freq:.2f}",
                     f"{f.get('ir', 0.0):.2f}",
@@ -724,6 +728,10 @@ class FrequencyDialog(QDialog):
                 for col in range(5):
                     item.setForeground(col, _imaginary_color)
             self.tree.addTopLevelItem(item)
+
+    def _row_mode(self, item):
+        """The index in ``self.frequencies`` of a mode-list row."""
+        return self._row_modes[item.text(0)]
 
     def update_preset_combo(self):
         """Rebuild the preset combo box from the default and custom presets, preserving the current selection."""
@@ -807,7 +815,7 @@ class FrequencyDialog(QDialog):
         root = self.tree.invisibleRootItem()
         for i in range(root.childCount()):
             item = root.child(i)
-            idx = int(item.text(0))
+            idx = self._row_mode(item)
             raw_freq = self.frequencies[idx]["freq"]  # unscaled
             item.setText(1, f"{raw_freq * a + b:.2f}")
             # Re-apply (or remove) imaginary colouring using unscaled value
@@ -851,18 +859,18 @@ class FrequencyDialog(QDialog):
         if self.spectrum_win:
             self.spectrum_win.spectrum.set_selected_item(item)
 
-        # Iterate tree to find the item with this index in column 0
+        # Iterate tree to find the row of this mode
         it = QTreeWidgetItemIterator(self.tree)
         while it.value():
             tree_item = it.value()
             try:
-                if int(tree_item.text(0)) == target_idx:
+                if self._row_mode(tree_item) == target_idx:
                     self.tree.setCurrentItem(tree_item)
                     self.tree.scrollToItem(
                         tree_item, QAbstractItemView.ScrollHint.PositionAtCenter
                     )
                     break
-            except (RuntimeError, AttributeError, TypeError, ValueError) as e:
+            except (RuntimeError, AttributeError, TypeError, KeyError) as e:
                 logging.debug(
                     "Frequency analysis: could not match tree item to mode index %d: %s",
                     target_idx,
@@ -875,7 +883,7 @@ class FrequencyDialog(QDialog):
         """Handle a mode tree selection change: sync the spectrum highlight and redraw the 3D view."""
         if not current:
             return
-        idx = int(current.text(0))
+        idx = self._row_mode(current)
 
         # Update spectrum highlight if window is open
         if self.spectrum_win:

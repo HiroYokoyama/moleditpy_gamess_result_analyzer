@@ -192,7 +192,7 @@ class _FreqCase(unittest.TestCase):
 class TestFreqModeSelection(_FreqCase):
     def test_selecting_by_item_highlights_the_matching_row(self):
         self.dlg.select_mode_by_item({"_orig_idx": 7})
-        self.assertEqual(self.dlg.tree.currentItem().text(0), "7")
+        self.assertEqual(self.dlg.tree.currentItem().text(0), "8")
 
     def test_selecting_none_clears_the_tree_selection(self):
         self.dlg.spectrum_win = MagicMock()
@@ -211,17 +211,37 @@ class TestFreqModeSelection(_FreqCase):
 
     def test_a_low_mode_is_listed_and_can_be_selected(self):
         self.dlg.select_mode_by_item({"_orig_idx": 2})
-        self.assertEqual(self.dlg.tree.currentItem().text(0), "2")
+        self.assertEqual(self.dlg.tree.currentItem().text(0), "3")
 
     def test_a_mode_not_in_the_list_leaves_the_selection_alone(self):
         self.dlg.select_mode_by_item({"_orig_idx": 99})
         self.assertIsNone(self.dlg.tree.currentItem())
 
     def test_choosing_a_row_records_the_current_mode(self):
-        row = self.dlg.tree.topLevelItem(0)
+        row = self.dlg.tree.topLevelItem(7)
+        self.assertEqual(row.text(0), "8")  # numbered from 1, as the program does
         with patch.object(self.dlg, "update_view"):
             self.dlg.on_mode_selected(row, None)
-        self.assertEqual(self.dlg.current_mode_idx, int(row.text(0)))
+        self.assertEqual(self.dlg.current_mode_idx, 7)
+
+    def test_rows_show_a_recorded_mode_number_and_map_back_to_their_mode(self):
+        freqs = _frequencies()
+        for k, f in enumerate(freqs):
+            f["number"] = k + 7  # e.g. GAMESS numbering after six rotations
+        dlg = F.FrequencyDialog(
+            self.mw,
+            freqs,
+            ["O", "H", "H"],
+            [[0.0, 0.0, 0.0], [0.76, 0.59, 0.0], [-0.76, 0.59, 0.0]],
+            self.context,
+        )
+        dlg.populate_list()
+        self.assertEqual(dlg.tree.topLevelItem(0).text(0), "7")
+        dlg.select_mode_by_item({"_orig_idx": 1})
+        self.assertEqual(dlg.tree.currentItem().text(0), "8")
+        with patch.object(dlg, "update_view"):
+            dlg.on_mode_selected(dlg.tree.topLevelItem(1), None)
+        self.assertEqual(dlg.current_mode_idx, 1)
 
     def test_clearing_the_row_selection_is_ignored(self):
         self.dlg.current_mode_idx = 7

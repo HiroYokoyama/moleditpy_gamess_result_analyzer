@@ -126,6 +126,8 @@ class _SpectraParsingMixin:
                     for mode, cell in zip(current, vector_row):
                         mode["vector"].append(tuple(cell))
                     vector_row = None
+        for k, mode in enumerate(modes):
+            mode["number"] = k + 1  # GAMESS's own numbering, rotations included
         self.data["frequencies"] = [
             mode for k, mode in enumerate(modes) if k not in skipped
         ]
