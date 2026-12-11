@@ -2,6 +2,10 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## 1.5.3 — 2026-12-11
+
+- The analyzer keeps its light look when the operating system is in dark mode. The main window and every analysis dialog opened from it had turned black, with some menu, label and button text drawn white on light backgrounds and unreadable.
+
 ## 1.5.2 — 2026-12-10
 
 - Frequencies window: the Mode column now shows GAMESS's own mode numbers, as printed above each FREQUENCY column (rotations and translations included in the count, so the first vibration is usually 7), instead of a count from 0 over the vibrations. Each entry of `frequencies` carries the number as `number`. Only the label changed; the mode shown for each row is unchanged.
