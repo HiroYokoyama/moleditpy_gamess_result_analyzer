@@ -10,7 +10,7 @@ _MO_NUMBER = re.compile(r"-?\d*\.\d{6}")
 #: "   26  C  1 XXX  -0.000000 ...": the atom number and label may touch at 3 digits.
 #: An h label fills the atom number's columns: "  106  O  XXXXX  -0.000000 ...".
 _MO_ROW = re.compile(
-    r"^\s*(\d+)\s+([A-Za-z]{1,2})\s*(\d*)\s*([SPXYZDFGHI]+)\s+(-?\d*\.\d{6}.*)$"
+    r"^\s*(\d+)\s+([A-Za-z]{1,2})\s*(\d*)\s*([SPXYZDFGHI][SPXYZDFGHI2-6]*)\s+(-?\d*\.\d{6}.*)$"
 )
 #: Labels this long leave no room for the atom number in GAMESS's 8-column label.
 _NUMBERLESS_LABEL = 5
@@ -305,7 +305,10 @@ class _ElectronicParsingMixin:
         An h function's five-letter label overwrites the atom number, so it
         belongs to the atom of the row above, which an h row never starts.
         """
-        if len(row.group(4)) >= _NUMBERLESS_LABEL:
+        if not row.group(3) and (
+            len(row.group(4)) >= _NUMBERLESS_LABEL
+            or any(ch.isdigit() for ch in row.group(4))
+        ):
             if previous is None or previous[1] != row.group(2):
                 logging.warning(
                     "MO table: %s row %s follows no row of its atom",
