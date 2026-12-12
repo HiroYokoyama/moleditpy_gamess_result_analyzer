@@ -173,6 +173,12 @@ weight 0.866025 instead of √3/2, which left that one function with a norm of
 0.99999907. Far too small to see, and below the 4-place tolerance of the
 quadrature test, so it is now checked in closed form (check 2 below).
 
+A fourth parser limitation was resolved in v1.8.0: GAMESS's 8-column AO label
+field has no room for the atom number on five-letter `h` labels (`XXXXX…YYZZX`)
+or compact digit-bearing `i` labels (`X6, X5Y, …, X2Y2Z2`), so the old row
+regex broke off the MO table at the first `h` or `i` function.Those rows now
+inherit the atom of the preceding row on the same element symbol.
+
 ## Where the basis functions sit
 
 Each shell is centred on its atom's position in `data["coords"]`, read when the
@@ -244,3 +250,20 @@ the errors above:
 
 A distorted component still has the right symmetry and sign pattern, so
 these angles are usually the first thing to move.
+
+## Reference agreement (s through i)
+
+`tests/test_mo_reference_gamess.py`, `tests/test_pyscf_reference_gamess.py`
+and `tests/test_mo_reference_gamess_high_l.py` verify every component's
+ordering, unit-Cartesian normalization and sign across real GAMESS 2024R2P1
+outputs:
+
+| Job | Basis / shells | Cartesian AOs / MOs | `max \|C^T S C - I\|` | Cross-program grid check |
+|---|---|---|---|---|
+| `gamess_h2o` | `cc-pVQZ` (`ISPHER=1` & Cart, `d`–`g`) | 140 / 115, 140 / 140 | `<= 3.9e-6` | PySCF 2.15.1 max residual `1.7e-5` / `2.2e-5` |
+| `gms_h2o_631gd` / `gms_ch2t_631gd_uhf` | `6-31G(d)` Pople `L` (`SP`) + `6D` (RHF & UHF) | 19 / 19 | `1.9e-6` – `2.7e-6` | — |
+| `gms_h2o_6311pg2df2p` | `6-311+G(2df,2p)` `L` + `ISPHER=1` | 57 / 52 | `3.4e-6` | — |
+| `gms_h2o_ccpv5z` | `cc-pV5Z` (`GBASIS=CC5`, 21H `XXXXX…YYZZX`) | 266 / 201 | `6.3e-6` | — |
+| `gms_h2o_ccpv6z` | `cc-pV6Z` (`GBASIS=CC6`, 21H + 28I `X6…X2Y2Z2`) | 462 / 322 | `5.0e-6` | — |
+
+All deviations sit at the rounding floor of GAMESS's 6-decimal MO table print.
