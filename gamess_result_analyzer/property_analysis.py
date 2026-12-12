@@ -25,12 +25,16 @@ class PropertiesDialog(QDialog):
         rows = []
         energy = data.get("scf_energy")
         if energy is not None:
-            rows.append(["Final Single Point Energy (Eh)", f"{energy:.8f}"])
+            rows.append(["SCF Energy (Eh)", f"{energy:.8f}"])
         rows.append(["Charge", str(data.get("charge", 0))])
         rows.append(["Multiplicity", str(data.get("mult", 1))])
         if data.get("version"):
             rows.append(["GAMESS Version", str(data["version"])])
-        rows.append(["Converged", "Yes" if data.get("converged") else "No"])
+        steps = data.get("scan_steps") or []
+        if any(s.get("type") == "opt_cycle" for s in steps):
+            rows.append(
+                ["Optimization converged", "Yes" if data.get("converged") else "No"]
+            )
 
         disp = data.get("dispersion")
         if disp is not None:

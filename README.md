@@ -51,14 +51,19 @@ All taken with MoleditPy 5.3.2 from the jobs in `tests/sample_outputs`.
 - **Molecular orbitals**: energy levels with HOMO/LUMO marked, and 3D isosurfaces for
   restricted and unrestricted wavefunctions, with s to g shells. Up to four orbitals
   side by side in **Compare MOs**.
-- **Optimization**: energy against step, with animation and GIF export.
+- **Optimization**: energy against step, with animation and GIF export. A search that
+  stops unconverged ends on the last point GAMESS computed, not on the predicted next
+  geometry it prints, whose energy and orbitals are unknown.
 - **Forces**: gradients for each geometry.
 - **Atomic charges**: Mulliken, Lowdin, and fitted ESP charges from `$ELPOT`/`$PDC`.
 - **Dipole moment** as a vector on the structure.
 - **Frequencies**: normal modes with IR intensities, and Raman activities from
-  `RUNTYP=RAMAN`, animated.
+  `RUNTYP=RAMAN`, animated. The spectra's Sigma is the standard deviation of each
+  Gaussian band (FWHM = 2.355 σ).
 - **Thermochemistry**: ZPE, enthalpy, Gibbs energy and entropy term.
-- **TD-DFT**: excited states with simulated absorption spectra.
+- **TD-DFT**: excited states with simulated absorption spectra. Energies and oscillator
+  strengths come from each state's block, to 6 decimals, rather than from the rounded
+  summary table.
 - **NMR**: GIAO shieldings, with a stick spectrum.
 - **Bond analysis**: Mayer bond orders.
 - **Post-HF energies**: MP2, SCS-MP2, CCSD and CCSD(T); dispersion corrections.

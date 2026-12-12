@@ -144,9 +144,10 @@ S(a,b) = 2^L * (A-1)!! (B-1)!! (C-1)!! * N(a) * N(b)
 where `A = a_x + b_x` and so on, zero if any of `A`, `B`, `C` is odd. The
 `2^L` is chosen so a single monomial has `S(a,a) = 1`.
 
-Only the polynomials are hand-written; every constant is derived. This is
-deliberate — the d table was hand-derived and correct, but the f and g tables
-were hand-derived and wrong in two different ways.
+Only the f and g polynomials are hand-written; every constant is derived. This
+is deliberate — the f and g tables were hand-derived and wrong in two different
+ways. The d table is still written out by hand, with exact constants: its
+d(x^2-y^2) weight is `np.sqrt(3) / 2`, not a rounded decimal.
 
 ## Historical bugs
 
@@ -160,6 +161,31 @@ a long time and neither was visually obvious.
 - **g shells** did divide by `N`, but used hand-typed angular prefactors that
   disagreed *between* components — `g(+2)` came out with about twice the norm
   of `g(+1)`, so lobes of one component dominated others in a mixed MO.
+
+A third, much smaller one was fixed in v1.6.0: d(x^2-y^2) used the 6-digit
+weight 0.866025 instead of √3/2, which left that one function with a norm of
+0.99999907. Far too small to see, and below the 4-place tolerance of the
+quadrature test, so it is now checked in closed form (check 2 below).
+
+## Where the basis functions sit
+
+Each shell is centred on its atom's position in `data["coords"]`, read when the
+basis set is parsed (`parse_basis_set` runs after the trajectory), so the
+centres are wherever the parser puts the final structure. That has to be the
+geometry the printed orbitals were computed at:
+
+- A geometry search that runs out of steps prints "THE NEXT PREDICTED SET OF
+  COORDINATES FOLLOWS. THEIR ENERGY AND GRADIENT IS UNKNOWN" and one more
+  coordinate table. That table is skipped; the final structure is the last
+  point computed. Before v1.6.0 it was the predicted one, 0.017 Å off for
+  oxygen in `water_failed_opt.out`.
+- A DRC prints its orbitals at the last point of the trajectory, so the final
+  structure is that point. Before v1.6.0 it was the starting geometry (each
+  hydrogen 0.047 Å off in `water_drc.out`).
+
+Both mistakes give smooth, plausible orbitals on a slightly wrong frame.
+`tests/test_bugfix_gamess_parser.py` checks the shell origins and the final
+structure against the last trajectory step of both samples.
 
 ## Grid and cube output
 
@@ -188,8 +214,11 @@ angular part something that is not a spherical harmonic. Compare against
 
 **2. Normalization.** Every component of every shell must integrate to 1
 against itself. `TestSphericalShellNormalization` does this on a spherical
-quadrature grid. Unequal norms within a shell mean the same MO coefficients
-produce the wrong linear combination.
+quadrature grid, to 4 places. `tests/test_port_gamess.py`
+(`TestSphericalFunctionsAreUnitNorm`) checks every pure d, f and g function
+in closed form with `_angular_overlap`, to 1e-12, which is what caught the
+rounded d(x^2-y^2) weight. Unequal norms within a shell mean the same MO
+coefficients produce the wrong linear combination.
 
 **3. Nodal angles.** These have closed forms and are the most sensitive to
 the errors above:

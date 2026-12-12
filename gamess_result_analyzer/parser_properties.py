@@ -14,6 +14,7 @@ _NBO_POPULATION = re.compile(
 )
 _BOND = re.compile(r"(\d+)\s+(\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)")
 _S2 = re.compile(rf"S-SQUARED\s*=\s*{_NUMBER}")
+_SZ = re.compile(rf"SPIN SZ\s*=\s*{_NUMBER}")
 _DISPERSION = re.compile(rf"GRIMME'S DISPERSION ENERGY\s*=\s*{_NUMBER}")
 _ESP_RADII = re.compile(r"^\s*PTSEL\s*=|PTSEL=(\S+)")
 _ESP_NAMES = {
@@ -57,14 +58,23 @@ class _PropertyParsingMixin:
     def parse_spin_contamination(self):
         """<S**2> of the final wavefunction against the ideal S(S+1)."""
         self.data["spin_s2"] = None
-        actual = None
+        actual = s = None
+        sz = None
         for line in self.lines:
+            match = _SZ.search(line)
+            if match:
+                sz = abs(float(match.group(1)))
+                continue
             match = _S2.search(line)
             if match:
                 actual = float(match.group(1))
-        if actual is None or self.data.get("mult", 1) == 1:
+                s, sz = sz, None
+        if actual is None:
             return
-        s = (self.data.get("mult", 1) - 1) / 2.0
+        # A broken-symmetry UHF singlet's <S**2> is all contamination; the
+        # printed SZ names the state it belongs to when a job has several.
+        if s is None:
+            s = (self.data.get("mult", 1) - 1) / 2.0
         ideal = s * (s + 1)
         self.data["spin_s2"] = {
             "actual": actual,

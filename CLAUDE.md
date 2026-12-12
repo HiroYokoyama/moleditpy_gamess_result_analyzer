@@ -154,7 +154,12 @@ Match what `parser.py` actually produces, or tests pass against fiction:
 - MO dicts are keyed `"0_alpha"` but carry a numeric `"id"`.
 - Convergence entries store the raw GAMESS verdict string (`"YES"`/`"NO"`), not a
   bool.
-- `spin_s2` is a dict (`actual`/`ideal`/`contamination`), not a float.
+- `spin_s2` is a dict (`actual`/`ideal`/`contamination`), not a float. It is set
+  for singlets too (broken-symmetry UHF), and `ideal` follows the `SPIN SZ` printed
+  with it when there is one.
+- `coords` is the geometry the final energy and orbitals belong to: the last
+  computed point of a failed search (not the predicted one printed after it) and
+  the last point of a DRC.
 - FMO rows label atoms with a single `"0-C"` token.
 
 ## Features follow the program

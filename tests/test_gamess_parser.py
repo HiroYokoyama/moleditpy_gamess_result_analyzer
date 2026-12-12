@@ -137,8 +137,8 @@ class TestSpectra(unittest.TestCase):
     def test_tddft_states_and_amplitudes(self):
         states = _parse("h2co_tddft")["tddft"]
         self.assertEqual(len(states), 5)
-        self.assertAlmostEqual(states[1]["energy_ev"], 9.077)
-        self.assertAlmostEqual(states[1]["osc_len"], 0.1567)
+        self.assertAlmostEqual(states[1]["energy_ev"], 9.077430)
+        self.assertAlmostEqual(states[1]["osc_len"], 0.156681)
         # GAMESS prints orbitals from 1 and the MO table from 0, so the
         # printed 8 -> 10 reads 7 -> 9 here.
         self.assertIn("7 -> 9", " ".join(states[1]["transitions"]))

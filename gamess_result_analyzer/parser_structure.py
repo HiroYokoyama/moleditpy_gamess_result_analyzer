@@ -215,10 +215,17 @@ class _StructureParsingMixin:
         last_angs = last_bohr = None
         raman = any("RUNTYP=RAMAN" in line for line in self.lines)
         displaced = False
+        predicted = False
         self._atom_names = []
         for i, line in enumerate(self.lines):
+            if "THE NEXT PREDICTED SET OF COORDINATES FOLLOWS" in line:
+                predicted = True
+                continue
             if "COORDINATES OF ALL ATOMS ARE (ANGS)" in line:
-                last_angs = i
+                # A failed search ends on a geometry it never computed.
+                if not predicted:
+                    last_angs = i
+                predicted = False
                 continue
             if "COORDINATES (BOHR)" in line and last_bohr is None:
                 last_bohr = i
@@ -517,6 +524,10 @@ class _StructureParsingMixin:
                 steps.append(
                     self._path_step(len(steps) + 1, energy, atoms, coords, grads, time)
                 )
+        if steps and len(steps[-1]["atoms"]) == len(self.data["atoms"]):
+            # The final energy and orbitals belong to the last point, not the start.
+            self.data["atoms"] = list(steps[-1]["atoms"])
+            self.data["coords"] = [list(xyz) for xyz in steps[-1]["coords"]]
 
     def _read_mex(self):
         """Search steps of a minimum-energy crossing point, and the crossing found.
