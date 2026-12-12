@@ -15,6 +15,7 @@ _NBO_POPULATION = re.compile(
 _BOND = re.compile(r"(\d+)\s+(\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)")
 _S2 = re.compile(rf"S-SQUARED\s*=\s*{_NUMBER}")
 _SZ = re.compile(rf"SPIN SZ\s*=\s*{_NUMBER}")
+_FINAL_ENERGY = re.compile(r"^\s*FINAL\s+\S+\s+ENERGY IS")
 _DISPERSION = re.compile(rf"GRIMME'S DISPERSION ENERGY\s*=\s*{_NUMBER}")
 _ESP_RADII = re.compile(r"^\s*PTSEL\s*=|PTSEL=(\S+)")
 _ESP_NAMES = {
@@ -28,8 +29,11 @@ class _PropertyParsingMixin:
     """Parsing of scalar and per-atom properties."""
 
     def _last_index(self, predicate):
-        """Index of the last line satisfying *predicate*, or None."""
-        for i in range(len(self.lines) - 1, -1, -1):
+        """Last line index satisfying *predicate* at the final structure, or None."""
+        # Earlier blocks belong to another geometry (an IRC's saddle point,
+        # a MEX search's start), not to the structure shown.
+        start = getattr(self, "_structure_start", 0)
+        for i in range(len(self.lines) - 1, start - 1, -1):
             if predicate(self.lines[i]):
                 return i
         return None
@@ -60,7 +64,13 @@ class _PropertyParsingMixin:
         self.data["spin_s2"] = None
         actual = s = None
         sz = None
-        for line in self.lines:
+        # Only the SCF that gave the energy shown: a MEX job's last SCF is the
+        # second state's, and the first state's <S**2> precedes it.
+        first = getattr(self, "_energy_line", None)
+        lines = self.lines if first is None else self.lines[first + 1 :]
+        for line in lines:
+            if first is not None and _FINAL_ENERGY.match(line):
+                break
             match = _SZ.search(line)
             if match:
                 sz = abs(float(match.group(1)))

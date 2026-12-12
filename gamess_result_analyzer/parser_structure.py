@@ -218,6 +218,7 @@ class _StructureParsingMixin:
         displaced = False
         predicted = False
         self._atom_names = []
+        self._energy_line = None
         for i, line in enumerate(self.lines):
             if "THE NEXT PREDICTED SET OF COORDINATES FOLLOWS" in line:
                 predicted = True
@@ -252,6 +253,7 @@ class _StructureParsingMixin:
                 elif displaced or (raman and self.data.get("scf_energy") is not None):
                     continue
                 self.data["scf_energy"] = float(match.group(1))
+                self._energy_line = i
                 continue
             if _NUMERICAL_HESSIAN.match(line):
                 displaced = "next"
@@ -259,12 +261,16 @@ class _StructureParsingMixin:
             if "EQUILIBRIUM GEOMETRY LOCATED" in line:
                 self.data["converged"] = True
 
+        # Orbitals and properties printed before this line belong to another geometry.
+        self._structure_start = 0
         if last_angs is not None:
             names, atoms, coords = self._read_named_geometry(last_angs)
+            self._structure_start = last_angs
         elif last_bohr is not None:
             names, atoms, coords = self._read_named_geometry(
                 last_bohr, BOHR_TO_ANGSTROM
             )
+            self._structure_start = last_bohr
         else:
             names, atoms, coords = [], [], []
         if atoms:
@@ -486,6 +492,7 @@ class _StructureParsingMixin:
             for i, line in enumerate(self.lines)
             if line.strip().startswith("TIME ") and "POTENTIAL" in line
         ]
+        starts = []
         for n, i in enumerate(headers):
             end = headers[n + 1] if n + 1 < len(headers) else len(self.lines)
             try:
@@ -525,10 +532,13 @@ class _StructureParsingMixin:
                 steps.append(
                     self._path_step(len(steps) + 1, energy, atoms, coords, grads, time)
                 )
+                starts.append(headers[n - 1] if n else 0)
         if steps and len(steps[-1]["atoms"]) == len(self.data["atoms"]):
             # The final energy and orbitals belong to the last point, not the start.
             self.data["atoms"] = list(steps[-1]["atoms"])
             self.data["coords"] = [list(xyz) for xyz in steps[-1]["coords"]]
+            # A point is computed after the previous one is printed.
+            self._structure_start = starts[-1]
 
     def _read_mex(self):
         """Search steps of a minimum-energy crossing point, and the crossing found.
@@ -553,6 +563,7 @@ class _StructureParsingMixin:
                 if final[0]:
                     self.data["atoms"], self.data["coords"] = final
                     self.data["converged"] = True
+                    self._structure_start = i
                 continue
             match = _MEX_STEP.match(line)
             if not match or not atoms:

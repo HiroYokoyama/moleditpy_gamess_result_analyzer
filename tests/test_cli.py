@@ -58,6 +58,13 @@ class Summary(unittest.TestCase):
         self.assertIn("multiplicity 3", out)
         self.assertIn("<S**2>:      2.0320 (ideal 2.0)", out)
 
+    def test_an_irc_reports_the_last_points_orbitals(self):
+        code, out, err = _run("parse", _sample("hcn_irc.out"))
+        self.assertEqual(code, 0, err)
+        # GAMESS prints HOMO -10.899126, LUMO 5.354997 eV for IRC point 3.
+        self.assertIn("HOMO/LUMO:   -10.898 / 5.355 eV", out)
+        self.assertNotIn("Dipole:", out)
+
     def test_an_nbo_block_alone_is_still_read(self):
         code, out, _ = _run("parse", _sample("water_nbo7_block.out"))
         self.assertEqual(code, 0)

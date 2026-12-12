@@ -89,7 +89,13 @@ class TestBrokenSymmetrySpin(unittest.TestCase):
         self.assertAlmostEqual(s2["contamination"], 1.012)
 
     def test_ideal_follows_the_printed_sz(self):
-        s2 = _parse("methylene_mex")["spin_s2"]
+        # The MEX job's input says singlet; its first state's ROHF is a triplet.
+        with open(os.path.join(_SAMPLES, "methylene_mex.out"), encoding="utf-8") as f:
+            head = "".join(f.readlines()[:300])
+        data = _parse_text(head)
+        self.assertEqual(data["mult"], 1)
+        self.assertAlmostEqual(data["scf_energy"], -38.8965328084)
+        s2 = data["spin_s2"]
         self.assertAlmostEqual(s2["actual"], 2.0)
         self.assertAlmostEqual(s2["ideal"], 2.0)
         self.assertAlmostEqual(s2["contamination"], 0.0)
@@ -98,6 +104,58 @@ class TestBrokenSymmetrySpin(unittest.TestCase):
         s2 = _parse("o2_uhf_opt")["spin_s2"]
         self.assertAlmostEqual(s2["ideal"], 2.0)
         self.assertAlmostEqual(s2["contamination"], 0.032)
+
+
+class TestPropertiesFollowTheStructure(unittest.TestCase):
+    """Orbitals and properties shown with a structure must be computed at it."""
+
+    def test_irc_shows_the_last_points_orbitals(self):
+        data = _parse("hcn_irc")
+        self.assertAlmostEqual(data["scf_energy"], -91.5878383864)
+        self.assertAlmostEqual(data["coords"][2][0], 1.1805995273)
+        mos = data["mo_coeffs"]
+        # CONVERGED ORBITALS AT IRC POINT 3, not the saddle point's EIGENVECTORS.
+        self.assertAlmostEqual(mos["6_restricted"]["energy"], -0.4005)
+        self.assertAlmostEqual(mos["7_restricted"]["energy"], 0.1968)
+        self.assertAlmostEqual(mos["0_restricted"]["coeffs"][1]["coeff"], 0.028534)
+        self.assertEqual(mos["6_restricted"]["occ"], 2.0)
+
+    def test_irc_drops_the_saddle_point_properties(self):
+        data = _parse("hcn_irc")
+        self.assertIsNone(data["dipole"])
+        self.assertEqual(data["charges"], {})
+        self.assertEqual(data["mayer_bond_orders"], [])
+
+    def test_mex_drops_the_starting_point_properties(self):
+        data = _parse("methylene_mex")
+        self.assertAlmostEqual(data["scf_energy"], -38.8194607059)
+        self.assertAlmostEqual(data["coords"][0][2], 0.3046308196)
+        self.assertIsNone(data["dipole"])
+        self.assertEqual(data["charges"], {})
+        self.assertEqual(data["mayer_bond_orders"], [])
+        self.assertEqual(data["mo_coeffs"], {})
+        self.assertEqual(data["orbital_energies"], [])
+
+    def test_mex_s2_belongs_to_the_energy_shown(self):
+        # The last SCF is the singlet RHF state; <S**2> 2.000 was the triplet's.
+        self.assertIsNone(_parse("methylene_mex")["spin_s2"])
+
+    def test_other_jobs_keep_their_final_properties(self):
+        expected = {
+            "water_named_opt": 1.709217,
+            "water_failed_opt": 2.244900,
+            "water_drc": 1.661674,
+            "water_opt_freq": 2.198887,
+            "nh3_planar_hessian": 0.0,
+            "o2_uhf_opt": 0.0,
+            "water_rhf_mo": 2.226043,
+        }
+        for name, magnitude in expected.items():
+            with self.subTest(name):
+                data = _parse(name)
+                self.assertAlmostEqual(data["dipole"]["magnitude"], magnitude)
+                self.assertIn("Mulliken", data["charges"])
+                self.assertTrue(data["mo_coeffs"])
 
 
 if __name__ == "__main__":

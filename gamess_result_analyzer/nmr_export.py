@@ -66,7 +66,8 @@ class _NMRExportMixin:
                         _is_merged,
                         atom_indices,
                     ) in self.peaks_metadata:
-                        indices_str = ";".join(str(i) for i in atom_indices)
+                        # GAMESS numbers atoms from 1
+                        indices_str = ";".join(str(i + 1) for i in atom_indices)
                         f.write(f"{shift:.6f},{intensity:.4f},{indices_str}\n")
                 else:
                     # Fallback

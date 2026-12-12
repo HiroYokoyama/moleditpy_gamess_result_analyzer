@@ -330,6 +330,51 @@ class TestSelection(_BondCase):
         hl.assert_not_called()
 
 
+def _sample_data(name):
+    from _parser_loader import load_standalone_parser
+
+    path = os.path.join(os.path.dirname(__file__), "sample_outputs", name)
+    parser = load_standalone_parser().GAMESSParser()
+    with open(path, encoding="utf-8") as f:
+        parser.load_from_memory(f.read(), path)
+    return parser.data
+
+
+class TestAtomNumbers(_BondCase):
+    """Atoms are shown as GAMESS numbers them, from 1."""
+
+    def _tables(self, data):
+        shown = {}
+        real = B._make_table
+
+        def capture(headers, rows, weights=None):
+            shown[tuple(headers)] = rows
+            return real(headers, rows, weights)
+
+        with patch.object(B, "_make_table", capture):
+            dlg = B.BondAnalysisDialog(self.host, data)
+        return dlg, shown
+
+    def test_the_mayer_table_numbers_atoms_from_one(self):
+        # water_rhf_mo.out: "1   2  0.958  0.786        1   3  0.958  0.786"
+        _dlg, shown = self._tables(_sample_data("water_rhf_mo.out"))
+        rows = shown[("Atom 1", "Atom 2", "Bond Order")]
+        self.assertEqual(rows[0], ["1 O", "2 H", "0.7860"])
+        self.assertEqual(rows[1], ["1 O", "3 H", "0.7860"])
+
+    def test_the_nbo_detail_numbers_atoms_from_one(self):
+        # water_nbo7_block.out: "4. (1.99864) BD ( 1) O  1- H  2"
+        dlg, _shown = self._tables(_sample_data("water_nbo7_block.out"))
+        with patch.object(B, "QMessageBox") as box:
+            dlg._show_nbo_detail(3)
+        text = box.information.call_args[0][2]
+        self.assertIn("(O  1- H  2)", text)
+        self.assertIn("  O 1:  s 22.56%", text)
+        self.assertIn("  H 2:  s 99.76%", text)
+        self.assertIn("  H 2:  s( 99.76%)p 0.00(  0.24%)", text)
+        self.assertNotIn("H 1:", text)
+
+
 # ---------------------------------------------------------------------------
 # CubeVisualizer
 # ---------------------------------------------------------------------------

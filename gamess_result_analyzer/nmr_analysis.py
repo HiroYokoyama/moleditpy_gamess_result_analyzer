@@ -1089,7 +1089,8 @@ class NMRDialog(QDialog, _NMRMergeMixin, _NMRPlotMixin, _NMRExportMixin):
 
             if row_type == "merged":
                 # Display merged group
-                indices_str = ", ".join([str(idx) for idx in data["indices"]])
+                # GAMESS numbers atoms from 1
+                indices_str = ", ".join([str(idx + 1) for idx in data["indices"]])
                 self.table.setItem(r, 0, QTableWidgetItem(f"[{indices_str}]"))
                 self.table.setItem(
                     r,
@@ -1102,8 +1103,11 @@ class NMRDialog(QDialog, _NMRMergeMixin, _NMRPlotMixin, _NMRExportMixin):
                 self.table.setItem(r, 3, QTableWidgetItem(f"{data['avg_delta']:.2f}"))
             else:
                 # Display individual item
+                atom_idx = data.get("atom_idx")
                 self.table.setItem(
-                    r, 0, QTableWidgetItem(str(data.get("atom_idx", "")))
+                    r,
+                    0,
+                    QTableWidgetItem("" if atom_idx is None else str(atom_idx + 1)),
                 )
                 self.table.setItem(r, 1, QTableWidgetItem(data.get("atom_sym", "")))
 

@@ -77,7 +77,8 @@ class _LabelCase(unittest.TestCase):
 class TestAtomLabels(_LabelCase):
     def test_a_label_carries_the_symbol_and_index(self):
         self.dlg.add_atom_label(1, "H")
-        self.assertEqual(self._labels()[0][0], "H1")
+        # GAMESS numbers atoms from 1.
+        self.assertEqual(self._labels()[0][0], "H2")
 
     def test_a_label_sits_above_the_atom(self):
         self.dlg.add_atom_label(1, "H")
@@ -91,7 +92,7 @@ class TestAtomLabels(_LabelCase):
 
     def test_a_shift_line_is_appended_when_given(self):
         self.dlg.add_atom_label(1, "H", "δ 1.80")
-        self.assertEqual(self._labels()[0][0], "H1\nδ 1.80")
+        self.assertEqual(self._labels()[0][0], "H2\nδ 1.80")
 
     def test_labels_are_tracked_for_later_removal(self):
         self.dlg.add_atom_label(1, "H")
@@ -123,12 +124,12 @@ class TestSelectedLabels(_LabelCase):
     def test_selecting_a_peak_labels_its_atom(self):
         self.dlg.selected_peak_indices = {0}
         self.dlg.update_selected_labels()
-        self.assertEqual([t for t, _ in self._labels()], ["C0"])
+        self.assertEqual([t for t, _ in self._labels()], ["C1"])
 
     def test_a_merged_peak_labels_every_atom_in_the_group(self):
         self.dlg.selected_peak_indices = {1}
         self.dlg.update_selected_labels()
-        self.assertEqual([t for t, _ in self._labels()], ["H1", "H2", "H3"])
+        self.assertEqual([t for t, _ in self._labels()], ["H2", "H3", "H4"])
 
     def test_selecting_several_peaks_labels_all_of_them(self):
         self.dlg.selected_peak_indices = {0, 1}

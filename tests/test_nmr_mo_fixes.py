@@ -1013,7 +1013,7 @@ class TestNMRShiftLabels(unittest.TestCase):
         dlg._atom_labels = []
         dlg.add_atom_label(0, "H", "δ 7.26")
         label_arg = v3d.plotter.add_point_labels.call_args[0][1]
-        self.assertEqual(label_arg, ["H0\nδ 7.26"])
+        self.assertEqual(label_arg, ["H1\nδ 7.26"])  # GAMESS numbers atoms from 1
 
     def test_add_atom_label_without_shift_keeps_plain_text(self):
         dlg = _make_nmr_dialog()
@@ -1024,7 +1024,7 @@ class TestNMRShiftLabels(unittest.TestCase):
         dlg._atom_labels = []
         dlg.add_atom_label(0, "H")
         label_arg = v3d.plotter.add_point_labels.call_args[0][1]
-        self.assertEqual(label_arg, ["H0"])
+        self.assertEqual(label_arg, ["H1"])
 
 
 class TestNMRShiftLabelsToggle(unittest.TestCase):

@@ -33,6 +33,11 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QKeySequence
 
 
+def _atom_label(sym, idx):
+    """Atom shown as GAMESS numbers it, from 1, for a 0-based index."""
+    return f"{sym} {idx + 1}" if idx is not None else f"{sym}"
+
+
 def _hyb_percent(hybrids):
     """Compact percent-only hybridization summary for the table column."""
     out = []
@@ -231,8 +236,8 @@ class BondAnalysisDialog(QDialog):
         if self._mbo:
             rows = [
                 [
-                    f"{b['atom_idx1']} {b['atom_sym1']}",
-                    f"{b['atom_idx2']} {b['atom_sym2']}",
+                    f"{b['atom_idx1'] + 1} {b['atom_sym1']}",
+                    f"{b['atom_idx2'] + 1} {b['atom_sym2']}",
                     f"{b['order']:.4f}",
                 ]
                 for b in self._mbo
@@ -537,7 +542,7 @@ class BondAnalysisDialog(QDialog):
             for h in hybrids:
                 weight = f"  weight {h['weight_pct']:.2f}%" if "weight_pct" in h else ""
                 lines.append(
-                    f"  {h['atom_sym']} {h['atom_idx']}:"
+                    f"  {_atom_label(h['atom_sym'], h['atom_idx'])}:"
                     f"  s {h['s_pct']:.2f}%,  p {h['p_pct']:.2f}%,"
                     f"  d {h['d_pct']:.2f}%   [{h['label']}]{weight}"
                 )
@@ -546,7 +551,9 @@ class BondAnalysisDialog(QDialog):
                 lines.append("Raw (from GAMESS output):")
                 for h in hybrids:
                     if h.get("raw"):
-                        lines.append(f"  {h['atom_sym']} {h['atom_idx']}:  {h['raw']}")
+                        lines.append(
+                            f"  {_atom_label(h['atom_sym'], h['atom_idx'])}:  {h['raw']}"
+                        )
         QMessageBox.information(self, f"NBO #{o['index']} detail", "\n".join(lines))
 
     def reject(self):
