@@ -496,6 +496,8 @@ class ChargeDialog(QDialog):
         for r, item in enumerate(data):
             for c, k in enumerate(keys):
                 val = item.get(k, "")
+                if k == "atom_idx" and isinstance(val, int):
+                    val += 1  # GAMESS numbers atoms from 1
                 if isinstance(val, float):
                     val_str = f"{val:.4f}"
                 else:
@@ -748,7 +750,10 @@ class ChargeDialog(QDialog):
                 for item in data:
                     row = []
                     for k in headers:
-                        row.append(item.get(k, ""))
+                        val = item.get(k, "")
+                        if k == "atom_idx" and isinstance(val, int):
+                            val += 1  # GAMESS numbers atoms from 1
+                        row.append(val)
                     writer.writerow(row)
             # QMessageBox.information(self, "Success", f"Data exported to {filename}")
             notify(self, f"Data exported to {filename}", 5000)

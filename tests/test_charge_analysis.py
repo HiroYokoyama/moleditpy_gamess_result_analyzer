@@ -357,6 +357,43 @@ class TestChargeDialog(unittest.TestCase):
                 head = f.readline()
         self.assertIn("spin", head.lower())
 
+    # -- atoms are numbered as GAMESS prints them, from 1 --------------------
+
+    @staticmethod
+    def _water_charges():
+        from _parser_loader import load_standalone_parser
+
+        path = os.path.join(
+            os.path.dirname(__file__), "sample_outputs", "water_rhf_mo.out"
+        )
+        parser = load_standalone_parser().GAMESSParser()
+        with open(path, encoding="utf-8") as f:
+            parser.load_from_memory(f.read(), path)
+        return parser.data["charges"]
+
+    def test_the_table_numbers_atoms_as_gamess_does(self):
+        dlg, _ = self._dialog(charges=self._water_charges())
+        # GAMESS prints "1 O ... -0.866228" and "3 H ... 0.433114".
+        self.assertEqual(
+            [dlg.table.item(r, 0).text() for r in range(3)], ["1", "2", "3"]
+        )
+        self.assertEqual(dlg.table.item(0, 1).text(), "O")
+        self.assertEqual(dlg.table.item(0, 2).text(), "-0.8662")
+
+    def test_the_export_numbers_atoms_as_gamess_does(self):
+        dlg, _ = self._dialog(charges=self._water_charges())
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "charges.csv")
+            saved = _patch_savedialog(out)
+            try:
+                dlg.export_csv()
+            finally:
+                saved()
+            with open(out, encoding="utf-8") as f:
+                rows = f.read().splitlines()
+        self.assertEqual(rows[1], "1,O,-0.866228")
+        self.assertEqual(rows[3], "3,H,0.433114")
+
 
 # ---------------------------------------------------------------------------
 # helpers

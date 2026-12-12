@@ -2,7 +2,10 @@
 Tests for force_analysis.py including ConvergenceGraphDialog.
 """
 
+import os
+import shutil
 import sys
+import tempfile
 import unittest
 from unittest.mock import MagicMock
 
@@ -72,6 +75,31 @@ from gamess_result_analyzer.force_analysis import ConvergenceGraphDialog
 
 
 class TestForceAnalysis(unittest.TestCase):
+    def setUp(self):
+        # ForceViewerDialog saves its colour on close beside its module.
+        import gamess_result_analyzer.force_analysis as fa
+
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.package_settings = os.path.join(
+            os.path.dirname(fa.__file__), "settings.json"
+        )
+        saved = fa.__file__
+        fa.__file__ = os.path.join(self.tmp, "force_analysis.py")
+        self.addCleanup(lambda: setattr(fa, "__file__", saved))
+
+    def test_force_viewer_settings_stay_out_of_the_package(self):
+        """Closing the dialog writes settings.json to the redirected dir only."""
+        from gamess_result_analyzer.force_analysis import ForceViewerDialog
+
+        existed = os.path.exists(self.package_settings)
+        parser = MagicMock()
+        parser.data = {"gradients": [], "scan_steps": [], "termination_status": ""}
+        dlg = ForceViewerDialog(MagicMock(), [], parser=parser)
+        dlg.closeEvent(MagicMock())
+        self.assertTrue(os.path.exists(os.path.join(self.tmp, "settings.json")))
+        self.assertEqual(os.path.exists(self.package_settings), existed)
+
     def test_convergence_graph_dialog_plot_data(self):
         """Test the data parsing logic inside ConvergenceGraphDialog plot_data"""
         # Create a mock figure to capture ax.plot

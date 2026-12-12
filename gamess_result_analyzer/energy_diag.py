@@ -472,7 +472,7 @@ class EnergyDiagramDialog(QDialog):
                         hovering_over_orbital = True
                         hit_found = True
 
-                        # 0-based, matching GAMESS's MO numbering.
+                        # The internal 0-based index; GAMESS numbers orbitals from 1.
                         tip_text = f"Index: {index}"
                         if label:
                             # A real newline: "\\n" showed a literal backslash-n.

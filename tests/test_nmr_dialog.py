@@ -103,7 +103,7 @@ class _NMRCase(unittest.TestCase):
         self.host.context = self.context
         self.host.file_path = os.path.join(self.tmp, "job.out")
 
-        self.dlg = N.NMRDialog(self.host, _data(), file_path=None)
+        self.dlg = N.NMRDialog(self.host, self._nmr_data(), file_path=None)
         self.dlg.parent_dlg = self.host
         self.dlg.settings_file = os.path.join(self.tmp, "settings.json")
         self.dlg.merged_peaks_file = os.path.join(self.tmp, "merges.json")
@@ -125,6 +125,9 @@ class _NMRCase(unittest.TestCase):
     def tearDown(self):
         N.QTableWidgetItem = self._saved_item
         self._tmp.cleanup()
+
+    def _nmr_data(self):
+        return _data()
 
     def _set_reference(self, delta_ref=0.0, sigma_ref=0.0):
         self.dlg.delta_ref = delta_ref
@@ -244,7 +247,8 @@ class TestRecalc(_NMRCase):
         self._set_reference()
         self.dlg.merged_peaks = [{"indices": [1, 2, 3]}]
         self.dlg.recalc()
-        self.assertIn("[1, 2, 3]", self.table.column(0))
+        # Shown as GAMESS numbers atoms, from 1.
+        self.assertIn("[2, 3, 4]", self.table.column(0))
 
     def test_merged_row_shows_the_multiplicity(self):
         self._set_reference()
@@ -569,6 +573,54 @@ class TestFilterAndExport(_NMRCase):
         with patch.object(self.dlg, "close") as closer:
             self.dlg.reject()
         closer.assert_called_once()
+
+
+class TestAtomNumbers(_NMRCase):
+    """The table and the stick export number atoms as GAMESS does, from 1."""
+
+    def _nmr_data(self):
+        from _parser_loader import load_standalone_parser
+
+        path = os.path.join(
+            os.path.dirname(__file__), "sample_outputs", "methanol_nmr.out"
+        )
+        parser = load_standalone_parser().GAMESSParser()
+        with open(path, encoding="utf-8") as f:
+            parser.load_from_memory(f.read(), path)
+        return parser.data["nmr_shielding"]
+
+    def test_the_table_numbers_atoms_from_one(self):
+        self.dlg.recalc()
+        # methanol_nmr.out prints "1 C ... 152.0486" and "6 H ... 33.0211".
+        self.assertEqual(self.table.column(0), ["1", "2", "3", "4", "5", "6"])
+        self.assertEqual(self.table.column(1), ["C", "O", "H", "H", "H", "H"])
+        self.assertEqual(self.table.cell(0, 2), "152.05")
+
+    def test_a_merged_row_numbers_atoms_from_one(self):
+        self.dlg.merged_peaks = [{"indices": [2, 3, 4]}]
+        self.dlg.recalc()
+        self.assertIn("[3, 4, 5]", self.table.column(0))
+
+    def test_the_stick_export_numbers_atoms_from_one(self):
+        self.dlg.merged_peaks = [{"indices": [3, 4]}]
+        self.dlg.peaks_metadata = self.dlg._get_current_peaks()
+        path = os.path.join(self.tmp, "sticks.csv")
+        with patch.object(NE.QFileDialog, "getSaveFileName", return_value=(path, "")):
+            self.dlg.export_spectrum_csv()
+        with open(path, encoding="utf-8") as fh:
+            indices = [row[2] for row in csv.reader(fh)][1:]
+        self.assertEqual(sorted(indices), ["1", "2", "3", "4;5", "6"])
+
+    def test_the_spectrum_label_numbers_atoms_from_one(self):
+        self.dlg.merged_peaks = [{"indices": [3, 4]}]
+        self.dlg.peaks_metadata = self.dlg._get_current_peaks()
+        self.dlg.current_shifts = [p[0] for p in self.dlg.peaks_metadata]
+        merged = next(i for i, p in enumerate(self.dlg.peaks_metadata) if p[2])
+        self.dlg.selected_peak_indices = {merged}
+        ax = MagicMock()
+        self.dlg.figure = MagicMock(axes=[ax])
+        self.dlg.highlight_selected_peaks()
+        self.assertEqual(ax.text.call_args[0][2], "H4,H5")
 
 
 if __name__ == "__main__":

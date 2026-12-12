@@ -68,6 +68,8 @@ All taken with MoleditPy 5.3.2 from the jobs in `tests/sample_outputs`.
 - **Bond analysis**: Mayer bond orders.
 - **Post-HF energies**: MP2, SCS-MP2, CCSD and CCSD(T); dispersion corrections.
 
+Atoms carry GAMESS's own numbers, from 1, in every table, export and label.
+
 Opening a file through **File > Open** or by dropping it on the window works for both
 `.log` and `.out`. Both extensions are shared with other programs, so the plugin
 checks the file's header first; another program's output goes on to whichever plugin
@@ -98,6 +100,11 @@ These follow from what GAMESS prints, so the plugin offers no control for them:
 - After an optimization, GAMESS repeats only the occupied and a few virtual orbitals
   at the final geometry, and those are what the MO window shows. Run a single point
   with `NPRINT=7` to see all of them.
+- Orbitals, charges, bond orders and the dipole are shown only when GAMESS printed them
+  for the structure shown. An IRC prints them at the saddle point and, for each point,
+  only its converged orbitals, so the last point shows its orbitals and no charges or
+  dipole; a MEX search prints them only at its starting point, so the crossing point
+  shows none of them. Run a single point at that geometry for its properties.
 
 ## What each claim is tested with
 

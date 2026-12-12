@@ -154,10 +154,15 @@ class _ElectronicParsingMixin:
         return float(index < n_alpha) + float(index < n_beta)
 
     def _last_mo_blocks(self):
-        """{spin: title line index} of the final orbitals, one entry per spin set."""
+        """{spin: title line index} of the final orbitals, one entry per spin set.
+
+        Tables printed before the final structure belong to another geometry,
+        such as an IRC's saddle point or a MEX search's starting point.
+        """
         found = {}
         spin = "restricted"
-        for i, line in enumerate(self.lines):
+        start = getattr(self, "_structure_start", 0)
+        for i, line in enumerate(self.lines[start:], start):
             text = line.strip()
             if text.startswith("----- ALPHA SET"):
                 spin = "alpha"
@@ -169,7 +174,9 @@ class _ElectronicParsingMixin:
                 found[spin] = i
                 # Only a set header says the next table is spin-resolved.
                 spin = "restricted"
-            elif text == "MOLECULAR ORBITALS":
+            elif text == "MOLECULAR ORBITALS" or text.startswith(
+                "CONVERGED ORBITALS AT IRC POINT"
+            ):
                 # An optimization repeats the orbitals here at the final geometry.
                 found = {"restricted": i}
             elif text == "MCSCF NATURAL ORBITALS":

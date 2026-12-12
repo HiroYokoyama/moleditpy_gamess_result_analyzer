@@ -163,7 +163,7 @@ class _NMRPlotMixin:
                         )
                         if atom_item:
                             atom_sym = atom_item.get("atom_sym", "?")
-                            label_parts.append(f"{atom_sym}{atom_idx}")
+                            label_parts.append(f"{atom_sym}{atom_idx + 1}")
 
                     label_text = ",".join(label_parts) if label_parts else "?"
 
@@ -569,7 +569,7 @@ class _NMRPlotMixin:
         try:
             label_pos = [pos[0], pos[1], pos[2] + 0.4]  # Offset above atom
 
-            label_text = f"{atom_sym}{atom_idx}"
+            label_text = f"{atom_sym}{atom_idx + 1}"  # GAMESS numbers atoms from 1
             if shift_text:
                 label_text += f"\n{shift_text}"
 

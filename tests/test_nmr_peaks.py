@@ -379,7 +379,8 @@ class TestSpectrumExport(_NMRCase):
         path = os.path.join(self.tmp, "spec.csv")
         with patch.object(NE.QFileDialog, "getSaveFileName", return_value=(path, "")):
             self.dlg.export_spectrum_csv()
-        self.assertIn("1;2;3", open(path, encoding="utf-8").read())
+        # Shown as GAMESS numbers atoms, from 1.
+        self.assertIn("2;3;4", open(path, encoding="utf-8").read())
 
     def test_without_peak_data_the_csv_says_so(self):
         self.dlg.peaks_metadata = []
