@@ -2,8 +2,9 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
-## Unreleased
+## 1.8.0 — 2026-12-12
 
+- **Cartesian h (`l=5`) and i (`l=6`) shells in the MO window.** Basis sets up to i functions (`cc-pV5Z` / `GBASIS=CC5` and `cc-pV6Z` / `GBASIS=CC6`) are now parsed and rendered in 3D. GAMESS's five-letter h labels (`XXXXX…YYZZX`) and digit-bearing i labels (`X6…X2Y2Z2`), which overwrite the atom-number columns in the MO table, are associated with their atom, and all 21 h and 28 i Cartesian components are verified by analytic `C^T S C = I` across `cc-pV5Z`, `cc-pV6Z` and Pople `L` (`SP`) jobs (`tests/test_mo_reference_gamess_high_l.py`). Shells beyond i (`l >= 7`) raise `UnsupportedBasisError`.
 - New cross-check of the MO dialog's orbitals against PySCF 2.15.1 run at the same level and geometry (`tests/test_pyscf_reference_gamess.py`, data and generating scripts in `tests/sample_outputs/pyscf_reference/`, which CI reads without PySCF). Every orbital is compared at 2000 points: H2O RHF/cc-pVQZ spherical (115 MOs) and Cartesian (140), max residual 1.7e-5 and 2.2e-5; triplet CH2 UHF/cc-pVTZ (2 x 58), 3.6e-5, and ROHF (58, by occupation subspace), 3.3e-6; HI B3LYP (VWN5)/def2-TZVP with the def2 ECP (56), 1.0e-4. Hartree-Fock energies agree to 5e-11 Eh, HI's to 2.5e-7 Eh. The Hartree-Fock residuals are GAMESS's 6-decimal coefficient print (with the .dat's nine-digit vectors: 1e-7 or less). No code change was needed.
 
 ## 1.7.0 — 2026-12-12

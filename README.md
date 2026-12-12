@@ -49,7 +49,7 @@ All taken with MoleditPy 5.3.2 from the jobs in `tests/sample_outputs`.
 
 - **SCF trace**: energy against iteration for every SCF in the job (RHF, UHF, ROHF).
 - **Molecular orbitals**: energy levels with HOMO/LUMO marked, and 3D isosurfaces for
-  restricted and unrestricted wavefunctions, with s to g shells. Up to four orbitals
+  restricted and unrestricted wavefunctions, with s to i shells. Up to four orbitals
   side by side in **Compare MOs**.
 - **Optimization**: energy against step, with animation and GIF export. A search that
   stops unconverged ends on the last point GAMESS computed, not on the predicted next
