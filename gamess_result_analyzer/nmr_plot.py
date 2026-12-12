@@ -9,6 +9,8 @@ import numpy as np
 
 from matplotlib.ticker import MaxNLocator
 
+from .nmr_merge import usable_merge_groups
+
 # Import RDKit for VDW radii calculation
 try:
     from rdkit import Chem
@@ -197,7 +199,7 @@ class _NMRPlotMixin:
         processed_indices = set()
 
         # 1. Merged groups
-        for group in self.merged_peaks:
+        for group in usable_merge_groups(self.merged_peaks, self.data):
             indices = group["indices"]
             # Include the group only if one of its atoms is on screen
             if any(idx in displayed_indices for idx in indices):

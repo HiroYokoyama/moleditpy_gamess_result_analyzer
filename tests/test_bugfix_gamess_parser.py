@@ -1,0 +1,104 @@
+"""Regression tests for wrong results found in the GAMESS parser."""
+
+import importlib
+import os
+import sys
+import types
+import unittest
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_SAMPLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_outputs")
+_PKG = "_gamess_parser_bugfix"
+
+
+def _module(name):
+    if _PKG not in sys.modules:
+        package = types.ModuleType(_PKG)
+        package.__path__ = [os.path.join(_ROOT, "gamess_result_analyzer")]
+        package.PLUGIN_VERSION = "test"
+        sys.modules[_PKG] = package
+    return importlib.import_module(f"{_PKG}.{name}")
+
+
+def _parse_text(text, name="snippet.out"):
+    parser = _module("parser").GAMESSParser()
+    parser.load_from_memory(text, name)
+    return parser.data
+
+
+def _parse(name):
+    with open(os.path.join(_SAMPLES, name + ".out"), encoding="utf-8") as handle:
+        return _parse_text(handle.read(), name + ".out")
+
+
+class TestFailedOptimizationStructure(unittest.TestCase):
+    """A search that runs out of steps prints a next geometry it never computed."""
+
+    def test_structure_is_the_last_computed_point(self):
+        data = _parse("water_failed_opt")
+        last = data["scan_steps"][-1]
+        self.assertAlmostEqual(data["coords"][0][2], 0.0893094570)
+        self.assertAlmostEqual(data["coords"][1][1], 0.7662292653)
+        self.assertEqual(data["coords"], last["coords"])
+        self.assertAlmostEqual(data["scf_energy"], last["energy"])
+
+    def test_basis_centres_are_where_the_orbitals_were_computed(self):
+        data = _parse("water_failed_opt")
+        origins = {s["atom_idx"]: s["origin"] for s in data["basis_set_shells"]}
+        self.assertAlmostEqual(origins[0][2], 0.0893094570)
+
+
+class TestDrcFinalStructure(unittest.TestCase):
+    """A DRC's final energy and orbitals belong to its last point."""
+
+    def test_structure_is_the_last_point(self):
+        data = _parse("water_drc")
+        last = data["scan_steps"][-1]
+        self.assertAlmostEqual(data["scf_energy"], last["energy"])
+        for got, want in zip(data["coords"], last["coords"]):
+            for a, b in zip(got, want):
+                self.assertAlmostEqual(a, b)
+        self.assertAlmostEqual(data["coords"][1][1], 1.50030 * 0.52917721067, 6)
+
+    def test_first_point_keeps_the_start(self):
+        steps = _parse("water_drc")["scan_steps"]
+        self.assertAlmostEqual(steps[0]["coords"][1][1], 1.42760 * 0.52917721067, 6)
+
+
+_BS_UHF = """\
+ CHARGE OF MOLECULE                           =    0
+ SPIN MULTIPLICITY                            =    1
+ NUMBER OF OCCUPIED ORBITALS (ALPHA)          =    8
+ NUMBER OF OCCUPIED ORBITALS (BETA )          =    8
+
+ FINAL UHF ENERGY IS     -150.1234567890 AFTER  25 ITERATIONS
+
+          SPIN SZ   =    0.000
+          S-SQUARED =    1.012
+"""
+
+
+class TestBrokenSymmetrySpin(unittest.TestCase):
+    """<S**2> of a UHF singlet is its contamination; it must not be dropped."""
+
+    def test_singlet_uhf_reports_s2(self):
+        s2 = _parse_text(_BS_UHF)["spin_s2"]
+        self.assertIsNotNone(s2)
+        self.assertAlmostEqual(s2["actual"], 1.012)
+        self.assertAlmostEqual(s2["ideal"], 0.0)
+        self.assertAlmostEqual(s2["contamination"], 1.012)
+
+    def test_ideal_follows_the_printed_sz(self):
+        s2 = _parse("methylene_mex")["spin_s2"]
+        self.assertAlmostEqual(s2["actual"], 2.0)
+        self.assertAlmostEqual(s2["ideal"], 2.0)
+        self.assertAlmostEqual(s2["contamination"], 0.0)
+
+    def test_high_spin_unchanged(self):
+        s2 = _parse("o2_uhf_opt")["spin_s2"]
+        self.assertAlmostEqual(s2["ideal"], 2.0)
+        self.assertAlmostEqual(s2["contamination"], 0.032)
+
+
+if __name__ == "__main__":
+    unittest.main()

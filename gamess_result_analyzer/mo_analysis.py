@@ -78,6 +78,9 @@ except ImportError:
     MOCompareDialog = None
 
 
+#: CODATA 2018 Hartree energy in eV, the value the energy diagram uses.
+HARTREE_TO_EV = 27.211386245988
+
 # Retain threads until QThread.finished, which follows the result signal.
 _RUNNING_WORKERS = set()
 
@@ -475,9 +478,9 @@ class MODialog(QDialog):
             e_ev = mo.get("energy_ev", None)
 
             if e_eh is None and e_ev is not None:
-                e_eh = e_ev / 27.2114
+                e_eh = e_ev / HARTREE_TO_EV
             elif e_ev is None and e_eh is not None:
-                e_ev = e_eh * 27.2114
+                e_ev = e_eh * HARTREE_TO_EV
             if e_eh is None:
                 e_eh = 0.0
             if e_ev is None:
@@ -1405,7 +1408,7 @@ class MODialog(QDialog):
             e_ev = mo.get("energy_ev", None)
             # Ensure e_eh is set (EnergyDiagram usually expects Hartree if unit selection is implemented there, defaults to "Ha")
             if e_eh is None and e_ev is not None:
-                e_eh = e_ev / 27.2114
+                e_eh = e_ev / HARTREE_TO_EV
             if e_eh is None:
                 e_eh = 0.0
 

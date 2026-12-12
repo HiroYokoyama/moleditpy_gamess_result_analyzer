@@ -36,6 +36,31 @@ try:
 except ImportError:
     HAS_MATPLOTLIB = False
 
+_METRIC_ALIASES = {"maximum gradient": "max gradient", "maximum step": "max step"}
+
+
+def _metrics_by_key(conv):
+    """Convergence entries keyed by lower-case metric name, GAMESS's long names folded in."""
+    metrics = {}
+    for key, value in (conv or {}).items():
+        name = str(key).lower()
+        metrics[_METRIC_ALIASES.get(name, name)] = value
+    return metrics
+
+
+def _same_vectors(grads_a, grads_b):
+    """Whether two gradient lists hold the same per-atom vectors."""
+    if not grads_a or not grads_b or len(grads_a) != len(grads_b):
+        return False
+    for a, b in zip(grads_a, grads_b):
+        va = a.get("grad", a.get("vector"))
+        vb = b.get("grad", b.get("vector"))
+        if a.get("atom_idx") != b.get("atom_idx") or va is None or vb is None:
+            return False
+        if not np.allclose(np.asarray(va, float), np.asarray(vb, float)):
+            return False
+    return True
+
 
 class ConvergenceGraphDialog(QDialog):
     """Dialog plotting optimization convergence metrics against their thresholds."""
@@ -109,7 +134,7 @@ class ConvergenceGraphDialog(QDialog):
         # Gather all data
         rows = []
         for i, step in enumerate(self.traj_steps):
-            conv = step.get("convergence")
+            conv = _metrics_by_key(step.get("convergence"))
             if not conv:
                 continue
             row = {"Step": i + 1}
@@ -171,7 +196,7 @@ class ConvergenceGraphDialog(QDialog):
                 return np.nan
 
         for i, step in enumerate(traj_steps):
-            conv = step.get("convergence")
+            conv = _metrics_by_key(step.get("convergence"))
             if not conv:
                 continue
             steps.append(i + 1)
@@ -684,12 +709,18 @@ class ForceViewerDialog(QDialog):
         if val == num_steps:
             # Final/current structure
             self.traj_label.setText("Current (Final)")
-            self.traj_info.setText("Showing final optimized structure")
+            converged = bool(self.parser and self.parser.data.get("converged"))
+            self.traj_info.setText(
+                "Showing final optimized structure"
+                if converged
+                else "Showing final structure"
+            )
+            same_geometry = self._final_is_last_step()
 
-            # Show convergence from the LAST trajectory step if it represents the same state
-            # (which it usually does in a completed optimization)
+            # The last step's convergence describes the final structure only
+            # when that step is the final geometry.
             last_conv = {}
-            if self.traj_steps:
+            if self.traj_steps and same_geometry:
                 last_conv = self.traj_steps[-1].get("convergence", {})
 
             if last_conv:
@@ -701,6 +732,11 @@ class ForceViewerDialog(QDialog):
             self.gradients = (
                 self.parser.data.get("gradients", []) if self.parser else []
             )
+            if not same_geometry and any(
+                _same_vectors(self.gradients, s.get("gradients"))
+                for s in self.traj_steps
+            ):
+                self.gradients = []
 
             # Auto-Scale if requested
             if (
@@ -761,6 +797,20 @@ class ForceViewerDialog(QDialog):
             # Then update vectors only if visualization is active
             if self.btn_visualize.isChecked():
                 QTimer.singleShot(100, self.update_vectors)
+
+    def _final_is_last_step(self):
+        """Whether the parser's final structure is the last trajectory step's geometry."""
+        if not self.traj_steps or not self.parser:
+            return True
+        final = self.parser.data.get("coords") or []
+        last = self.traj_steps[-1].get("coords") or []
+        if not final or not last:
+            return True
+        if len(final) != len(last):
+            return False
+        return bool(
+            np.allclose(np.asarray(final, float), np.asarray(last, float), atol=1e-4)
+        )
 
     def _update_conv_label(self, conv):
         """Helper to update the convergence info label with rich text and normalization"""

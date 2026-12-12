@@ -22,7 +22,10 @@ _TDDFT_ROW = re.compile(
 )
 _TDDFT_MULT = re.compile(r"^\s*NSTATE=\s*\d+\s+IROOT\s*=\s*\d+\s+MULT\s*=\s*(\d+)")
 _TDDFT_REFERENCE = re.compile(r"TDDFT CALCULATION FOR SCFTYP=(\S+)")
-_STATE_DETAIL = re.compile(r"^\s*STATE #\s*(\d+)\s+ENERGY\s*=")
+_STATE_DETAIL = re.compile(
+    r"^\s*STATE #\s*(\d+)\s+ENERGY\s*=(?:\s*(-?\d+\.\d+)\s+EV\b)?"
+)
+_STATE_OSC = re.compile(r"^\s*OSCILLATOR STRENGTH\s*=\s*(-?\d+\.\d+)\s*$")
 _AMPLITUDE = re.compile(r"^\s*(\d+)\s+(\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$")
 _NMR_ATOM = re.compile(r"^\s*(\d+)\s+([A-Za-z]\S*)\s+X\s+-?\d")
 _NMR_ISOTROPIC = re.compile(r"^\s+(-?\d+\.\d+)\s*$")
@@ -272,6 +275,16 @@ class _SpectraParsingMixin:
             detail = _STATE_DETAIL.match(line)
             if detail:
                 current = states.get(int(detail.group(1)))
+                if current is not None and detail.group(2):
+                    # The summary rounds to 3 decimals in eV; the state block prints 6
+                    ev = float(detail.group(2))
+                    current["energy_ev"] = ev
+                    current["energy_nm"] = EV_NM / ev if ev else 0.0
+                    current["energy_cm"] = ev * EV_TO_CM
+                continue
+            osc = _STATE_OSC.match(line)
+            if osc and current is not None:
+                current["osc"] = current["osc_len"] = float(osc.group(1))
                 continue
             amplitude = _AMPLITUDE.match(line)
             if amplitude and current is not None:
