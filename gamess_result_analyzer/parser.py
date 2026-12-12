@@ -48,7 +48,7 @@ class GAMESSParser(
             "coords": [],
             "charge": 0,
             "mult": 1,
-            "frequencies": [],  # List of dicts: {freq, ir, raman, vector}
+            "frequencies": [],  # List of dicts: {freq, ir, raman, vector[, depolarization]}
             "excitation_energies": [],  # TDDFT
             "dipole": None,
             "dipoles": None,

@@ -2,6 +2,10 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## 1.7.0 — 2026-12-12
+
+- Raman depolarization ratios of `RUNTYP=RAMAN` jobs are shown in the Vibrational Frequencies list, in a "Depol. ratio" column next to the Raman activity, and in the Raman stick export, as GAMESS prints them in its `DEPOLARIZATION:` row (3 decimals). Only vibrations are listed, as before: in `water_raman.out` modes 7, 8 and 9 read 0.530, 0.183 and 0.750, and the translations and rotations GAMESS prints beside them (modes 1–6, including a 0.499) are left out. The column appears only for jobs that print the row, and `parse --json` carries the ratio as `depolarization` in each frequency entry. ([#47](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer/issues/47))
+
 ## 1.6.2 — 2026-12-12
 
 - **Wrong results, all versions to 1.6.1: an IRC showed the saddle point's orbitals, charges, bond orders and dipole on its last point.** The structure and SCF energy were those of the last IRC point (-91.5878383864 Eh in `hcn_irc.out`), while the MO table, Mulliken/Lowdin charges, Mayer bond orders and dipole (1.200 D) came from the saddle point (-91.5648510305 Eh). GAMESS prints only the converged orbitals for each IRC point; they are now read, so HOMO/LUMO read -10.898/5.355 eV (GAMESS: -10.899/5.355) instead of -10.787/6.642 eV, and the charges, bond orders and dipole, which GAMESS does not print for that point, are no longer shown. **Regenerate cube files, energy diagrams and charge, bond or dipole figures made from IRC runs.** ([#43](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer/issues/43))

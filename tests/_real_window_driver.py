@@ -44,6 +44,7 @@ try:
         QMessageBox,
         QTabWidget,
         QTableWidget,
+        QTreeWidget,
     )
 except ImportError as error:
     print(f"missing: {error}", file=sys.stderr)
@@ -101,7 +102,7 @@ def _drain(app):
 
 
 def _controls(window):
-    """The texts of a window's buttons and tabs, and the rows of its tables."""
+    """The texts of a window's buttons, tabs and list columns, and the rows of its tables."""
     buttons = sorted(
         {
             b.text().strip()
@@ -113,7 +114,11 @@ def _controls(window):
     for widget in window.findChildren(QTabWidget):
         tabs.extend(widget.tabText(i) for i in range(widget.count()))
     rows = [t.rowCount() for t in window.findChildren(QTableWidget)]
-    return {"buttons": buttons, "tabs": tabs, "rows": rows}
+    columns = []
+    for tree in window.findChildren(QTreeWidget):
+        header = tree.headerItem()
+        columns.extend(header.text(i) for i in range(tree.columnCount()))
+    return {"buttons": buttons, "tabs": tabs, "rows": rows, "columns": columns}
 
 
 def _select_first_rows(app, window):

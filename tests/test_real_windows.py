@@ -12,7 +12,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from claimed_features import CLAIMS, CONTROLS, TABS
+from claimed_features import CLAIMS, COLUMNS, CONTROLS, TABS
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 #: Refusals a press is meant to get; anything else in a message box is a failure.
@@ -86,6 +86,15 @@ class TestRealWindows(unittest.TestCase):
             with self.subTest(fixture=name, slot=slot):
                 self.assertIn(present, tabs)
                 self.assertNotIn(absent, tabs)
+
+    def test_the_program_decides_which_list_columns_exist(self):
+        for name, slot, present, absent in COLUMNS:
+            columns = self._windows(name, slot)[0]["columns"]
+            with self.subTest(fixture=name, slot=slot):
+                if present:
+                    self.assertIn(present, columns)
+                if absent:
+                    self.assertNotIn(absent, columns)
 
 
 if __name__ == "__main__":

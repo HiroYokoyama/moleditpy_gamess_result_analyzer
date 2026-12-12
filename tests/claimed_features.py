@@ -52,6 +52,12 @@ TABS = [
     ("water_raman", "show_freq", "Mode Vectors", "Dipole"),
 ]
 
+# (fixture, slot, list column that must be there, list column that must not).
+COLUMNS = [
+    ("water_raman", "show_freq", "Depol. ratio", None),
+    ("water_opt_freq", "show_freq", None, "Depol. ratio"),
+]
+
 # (fixture, button attribute): a job that has the result enables the button.
 BUTTONS = [
     ("water_rhf_mo", "btn_scf"),

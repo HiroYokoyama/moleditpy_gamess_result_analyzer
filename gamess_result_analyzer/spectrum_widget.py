@@ -50,6 +50,7 @@ class SpectrumWidget(QWidget):
         self.x_unit = x_unit
         self.y_unit = y_unit
         self.y_unit_sticks = "Intensity"  # Default for dual axis stick labels
+        self.stick_extra_columns = []  # (key, header) pairs added to the sticks CSV
         self.sigma = sigma
         self.invert_x = invert_x
         self.invert_y = invert_y
@@ -269,7 +270,8 @@ class SpectrumWidget(QWidget):
             x = item.get(self.x_key, 0.0)
             y = item.get(stick_key, 0.0)
             if abs(y) > 1e-12:
-                points.append((x, y))
+                extra = [item.get(key, "") for key, _ in self.stick_extra_columns]
+                points.append((x, y, extra))
 
         if not points:
             return False
@@ -283,9 +285,11 @@ class SpectrumWidget(QWidget):
                 # Header
                 x_head = self.x_unit if self.x_unit else "X"
                 y_head = stick_unit if stick_unit else "Y"
-                writer.writerow([x_head, y_head])
-                for x, y in points:
-                    writer.writerow([x, y])
+                writer.writerow(
+                    [x_head, y_head] + [h for _, h in self.stick_extra_columns]
+                )
+                for x, y, extra in points:
+                    writer.writerow([x, y] + extra)
             return True
         except (OSError, IndexError, ValueError):
             return False

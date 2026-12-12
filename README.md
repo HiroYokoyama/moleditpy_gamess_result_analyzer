@@ -57,8 +57,8 @@ All taken with MoleditPy 5.3.2 from the jobs in `tests/sample_outputs`.
 - **Forces**: gradients for each geometry.
 - **Atomic charges**: Mulliken, Lowdin, and fitted ESP charges from `$ELPOT`/`$PDC`.
 - **Dipole moment** as a vector on the structure.
-- **Frequencies**: normal modes with IR intensities, and Raman activities from
-  `RUNTYP=RAMAN`, animated. The spectra's Sigma is the standard deviation of each
+- **Frequencies**: normal modes with IR intensities, and Raman activities and
+  depolarization ratios from `RUNTYP=RAMAN`, animated. The spectra's Sigma is the standard deviation of each
   Gaussian band (FWHM = 2.355 σ).
 - **Thermochemistry**: ZPE, enthalpy, Gibbs energy and entropy term.
 - **TD-DFT**: excited states with simulated absorption spectra. Energies and oscillator

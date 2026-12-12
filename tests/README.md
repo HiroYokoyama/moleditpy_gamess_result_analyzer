@@ -48,7 +48,7 @@ within a commit; run `--collect-only` for the current picture.
 
 | Area | Files | What they cover |
 |---|---|---|
-| **Parser** | `test_gamess_parser.py`, `test_parser_xyz_regressions.py` | Every parser against real output, and MO orthonormality on a real-space grid |
+| **Parser** | `test_gamess_parser.py`, `test_parser_xyz_regressions.py`, `test_raman_depolarization.py` | Every parser against real output, and MO orthonormality on a real-space grid |
 | **Fixtures** | `test_fixture_privacy.py` | No identifying text in a committed output file |
 | **Cube / MO engine** | `test_mo_engine.py`, `test_mo_overlap.py` | Cube parsing (including MO cubes with a negative atom count), basis-set evaluation |
 | **Analysis dialogs** | `test_*_dialog.py`, `test_*_analysis.py`, `test_small_dialogs.py`, `test_dialog_extras.py` | Each `QDialog` driven through `gui_harness` — construction, controls, exports, settings |
@@ -108,7 +108,7 @@ address or timing gets into one, so run new files through the tool first.
 | `water_gradient.out` | Gradient | Forces |
 | `water_opt_freq.out` | Optimize, then Hessian | Thermochemistry; checked against Gaussian 16 |
 | `water_pdc.out` | `$PDC PTSEL=CHELPG` | Fitted ESP charges |
-| `water_raman.out` | `RUNTYP=RAMAN` | Raman activities; checked against Gaussian 16 |
+| `water_raman.out` | `RUNTYP=RAMAN` | Raman activities, checked against Gaussian 16; depolarization ratios |
 | `water_rhf_mo.out` | `NPRINT=7` | 19 MOs, Cartesian d |
 
 See `tests/sample_outputs/NOTICE` for how these files are licensed.

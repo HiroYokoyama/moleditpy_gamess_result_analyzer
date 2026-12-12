@@ -97,6 +97,7 @@ class _SpectraParsingMixin:
                     for title, key, factor in (
                         ("IR INTENSITY:", "ir", IR_TO_KM_MOL),
                         ("RAMAN ACTIVITY:", "raman", 1.0),
+                        ("DEPOLARIZATION:", "depolarization", 1.0),
                         ("REDUCED MASS:", "reduced_mass", 1.0),
                     )
                     if stripped.startswith(title)
