@@ -2,6 +2,10 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## Unreleased
+
+- New cross-check of the MO dialog's orbitals against PySCF 2.15.1 run at the same level and geometry (`tests/test_pyscf_reference_gamess.py`, data and generating scripts in `tests/sample_outputs/pyscf_reference/`, which CI reads without PySCF). Every orbital is compared at 2000 points: H2O RHF/cc-pVQZ spherical (115 MOs) and Cartesian (140), max residual 1.7e-5 and 2.2e-5; triplet CH2 UHF/cc-pVTZ (2 x 58), 3.6e-5, and ROHF (58, by occupation subspace), 3.3e-6; HI B3LYP (VWN5)/def2-TZVP with the def2 ECP (56), 1.0e-4. Hartree-Fock energies agree to 5e-11 Eh, HI's to 2.5e-7 Eh. The Hartree-Fock residuals are GAMESS's 6-decimal coefficient print (with the .dat's nine-digit vectors: 1e-7 or less). No code change was needed.
+
 ## 1.7.0 — 2026-12-12
 
 - Raman depolarization ratios of `RUNTYP=RAMAN` jobs are shown in the Vibrational Frequencies list, in a "Depol. ratio" column next to the Raman activity, and in the Raman stick export, as GAMESS prints them in its `DEPOLARIZATION:` row (3 decimals). Only vibrations are listed, as before: in `water_raman.out` modes 7, 8 and 9 read 0.530, 0.183 and 0.750, and the translations and rotations GAMESS prints beside them (modes 1–6, including a 0.499) are left out. The column appears only for jobs that print the row, and `parse --json` carries the ratio as `depolarization` in each frequency entry. ([#47](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer/issues/47))

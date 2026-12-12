@@ -51,6 +51,7 @@ within a commit; run `--collect-only` for the current picture.
 | **Parser** | `test_gamess_parser.py`, `test_parser_xyz_regressions.py`, `test_raman_depolarization.py` | Every parser against real output, and MO orthonormality on a real-space grid |
 | **Fixtures** | `test_fixture_privacy.py` | No identifying text in a committed output file |
 | **Cube / MO engine** | `test_mo_engine.py`, `test_mo_overlap.py` | Cube parsing (including MO cubes with a negative atom count), basis-set evaluation |
+| **MO references** | `test_mo_reference_gamess*.py`, `test_pyscf_reference_gamess.py` | The MO dialog's orbitals against GAMESS's own full-precision vectors, ORCA's cubes, and PySCF at the same level |
 | **Analysis dialogs** | `test_*_dialog.py`, `test_*_analysis.py`, `test_small_dialogs.py`, `test_dialog_extras.py` | Each `QDialog` driven through `gui_harness` — construction, controls, exports, settings |
 | **Main window** | `test_gui_dialog.py`, `test_gui_interaction.py`, `test_gui_launchers.py`, `test_gui_load_file.py`, `test_about_menu.py`, `test_gui_reset_on_load.py` | Button enablement, file loading, 3D picking, drag-and-drop, analysis-window lifecycle |
 | **Plugin contract** | `test_init.py`, `test_plugin_integration.py`, `test_api.py` | Entry points, the host `PluginContext` API, and drift against the real main app |
@@ -110,6 +111,21 @@ address or timing gets into one, so run new files through the tool first.
 | `water_pdc.out` | `$PDC PTSEL=CHELPG` | Fitted ESP charges |
 | `water_raman.out` | `RUNTYP=RAMAN` | Raman activities, checked against Gaussian 16; depolarization ratios |
 | `water_rhf_mo.out` | `NPRINT=7` | 19 MOs, Cartesian d |
+
+### PySCF cross-check data
+
+`tests/sample_outputs/pyscf_reference/<case>/` holds, for each GAMESS job in
+`mo_reference/` (H2O RHF/cc-pVQZ spherical and Cartesian, triplet CH2 UHF and
+ROHF/cc-pVTZ, HI B3LYP/def2-TZVP with the def2 ECP), PySCF 2.15.1's orbitals at
+the same level and geometry, stored as values at 2000 fixed points (float32, in
+a compressed `.npz`), with the orbital energies, occupations and total energy.
+`test_pyscf_reference_gamess.py` fits every orbital the MO dialog can draw with
+the PySCF orbitals of the same energy (ROHF: of the same occupation) and checks
+the residual and the energy; it needs numpy only, so CI runs it without PySCF.
+Each folder's `make_<case>.py` regenerates its data where PySCF is installed,
+and its `README.md` gives the settings and the agreement measured (largest
+residual 1.7e-5 to 3.6e-5 for the Hartree-Fock jobs, which is GAMESS's
+6-decimal coefficient print, and 1.0e-4 for HI's DFT).
 
 See `tests/sample_outputs/NOTICE` for how these files are licensed.
 
