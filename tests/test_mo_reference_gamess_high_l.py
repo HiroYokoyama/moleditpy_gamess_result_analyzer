@@ -47,7 +47,7 @@ def _read_out(job_dir):
     raise FileNotFoundError(f"No .out in {job_dir}")
 
 
-class TestGamessReferenceHI(unittest.TestCase):
+class TestGamessReferenceHighL(unittest.TestCase):
     """Verify SP/L shells, h (l=5) and i (l=6) Cartesian MOs via C^T S C = I."""
 
     def test_orthonormality_across_all_new_jobs(self):
