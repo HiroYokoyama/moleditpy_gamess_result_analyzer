@@ -59,6 +59,20 @@ class ResetSlider(QSlider):
             super().mouseDoubleClickEvent(event)
 
 
+DEPOLARIZATION_HEADER = "Depol. ratio"
+
+
+def has_depolarization(frequencies):
+    """Whether the program printed a Raman depolarization ratio for any mode."""
+    return any(f.get("depolarization") is not None for f in frequencies)
+
+
+def format_depolarization(mode):
+    """The depolarization ratio to GAMESS's 3 decimals, or '' when none was printed."""
+    value = mode.get("depolarization")
+    return "" if value is None else f"{value:.3f}"
+
+
 class FreqSpectrumWindow(QWidget):
     """
     Separate window for displaying the spectrum.
@@ -323,6 +337,11 @@ class FreqSpectrumWindow(QWidget):
             self.chk_invert_x.setChecked(True)
             self.chk_invert_y.setChecked(True)
 
+        self.spectrum.stick_extra_columns = (
+            [("depolarization", DEPOLARIZATION_HEADER)]
+            if is_raman and has_depolarization(self.frequencies)
+            else []
+        )
         self.toggle_invert()  # Force update of spectrum widget properties
         self.update_data()  # Will set data and update
 
@@ -556,9 +575,16 @@ class FrequencyDialog(QDialog):
 
         # List
         self.tree = QTreeWidget()
-        self.tree.setHeaderLabels(
-            ["Mode", "Freq (cm⁻¹)", "Unscaled (cm⁻¹)", "IR (km/mol)", "Raman (Å⁴/amu)"]
-        )
+        headers = [
+            "Mode",
+            "Freq (cm⁻¹)",
+            "Unscaled (cm⁻¹)",
+            "IR (km/mol)",
+            "Raman (Å⁴/amu)",
+        ]
+        if has_depolarization(self.frequencies):
+            headers.append(DEPOLARIZATION_HEADER)
+        self.tree.setHeaderLabels(headers)
         self.tree.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.tree.currentItemChanged.connect(self.on_mode_selected)
         list_layout.addWidget(self.tree)
@@ -719,25 +745,27 @@ class FrequencyDialog(QDialog):
 
         _imaginary_color = QColor("#cc0000")  # red for imaginary modes
         self._row_modes = {}
+        depolarized = has_depolarization(self.frequencies)
 
         for i, f in enumerate(self.frequencies):
             raw_freq = f["freq"]  # unscaled — used to decide imaginary
             freq_val = raw_freq * a + b  # scaled — shown in the column
             label = str(f.get("number", i + 1))  # the program's own mode number
             self._row_modes[label] = i
-            # Columns: Mode | Scaled | Unscaled | IR | Raman
-            item = QTreeWidgetItem(
-                [
-                    label,
-                    f"{freq_val:.2f}",
-                    f"{raw_freq:.2f}",
-                    f"{f.get('ir', 0.0):.2f}",
-                    f"{f.get('raman', 0.0):.2f}",
-                ]
-            )
+            # Columns: Mode | Scaled | Unscaled | IR | Raman [| Depol.]
+            cells = [
+                label,
+                f"{freq_val:.2f}",
+                f"{raw_freq:.2f}",
+                f"{f.get('ir', 0.0):.2f}",
+                f"{f.get('raman', 0.0):.2f}",
+            ]
+            if depolarized:
+                cells.append(format_depolarization(f))
+            item = QTreeWidgetItem(cells)
             # Colour imaginary modes red based on the unscaled frequency
             if raw_freq < 0:
-                for col in range(5):
+                for col in range(len(cells)):
                     item.setForeground(col, _imaginary_color)
             self.tree.addTopLevelItem(item)
 
@@ -824,6 +852,7 @@ class FrequencyDialog(QDialog):
         b = self.spin_sf_b.value()
         _imaginary_color = QColor("#cc0000")
         _default_color = QColor()  # invalid = palette default
+        columns = 6 if has_depolarization(self.frequencies) else 5
         root = self.tree.invisibleRootItem()
         for i in range(root.childCount()):
             item = root.child(i)
@@ -832,7 +861,7 @@ class FrequencyDialog(QDialog):
             item.setText(1, f"{raw_freq * a + b:.2f}")
             # Re-apply (or remove) imaginary colouring using unscaled value
             color = _imaginary_color if raw_freq < 0 else _default_color
-            for col in range(5):
+            for col in range(columns):
                 item.setForeground(col, color)
 
         # Update spectrum window if it's open

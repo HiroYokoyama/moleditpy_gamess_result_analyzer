@@ -629,9 +629,19 @@ class _TreeWidget(_StatefulBase):
     def __init__(self, *a, **k):
         self._top = []
         self._current = None
+        self._header = _TreeItem()
         self.itemSelectionChanged = _Signal()
         self.currentItemChanged = _Signal()
         self.itemDoubleClicked = _Signal()
+
+    def setHeaderLabels(self, labels):
+        self._header = _TreeItem(list(labels))
+
+    def headerItem(self):
+        return self._header
+
+    def columnCount(self):
+        return len(self._header._texts)
 
     def clear(self):
         self._top = []
