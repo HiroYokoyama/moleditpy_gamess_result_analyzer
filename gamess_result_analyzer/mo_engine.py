@@ -276,6 +276,42 @@ class BasisSetEngine:
                     (1, 1, 2),
                 )
             ],
+            # Cartesian h, as GAMESS labels its rows: XXXXX YYYYY ZZZZZ XXXXY
+            # XXXXZ YYYYX YYYYZ ZZZZX ZZZZY XXXYY XXXZZ YYYXX YYYZZ ZZZXX
+            # ZZZYY XXXYZ YYYXZ ZZZXY XXYYZ XXZZY YYZZX. The order, the + sign
+            # of every function and the unit norm of each (XXXXX and XXYYZ
+            # alike, as for d, f and g) were established against the cc-pV5Z
+            # reference (tests/test_mo_reference_gamess_h.py): its nine-digit
+            # vectors are orthonormal over these functions to their rounding,
+            # lie in the pure spherical space ISPHER=1 restricts them to, and
+            # draw the orbitals Gaussian, ORCA and PySCF wrote as cubes. The
+            # label alone would not settle the normalization.
+            5: [
+                [(1.0, lmn)]
+                for lmn in (
+                    (5, 0, 0),
+                    (0, 5, 0),
+                    (0, 0, 5),
+                    (4, 1, 0),
+                    (4, 0, 1),
+                    (1, 4, 0),
+                    (0, 4, 1),
+                    (1, 0, 4),
+                    (0, 1, 4),
+                    (3, 2, 0),
+                    (3, 0, 2),
+                    (2, 3, 0),
+                    (0, 3, 2),
+                    (2, 0, 3),
+                    (0, 2, 3),
+                    (3, 1, 1),
+                    (1, 3, 1),
+                    (1, 1, 3),
+                    (2, 2, 1),
+                    (2, 1, 2),
+                    (1, 2, 2),
+                )
+            ],
         }
 
         # d shells

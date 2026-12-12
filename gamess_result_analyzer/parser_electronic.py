@@ -8,9 +8,12 @@ HARTREE_TO_EV = 27.211386245988
 _SHELL_L = {"S": 0, "P": 1, "D": 2, "F": 3, "G": 4, "H": 5, "I": 6}
 _MO_NUMBER = re.compile(r"-?\d*\.\d{6}")
 #: "   26  C  1 XXX  -0.000000 ...": the atom number and label may touch at 3 digits.
+#: An h label fills the atom number's columns: "  106  O  XXXXX  -0.000000 ...".
 _MO_ROW = re.compile(
-    r"^\s*(\d+)\s+([A-Za-z]{1,2})\s*(\d+)\s*([SPXYZDFGHI]+)\s+(-?\d*\.\d{6}.*)$"
+    r"^\s*(\d+)\s+([A-Za-z]{1,2})\s*(\d*)\s*([SPXYZDFGHI]+)\s+(-?\d*\.\d{6}.*)$"
 )
+#: Labels this long leave no room for the atom number in GAMESS's 8-column label.
+_NUMBERLESS_LABEL = 5
 _OCCUPIED = re.compile(
     r"NUMBER OF OCCUPIED ORBITALS \((ALPHA|BETA)\s*\)(?: KEPT IS)?\s*=\s*(\d+)"
 )
@@ -242,6 +245,7 @@ class _ElectronicParsingMixin:
         columns = []
         expect_energy = False
         expect_symmetry = False
+        previous = None
         for line in self.lines[start:]:
             parts = line.split()
             if not parts:
@@ -276,14 +280,16 @@ class _ElectronicParsingMixin:
                 if not _MO_ROW.match(line):
                     continue  # the row of symmetry labels, such as A1 or B2
             row = _MO_ROW.match(line)
-            if row and columns:
+            atom_idx = self._row_atom(row, previous) if row and columns else None
+            if atom_idx is not None:
                 orb = row.group(4)
                 self._note_cartesian(orb)
+                previous = (atom_idx, row.group(2))
                 numbers = _MO_NUMBER.findall(row.group(5))
                 for column, text in zip(columns, numbers):
                     self.data["mo_coeffs"][f"{column}_{spin}"]["coeffs"].append(
                         {
-                            "atom_idx": int(row.group(3)) - 1,
+                            "atom_idx": atom_idx,
                             "sym": row.group(2),
                             "orb": orb,
                             "coeff": float(text),
@@ -291,6 +297,26 @@ class _ElectronicParsingMixin:
                     )
                 continue
             break
+
+    @staticmethod
+    def _row_atom(row, previous):
+        """0-based atom of an MO table row, or None when the row names none.
+
+        An h function's five-letter label overwrites the atom number, so it
+        belongs to the atom of the row above, which an h row never starts.
+        """
+        if len(row.group(4)) >= _NUMBERLESS_LABEL:
+            if previous is None or previous[1] != row.group(2):
+                logging.warning(
+                    "MO table: %s row %s follows no row of its atom",
+                    row.group(4),
+                    row.group(1),
+                )
+                return None
+            return previous[0]
+        if not row.group(3):
+            return None
+        return int(row.group(3)) - 1
 
     def _note_cartesian(self, orb):
         """Record which Cartesian shells the MO table holds, from its labels."""
