@@ -76,16 +76,22 @@ Components per shell type, in the order GAMESS emits them:
 | 2 | D (spherical) | 5 | m = 0, +1, −1, +2, −2 |
 | 3 | F (Cartesian, `10F`) | 10 | xxx, yyy, zzz, xyy, xxy, xxz, xzz, yzz, yyz, xyz |
 | 3 | F (spherical) | 7 | m = 0, +1, −1, +2, −2, +3, −3 |
+| 4 | G (Cartesian) | 15 | xxxx, yyyy, zzzz, …, xyyz, xzyz |
 | 4 | G (spherical) | 9 | m = 0, +1, −1, …, +4, −4 |
+| 5 | H (Cartesian) | 21 | xxxxx, yyyyy, zzzzz, …, xxyyz, xxzzy, yyzzx |
+| 5 | H (spherical) | 11 | m = 0, +1, −1, …, +5, −5 |
+| 6 | I (Cartesian) | 28 | x6, y6, z6, x5y, …, x2y2z2 |
+| 6 | I (spherical) | 13 | m = 0, +1, −1, …, +6, −6 |
 
 Which form a job used depends on its basis set and on `5D`/`6D`/`7F`/`10F`, so the
 parser reads it from the function labels of the MO table and marks each shell
-`cartesian`. Each Cartesian function is normalized on its own, so `xx` and `xy` both
-have unit norm. `SP` shells are split into an S shell and a P shell.
+`cartesian` (GAMESS prints MO vectors over Cartesian AOs even when `ISPHER=1`
+is set). Each Cartesian function is normalized on its own, so `xx` and `xy` both
+have unit norm. `SP` (`L`) shells are split into an S shell and a P shell.
 
 ## Refusing what cannot be rendered exactly
 
-Anything beyond G (H shells in `aug-cc-pV5Z`, `def2-QZVPP` on heavy elements)
+Anything beyond I (K shells, `l >= 7`)
 has no definitions here. `_precompute_shells` raises `UnsupportedBasisError`
 rather than skipping the shell: skipping left `start_idx` unset and
 `current_idx` unadvanced, so every later shell read the wrong slice of the MO
@@ -96,7 +102,7 @@ so.
 basis function, so if `len(coeffs) != engine.n_basis` the basis set that was
 rebuilt is not the one the coefficients belong to — most often a shell
 `parser.parse_basis_set` did not recognise, since it only matches the letters
-`S P D F G`. That mismatch used to be absorbed by `min(len(raw), n_basis)`,
+`S P D F G H I L`. That mismatch used to be absorbed by `min(len(raw), n_basis)`,
 which silently truncated the vector and left every coefficient after the gap
 paired with the wrong basis function.
 
@@ -166,6 +172,12 @@ A third, much smaller one was fixed in v1.6.0: d(x^2-y^2) used the 6-digit
 weight 0.866025 instead of √3/2, which left that one function with a norm of
 0.99999907. Far too small to see, and below the 4-place tolerance of the
 quadrature test, so it is now checked in closed form (check 2 below).
+
+A fourth parser limitation was resolved in v1.8.0: GAMESS's 8-column AO label
+field has no room for the atom number on five-letter `h` labels (`XXXXX…YYZZX`)
+or compact digit-bearing `i` labels (`X6, X5Y, …, X2Y2Z2`), so the old row
+regex broke off the MO table at the first `h` or `i` function.Those rows now
+inherit the atom of the preceding row on the same element symbol.
 
 ## Where the basis functions sit
 
@@ -238,3 +250,20 @@ the errors above:
 
 A distorted component still has the right symmetry and sign pattern, so
 these angles are usually the first thing to move.
+
+## Reference agreement (s through i)
+
+`tests/test_mo_reference_gamess.py`, `tests/test_pyscf_reference_gamess.py`
+and `tests/test_mo_reference_gamess_high_l.py` verify every component's
+ordering, unit-Cartesian normalization and sign across real GAMESS 2024R2P1
+outputs:
+
+| Job | Basis / shells | Cartesian AOs / MOs | `max \|C^T S C - I\|` | Cross-program grid check |
+|---|---|---|---|---|
+| `gamess_h2o` | `cc-pVQZ` (`ISPHER=1` & Cart, `d`–`g`) | 140 / 115, 140 / 140 | `<= 3.9e-6` | PySCF 2.15.1 max residual `1.7e-5` / `2.2e-5` |
+| `gms_h2o_631gd` / `gms_ch2t_631gd_uhf` | `6-31G(d)` Pople `L` (`SP`) + `6D` (RHF & UHF) | 19 / 19 | `1.9e-6` – `2.7e-6` | — |
+| `gms_h2o_6311pg2df2p` | `6-311+G(2df,2p)` `L` + `ISPHER=1` | 57 / 52 | `3.4e-6` | — |
+| `gms_h2o_ccpv5z` | `cc-pV5Z` (`GBASIS=CC5`, 21H `XXXXX…YYZZX`) | 266 / 201 | `6.3e-6` | — |
+| `gms_h2o_ccpv6z` | `cc-pV6Z` (`GBASIS=CC6`, 21H + 28I `X6…X2Y2Z2`) | 462 / 322 | `5.0e-6` | — |
+
+All deviations sit at the rounding floor of GAMESS's 6-decimal MO table print.
