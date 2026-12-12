@@ -130,7 +130,8 @@ ELEMENTS = [
     "Og",
 ]
 
-BOHR_TO_ANGSTROM = 0.52917721067
+# GAMESS's own factor to 9 digits, and the one the MO engine converts back with.
+BOHR_TO_ANGSTROM = 0.529177249
 
 _VERSION = re.compile(r"GAMESS VERSION\s*=\s*(.+?)\s*\*")
 _FINAL = re.compile(r"^\s*FINAL\s+\S+\s+ENERGY IS\s+(-?\d+\.\d+)")

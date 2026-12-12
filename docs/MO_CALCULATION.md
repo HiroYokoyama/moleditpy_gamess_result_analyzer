@@ -196,6 +196,14 @@ molecule is stored in Angstrom, so the engine converts on the way in
 negative voxel count on the `NX` line means the grid is already in Angstrom —
 `vis._build_grid` honours that flag rather than converting unconditionally.
 
+Every conversion between Bohr and Angstrom uses 0.529177249, the value
+`mo_engine.py` and `vis.py` use and GAMESS's own factor (0.52917724924) to
+nine digits. The parser converts the log's `COORDINATES (BOHR)` with it, so
+the engine's shell centres are GAMESS's Bohr coordinates exactly; with another
+constant the whole molecule is scaled (0.52917721067 made it 7.3e-8 smaller
+before 1.6.1; the Cartesian cc-pVQZ reference's max |C^T S C - 1| was then
+4.54e-6 instead of 3.90e-6).
+
 Cube values are written Z-fastest (C order); PyVista's `StructuredGrid`
 expects points X-fastest (F order), which is why `_build_grid` reshapes and
 re-flattens rather than passing the array straight through.

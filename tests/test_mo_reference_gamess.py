@@ -31,8 +31,10 @@ the virtual orbitals; the occupied space should move only slightly:
 
 Measured values (this machine, numpy float64):
 - C^T S C, every element against the rounding bound of GAMESS's 6-decimal
-  coefficients (see _rounding_bound): spherical max |dev| 5.03e-6 = 0.46 of its
-  bound; Cartesian max |dev| 4.54e-6 = 0.52 of its bound.
+  coefficients (see _rounding_bound): spherical max |dev| 5.06e-6 = 0.43 of its
+  bound; Cartesian max |dev| 3.90e-6 = 0.49 of its bound (0.46 and 0.52 before
+  1.6.1, when the Bohr coordinates were converted with another constant than
+  the engine's).
 - SCF energies: E_sph - E_cart = 2.587e-4 Eh.
 - occupied orbital energies (4-decimal print): sph - cart = 0.0009, 0.0007,
   0.0007, 0.0006, 0.0005 Eh.
@@ -179,12 +181,27 @@ class TestGamessReferenceOrbitals(unittest.TestCase):
                 self.assertEqual(run.mos[_N_OCC]["occ"], 0.0)
 
     def test_orthonormal_to_printed_precision(self):
-        # measured: sph 5.03e-6 (0.46 of the bound), cart 4.54e-6 (0.52)
+        # measured: sph 5.06e-6 (0.43 of the bound), cart 3.90e-6 (0.49)
         for key, run in self.jobs.items():
             with self.subTest(run=key):
                 deviation = np.abs(run.C.T @ self.S @ run.C - np.eye(run.C.shape[1]))
                 ratio = (deviation / _rounding_bound(self.S, run.C)).max()
                 self.assertLess(ratio, 1.0, f"{key}: max |dev| {deviation.max():.3g}")
+
+    def test_engine_centres_are_the_printed_bohr_coordinates(self):
+        # GAMESS converts with 0.52917724924; 0.52917721067 put every centre
+        # 7.3e-8 too close to the origin (H x 0.75695027 against the input's 0.75695033).
+        printed = {"H": (1.4304287100, 0.0, 1.1071569703), "O": (0.0, 0.0, 0.0)}
+        angstrom_input = (0.75695033, 0.0, 0.58588228)
+        for key, run in self.jobs.items():
+            with self.subTest(run=key):
+                self.assertEqual(run.data["atoms"], ["O", "H", "H"])
+                np.testing.assert_allclose(run.data["coords"][1], angstrom_input, atol=5e-9)
+                centres = {tuple(np.round(sh["center"], 10)) for sh in run.engine.shells}
+                self.assertEqual(
+                    centres,
+                    {printed["O"], printed["H"], (-printed["H"][0], 0.0, printed["H"][2])},
+                )
 
     def test_both_runs_share_one_basis(self):
         def shells(key):

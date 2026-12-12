@@ -2,6 +2,10 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## 1.6.1 — 2026-12-12
+
+- Coordinates printed in Bohr (single points and other jobs without an Angstrom geometry, the first structure, scans and `$FMOXYZ` in Bohr) were converted with 0.52917721067 rather than GAMESS's own 0.52917724924, so the structure came out 7.3e-8 smaller than GAMESS's (H x 0.75695027 Å against the input's 0.75695033 Å), and the MO engine, which converts back with 0.529177249, placed every basis function that much closer to the origin. The orbitals drawn change by far less than anything visible; C^T S C of the cc-pVQZ reference moves from 4.54e-6 to 3.90e-6 (Cartesian run). The parser now uses the engine's 0.529177249, GAMESS's factor to nine digits. ([#41](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer/issues/41))
+
 ## 1.6.0 — 2026-12-12
 
 Correctness release.

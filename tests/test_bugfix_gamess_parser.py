@@ -58,11 +58,11 @@ class TestDrcFinalStructure(unittest.TestCase):
         for got, want in zip(data["coords"], last["coords"]):
             for a, b in zip(got, want):
                 self.assertAlmostEqual(a, b)
-        self.assertAlmostEqual(data["coords"][1][1], 1.50030 * 0.52917721067, 6)
+        self.assertAlmostEqual(data["coords"][1][1], 1.50030 * 0.529177249, 6)
 
     def test_first_point_keeps_the_start(self):
         steps = _parse("water_drc")["scan_steps"]
-        self.assertAlmostEqual(steps[0]["coords"][1][1], 1.42760 * 0.52917721067, 6)
+        self.assertAlmostEqual(steps[0]["coords"][1][1], 1.42760 * 0.529177249, 6)
 
 
 _BS_UHF = """\
