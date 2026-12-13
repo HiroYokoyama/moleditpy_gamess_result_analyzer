@@ -1,5 +1,5 @@
 """
-tests/test_nmr_mo_fixes.py
+tests/test_regression_nmr_mo.py
 Unit tests for the bug-fixes applied in v2.6.0:
 
   NMR:
