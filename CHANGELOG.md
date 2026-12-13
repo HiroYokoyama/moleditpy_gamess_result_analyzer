@@ -2,6 +2,10 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## 2.0.1 — 2026-12-14
+
+- Added `CITATION.cff` naming Hiromichi Yokoyama as the sole author, so the Zenodo record for this release carries correct creator metadata. Metadata only, plus the test-file renames already on main; no functional changes.
+
 ## 2.0.0 — 2026-12-13
 
 Verified correctness milestone release. Code and behaviour are identical to `1.8.0` (no new breaking changes); the major version marks the completion of the full correctness audit, PySCF 2.15.1 cross-program verification, and Cartesian `s`–`i` orbital support across the `1.6.0`–`1.8.0` series.
