@@ -2,6 +2,12 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## 2.0.0 — 2026-12-13
+
+Verified correctness milestone release. Code and behaviour are identical to `1.8.0` (no new breaking changes); the major version marks the completion of the full correctness audit, PySCF 2.15.1 cross-program verification, and Cartesian `s`–`i` orbital support across the `1.6.0`–`1.8.0` series.
+
+Users upgrading from `1.x` versions earlier than `1.6.2` should review the **Wrong results** entries below (especially unconverged optimization/DRC/IRC/MEX geometry and orbital matching, broken-symmetry singlet `<S**2>`, nm TD-DFT spectrum clipping and 6-decimal state values, and stale NMR merge protection) and regenerate affected cubes, figures, or exports.
+
 ## 1.8.0 — 2026-12-12
 
 - **Cartesian h (`l=5`) and i (`l=6`) shells in the MO window.** Basis sets up to i functions (`cc-pV5Z` / `GBASIS=CC5` and `cc-pV6Z` / `GBASIS=CC6`) are now parsed and rendered in 3D. GAMESS's five-letter h labels (`XXXXX…YYZZX`) and digit-bearing i labels (`X6…X2Y2Z2`), which overwrite the atom-number columns in the MO table, are associated with their atom, and all 21 h and 28 i Cartesian components are verified by analytic `C^T S C = I` across `cc-pV5Z`, `cc-pV6Z` and Pople `L` (`SP`) jobs (`tests/test_mo_reference_gamess_high_l.py`). Shells beyond i (`l >= 7`) raise `UnsupportedBasisError`.
