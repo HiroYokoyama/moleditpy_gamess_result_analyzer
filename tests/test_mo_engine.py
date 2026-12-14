@@ -85,6 +85,9 @@ def _load_mo_engine():
 
 
 _mod = _load_mo_engine()
+# mo_engine.py is the canonical copy shared byte-identically by the analyzers;
+# mo_analysis sets the cube branding at its import site, mirrored here.
+_mod.ANALYZER_NAME = "GAMESS Result Analyzer"
 CubeWriter = _mod.CubeWriter
 read_generation_settings = _mod.read_generation_settings
 BasisSetEngine = _mod.BasisSetEngine
