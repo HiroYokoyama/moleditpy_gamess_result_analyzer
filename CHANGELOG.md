@@ -2,6 +2,11 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## 2.0.3 — 2026-12-16
+
+- `PLUGIN_SUPPORTED_PYTHON_VERSION` is now `">=3.9"` (was `">=3.9, <3.15"`): the plugin no longer declares an upper Python bound, so the Plugin Installer stops warning on Python 3.15 and later. Metadata only; no code or behaviour changes.
+- CI also runs the test suite on Python 3.15.
+
 ## 2.0.2 — 2026-12-15
 
 - `mo_engine.py` is now the canonical MO evaluation engine shared byte-identically by the ORCA, Gaussian, GAMESS and Molden analyzers (spherical s–i core, Cartesian d–i in GAMESS print order, per-shell `cartesian` flag), replacing this plugin's drifted copy. GAMESS's component order is the canonical one, so no coefficient permutation was needed; the cube branding (`GAMESS Result Analyzer`) is assigned at the import site in `mo_analysis.py`. The first cube comment line now reads `GAMESS Result Analyzer Cube File:` (was `GAMESS Analyzer Cube File:`); the stamped second line is unchanged and cubes written by earlier versions still read back. Verified output-identical: every MO of the cc-pVQZ spherical/Cartesian reference jobs and `water_ccq_mo.out`, plus sampled MOs of the cc-pV5Z/cc-pV6Z jobs, evaluated on 2228 grid/random points before and after — max difference exactly 0. ([#53](https://github.com/HiroYokoyama/moleditpy_gamess_result_analyzer/issues/53))

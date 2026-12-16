@@ -65,7 +65,7 @@ otherwise, so bump it in the same commit as the fix it describes.
 
 ## Testing
 
-`tests.yml` runs the suite on Python 3.9-3.13, the MoleditPy integration checks and
+`tests.yml` runs the suite on Python 3.9-3.13 and 3.15, the MoleditPy integration checks and
 pylint on every pull request and push to main; `release.yml` publishes a version tag.
 Run the affected tests locally and leave the full matrix to CI.
 
