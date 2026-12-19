@@ -90,10 +90,8 @@ Target is above 80%. CI reports it but does not gate on it.
 
 ### Python version
 
-CI runs 3.11–3.13. The source uses 3.10+ syntax (`str | None`, `list[str]`), so
-on an older interpreter `tests/test_api.py` fails at collection. If you are on
-3.9, `--ignore=tests/test_api.py` lets the rest of the suite run, but treat CI
-as authoritative.
+CI runs 3.9–3.13 and 3.15. Keep the source 3.9-compatible (`from __future__ import
+annotations` where `X | Y` annotations are used); treat CI as authoritative.
 
 ## Writing dialog tests
 
