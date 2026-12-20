@@ -22,7 +22,7 @@ from PySide6.QtGui import QAction, QIcon, QDesktopServices
 from PySide6.QtCore import QSize, Qt, QObject, QEvent, QTimer, QUrl
 from .fixed_theme import FixedTheme
 from .loading import load_gamess_parser
-from .parser import classify_imaginary, format_imaginary
+from .parser import classify_imaginary
 from .utils import (
     normalize_atom_symbol,
     determine_bonds_without_dummies,
@@ -192,14 +192,26 @@ class _DirectoryFilePicker(QDialog):
 
 
 def build_status_suffix(data: dict) -> tuple[str, int]:
-    """Suffix for the status label listing every imaginary mode; returns (suffix, count)."""
+    """Compact suffix for the status label listing imaginary modes; returns (suffix, count)."""
     freqs = [f.get("freq", 0.0) for f in data.get("frequencies") or []]
-    imag, soft = classify_imaginary(freqs)
+    imag, _soft = classify_imaginary(freqs)
     if not imag:
         return "", 0
     n = len(imag)
     label = "imaginary mode" if n == 1 else "imaginary modes"
-    return f" ({n} {label}: {format_imaginary(imag, soft)})", n
+    shown = ", ".join(f"{f:.1f}" for f in imag[:3])
+    if n > 3:
+        shown += ", ..."
+    return f" ({n} {label}: {shown} cm-1)", n
+
+
+def build_status_tooltip(data: dict) -> str:
+    """Full list of imaginary frequencies for the status label tooltip, or '' when none."""
+    freqs = [f.get("freq", 0.0) for f in data.get("frequencies") or []]
+    imag, _soft = classify_imaginary(freqs)
+    if not imag:
+        return ""
+    return ", ".join(f"{f:.1f}" for f in imag) + " cm-1"
 
 
 class GAMESSResultAnalyzerDialog(QDialog):
@@ -433,6 +445,7 @@ class GAMESSResultAnalyzerDialog(QDialog):
             else "Unknown"
         )
         self.lbl_status = QLabel(f"Status: {status_str}")
+        self.lbl_status.setWordWrap(True)
         self.lbl_status.setStyleSheet(
             "font-size: 9pt; font-weight: bold; background: transparent; border: none; padding: 0;"
         )
@@ -977,6 +990,9 @@ class GAMESSResultAnalyzerDialog(QDialog):
                 build_status_suffix(self.parser.data) if self.parser else ("", 0)
             )
             self.lbl_status.setText(f"Status: {status}{suffix}")
+            self.lbl_status.setToolTip(
+                build_status_tooltip(self.parser.data) if self.parser else ""
+            )
             if "Terminated normally" in status and imag_count > 0:
                 self.lbl_status.setStyleSheet(
                     "color: #fd7e14; font-size: 9pt; font-weight: bold; background: transparent; border: none; padding: 0;"
