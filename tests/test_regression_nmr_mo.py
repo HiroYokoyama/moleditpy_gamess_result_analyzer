@@ -586,6 +586,13 @@ def _install_mo_stubs():
             }
         )
 
+    existing_core = sys.modules.get("PySide6.QtCore")
+    if existing_core is not None:
+        if not hasattr(existing_core, "QThread"):
+            existing_core.QThread = _Base
+        if not hasattr(existing_core, "Signal"):
+            existing_core.Signal = lambda *a, **k: MagicMock()
+
     _utils_mo = types.ModuleType("gamess_result_analyzer.utils")
     _utils_mo.get_default_export_path = MagicMock(return_value="")
     _utils_mo.clear_atom_color_overrides = MagicMock()
