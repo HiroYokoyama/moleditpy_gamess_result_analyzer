@@ -501,3 +501,75 @@ class TestMissingSavedScheme(unittest.TestCase):
 
         dlg = ChargeDialog(_make_host([[0, 0, 0]] * 3, 3), _charges())
         self.assertEqual(dlg.current_scheme, "Red(-) - White - Blue(+)")
+
+
+class TestCustomSchemeAndColoringPaths(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        saved = _C.__file__
+        _C.__file__ = os.path.join(self._tmp.name, "charge_analysis.py")
+        self.addCleanup(lambda: setattr(_C, "__file__", saved))
+
+    def test_edit_custom_scheme_creates_and_persists_scheme(self):
+        from unittest.mock import patch
+
+        dlg = ChargeDialog(_make_host(COORDS, 3), _charges())
+        c1, c2 = MagicMock(), MagicMock()
+        c1.isValid.return_value = True
+        c1.name.return_value = "#112233"
+        c2.isValid.return_value = True
+        c2.name.return_value = "#445566"
+
+        with (
+            patch.object(_C.QInputDialog, "getText", return_value=("MyScheme", True)),
+            patch.object(_C.QInputDialog, "getInt", return_value=(2, True)),
+            patch.object(_C.QColorDialog, "getColor", side_effect=[c1, c2]),
+        ):
+            dlg.edit_custom_scheme()
+
+        self.assertIn("Custom: MyScheme", dlg.schemes)
+        self.assertEqual(dlg.schemes["Custom: MyScheme"], ["#112233", "#445566"])
+
+    def test_edit_custom_scheme_cancel_paths_make_no_change(self):
+        from unittest.mock import patch
+
+        dlg = ChargeDialog(_make_host(COORDS, 3), _charges())
+        before = set(dlg.schemes)
+
+        with patch.object(_C.QInputDialog, "getText", return_value=("", False)):
+            dlg.edit_custom_scheme()
+        self.assertEqual(set(dlg.schemes), before)
+
+        with (
+            patch.object(_C.QInputDialog, "getText", return_value=("X", True)),
+            patch.object(_C.QInputDialog, "getInt", return_value=(3, False)),
+        ):
+            dlg.edit_custom_scheme()
+        self.assertEqual(set(dlg.schemes), before)
+
+        invalid_color = MagicMock()
+        invalid_color.isValid.return_value = False
+        with (
+            patch.object(_C.QInputDialog, "getText", return_value=("X", True)),
+            patch.object(_C.QInputDialog, "getInt", return_value=(2, True)),
+            patch.object(_C.QColorDialog, "getColor", return_value=invalid_color),
+        ):
+            dlg.edit_custom_scheme()
+        self.assertEqual(set(dlg.schemes), before)
+
+    def test_apply_coloring_removes_old_labels_and_scalar_bar_safely(self):
+        host = _make_host(COORDS, 3)
+        host.mw.view_3d_manager._plugin_color_overrides = None
+        host.mw.view_3d_manager.update_atom_color_override = MagicMock()
+        dlg = ChargeDialog(host, _charges())
+        dlg.chk_show_labels.setChecked(True)
+        dlg._charge_labels = [object()]
+        dlg._charge_scalar_bar = object()
+        host.mw.plotter.remove_actor = MagicMock(side_effect=RuntimeError("gone"))
+
+        # Must survive remove_actor failures and fall back to update_atom_color_override.
+        dlg.apply_colors()
+        self.assertEqual(
+            host.mw.view_3d_manager.update_atom_color_override.call_count, 3
+        )
