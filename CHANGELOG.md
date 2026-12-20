@@ -2,6 +2,10 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## 2.1.1 — 2026-12-20
+
+- Use MoleditPy's public bulk atom-coloring API (`context.get_3d_controller().set_atom_colors(...)`, available since MoleditPy 5.0.0) in Atomic Charges apply/reset instead of mutating private `_plugin_color_overrides` directly.
+
 ## 2.1.0 — 2026-12-20
 
 - Parallelize multi-orbital MO cube generation (multi-selection in the MO dialog and multi-orbital compare batches) via `BatchCalcWorker` using `ThreadPoolExecutor` (`max_workers = min(orbitals, cpu_count)`). Single-orbital generation remains unchanged, `mo_engine.py` is untouched, and generated `.cube` files are byte-identical to sequential generation.

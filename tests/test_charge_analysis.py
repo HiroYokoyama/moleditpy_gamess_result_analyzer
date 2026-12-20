@@ -33,6 +33,19 @@ def _make_host(coords, n_atoms):
         current_mol=object(),
     )
     context = MagicMock()
+
+    def _set_atom_colors(colors):
+        for idx, color in colors.items():
+            if color is None:
+                v3d._plugin_color_overrides.pop(idx, None)
+            else:
+                v3d._plugin_color_overrides[idx] = color
+        if mw.current_mol:
+            context.draw_molecule_3d(mw.current_mol)
+
+    ctrl = MagicMock()
+    ctrl.set_atom_colors = MagicMock(side_effect=_set_atom_colors)
+    context.get_3d_controller.return_value = ctrl
     return types.SimpleNamespace(
         mw=mw,
         context=context,
@@ -169,6 +182,8 @@ class TestChargeDialog(unittest.TestCase):
     def test_apply_colors_writes_overrides(self):
         dlg, host = self._dialog()
         dlg.apply_colors()
+        ctrl = host.context.get_3d_controller.return_value
+        ctrl.set_atom_colors.assert_called_once()
         overrides = host.mw.view_3d_manager._plugin_color_overrides
         self.assertEqual(set(overrides.keys()), {0, 1, 2})
         # each override is a hex color string
@@ -560,16 +575,14 @@ class TestCustomSchemeAndColoringPaths(unittest.TestCase):
 
     def test_apply_coloring_removes_old_labels_and_scalar_bar_safely(self):
         host = _make_host(COORDS, 3)
-        host.mw.view_3d_manager._plugin_color_overrides = None
-        host.mw.view_3d_manager.update_atom_color_override = MagicMock()
         dlg = ChargeDialog(host, _charges())
         dlg.chk_show_labels.setChecked(True)
         dlg._charge_labels = [object()]
         dlg._charge_scalar_bar = object()
         host.mw.plotter.remove_actor = MagicMock(side_effect=RuntimeError("gone"))
 
-        # Must survive remove_actor failures and fall back to update_atom_color_override.
+        # Must survive remove_actor failures and apply colors via set_atom_colors.
         dlg.apply_colors()
-        self.assertEqual(
-            host.mw.view_3d_manager.update_atom_color_override.call_count, 3
-        )
+        ctrl = host.context.get_3d_controller.return_value
+        ctrl.set_atom_colors.assert_called_once()
+        self.assertEqual(set(ctrl.set_atom_colors.call_args[0][0].keys()), {0, 1, 2})
