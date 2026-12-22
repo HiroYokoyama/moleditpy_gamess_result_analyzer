@@ -126,6 +126,28 @@ class TestMultiFrequencyBlocks(unittest.TestCase):
         self.assertEqual(parser.data["frequency_sets"], [])
         self.assertEqual(parser.data["frequencies"], [])
 
+    def test_real_gamess_ihrep_output(self):
+        import os
+
+        path = os.path.join(
+            os.path.dirname(__file__),
+            "sample_outputs",
+            "water_ihrep_opt.out",
+        )
+        with open(path, encoding="utf-8") as fh:
+            content = fh.read()
+        parser = GAMESSParser()
+        parser.load_from_memory(content)
+
+        # Real GAMESS RUNTYP=OPTIMIZE IHREP=1 HSSEND=.T. only prints the final
+        # FREQUENCIES IN CM**-1 block at the stationary point.
+        sets = parser.data["frequency_sets"]
+        self.assertEqual(len(sets), 1)
+        self.assertEqual(len(sets[0]["frequencies"]), 3)
+        self.assertEqual(len(sets[0]["frequencies"][0]["vector"]), 3)
+        self.assertEqual(len(sets[0]["coords"]), 3)
+        self.assertIs(parser.data["frequencies"], sets[-1]["frequencies"])
+
 
 if __name__ == "__main__":
     unittest.main()
