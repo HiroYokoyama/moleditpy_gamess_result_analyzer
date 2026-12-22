@@ -49,6 +49,7 @@ class GAMESSParser(
             "charge": 0,
             "mult": 1,
             "frequencies": [],  # List of dicts: {freq, ir, raman, vector[, depolarization]}
+            "frequency_sets": [],  # All vibrational frequency blocks in this job
             "excitation_energies": [],  # TDDFT
             "dipole": None,
             "dipoles": None,

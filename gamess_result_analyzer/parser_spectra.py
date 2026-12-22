@@ -2,6 +2,8 @@
 
 import re
 
+from .parser_structure import BOHR_TO_ANGSTROM, _SEARCH_POINT
+
 #: Imaginary vibrations smaller than this (cm^-1) are counted but marked "soft":
 #: often numerical noise (methyl rotors, grid, loose convergence), but not always.
 IMAGINARY_FREQ_THRESHOLD = 10.0
@@ -15,6 +17,8 @@ IR_TO_KM_MOL = 42.2561
 _SKIPPED_MODES = re.compile(r"MODES\s+(\d+) TO\s+(\d+) ARE TAKEN AS ROTATIONS")
 _MODE_ATOM = re.compile(r"^\s*\d+\s+[A-Za-z]\S*\s+X\s+(.+)$")
 _MODE_AXIS = re.compile(r"^\s+([YZ])\s+(.+)$")
+_FINAL_ENERGY = re.compile(r"^\s*FINAL\s+\S+\s+ENERGY IS\s+(-?\d+\.\d+)")
+_MP2_ENERGY = re.compile(r"^\s*E\(MP2\)=\s*(-?\d+\.\d+)")
 _THERMO_ROW = re.compile(r"^\s*(ELEC\.|TRANS\.|ROT\.|VIB\.|TOTAL)\s+(-?\d+\.\d+.*)$")
 _TDDFT_ROW = re.compile(
     r"^\s*(\d+)\s+(\S+)\s+(-?\d+\.\d+)\s+(\d+\.\d+)"
@@ -63,24 +67,26 @@ def _floats(text):
 class _SpectraParsingMixin:
     """Parsing of spectra and thermochemistry."""
 
-    def parse_frequencies(self):
-        """Normal modes of the last analysis, without translations and rotations."""
-        self.data["frequencies"] = []
-        start = None
-        skipped = range(0)
-        for i, line in enumerate(self.lines):
-            match = _SKIPPED_MODES.search(line)
-            if match:
-                # Imaginary modes come first, so the range need not start at 1.
-                skipped = range(int(match.group(1)) - 1, int(match.group(2)))
-            if "FREQUENCIES IN CM**-1" in line:
-                start = i
-        if start is None:
-            return
+    @staticmethod
+    def _format_frequency_set_label(index, total, opt_step, is_final, modes):
+        """Human-readable label for a frequency block in a multi-block job."""
+        if is_final and index == total - 1:
+            kind = "Final Freq"
+        elif opt_step is not None:
+            kind = f"Opt Step {opt_step}"
+        else:
+            kind = f"Freq {index + 1}"
+        imaginary, _soft = classify_imaginary([m.get("freq", 0.0) for m in modes])
+        return f"#{index + 1}: {kind} ({len(imaginary)} imag)"
+
+    def _parse_frequency_block(self, start, block_end, skipped):
+        """Parse one FREQUENCIES IN CM**-1 block within [start, block_end)."""
         modes = []
         current = []
         vector_row = None
-        for line in self.lines[start:]:
+        has_ir = False
+        has_raman = False
+        for line in self.lines[start:block_end]:
             stripped = line.strip()
             if stripped.startswith("FREQUENCY:"):
                 current = self._new_modes(stripped)
@@ -105,6 +111,10 @@ class _SpectraParsingMixin:
                 None,
             )
             if column:
+                if column[0] == "ir":
+                    has_ir = True
+                elif column[0] == "raman":
+                    has_raman = True
                 for mode, value in zip(
                     current, _floats(stripped.split(":", 1)[1]) or []
                 ):
@@ -132,9 +142,117 @@ class _SpectraParsingMixin:
                     vector_row = None
         for k, mode in enumerate(modes):
             mode["number"] = k + 1  # GAMESS's own numbering, rotations included
-        self.data["frequencies"] = [
-            mode for k, mode in enumerate(modes) if k not in skipped
-        ]
+        filtered = [mode for k, mode in enumerate(modes) if k not in skipped]
+        return filtered, has_ir, has_raman
+
+    def parse_frequencies(self):
+        """Normal modes of all vibrational analyses with their geometries."""
+        self.data["frequencies"] = []
+        self.data["frequency_sets"] = []
+
+        starts = []
+        skipped_entries = []
+        coord_headers = []
+        opt_steps = []
+        final_starts = set()  # blocks computed after the search converged
+        converged = False
+        predicted = False
+
+        for i, line in enumerate(self.lines):
+            if "THE NEXT PREDICTED SET OF COORDINATES FOLLOWS" in line:
+                predicted = True
+                continue
+            if "COORDINATES OF ALL ATOMS ARE (ANGS)" in line:
+                if not predicted:
+                    coord_headers.append((i, 1.0))
+                predicted = False
+                continue
+            if "COORDINATES (BOHR)" in line:
+                coord_headers.append((i, BOHR_TO_ANGSTROM))
+                continue
+            match = _SKIPPED_MODES.search(line)
+            if match:
+                skipped_entries.append(
+                    (i, range(int(match.group(1)) - 1, int(match.group(2))))
+                )
+            if line.strip().startswith("FREQUENCIES IN CM**-1"):
+                starts.append(i)
+                if converged:
+                    final_starts.add(i)
+            else:
+                step_m = _SEARCH_POINT.search(line)
+                if step_m:
+                    opt_steps.append((i, int(step_m.group(1))))
+                    converged = False
+                elif (
+                    "EQUILIBRIUM GEOMETRY LOCATED" in line
+                    or "SADDLE POINT LOCATED" in line
+                ):
+                    converged = True
+
+        if not starts:
+            return
+
+        expected_atoms = self.data.get("atoms") or []
+        default_coords = self.data.get("coords") or []
+        total = len(starts)
+        frequency_sets = []
+
+        for idx, start in enumerate(starts):
+            prev_start = starts[idx - 1] if idx > 0 else -1
+            block_end = starts[idx + 1] if idx + 1 < total else len(self.lines)
+
+            skipped = range(0)
+            for sk_line, sk_range in skipped_entries:
+                if prev_start < sk_line < start:
+                    skipped = sk_range
+
+            modes, has_ir, has_raman = self._parse_frequency_block(
+                start, block_end, skipped
+            )
+            if not modes:
+                continue  # only the header is there: the job is still running
+
+            coords = default_coords
+            for ch_line, scale in reversed(coord_headers):
+                if ch_line < start:
+                    atoms, cand_coords = self._read_geometry(ch_line, scale)
+                    if cand_coords and (
+                        not expected_atoms or atoms == expected_atoms
+                    ):
+                        coords = cand_coords
+                    break
+
+            # The initial Hessian comes before the first search point is announced.
+            opt_step = 0 if opt_steps else None
+            for step_line, step_num in opt_steps:
+                if step_line < start:
+                    opt_step = step_num
+                else:
+                    break
+            frequency_sets.append(
+                {
+                    "opt_step": opt_step,
+                    "is_final": start in final_starts,
+                    "coords": coords,
+                    "frequencies": modes,
+                    "has_ir": has_ir,
+                    "has_raman": has_raman,
+                }
+            )
+
+        for index, fset in enumerate(frequency_sets):
+            fset["index"] = index
+            fset["label"] = self._format_frequency_set_label(
+                index,
+                len(frequency_sets),
+                fset["opt_step"],
+                fset["is_final"],
+                fset["frequencies"],
+            )
+        self.data["frequency_sets"] = frequency_sets
+        if frequency_sets:
+            self.data["frequencies"] = frequency_sets[-1]["frequencies"]
 
     @staticmethod
     def _new_modes(stripped):
@@ -151,9 +269,29 @@ class _SpectraParsingMixin:
             modes.append({"freq": frequency, "ir": 0.0, "raman": 0.0, "vector": []})
         return modes
 
-    def _final_energy(self):
-        """The last SCF energy, which the thermal contributions are added to."""
-        return self.data.get("scf_energy")
+    def _thermal_energy(self, start):
+        """The electronic energy at the geometry of the analysis at line *start*.
+
+        A search with a hessian at every step goes on to other geometries after it.
+        An MP2 hessian belongs to the MP2 energy, printed after the SCF one.
+        """
+        before = [n for n in getattr(self, "_energy_lines", []) if n < start]
+        if not before:
+            return self.data.get("scf_energy")
+        energy = None
+        for n in range(before[-1], start):
+            line = self.lines[n]
+            if "FINAL" in line and (match := _FINAL_ENERGY.match(line)):
+                if n != before[-1]:
+                    break  # a displaced geometry
+                energy = float(match.group(1))
+            elif (match := _MP2_ENERGY.match(line)) and self._is_mp2_job():
+                return float(match.group(1))
+        return energy
+
+    def _is_mp2_job(self):
+        """Whether the job's own level of theory is MP2 (MPLEVL=2)."""
+        return any(re.search(r"\bMPLEVL\s*=\s*2\b", line) for line in self.lines)
 
     def parse_thermal(self):
         """Thermochemistry in Hartree, from the kcal/mol table of the last analysis.
@@ -165,8 +303,8 @@ class _SpectraParsingMixin:
         for i, line in enumerate(self.lines):
             if "THERMOCHEMISTRY AT T=" in line:
                 start = i
-        energy = self._final_energy()
-        if start is None or energy is None:
+        energy = None if start is None else self._thermal_energy(start)
+        if energy is None:
             return
         data = self.data["thermal"]
         match = re.search(r"T=\s*(\d+\.\d+)", self.lines[start])

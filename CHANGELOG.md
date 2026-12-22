@@ -2,6 +2,22 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## 2.3.0 — 2026-12-22
+
+- Support selecting among multiple vibrational frequency blocks within a single GAMESS job (e.g. `RUNTYP=OPTIMIZE` / `SADPOINT` with `$STATPT HESS=CALC` + `HSSEND=.T.`, or `IHREP=N` including `IHREP=1`). `GAMESSParser.parse_frequencies()` now collects every `FREQUENCIES IN CM**-1` block into `data["frequency_sets"]` paired with its preceding geometry, step/final label, and isolated IR/Raman/normal-mode data while keeping `data["frequencies"]` pointing to the last block for backward compatibility.
+- Add a `Frequency Set` selector (`QComboBox`) to `FrequencyDialog` when a job contains multiple frequency blocks; switching blocks updates the mode list, IR/Raman spectrum window, and maps 3D displacement vectors and animation onto that block's matching geometry (restoring the original geometry when the dialog closes).
+- Text that only mentions the frequency header, such as a job title, is no longer read as an empty frequency block, and a running job whose last block has only its header shows the finished blocks instead of "No frequency data".
+- IR and Raman columns show "-" when the block has no such spectrum, instead of 0.00.
+- Frequency window: Play stays disabled in manual displacement mode when another mode is selected, and closing the window while it records a GIF stops the export instead of continuing to draw.
+- **Wrong results** (up to 2.2.0): when one job runs NBO more than once, the NPA populations, Lewis totals, electron configurations and NAO table came from the first run and the charges from the last; all now come from the last run. For open-shell jobs the NBO charges came from the last spin table instead of the total one.
+- **Wrong results** (up to 2.2.0): after rerunning a calculation under the same file name, the orbital cubes of the earlier run were shown. A cube older than the output is now computed again. Redo orbital pictures made after such a rerun.
+- **Wrong results** (up to 2.2.0): enthalpy and Gibbs energy could combine the thermal correction of one geometry with the electronic energy of another, when an optimization went on after its last hessian or a numerical hessian followed an optimization. For an MP2 hessian the correction was added to the Hartree-Fock energy; it is now added to the MP2 energy.
+- **Wrong results** (up to 2.2.0): CASSCF orbitals, for which GAMESS prints no energies, were shown at 0.000 eV. The table shows "-" and the energy diagram says there is nothing to draw.
+- **Wrong results** (up to 2.2.0): charge and multiplicity of FMO jobs were always shown as the defaults.
+- A transition state search that located its saddle point is shown as converged.
+- IRC points keep their gradients for molecules of 18 atoms or more.
+- Closing the trajectory window while it records a GIF stops the export instead of continuing to draw into the closed window.
+
 ## 2.2.0 — 2026-12-20
 
 - Switch multi-orbital MO cube generation (`mo_engine.BatchCalcWorker`) to shared-basis evaluation (`BasisSetEngine.evaluate_mos_on_grid`) with chunk-level parallelism and memory-bounded orbital batching, and optimize `CubeWriter.write` bulk float formatting (100% byte-identical `.cube` output, ~3–3.5× faster than per-orbital threading and lower peak memory).

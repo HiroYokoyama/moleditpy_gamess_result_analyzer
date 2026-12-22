@@ -18,6 +18,7 @@ import sys
 import json
 import math
 import tempfile
+import types
 import unittest
 from unittest.mock import MagicMock, patch
 
@@ -763,6 +764,265 @@ class TestOpenSpectrum(_FreqCase):
         self.dlg.open_spectrum()
         self.assertAlmostEqual(self.dlg.spectrum_win.scaling_a, 0.9)
         self.assertAlmostEqual(self.dlg.spectrum_win.scaling_b, 1.0)
+
+
+class _FrequencySetCase(_FreqCase):
+    def setUp(self):
+        super().setUp()
+        self._saved_item = F.QTreeWidgetItem
+        F.QTreeWidgetItem = _FakeTreeItem
+
+        self.coords_step1 = [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [-1.0, 0.0, 0.0]]
+        self.coords_final = [[0.0, 0.0, 0.5], [0.8, 0.6, 0.5], [-0.8, 0.6, 0.5]]
+
+        self.freqs_step1 = [
+            {
+                "freq": -310.0,
+                "ir": 10.0,
+                "raman": 0.0,
+                "vector": [[0.1, 0.0, 0.0]] * 3,
+            },
+            {
+                "freq": 1500.0,
+                "ir": 20.0,
+                "raman": 0.0,
+                "vector": [[0.0, 0.1, 0.0]] * 3,
+            },
+        ]
+        self.freqs_final = [
+            {
+                "freq": 520.0,
+                "ir": 30.0,
+                "raman": 0.0,
+                "vector": [[0.0, 0.0, 0.1]] * 3,
+            },
+            {
+                "freq": 1600.0,
+                "ir": 40.0,
+                "raman": 0.0,
+                "vector": [[0.0, 0.1, 0.0]] * 3,
+            },
+        ]
+        self.fsets = [
+            {
+                "index": 0,
+                "label": "#1: Opt Step 0 (1 imag)",
+                "opt_step": 0,
+                "is_final": False,
+                "coords": self.coords_step1,
+                "frequencies": self.freqs_step1,
+                "has_ir": True,
+                "has_raman": False,
+            },
+            {
+                "index": 1,
+                "label": "#2: Final Freq (0 imag)",
+                "opt_step": 1,
+                "is_final": True,
+                "coords": self.coords_final,
+                "frequencies": self.freqs_final,
+                "has_ir": True,
+                "has_raman": False,
+            },
+        ]
+
+    def tearDown(self):
+        F.QTreeWidgetItem = self._saved_item
+        super().tearDown()
+
+
+class TestFrequencySetSelection(_FrequencySetCase):
+    def test_single_set_hides_selector(self):
+        self.assertIsNone(self.dlg.combo_freq_set)
+        single = F.FrequencyDialog(
+            self.mw,
+            self.freqs_final,
+            self.atoms,
+            self.coords_final,
+            self.context,
+            frequency_sets=[self.fsets[1]],
+        )
+        self.assertIsNone(single.combo_freq_set)
+
+    def test_switching_set_updates_modes_geometry_and_spectrum(self):
+        dlg = F.FrequencyDialog(
+            self.mw,
+            self.freqs_final,
+            self.atoms,
+            self.coords_final,
+            self.context,
+            frequency_sets=self.fsets,
+        )
+        dlg.settings_file = self.settings_path
+        dlg.tree = _FakeTree()
+        dlg.populate_list()
+
+        self.assertIsNotNone(dlg.combo_freq_set)
+        self.assertEqual(dlg.combo_freq_set.currentIndex(), 1)
+        self.assertEqual(dlg.base_coords, self.coords_final)
+
+        dlg.open_spectrum()
+        self.conf.SetAtomPosition.reset_mock()
+
+        with patch.object(F, "Point3D", side_effect=lambda x, y, z: (x, y, z)):
+            dlg.on_freq_set_changed(0)
+
+        self.assertEqual(dlg.current_freq_set_idx, 0)
+        self.assertIs(dlg.frequencies, self.freqs_step1)
+        self.assertEqual(dlg.base_coords, self.coords_step1)
+        self.assertEqual(dlg.tree.topLevelItem(0).text(2), "-310.00")
+        self.assertIs(dlg.spectrum_win.frequencies, self.freqs_step1)
+        written = [call.args for call in self.conf.SetAtomPosition.call_args_list]
+        self.assertEqual(
+            written,
+            [
+                (0, (0.0, 0.0, 0.0)),
+                (1, (1.0, 0.0, 0.0)),
+                (2, (-1.0, 0.0, 0.0)),
+            ],
+        )
+
+    def test_closing_dialog_restores_original_geometry(self):
+        dlg = F.FrequencyDialog(
+            self.mw,
+            self.freqs_final,
+            self.atoms,
+            self.coords_final,
+            self.context,
+            frequency_sets=self.fsets,
+        )
+        dlg.settings_file = self.settings_path
+        dlg.tree = _FakeTree()
+        dlg.populate_list()
+
+        with patch.object(F, "Point3D", side_effect=lambda x, y, z: (x, y, z)):
+            dlg.on_freq_set_changed(0)
+            self.conf.SetAtomPosition.reset_mock()
+            dlg.closeEvent(MagicMock())
+
+        self.assertEqual(dlg.base_coords, self.coords_final)
+        written = [call.args for call in self.conf.SetAtomPosition.call_args_list]
+        self.assertEqual(
+            written,
+            [
+                (0, (0.0, 0.0, 0.5)),
+                (1, (0.8, 0.6, 0.5)),
+                (2, (-0.8, 0.6, 0.5)),
+            ],
+        )
+
+
+class _SelectingTree(_FakeTree):
+    """Like Qt, clearing moves the current row through the rows still there."""
+
+    def __init__(self, on_selected):
+        super().__init__()
+        self.on_selected = on_selected
+        self.blocked = False
+
+    def blockSignals(self, blocked):
+        self.blocked = blocked
+
+    def clear(self):
+        while self._items:
+            self._items.pop()
+            if self._items and not self.blocked:
+                self.on_selected(self._items[-1], None)
+        super().clear()
+
+
+class TestFrequencySetSwitch(_FrequencySetCase):
+    def setUp(self):
+        super().setUp()
+        self.dlg = F.FrequencyDialog(
+            self.mw,
+            self.freqs_final,
+            self.atoms,
+            self.coords_final,
+            self.context,
+            frequency_sets=self.fsets,
+        )
+        self.dlg.settings_file = self.settings_path
+        self.dlg.tree = _SelectingTree(self.dlg.on_mode_selected)
+        self.dlg.populate_list()
+
+    def _written(self):
+        return [call.args[1] for call in self.conf.SetAtomPosition.call_args_list][-3:]
+
+    def test_no_mode_stays_selected_after_a_switch(self):
+        self.dlg.current_mode_idx = len(self.dlg.frequencies) - 1
+        self.dlg.on_freq_set_changed(0)
+        self.assertEqual(self.dlg.current_mode_idx, -1)
+
+    def test_an_intensity_the_set_has_no_table_for_is_not_shown_as_zero(self):
+        first = self.dlg.tree.topLevelItem(0)
+        self.assertNotEqual(first.text(3), "-")
+        self.assertEqual(first.text(4), "-")
+        self.fsets[0]["has_ir"] = False
+        self.dlg.on_freq_set_changed(0)
+        self.assertEqual(self.dlg.tree.topLevelItem(0).text(3), "-")
+
+    def test_redrawing_the_loaded_structure_returns_to_its_set(self):
+        self.dlg.combo_freq_set.setCurrentIndex(0)
+        self.dlg.on_freq_set_changed(0)
+        self.dlg.show_loaded_geometry_set()
+        self.assertEqual(self.dlg.combo_freq_set.currentIndex(), 1)
+
+    def test_closing_in_manual_mode_keeps_only_a_displaced_final_geometry(self):
+        with patch.object(F, "Point3D", side_effect=lambda x, y, z: (x, y, z)):
+            self.dlg.on_freq_set_changed(0)
+            self.dlg.chk_manual_displ.setChecked(True)
+            self.dlg.closeEvent(MagicMock())
+            self.assertEqual(self._written(), [tuple(c) for c in self.coords_final])
+
+            self.dlg.on_freq_set_changed(1)
+            self.dlg.slider_displ.setValue(50)
+            self.conf.SetAtomPosition.reset_mock()
+            self.dlg.closeEvent(MagicMock())
+            self.conf.SetAtomPosition.assert_not_called()
+
+    def test_play_stays_disabled_in_manual_mode(self):
+        self.dlg.chk_manual_displ.setChecked(True)
+        self.dlg.stop_animation()
+        self.assertFalse(self.dlg.btn_play.isEnabled())
+
+    def _export(self, on_events):
+        accepted = F.QDialog.DialogCode.Accepted
+        geometry = types.ModuleType("rdkit.Geometry")
+        geometry.Point3D = lambda x, y, z: (x, y, z)
+        app, encode = MagicMock(), MagicMock()
+        app.processEvents.side_effect = on_events
+        self.dlg.current_mode_idx = len(self.dlg.frequencies) - 1
+        self.conf.SetAtomPosition.reset_mock()
+        with patch.object(
+            F.QDialog, "exec", lambda *_a: accepted, create=True
+        ), patch.object(
+            F.QFileDialog,
+            "getSaveFileName",
+            return_value=(os.path.join(self.tmp, "mode.gif"), ""),
+            create=True,
+        ), patch.object(F, "QApplication", app), patch.object(
+            F, "HAS_PIL", True
+        ), patch.object(F, "Image", MagicMock()), patch.object(
+            F, "encode_frames_to_gif", encode
+        ), patch.dict(sys.modules, {"rdkit.Geometry": geometry}):
+            self.dlg.save_gif()
+        return encode
+
+    def test_the_set_cannot_change_while_a_gif_is_recorded(self):
+        enabled = []
+        encode = self._export(
+            lambda: enabled.append(self.dlg.combo_freq_set.isEnabled())
+        )
+        self.assertEqual(enabled, [False] * 20)
+        self.assertEqual(len(encode.call_args[0][0]), 20)
+        self.assertTrue(self.dlg.combo_freq_set.isEnabled())
+
+    def test_closing_during_the_export_stops_it(self):
+        encode = self._export(lambda: self.dlg.closeEvent(MagicMock()))
+        encode.assert_not_called()
+        self.assertFalse(self.dlg._gif_saving)
+        self.assertFalse(self.dlg.is_playing)
 
 
 if __name__ == "__main__":

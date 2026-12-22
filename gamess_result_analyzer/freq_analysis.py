@@ -293,6 +293,12 @@ class FreqSpectrumWindow(QWidget):
         if self.freq_dialog:
             self.freq_dialog.select_mode_by_item(item)
 
+    def set_frequencies(self, frequencies):
+        """Replace the plotted frequency modes and clear any stale selection."""
+        self.frequencies = frequencies
+        self.spectrum.set_selected_item(None)
+        self.update_data()
+
     def set_scaling_params(self, a, b):
         """Store the frequency scaling factors and rebuild the plotted data."""
         self.scaling_a = a
@@ -493,13 +499,28 @@ class FrequencyDialog(QDialog):
     # pylint: disable=attribute-defined-outside-init
     # Qt pattern: widget attributes are set in init_ui(), called from __init__.
 
-    def __init__(self, parent, frequencies, atoms, coords, context=None):
+    def __init__(
+        self, parent, frequencies, atoms, coords, context=None, frequency_sets=None
+    ):
         super().__init__(parent)
         self.mw = parent
         self.context = context
         self.frequencies = frequencies  # List of dicts
         self.atoms = atoms
-        self.base_coords = coords
+        self.original_coords = coords
+        self.frequency_sets = list(frequency_sets) if frequency_sets else []
+        self.current_freq_set_idx = (
+            len(self.frequency_sets) - 1 if self.frequency_sets else -1
+        )
+        self.combo_freq_set = None
+        if self.frequency_sets:
+            last_coords = self.frequency_sets[-1].get("coords")
+            if last_coords and (not atoms or len(last_coords) == len(atoms)):
+                self.base_coords = last_coords
+            else:
+                self.base_coords = coords
+        else:
+            self.base_coords = coords
 
         self.is_playing = False
         self.timer = QTimer()
@@ -534,6 +555,18 @@ class FrequencyDialog(QDialog):
         # 1. Frequency List Section
         list_group = QGroupBox("Frequency Modes")
         list_layout = QVBoxLayout(list_group)
+
+        # Frequency set selector (shown only when a job contains multiple Freq blocks)
+        if len(self.frequency_sets) > 1:
+            fset_layout = QHBoxLayout()
+            fset_layout.addWidget(QLabel("Frequency Set:"))
+            self.combo_freq_set = QComboBox()
+            for idx, fset in enumerate(self.frequency_sets):
+                self.combo_freq_set.addItem(fset.get("label") or f"#{idx + 1}")
+            self.combo_freq_set.setCurrentIndex(self.current_freq_set_idx)
+            self.combo_freq_set.currentIndexChanged.connect(self.on_freq_set_changed)
+            fset_layout.addWidget(self.combo_freq_set, 1)
+            list_layout.addLayout(fset_layout)
 
         # Preset row
         preset_layout = QHBoxLayout()
@@ -575,16 +608,7 @@ class FrequencyDialog(QDialog):
 
         # List
         self.tree = QTreeWidget()
-        headers = [
-            "Mode",
-            "Freq (cm⁻¹)",
-            "Unscaled (cm⁻¹)",
-            "IR (km/mol)",
-            "Raman (Å⁴/amu)",
-        ]
-        if has_depolarization(self.frequencies):
-            headers.append(DEPOLARIZATION_HEADER)
-        self.tree.setHeaderLabels(headers)
+        self._refresh_tree_headers()
         self.tree.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.tree.currentItemChanged.connect(self.on_mode_selected)
         list_layout.addWidget(self.tree)
@@ -737,9 +761,86 @@ class FrequencyDialog(QDialog):
 
         self.load_settings()
 
+    def _refresh_tree_headers(self):
+        """Update the mode tree headers to match whether depolarization data is present."""
+        headers = [
+            "Mode",
+            "Freq (cm⁻¹)",
+            "Unscaled (cm⁻¹)",
+            "IR (km/mol)",
+            "Raman (Å⁴/amu)",
+        ]
+        if has_depolarization(self.frequencies):
+            headers.append(DEPOLARIZATION_HEADER)
+        self.tree.setColumnCount(len(headers))  # labels alone never remove a column
+        self.tree.setHeaderLabels(headers)
+
+    def on_freq_set_changed(self, index):
+        """Switch to another frequency block in the job and map it onto its geometry."""
+        if index < 0 or index >= len(self.frequency_sets):
+            return
+        if index == self.current_freq_set_idx or getattr(self, "_gif_saving", False):
+            return
+
+        self.is_playing = False
+        self.timer.stop()
+        self.animation_step = 0
+        self.btn_play.setEnabled(not self.chk_manual_displ.isChecked())
+        self.btn_pause.setEnabled(False)
+        self.btn_stop.setEnabled(False)
+
+        if self.vector_actor:
+            try:
+                self.mw.plotter.remove_actor(self.vector_actor)
+            except (RuntimeError, AttributeError, KeyError, ValueError) as e:
+                logging.debug(
+                    "Frequency analysis: could not remove the vector actor on set switch: %s",
+                    e,
+                )
+            self.vector_actor = None
+
+        self.current_freq_set_idx = index
+        fset = self.frequency_sets[index]
+        self.frequencies = fset.get("frequencies", [])
+        set_coords = fset.get("coords")
+        if set_coords and (not self.atoms or len(set_coords) == len(self.atoms)):
+            self.base_coords = set_coords
+        else:
+            self.base_coords = self.original_coords
+
+        self.current_mode_idx = -1
+        if self.chk_manual_displ.isChecked():
+            self.slider_displ.blockSignals(True)
+            self.slider_displ.setValue(0)
+            self.slider_displ.blockSignals(False)
+            self.lbl_displ_val.setText("+0.00")
+
+        self.reset_geometry()
+        self._refresh_tree_headers()
+        self.populate_list()
+
+        if self.spectrum_win is not None:
+            self.spectrum_win.set_frequencies(self.frequencies)
+
+    def _intensity_text(self, mode, key):
+        """A mode's IR or Raman intensity, or "-" when its set has no such spectrum."""
+        index = self.current_freq_set_idx
+        if index >= 0 and self.frequency_sets[index].get(f"has_{key}") is False:
+            return "-"
+        return f"{mode.get(key, 0.0):.2f}"
+
+    def show_loaded_geometry_set(self):
+        """Return to the last set, whose geometry is the one the main window draws."""
+        last = len(self.frequency_sets) - 1
+        if self.combo_freq_set is not None and self.current_freq_set_idx != last:
+            self.combo_freq_set.setCurrentIndex(last)
+
     def populate_list(self):
         """Fill the mode tree with every vibration, colouring imaginary ones red."""
+        # Clearing moves the current row, which would select an old row in a new set.
+        self.tree.blockSignals(True)
         self.tree.clear()
+        self.tree.blockSignals(False)
         a = self.spin_sf_a.value()
         b = self.spin_sf_b.value()
 
@@ -757,8 +858,8 @@ class FrequencyDialog(QDialog):
                 label,
                 f"{freq_val:.2f}",
                 f"{raw_freq:.2f}",
-                f"{f.get('ir', 0.0):.2f}",
-                f"{f.get('raman', 0.0):.2f}",
+                self._intensity_text(f, "ir"),
+                self._intensity_text(f, "raman"),
             ]
             if depolarized:
                 cells.append(format_depolarization(f))
@@ -1119,7 +1220,7 @@ class FrequencyDialog(QDialog):
         if self.chk_vector.isChecked():
             self.update_view()  # Restore vectors
 
-        self.btn_play.setEnabled(True)
+        self.btn_play.setEnabled(not self.chk_manual_displ.isChecked())
         self.btn_pause.setEnabled(False)
         self.btn_stop.setEnabled(False)
 
@@ -1313,6 +1414,10 @@ class FrequencyDialog(QDialog):
 
         self._gif_saving = True
         self.btn_gif.setEnabled(False)
+        # processEvents() below lets the user act: another set or closing mid-loop.
+        if self.combo_freq_set is not None:
+            self.combo_freq_set.setEnabled(False)
+        base_coords = self.base_coords
         try:
             self.setCursor(Qt.CursorShape.WaitCursor)
 
@@ -1327,13 +1432,15 @@ class FrequencyDialog(QDialog):
             conf = mol.GetConformer()
 
             for i in range(20):
+                if getattr(self, "_is_closing", False) is True:
+                    return
                 cycle_pos = i / 20.0
                 phase = cycle_pos * 2 * np.pi
 
                 amp = self.spin_amp.value()
                 factor = math.sin(phase) * amp
 
-                for j, (bx, by, bz) in enumerate(self.base_coords):
+                for j, (bx, by, bz) in enumerate(base_coords):
                     vx, vy, vz = vecs[j]
                     nx = bx + vx * factor
                     ny = by + vy * factor
@@ -1363,11 +1470,13 @@ class FrequencyDialog(QDialog):
             QMessageBox.critical(self, "Error", f"Failed to save GIF:\n{e}")
         finally:
             self._gif_saving = False
+            if self.combo_freq_set is not None:
+                self.combo_freq_set.setEnabled(True)
             # Manual displacement mode keeps GIF disabled (toggle_manual_displacement).
             self.btn_gif.setEnabled(HAS_PIL and not self.chk_manual_displ.isChecked())
             self.setCursor(Qt.CursorShape.ArrowCursor)
             self.reset_geometry()
-            if was_playing:
+            if was_playing and getattr(self, "_is_closing", False) is not True:
                 self.start_animation()
 
     # pylint: enable=duplicate-code
@@ -1394,11 +1503,20 @@ class FrequencyDialog(QDialog):
 
     def closeEvent(self, event):
         """Stop animation, remove 3D actors, close the spectrum window and persist settings."""
-        if self.chk_manual_displ.isChecked():
+        self._is_closing = True
+        keep_displaced = (
+            self.chk_manual_displ.isChecked()
+            and self.slider_displ.value() != 0
+            and self.current_freq_set_idx == len(self.frequency_sets) - 1
+        )
+        if keep_displaced:
             self.is_playing = False
             self.timer.stop()
             self.animation_step = 0
         else:
+            orig_coords = getattr(self, "original_coords", None)
+            if isinstance(orig_coords, (list, tuple)):
+                self.base_coords = orig_coords
             self.stop_animation()
 
         if self.vector_actor:

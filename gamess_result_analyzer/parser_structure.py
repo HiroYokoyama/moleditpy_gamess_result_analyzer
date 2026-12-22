@@ -148,6 +148,8 @@ _GRADIENT_ROW = re.compile(
     r"(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$"
 )
 _FMO_ENERGY = re.compile(r"^\s*The best FMO energy is\s+(-?\d+\.\d+)")
+_FMO_CHARGE = re.compile(r"^\s*Total charge:\s+(-?\d+)\s*$")
+_FMO_MULTIPLICITY = re.compile(r"^\s*Total spin multiplicity:\s+(\d+)\s*$")
 _FMO_DIPOLE = re.compile(
     r"^\s*Dipole moment D\(xyz\),DA\(\d+\)=\s*(-?\d+\.\d+)\s+(-?\d+\.\d+)"
     r"\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)"
@@ -217,8 +219,11 @@ class _StructureParsingMixin:
         raman = any("RUNTYP=RAMAN" in line for line in self.lines)
         displaced = False
         predicted = False
+        located = False
         self._atom_names = []
         self._energy_line = None
+        self._energy_lines = []
+        self._displaced_line = None
         for i, line in enumerate(self.lines):
             if "THE NEXT PREDICTED SET OF COORDINATES FOLLOWS" in line:
                 predicted = True
@@ -248,18 +253,28 @@ class _StructureParsingMixin:
             if match:
                 # A Raman job's later SCFs run under finite electric fields, and
                 # a numerical hessian's at displaced geometries.
-                if displaced == "next":
+                if displaced == "next" and not located:
                     displaced = True
-                elif displaced or (raman and self.data.get("scf_energy") is not None):
+                elif (
+                    located  # HSSEND's hessian follows the converged geometry
+                    or displaced
+                    or (raman and self.data.get("scf_energy") is not None)
+                ):
+                    if self._displaced_line is None:
+                        self._displaced_line = i
                     continue
                 self.data["scf_energy"] = float(match.group(1))
                 self._energy_line = i
+                self._energy_lines.append(i)
+                self._displaced_line = None
                 continue
             if _NUMERICAL_HESSIAN.match(line):
                 displaced = "next"
                 continue
-            if "EQUILIBRIUM GEOMETRY LOCATED" in line:
-                self.data["converged"] = True
+            if "BEGINNING GEOMETRY SEARCH POINT NSERCH" in line:
+                located = False
+            elif "EQUILIBRIUM GEOMETRY LOCATED" in line or "SADDLE POINT LOCATED" in line:
+                self.data["converged"] = located = True
 
         # Orbitals and properties printed before this line belong to another geometry.
         self._structure_start = 0
@@ -442,21 +457,19 @@ class _StructureParsingMixin:
                 continue
             stotal = energy = None
             atoms, coords, grads = [], [], []
-            for k in range(
-                i + 1, min(i + 60 + 3 * len(self.data["atoms"]), len(self.lines))
-            ):
+            for k in range(i + 1, len(self.lines)):
                 text = self.lines[k]
                 if _IRC_POINT.search(text):
                     break
                 found = _IRC_STOTAL.search(text)
-                if found:
+                if found and stotal is None:
                     stotal = float(found.group(1))
                 found = _IRC_ENERGY.match(text)
-                if found:
+                if found and energy is None:
                     energy = self._precise_energy(i, float(found.group(1)))
                 if "COORDINATES OF ALL ATOMS ARE (ANGS)" in text and not atoms:
                     atoms, coords = self._read_geometry(k)
-                if "CURRENT CARTESIAN GRADIENT" in text:
+                if "CURRENT CARTESIAN GRADIENT" in text and not grads:
                     grads = self._named_vectors(k + 1)
             if stotal is not None and energy is not None and atoms:
                 steps.append(
@@ -663,6 +676,12 @@ class _StructureParsingMixin:
         self.data["dipole"] = self.data["dipoles"] = None
         self.data["gradients"] = []
         for i, line in enumerate(self.lines):
+            number = _FMO_CHARGE.match(line)
+            if number:
+                self.data["charge"] = int(number.group(1))
+            number = _FMO_MULTIPLICITY.match(line)
+            if number:
+                self.data["mult"] = int(number.group(1))
             dipole = _FMO_DIPOLE.match(line)
             if dipole:
                 x, y, z, total = (float(dipole.group(k)) for k in (1, 2, 3, 4))

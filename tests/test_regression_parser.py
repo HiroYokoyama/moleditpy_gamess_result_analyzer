@@ -2,6 +2,7 @@
 
 import importlib
 import os
+import re
 import sys
 import types
 import unittest
@@ -156,6 +157,105 @@ class TestPropertiesFollowTheStructure(unittest.TestCase):
                 self.assertAlmostEqual(data["dipole"]["magnitude"], magnitude)
                 self.assertIn("Mulliken", data["charges"])
                 self.assertTrue(data["mo_coeffs"])
+
+
+class NboTablesFollowTheLastRun(unittest.TestCase):
+    def setUp(self):
+        path = os.path.join(_SAMPLES, "water_nbo7_block.out")
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+        start = text.index("             N A T U R A L   A T O M I C")
+        end = text.index("NBO analysis completed") + 60
+        self.head, self.run_, self.tail = text[:start], text[start:end], text[end:]
+        self.alone = _parse_text(text)
+
+    def _check(self, data):
+        for key in (
+            "nbo_population",
+            "nbo_totals",
+            "nbo_configurations",
+            "nbo_nao",
+        ):
+            self.assertTrue(data[key], key)
+            self.assertEqual(data[key], self.alone[key], key)
+        self.assertEqual(data["charges"]["NBO"], self.alone["charges"]["NBO"])
+
+    def _altered(self):
+        other = re.sub(r"(?m)^(\s+O +1\s+)-\d\.\d+", r"\g<1>-0.11111", self.run_)
+        other = other.replace("9.98992", "8.88888").replace("2s( 1.75)", "2s( 1.11)")
+        other = re.sub(r"(Cor\( ?1s\)\s+)\d\.\d+", r"\g<1>1.11111", other)
+        self.assertNotEqual(other, self.run_)
+        return other
+
+    def test_an_earlier_run_is_not_mixed_in(self):
+        text = self.head + self._altered() + "\n" + self.run_ + self.tail
+        self._check(_parse_text(text))
+
+    def test_per_spin_tables_do_not_replace_the_total_charges(self):
+        # An open-shell run repeats the tables for each spin under one banner.
+        spin = self._altered().split("\n", 2)[2]
+        self._check(_parse_text(self.head + self.run_ + "\n" + spin + self.tail))
+
+
+def _text(name):
+    with open(os.path.join(_SAMPLES, name + ".out"), encoding="utf-8") as handle:
+        return handle.read()
+
+
+class ThermochemistryUsesItsOwnGeometry(unittest.TestCase):
+    def test_a_search_that_goes_on_after_the_hessian(self):
+        keep, block, seen = [], False, 0
+        for line in _text("water_ihrep_vibanl").splitlines():
+            if "NORMAL COORDINATE ANALYSIS IN THE HARM" in line:
+                block, seen = True, seen + 1
+            if not block or seen == 1:
+                keep.append(line)
+            if "END OF NORMAL COORDINATE ANALYSIS" in line:
+                block = False
+        thermal = _parse_text("\n".join(keep))["thermal"]
+        self.assertAlmostEqual(thermal["electronic_energy"], -75.9575992301)
+
+    def test_a_numerical_hessian_after_a_search(self):
+        text = _text("water_opt_freq")
+        i = text.index("COUPLED-PERTURBED", text.index("GEOMETRY LOCATED"))
+        i = text.rindex("\n", 0, i) + 1
+        shifted = " FINAL RHF ENERGY IS      -76.0100000000 AFTER   7 ITERATIONS\n"
+        data = _parse_text(text[:i] + shifted + text[i:])
+        plain = _parse_text(text)
+        self.assertEqual(data["scf_energy"], plain["scf_energy"])
+        self.assertEqual(data["thermal"], plain["thermal"])
+
+    def test_an_mp2_hessian_is_added_to_the_mp2_energy(self):
+        mp2, freq = _text("water_mp2"), _text("water_opt_freq")
+        body = mp2[: mp2.index(" EXECUTION OF GAMESS TERM")]
+        start = freq.index("NORMAL COORDINATE ANALYSIS IN THE HARM")
+        displaced = (
+            " FINAL RHF ENERGY IS      -76.0100000000 AFTER   7 ITERATIONS\n"
+            "                     E(MP2)=       -76.1955000000\n"
+        )
+        data = _parse_text(body + displaced * 2 + freq[start:])
+        # Without the numerical hessian's banner the last SCF counts.
+        self.assertAlmostEqual(data["thermal"]["electronic_energy"], -76.1955)
+        banner = "     METHOD=SEMINUM   NVIB  =       2   VIBSIZ= 0.01000\n"
+        data = _parse_text(banner + body + displaced * 2 + freq[start:])
+        self.assertAlmostEqual(data["thermal"]["electronic_energy"], -76.1966245295)
+        total = {c["label"]: c["value"] for c in data["energy_components"]}
+        self.assertAlmostEqual(total["MP2 Total"], -76.1966245295)
+
+
+class JobFactsAreRead(unittest.TestCase):
+    def test_a_located_saddle_point_is_converged(self):
+        text = _text("water_opt_freq").replace(
+            "EQUILIBRIUM GEOMETRY LOCATED", "SADDLE POINT LOCATED"
+        )
+        self.assertTrue(_parse_text(text)["converged"])
+
+    def test_the_charge_of_a_fragment_job(self):
+        text = _text("water_dimer_fmo")
+        text = re.sub(r"(Total charge:\s+)0", r"\g<1>1", text)
+        text = re.sub(r"(Total spin multiplicity:\s+)1", r"\g<1>2", text)
+        data = _parse_text(text)
+        self.assertEqual((data["charge"], data["mult"]), (1, 2))
 
 
 if __name__ == "__main__":

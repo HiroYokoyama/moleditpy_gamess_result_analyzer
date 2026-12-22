@@ -181,10 +181,11 @@ class TestMoDiagram(_MOCase):
         data = self._open(self._make(mos)).call_args.args[0]
         self.assertAlmostEqual(data["energies"][0], -1.0, places=5)
 
-    def test_a_missing_energy_becomes_zero(self):
+    def test_orbitals_without_energies_are_not_drawn_at_zero(self):
         mos = {"0": {"id": 0, "occ": 2.0, "spin": "restricted"}}
-        data = self._open(self._make(mos)).call_args.args[0]
-        self.assertEqual(data["energies"], [0.0])
+        with patch.object(M, "QMessageBox") as box:
+            self._open(self._make(mos)).assert_not_called()
+        box.information.assert_called_once()
 
     def test_the_diagram_is_pointed_at_the_result_directory(self):
         diag = self._open()

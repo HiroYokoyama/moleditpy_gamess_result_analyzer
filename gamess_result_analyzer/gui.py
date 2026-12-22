@@ -1126,6 +1126,11 @@ class GAMESSResultAnalyzerDialog(QDialog):
         if not Chem:
             return
 
+        # The frequency window may show an earlier set on that set's geometry.
+        freq_dlg = getattr(self, "freq_dlg", None)
+        if freq_dlg is not None and freq_dlg.isVisible() is True:
+            freq_dlg.show_loaded_geometry_set()
+
         try:
             mol = Chem.RWMol()  # pylint: disable=no-member
             conf = Chem.Conformer(len(atoms))  # pylint: disable=no-member
@@ -1240,8 +1245,14 @@ class GAMESSResultAnalyzerDialog(QDialog):
         if getattr(self, "freq_dlg", None) is not None and self.freq_dlg is not None:
             self.freq_dlg.close()
 
+        freq_sets = self.parser.data.get("frequency_sets", [])
         self.freq_dlg = FrequencyDialog(
-            self.mw, freqs, atoms, coords, context=self.context
+            self.mw,
+            freqs,
+            atoms,
+            coords,
+            context=self.context,
+            frequency_sets=freq_sets,
         )
         self.freq_dlg.show()
 
