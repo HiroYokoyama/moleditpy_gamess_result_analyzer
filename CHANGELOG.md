@@ -2,6 +2,34 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## 2.4.0 — 2026-12-23
+
+Checked against real GAMESS jobs run for this release.
+
+### Added
+
+- A `RUNTYP=SURFACE` job opens in the trajectory window: a scan along one coordinate as a profile, a scan along two as a 2D energy map. Clicking a point shows its structure. The CSV export has a second coordinate column.
+- `Graph Settings` in the trajectory window: title, axis labels, font and marker size, line and point colors, grid, energy limit, and for the map its colors, contour levels, line labels and swapped axes. Absolute/relative energy, log scale and unit moved there, and the X axis (Step / Coordinate / 2D Map) can be chosen. The graph options and the unit are remembered; the title and axis labels are not.
+- `Unselect` hides the mark of the current step, so that the graph can be saved without it.
+- Excited states of `CITYP=CIS` jobs, of TD-DFT on an unrestricted reference (with alpha/beta orbital contributions), of spin-flip and MRSF TD-DFT (energies counted from the lowest state found) and of EOM-CCSD jobs are read. A strength GAMESS did not print, as for spin-flip states and for EOM-CCSD without `CCPRPE=.T.`, shows as N/A.
+
+### Wrong results
+
+- **MP2 IRC** (up to 2.3.0): the saddle point was drawn with its Hartree-Fock energy, hundreds of millihartree above the MP2 path; it now has its MP2 energy. Without `TSENGY=.T.` GAMESS never computes the energy at the saddle point, and the energy of the first displaced structure was shown instead, for any method; the point is now left out.
+- **RUNTYP=SURFACE** (up to 2.3.0): the starting geometry was shown with the energy and orbitals of the last surface point. The structure is now the last point's.
+- **MP2 searches that start with a numerical hessian** (up to 2.3.0): the SCF energy, the energy components and the electronic energy added to the thermal corrections were those of the starting geometry, not of the located structure. Recheck enthalpies and Gibbs energies of such jobs.
+- **Open-shell NBO** (up to 2.3.0): the NBO charges, the population table and electron counts were those of the alpha electrons alone instead of the totals, and the orbitals, hybrids, bond bending and E(2) table held only the beta set, so a radical's singly occupied orbital was missing. Totals are now read, and both spin sets are listed with a Spin column. The NAO table no longer shows the spin density as an energy.
+- **Optimizations with numerical gradients** (`NUMGRD=.T.`, e.g. CCSD(T)) (up to 2.3.0): the SCF energy and the energy components were those of the last displaced geometry, not of the located structure.
+- **Coupled-cluster hessians** (up to 2.3.0): the thermal corrections were added to the Hartree-Fock energy; the coupled-cluster energy is now used. Recheck enthalpies and Gibbs energies of such jobs.
+- **Spin-flip and MRSF TD-DFT** (up to 2.3.0): <S**2> was that of the last excited state, not of the reference.
+- **An SCF that did not converge** (up to 2.3.0) was shown with the energy 0; it now has none.
+- **CIS jobs** (up to 2.3.0): the charges, bond orders and dipole were those of the excited state, beside the SCF energy of the ground state. They are now the ground state's.
+- **Optimizations and saddle searches with `HESS=CALC`** (up to 2.3.0): the starting point (NSERCH 0) was missing from the trajectory.
+
+### Fixed
+
+- Trajectory window: on the log scale the lowest point had no mark.
+
 ## 2.3.0 — 2026-12-22
 
 - Support selecting among multiple vibrational frequency blocks within a single GAMESS job (e.g. `RUNTYP=OPTIMIZE` / `SADPOINT` with `$STATPT HESS=CALC` + `HSSEND=.T.`, or `IHREP=N` including `IHREP=1`). `GAMESSParser.parse_frequencies()` now collects every `FREQUENCIES IN CM**-1` block into `data["frequency_sets"]` paired with its preceding geometry, step/final label, and isolated IR/Raman/normal-mode data while keeping `data["frequencies"]` pointing to the last block for backward compatibility.

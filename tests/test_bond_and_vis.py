@@ -362,6 +362,16 @@ class TestAtomNumbers(_BondCase):
         self.assertEqual(rows[0], ["1 O", "2 H", "0.7860"])
         self.assertEqual(rows[1], ["1 O", "3 H", "0.7860"])
 
+    def test_open_shell_nbo_tables_name_the_spin_set(self):
+        dlg, shown = self._tables(_sample_data("ch3_nbo7_block.out"))
+        rows = next(v for k, v in shown.items() if k[:3] == ("Spin", "#", "Type"))
+        self.assertEqual(len(rows), 58)
+        self.assertEqual(rows[1][:4], ["alpha", "2", "LP", "C 1"])
+        self.assertEqual(rows[30][:3], ["beta", "2", "BD"])
+        with patch.object(B, "QMessageBox") as box:
+            dlg._show_nbo_detail(1)
+        self.assertIn("[alpha spin set]", box.information.call_args[0][2])
+
     def test_the_nbo_detail_numbers_atoms_from_one(self):
         # water_nbo7_block.out: "4. (1.99864) BD ( 1) O  1- H  2"
         dlg, _shown = self._tables(_sample_data("water_nbo7_block.out"))

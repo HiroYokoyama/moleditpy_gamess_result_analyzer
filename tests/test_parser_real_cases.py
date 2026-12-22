@@ -32,6 +32,17 @@ def _parse(name):
     return parser.data
 
 
+def _text(name):
+    with open(os.path.join(_SAMPLES, name + ".out"), encoding="utf-8") as handle:
+        return handle.read()
+
+
+def _parse_text(text):
+    parser = _module("parser").GAMESSParser()
+    parser.load_from_memory(text, "edited.out")
+    return parser.data
+
+
 class TestAtomsNamedInWords(unittest.TestCase):
     """$DATA may call an atom OXYGEN or N1; most tables print that name."""
 
@@ -257,6 +268,279 @@ class TestTransitionMoments(unittest.TestCase):
         self.assertEqual(len(states), 1)
         self.assertAlmostEqual(states[0]["energy_ev"], 16.6943, places=3)
         self.assertAlmostEqual(states[0]["osc"], 0.064135)
+
+
+class TestExcitedStatesOfOtherMethods(unittest.TestCase):
+    def test_cis_states(self):
+        # h2co_cis.out: "1A     0.1724434522     4.6924 ...", f = 0.000000 / 0.001254
+        states = _parse("h2co_cis")["tddft"]
+        self.assertEqual([s["state"] for s in states], [1, 2, 3, 4])
+        self.assertEqual({s["mult"] for s in states}, {1})
+        for state, ev in zip(states, (4.6924, 10.0148, 10.3399, 11.6616)):
+            self.assertAlmostEqual(state["energy_ev"], ev, places=3)
+        self.assertEqual(
+            [s["osc"] for s in states], [0.0, 0.001254, 0.209472, 0.370860]
+        )
+        self.assertIn("7 -> 8 (coeff: 0.98327477)", states[0]["transitions"])
+
+    def test_unrestricted_tddft_states_have_no_symmetry_label(self):
+        # ch3_utddft.out: "5   7  (ALP)  0.139207" and "4   5  (BET)  -0.989200"
+        states = _parse("ch3_utddft")["tddft"]
+        self.assertEqual(len(states), 4)
+        self.assertEqual({s["mult"] for s in states}, {2})
+        self.assertAlmostEqual(states[0]["energy_ev"], 7.287, places=3)
+        self.assertAlmostEqual(states[2]["osc"], 0.000676, places=6)
+        self.assertEqual(
+            states[0]["transitions"][:2],
+            ["4a -> 6a (coeff: 0.139207)", "3b -> 4b (coeff: -0.989200)"],
+        )
+
+    def test_eom_ccsd_states_have_no_oscillator_strength(self):
+        states = _parse("h2co_eomccsd")["tddft"]
+        for state, ev in zip(states, (4.171, 9.626, 10.449)):
+            self.assertAlmostEqual(state["energy_ev"], ev, places=3)
+            self.assertNotIn("osc", state)
+        self.assertEqual(
+            states[1]["transitions"],
+            ["5 -> 8 (coeff: 0.6719172982)", "5 -> 12 (coeff: 0.0811733639)"],
+        )
+
+    def test_a_cis_job_shows_the_charges_and_dipole_of_its_scf_energy(self):
+        # The state's own set, printed last, has C -0.472669 and 0.767046 D.
+        data = _parse("h2co_cis")
+        self.assertAlmostEqual(data["scf_energy"], -113.8655012743)
+        self.assertEqual(data["charges"]["Mulliken"][0]["charge"], 0.134413)
+        self.assertEqual(data["dipole"]["magnitude_debye"], 2.730779)
+
+    def test_a_cis_strength_that_was_not_printed_is_not_zero(self):
+        text = _text("h2co_cis").split("CIS TRANSITION DIPOLE MOMENTS AND")[0]
+        states = _parse_text(text)["tddft"]
+        self.assertEqual(len(states), 4)
+        self.assertFalse([s for s in states if "osc" in s])
+
+    def test_cis_strengths_in_a_column_of_the_table(self):
+        text = _text("h2co_cis").split("CIS TRANSITION DIPOLE MOMENTS AND")[0]
+        row = "83397.13     119.91"
+        self.assertEqual(text.count(row), 1)
+        states = _parse_text(text.replace(row, row + "     0.209472"))["tddft"]
+        self.assertEqual([s.get("osc") for s in states], [None, None, 0.209472, None])
+
+    def test_eom_roots_numbered_again_keep_their_amplitudes(self):
+        text = _text("h2co_eomccsd")
+        for number in ("2", "3"):
+            text = text.replace(
+                f"TOTAL ENERGY OF ROOT   {number}", "TOTAL ENERGY OF ROOT   1"
+            )
+        self.assertEqual(_parse_text(text)["tddft"], _parse("h2co_eomccsd")["tddft"])
+
+    def test_spin_flip_states_carry_no_multiplicity(self):
+        text = _text("ch3_utddft")
+        self.assertEqual(text.count("TDDFT =EXCITE"), 1)
+        states = _parse_text(text.replace("TDDFT =EXCITE", "TDDFT =SPNFLP"))["tddft"]
+        self.assertEqual({s["mult"] for s in states}, {None})
+
+    def test_a_numeric_column_is_not_taken_as_a_label(self):
+        # An extra column would shift 7.287 eV into the label's place.
+        text = _text("ch3_utddft")
+        row = "-39.5381890685    7.287"
+        self.assertEqual(text.count(row), 1)
+        states = _parse_text(text.replace(row, row + "     0.754"))["tddft"]
+        self.assertNotIn(1, [s["state"] for s in states])
+
+    def test_mrsf_states_are_counted_from_the_lowest(self):
+        # "1  ->  3   2.459 ... 0.0025"; the reference prints S-SQUARED = 2.000.
+        data = _parse("methylene_mrsf")
+        states = data["tddft"]
+        self.assertEqual([s["state"] for s in states], [2, 3, 4])
+        for state, ev in zip(states, (0.796, 2.459, 7.007)):
+            self.assertAlmostEqual(state["energy_ev"], ev, delta=6e-4)
+        self.assertEqual([s["osc"] for s in states], [0.0016, 0.0025, 0.0])
+        self.assertEqual({s["mult"] for s in states}, {1})
+        self.assertIn("3a -> 4b (coeff: 0.970557)", states[1]["transitions"])
+        self.assertEqual(data["spin_s2"]["actual"], 2.0)
+
+    def test_spin_flip_states_have_no_strength(self):
+        # Totals -39.0949105686 (state 1) and -39.0870668057 (state 2).
+        data = _parse("methylene_spnflp")
+        states = data["tddft"]
+        self.assertAlmostEqual(
+            states[0]["energy_ev"], (39.0949105686 - 39.0870668057) * 27.2114, places=4
+        )
+        self.assertEqual([s["s2"] for s in states], [0.0038, 0.0088, 0.0155])
+        self.assertEqual({s["mult"] for s in states}, {None})
+        self.assertFalse([s for s in states if "osc" in s])
+        self.assertIn("4a -> 3b (coeff: -0.975117)", states[0]["transitions"])
+        self.assertEqual(data["spin_s2"]["actual"], 2.0)
+
+    def test_a_strength_between_excited_states_is_not_the_last_states(self):
+        # Every triplet "IS OPTICALLY INACTIVE" from the singlet ground state.
+        text = _text("h2co_cis_triplet_block")
+        head, tail = text.split("TRANSITION BETWEEN EXCITED STATES", 1)
+        self.assertIn("OSCILLATOR STRENGTH =    0.000000", tail)
+        tail = tail.replace(
+            "OSCILLATOR STRENGTH =    0.000000", "OSCILLATOR STRENGTH =    0.500000"
+        )
+        states = _parse_text(head + "TRANSITION BETWEEN EXCITED STATES" + tail)["tddft"]
+        self.assertEqual([s["osc"] for s in states], [0.0] * 4)
+        self.assertEqual({s["mult"] for s in states}, {3})
+
+    def test_eom_strengths_from_the_ground_state(self):
+        # 9.626 eV also has 0.00008152 from the state at 4.171 eV.
+        states = _parse("h2co_eom_properties_block")["tddft"]
+        self.assertEqual([s["osc"] for s in states], [0.0, 0.00294976, 0.05575633])
+
+
+class TestTwoDimensionalSurface(unittest.TestCase):
+    def test_the_grid_points_carry_both_coordinates(self):
+        data = _parse("water_surface2d")
+        self.assertEqual(
+            [
+                (s["scan_coord"], s["scan_coord2"], s["energy"])
+                for s in data["scan_steps"]
+            ],
+            [
+                (0.0, 0.0, -76.196625),
+                (0.0, 0.1, -76.190477),
+                (0.1, 0.0, -76.190477),
+                (0.1, 0.1, -76.184723),
+            ],
+        )
+
+    def test_the_structure_shown_is_the_last_points(self):
+        data = _parse("water_surface2d")
+        self.assertEqual(data["coords"], data["scan_steps"][-1]["coords"])
+        self.assertEqual(data["coords"][1], [0.0, 0.83626, -0.53044])
+        self.assertEqual(data["coords"][2], [0.0, -0.83626, -0.53044])
+
+    def test_a_run_cut_after_an_scf_shows_the_structure_of_that_energy(self):
+        # Point 2 is done, point 3 (x of atom 2 at 1.5803 bohr) has only its SCF.
+        text = _text("water_surface2d")
+        end = [i for i in range(len(text)) if text.startswith("FINAL RHF", i)][2]
+        data = _parse_text(text[: text.index("\n", end) + 1])
+        self.assertEqual(len(data["scan_steps"]), 2)
+        self.assertAlmostEqual(data["scf_energy"], -76.0002580836)
+        self.assertAlmostEqual(data["coords"][1][1], 1.5802988243 * 0.529177249)
+        self.assertAlmostEqual(data["coords"][2][1], -1.4309005179 * 0.529177249)
+        self.assertEqual((data["charges"], data["dipole"]), ({}, None))
+
+    def test_a_point_without_an_energy_is_left_out(self):
+        text = _text("water_surface2d")
+        value = "HAS ENERGY VALUE     -76.196625"
+        self.assertEqual(text.count(value), 1)
+        data = _parse_text(text.replace(value, "HAS ENERGY VALUE       0.000000"))
+        self.assertEqual(
+            [s["energy"] for s in data["scan_steps"]],
+            [-76.190477, -76.190477, -76.184723],
+        )
+
+    def test_points_of_two_levels_have_their_scf_energy(self):
+        # "HAS ENERGY VALUE 0.000000" at every point of a job with two levels.
+        steps = _parse("water_surface_two_levels_block")["scan_steps"]
+        self.assertEqual(
+            [s["energy"] for s in steps],
+            [-76.0105049982, -76.0002580836, -75.9797153047],
+        )
+
+    def test_an_scf_that_did_not_converge_has_no_energy(self):
+        data = _parse("water_surface_unconverged_block")
+        self.assertIsNone(data["scf_energy"])
+        # The orbitals are those of the last point, so its structure is shown.
+        listing = _text("water_surface_unconverged_block").split("HAS ENERGY VALUE")
+        x, y, z = (float(v) for v in listing[-1].splitlines()[2].split()[1:4])
+        self.assertEqual(list(data["coords"][1]), [x, y, z])
+        self.assertEqual(data["scan_steps"], [])
+
+
+class TestDisplacedGeometries(unittest.TestCase):
+    """Numerical derivatives print every displaced single point in full."""
+
+    def test_an_optimization_shows_its_last_search_point(self):
+        # Displaced: FINAL -76.0098665639, CCSD(T) -76.2078077657.
+        data = _parse("water_numgrad_opt_block")
+        self.assertEqual(data["scf_energy"], -76.0095881804)
+        components = {c["label"]: c["value"] for c in data["energy_components"]}
+        self.assertEqual(components["CCSD(T) Total"], -76.2078496994)
+
+    def test_thermochemistry_uses_the_coupled_cluster_energy(self):
+        thermal = _parse("water_ccsdt_hessian_block")["thermal"]
+        self.assertEqual(thermal["electronic_energy"], -76.2075320972)
+
+
+class TestMp2Paths(unittest.TestCase):
+    def test_the_saddle_point_of_an_irc_has_its_mp2_energy(self):
+        steps = _parse("hcn_mp2_irc")["scan_steps"]
+        self.assertEqual(steps[0]["scan_coord"], 0.0)
+        self.assertAlmostEqual(steps[0]["energy"], -93.0674684052, places=8)
+        self.assertEqual(max(s["energy"] for s in steps), steps[0]["energy"])
+
+    def test_a_saddle_energy_that_was_not_computed_is_left_out(self):
+        # TSENGY=.F.: the first FINAL energy is that of a displaced structure.
+        steps = _parse("hcn_mp2_irc_noets")["scan_steps"]
+        self.assertEqual([s["scan_coord"] for s in steps], [0.09999, 0.19999, 0.29998])
+
+    def test_a_saddle_energy_of_another_level_is_left_out(self):
+        # A path at a level other than RHF or MP2: neither is its saddle's energy.
+        text = _text("hcn_mp2_irc")
+        value = "TOTAL ENERGY            =   -93.0677807"
+        self.assertEqual(text.count(value), 1)
+        text = text.replace(value, "TOTAL ENERGY            =   -93.0800000")
+        self.assertNotIn(
+            0.0, [s["scan_coord"] for s in _parse_text(text)["scan_steps"]]
+        )
+
+    def test_a_search_after_a_numerical_hessian(self):
+        data = _parse("hcn_mp2_sadpoint")
+        self.assertAlmostEqual(data["scf_energy"], -92.7912612788, places=8)
+        parts = {c["label"]: c["value"] for c in data["energy_components"]}
+        self.assertAlmostEqual(parts["MP2 Total"], -93.0674683957, places=8)
+        self.assertAlmostEqual(
+            data["thermal"]["electronic_energy"], -93.0674683957, places=8
+        )
+        energies = [s["energy"] for s in data["scan_steps"]]
+        self.assertEqual(len(energies), 3)
+        self.assertAlmostEqual(energies[0], -93.0673717704, places=8)
+        self.assertTrue(all(len(s["coords"]) == 3 for s in data["scan_steps"]))
+
+
+class TestOpenShellNbo(unittest.TestCase):
+    """ch3_nbo7_block.out: totals first, then an alpha and a beta analysis."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = _parse("ch3_nbo7_block")
+
+    def test_charges_and_populations_are_the_totals(self):
+        charges = [c["charge"] for c in self.data["charges"]["NBO"]]
+        self.assertEqual(charges, [-0.48671, 0.16224, 0.16223, 0.16223])
+        carbon = self.data["nbo_population"][0]
+        self.assertEqual((carbon["charge"], carbon["total"]), (-0.48671, 6.48671))
+
+    def test_both_spin_sets_are_listed(self):
+        orbitals = self.data["nbo_orbitals"]
+        self.assertEqual([o["spin"] for o in orbitals], ["alpha"] * 29 + ["beta"] * 29)
+        lone = [o for o in orbitals if o["type"] == "LP"]
+        self.assertEqual(
+            [(o["spin"], o["occupancy"], o["energy"]) for o in lone],
+            [("alpha", 0.99924, -0.22738)],
+        )
+        bonds = [o["hybrids"][0]["s_pct"] for o in orbitals if o["type"] == "BD"]
+        self.assertEqual(bonds, [33.33] * 3 + [33.29] * 3)
+        self.assertEqual(
+            [(p["spin"], p["e2_kcal"]) for p in self.data["nbo_perturbation"]],
+            [("alpha", 0.33)] * 3,
+        )
+
+    def test_lewis_totals_per_spin(self):
+        alpha, beta = self.data["nbo_totals"], self.data["nbo_totals_beta"]
+        self.assertEqual((alpha["spin"], alpha["lewis"]), ("alpha", 4.99762))
+        self.assertEqual((beta["spin"], beta["lewis"]), ("beta", 3.99915))
+
+    def test_a_spin_density_is_not_an_energy(self):
+        self.assertEqual({row["energy"] for row in self.data["nbo_nao"]}, {None})
+        closed = _parse("water_nbo7_block")
+        self.assertEqual(closed["nbo_nao"][0]["energy"], -18.75648)
+        self.assertNotIn("spin", closed["nbo_orbitals"][0])
+        self.assertIsNone(closed["nbo_totals_beta"])
 
 
 if __name__ == "__main__":

@@ -60,6 +60,7 @@ class GAMESSParser(
             "nbo_orbitals": [],
             "nbo_perturbation": [],
             "nbo_totals": None,
+            "nbo_totals_beta": None,
             "nbo_population": [],
             "nbo_configurations": [],
             "nbo_nao": [],
