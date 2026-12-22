@@ -1,5 +1,6 @@
 """Tests for multiple FREQUENCIES IN CM**-1 blocks within a single GAMESS job."""
 
+import os
 import unittest
 
 from gamess_result_analyzer.parser import GAMESSParser
@@ -127,8 +128,6 @@ class TestMultiFrequencyBlocks(unittest.TestCase):
         self.assertEqual(parser.data["frequencies"], [])
 
     def test_real_gamess_ihrep_output(self):
-        import os
-
         path = os.path.join(
             os.path.dirname(__file__),
             "sample_outputs",
@@ -149,8 +148,6 @@ class TestMultiFrequencyBlocks(unittest.TestCase):
         self.assertIs(parser.data["frequencies"], sets[-1]["frequencies"])
 
     def test_real_gamess_ihrep_vibanl_multi_block_output(self):
-        import os
-
         path = os.path.join(
             os.path.dirname(__file__),
             "sample_outputs",
@@ -165,7 +162,7 @@ class TestMultiFrequencyBlocks(unittest.TestCase):
         # every IHREP=1 step plus the final stationary-point Hessian (6 blocks).
         sets = parser.data["frequency_sets"]
         self.assertEqual(len(sets), 6)
-        self.assertEqual(sets[0]["label"], "#1: Freq 1 (0 imag)")
+        self.assertEqual(sets[0]["label"], "#1: Opt Step 0 (0 imag)")
         self.assertEqual(sets[4]["label"], "#5: Opt Step 4 (0 imag)")
         self.assertEqual(sets[5]["label"], "#6: Final Freq (0 imag)")
 
@@ -180,6 +177,37 @@ class TestMultiFrequencyBlocks(unittest.TestCase):
         self.assertAlmostEqual(sets[0]["frequencies"][0]["freq"], 1880.1, places=0)
         self.assertAlmostEqual(sets[-1]["frequencies"][0]["freq"], 1826.5, places=0)
         self.assertIs(parser.data["frequencies"], sets[-1]["frequencies"])
+
+
+def _sample(name):
+    path = os.path.join(os.path.dirname(__file__), "sample_outputs", name)
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def _parse(text):
+    parser = GAMESSParser()
+    parser.load_from_memory(text)
+    return parser.data
+
+
+class TestBlockSelection(unittest.TestCase):
+    def test_a_block_with_only_its_header_does_not_hide_the_finished_ones(self):
+        text = _sample("water_ihrep_vibanl.out")
+        header = "FREQUENCIES IN CM**-1"
+        cut = text[: text.rindex(header) + len(header)] + "\n"
+        whole, data = _parse(text), _parse(cut)
+        self.assertEqual(
+            len(data["frequency_sets"]), len(whole["frequency_sets"]) - 1
+        )
+        self.assertTrue(data["frequencies"])
+        self.assertIs(data["frequencies"], data["frequency_sets"][-1]["frequencies"])
+        self.assertNotIn("Final", data["frequency_sets"][-1]["label"])
+
+    def test_the_header_text_in_a_title_adds_no_set(self):
+        text = _sample("water_ihrep_opt.out")
+        data = _parse(" Water, FREQUENCIES IN CM**-1 at RHF\n" + text)
+        self.assertEqual(len(data["frequency_sets"]), 1)
 
 
 if __name__ == "__main__":

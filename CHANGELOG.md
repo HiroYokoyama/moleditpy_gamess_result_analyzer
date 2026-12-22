@@ -6,6 +6,11 @@ Compiled from the release notes and git history. Dates are those of the GitHub r
 
 - Support selecting among multiple vibrational frequency blocks within a single GAMESS job (e.g. `RUNTYP=OPTIMIZE` / `SADPOINT` with `$STATPT HESS=CALC` + `HSSEND=.T.`, or `IHREP=N` including `IHREP=1`). `GAMESSParser.parse_frequencies()` now collects every `FREQUENCIES IN CM**-1` block into `data["frequency_sets"]` paired with its preceding geometry, step/final label, and isolated IR/Raman/normal-mode data while keeping `data["frequencies"]` pointing to the last block for backward compatibility.
 - Add a `Frequency Set` selector (`QComboBox`) to `FrequencyDialog` when a job contains multiple frequency blocks; switching blocks updates the mode list, IR/Raman spectrum window, and maps 3D displacement vectors and animation onto that block's matching geometry (restoring the original geometry when the dialog closes).
+- Text that only mentions the frequency header, such as a job title, is no longer read as an empty frequency block, and a running job whose last block has only its header shows the finished blocks instead of "No frequency data".
+- IR and Raman columns show "-" when the block has no such spectrum, instead of 0.00.
+- Frequency window: Play stays disabled in manual displacement mode when another mode is selected, and closing the window while it records a GIF stops the export instead of continuing to draw.
+- **Wrong results** (up to 2.2.0): when one job runs NBO more than once, the NPA populations, Lewis totals, electron configurations and NAO table came from the first run and the charges from the last; all now come from the last run. For open-shell jobs the NBO charges came from the last spin table instead of the total one.
+- Closing the trajectory window while it records a GIF stops the export instead of continuing to draw into the closed window.
 
 ## 2.2.0 — 2026-12-20
 

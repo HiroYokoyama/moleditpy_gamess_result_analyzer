@@ -152,7 +152,8 @@ class _SpectraParsingMixin:
         skipped_entries = []
         coord_headers = []
         opt_steps = []
-        converged_line = None
+        final_starts = set()  # blocks computed after the search converged
+        converged = False
         predicted = False
 
         for i, line in enumerate(self.lines):
@@ -172,17 +173,20 @@ class _SpectraParsingMixin:
                 skipped_entries.append(
                     (i, range(int(match.group(1)) - 1, int(match.group(2))))
                 )
-            if "FREQUENCIES IN CM**-1" in line:
+            if line.strip().startswith("FREQUENCIES IN CM**-1"):
                 starts.append(i)
+                if converged:
+                    final_starts.add(i)
             else:
                 step_m = _SEARCH_POINT.search(line)
                 if step_m:
                     opt_steps.append((i, int(step_m.group(1))))
+                    converged = False
                 elif (
                     "EQUILIBRIUM GEOMETRY LOCATED" in line
                     or "SADDLE POINT LOCATED" in line
                 ):
-                    converged_line = i
+                    converged = True
 
         if not starts:
             return
@@ -204,6 +208,8 @@ class _SpectraParsingMixin:
             modes, has_ir, has_raman = self._parse_frequency_block(
                 start, block_end, skipped
             )
+            if not modes:
+                continue  # only the header is there: the job is still running
 
             coords = default_coords
             for ch_line, scale in reversed(coord_headers):
@@ -215,23 +221,17 @@ class _SpectraParsingMixin:
                         coords = cand_coords
                     break
 
-            opt_step = None
+            # The initial Hessian comes before the first search point is announced.
+            opt_step = 0 if opt_steps else None
             for step_line, step_num in opt_steps:
                 if step_line < start:
                     opt_step = step_num
                 else:
                     break
-            is_final = converged_line is not None and start > converged_line
-
-            label = self._format_frequency_set_label(
-                idx, total, opt_step, is_final, modes
-            )
             frequency_sets.append(
                 {
-                    "index": idx,
-                    "label": label,
                     "opt_step": opt_step,
-                    "is_final": is_final,
+                    "is_final": start in final_starts,
                     "coords": coords,
                     "frequencies": modes,
                     "has_ir": has_ir,
@@ -239,8 +239,18 @@ class _SpectraParsingMixin:
                 }
             )
 
+        for index, fset in enumerate(frequency_sets):
+            fset["index"] = index
+            fset["label"] = self._format_frequency_set_label(
+                index,
+                len(frequency_sets),
+                fset["opt_step"],
+                fset["is_final"],
+                fset["frequencies"],
+            )
         self.data["frequency_sets"] = frequency_sets
-        self.data["frequencies"] = frequency_sets[-1]["frequencies"]
+        if frequency_sets:
+            self.data["frequencies"] = frequency_sets[-1]["frequencies"]
 
     @staticmethod
     def _new_modes(stripped):

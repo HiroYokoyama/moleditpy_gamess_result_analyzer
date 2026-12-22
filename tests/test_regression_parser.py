@@ -2,6 +2,7 @@
 
 import importlib
 import os
+import re
 import sys
 import types
 import unittest
@@ -156,6 +157,44 @@ class TestPropertiesFollowTheStructure(unittest.TestCase):
                 self.assertAlmostEqual(data["dipole"]["magnitude"], magnitude)
                 self.assertIn("Mulliken", data["charges"])
                 self.assertTrue(data["mo_coeffs"])
+
+
+class NboTablesFollowTheLastRun(unittest.TestCase):
+    def setUp(self):
+        path = os.path.join(_SAMPLES, "water_nbo7_block.out")
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+        start = text.index("             N A T U R A L   A T O M I C")
+        end = text.index("NBO analysis completed") + 60
+        self.head, self.run_, self.tail = text[:start], text[start:end], text[end:]
+        self.alone = _parse_text(text)
+
+    def _check(self, data):
+        for key in (
+            "nbo_population",
+            "nbo_totals",
+            "nbo_configurations",
+            "nbo_nao",
+        ):
+            self.assertTrue(data[key], key)
+            self.assertEqual(data[key], self.alone[key], key)
+        self.assertEqual(data["charges"]["NBO"], self.alone["charges"]["NBO"])
+
+    def _altered(self):
+        other = re.sub(r"(?m)^(\s+O +1\s+)-\d\.\d+", r"\g<1>-0.11111", self.run_)
+        other = other.replace("9.98992", "8.88888").replace("2s( 1.75)", "2s( 1.11)")
+        other = re.sub(r"(Cor\( ?1s\)\s+)\d\.\d+", r"\g<1>1.11111", other)
+        self.assertNotEqual(other, self.run_)
+        return other
+
+    def test_an_earlier_run_is_not_mixed_in(self):
+        text = self.head + self._altered() + "\n" + self.run_ + self.tail
+        self._check(_parse_text(text))
+
+    def test_per_spin_tables_do_not_replace_the_total_charges(self):
+        # An open-shell run repeats the tables for each spin under one banner.
+        spin = self._altered().split("\n", 2)[2]
+        self._check(_parse_text(self.head + self.run_ + "\n" + spin + self.tail))
 
 
 if __name__ == "__main__":
