@@ -148,6 +148,39 @@ class TestMultiFrequencyBlocks(unittest.TestCase):
         self.assertEqual(len(sets[0]["coords"]), 3)
         self.assertIs(parser.data["frequencies"], sets[-1]["frequencies"])
 
+    def test_real_gamess_ihrep_vibanl_multi_block_output(self):
+        import os
+
+        path = os.path.join(
+            os.path.dirname(__file__),
+            "sample_outputs",
+            "water_ihrep_vibanl.out",
+        )
+        with open(path, encoding="utf-8") as fh:
+            content = fh.read()
+        parser = GAMESSParser()
+        parser.load_from_memory(content)
+
+        # With $FORCE VIBANL=.T. $END, GAMESS prints FREQUENCIES IN CM**-1 at
+        # every IHREP=1 step plus the final stationary-point Hessian (6 blocks).
+        sets = parser.data["frequency_sets"]
+        self.assertEqual(len(sets), 6)
+        self.assertEqual(sets[0]["label"], "#1: Freq 1 (0 imag)")
+        self.assertEqual(sets[4]["label"], "#5: Opt Step 4 (0 imag)")
+        self.assertEqual(sets[5]["label"], "#6: Final Freq (0 imag)")
+
+        for s in sets:
+            self.assertEqual(len(s["frequencies"]), 3)
+            for mode in s["frequencies"]:
+                self.assertEqual(len(mode["vector"]), 3)
+            self.assertEqual(len(s["coords"]), 3)
+
+        self.assertAlmostEqual(sets[0]["coords"][1][1], 0.9, places=3)
+        self.assertAlmostEqual(sets[-1]["coords"][1][1], 0.7541, places=3)
+        self.assertAlmostEqual(sets[0]["frequencies"][0]["freq"], 1880.1, places=0)
+        self.assertAlmostEqual(sets[-1]["frequencies"][0]["freq"], 1826.5, places=0)
+        self.assertIs(parser.data["frequencies"], sets[-1]["frequencies"])
+
 
 if __name__ == "__main__":
     unittest.main()
