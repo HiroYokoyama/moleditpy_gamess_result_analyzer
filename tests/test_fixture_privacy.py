@@ -19,10 +19,12 @@ _FORBIDDEN = {
     ),
     "timing": re.compile(r"TOTAL WALL CLOCK TIME|STEP CPU TIME"),
     "private address": re.compile(r"\b(?:192\.168|10\.\d+\.\d+)\.\d+\b"),
+    "NBO licensee": re.compile(r"\*{10,} +(?!NBO \d)[A-Z][a-z]+ [A-Z][a-z]+"),
     "mail": re.compile(r"[\w.-]+@[\w-]+\.[\w.]+"),
 }
 _SAFE_MOLECULES = {
     "benzene",
+    "ch3",
     "h2co",
     "h2s",
     "hcn",

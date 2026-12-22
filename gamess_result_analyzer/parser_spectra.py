@@ -9,6 +9,7 @@ from .parser_structure import BOHR_TO_ANGSTROM, _SEARCH_POINT
 IMAGINARY_FREQ_THRESHOLD = 10.0
 
 KCAL_PER_HARTREE = 627.5094740631
+EV_PER_HARTREE = 27.211386245988
 EV_TO_CM = 8065.543937
 EV_NM = 1239.841984
 #: km/mol per Debye**2/(amu*Angstrom**2), the unit GAMESS prints IR intensity in
@@ -21,7 +22,7 @@ _FINAL_ENERGY = re.compile(r"^\s*FINAL\s+\S+\s+ENERGY IS\s+(-?\d+\.\d+)")
 _MP2_ENERGY = re.compile(r"^\s*E\(MP2\)=\s*(-?\d+\.\d+)")
 _THERMO_ROW = re.compile(r"^\s*(ELEC\.|TRANS\.|ROT\.|VIB\.|TOTAL)\s+(-?\d+\.\d+.*)$")
 _TDDFT_ROW = re.compile(
-    r"^\s*(\d+)\s+(\S+)\s+(-?\d+\.\d+)\s+(\d+\.\d+)"
+    r"^\s*(\d+)\s+(?:(\S+)\s+)?(-?\d+\.\d+)\s+(-?\d+\.\d+)"
     r"\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(\d+\.\d+)\s*$"
 )
 _TDDFT_MULT = re.compile(r"^\s*NSTATE=\s*\d+\s+IROOT\s*=\s*\d+\s+MULT\s*=\s*(\d+)")
@@ -30,7 +31,24 @@ _STATE_DETAIL = re.compile(
     r"^\s*STATE #\s*(\d+)\s+ENERGY\s*=(?:\s*(-?\d+\.\d+)\s+EV\b)?"
 )
 _STATE_OSC = re.compile(r"^\s*OSCILLATOR STRENGTH\s*=\s*(-?\d+\.\d+)\s*$")
-_AMPLITUDE = re.compile(r"^\s*(\d+)\s+(\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$")
+_AMPLITUDE = re.compile(
+    r"^\s*(\d+)\s+(\d+)\s+(?:\((ALP|BET)\)\s+)?(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$"
+)
+_CIS_TABLE = "CI-SINGLES EXCITATION ENERGIES"
+_CIS_ROW = re.compile(r"^\s*(\d)([A-Z]\S*)\s+(-?\d+\.\d+)(?:\s+-?\d+\.\d+){4}\s*$")
+_CIS_STATE = re.compile(r"^\s*EXCITED STATE\s+(\d+)\s+ENERGY=")
+_CIS_AMPLITUDE = re.compile(r"^\s*(\d+)\s+(\d+)\s+(-?\d+\.\d+)\s*$")
+_CIS_TRANSITION = re.compile(
+    r"^\s*TRANSITION FROM THE GROUND STATE TO EXCITED STATE\s+(\d+)"
+)
+_EOM_TABLE = "SUMMARY OF EOM-CCSD CALCULATIONS"
+_EOM_ROW = re.compile(
+    r"^\s*(\S+)\s+(-?\d+\.\d+)\s+-?\d+\.\d+\s+-?\d+\.\d+\s+[A-Z ]+$"
+)
+_EOM_ROOT = re.compile(r"^\s*THE TOTAL ENERGY OF ROOT\s+(\d+)\s+IS")
+_EOM_AMPLITUDE = re.compile(
+    r"^\s*R1=\s*(-?\d+\.\d+)\s+FOR\s+I -> A\s*=\s*(\d+)\s+(\d+)\s*$"
+)
 _NMR_ATOM = re.compile(r"^\s*(\d+)\s+([A-Za-z]\S*)\s+X\s+-?\d")
 _NMR_ISOTROPIC = re.compile(r"^\s+(-?\d+\.\d+)\s*$")
 _NMR_ANISOTROPY = re.compile(r"^\s*\(\s*(-?\d+\.\d+)\s*\)\s*$")
@@ -377,6 +395,10 @@ class _SpectraParsingMixin:
                 start = i
         if start is None:
             self._read_transition_moments()
+            if not self.data["tddft"]:
+                self._read_cis()
+            if not self.data["tddft"]:
+                self._read_eomcc()
             return
         mult = self._tddft_multiplicity(start)
         states = {}
@@ -388,10 +410,10 @@ class _SpectraParsingMixin:
                 osc = float(match.group(8))
                 states[index] = {
                     "state": index,
-                    "label": match.group(2),
+                    "label": match.group(2) or "",
                     "mult": mult,
                     "energy_ev": ev,
-                    "energy_nm": EV_NM / ev if ev else 0.0,
+                    "energy_nm": EV_NM / ev if ev > 0 else 0.0,
                     "energy_cm": ev * EV_TO_CM,
                     "osc": osc,
                     "osc_len": osc,
@@ -418,7 +440,7 @@ class _SpectraParsingMixin:
                     # The summary rounds to 3 decimals in eV; the state block prints 6
                     ev = float(detail.group(2))
                     current["energy_ev"] = ev
-                    current["energy_nm"] = EV_NM / ev if ev else 0.0
+                    current["energy_nm"] = EV_NM / ev if ev > 0 else 0.0
                     current["energy_cm"] = ev * EV_TO_CM
                 continue
             osc = _STATE_OSC.match(line)
@@ -428,11 +450,108 @@ class _SpectraParsingMixin:
             amplitude = _AMPLITUDE.match(line)
             if amplitude and current is not None:
                 # GAMESS prints orbitals from 1; the MO table numbers them from 0.
+                spin = {"ALP": "a", "BET": "b"}.get(amplitude.group(3), "")
                 current["transitions"].append(
-                    f"{int(amplitude.group(1)) - 1} -> {int(amplitude.group(2)) - 1} "
-                    f"(coeff: {amplitude.group(3)})"
+                    f"{int(amplitude.group(1)) - 1}{spin} -> "
+                    f"{int(amplitude.group(2)) - 1}{spin} "
+                    f"(coeff: {amplitude.group(4)})"
                 )
         self.data["tddft"] = [states[k] for k in sorted(states)]
+
+    def _read_cis(self):
+        """Excited states of the last CITYP=CIS calculation (length form)."""
+        tables = [i for i, line in enumerate(self.lines) if _CIS_TABLE in line]
+        if not tables:
+            return
+        states = []
+        for line in self.lines[tables[-1] + 1 :]:
+            match = _CIS_ROW.match(line)
+            if not match:
+                if states or not line.strip():
+                    break
+                continue  # the column titles and their rule
+            ev = float(match.group(3)) * EV_PER_HARTREE
+            states.append(
+                {
+                    "state": len(states) + 1,
+                    "label": match.group(2),
+                    "mult": int(match.group(1)),
+                    "energy_ev": ev,
+                    "energy_nm": EV_NM / ev if ev > 0 else 0.0,
+                    "energy_cm": ev * EV_TO_CM,
+                    "osc": 0.0,
+                    "osc_len": 0.0,
+                    "transitions": [],
+                }
+            )
+        first = tables[-2] if len(tables) > 1 else 0
+        current = None
+        for line in self.lines[first : tables[-1]]:
+            match = _CIS_STATE.match(line)
+            if match:
+                number = int(match.group(1))
+                current = states[number - 1] if number <= len(states) else None
+                if current is not None:
+                    current["transitions"] = []
+                continue
+            match = _CIS_AMPLITUDE.match(line)
+            if match and current is not None:
+                current["transitions"].append(
+                    f"{int(match.group(1)) - 1} -> {int(match.group(2)) - 1} "
+                    f"(coeff: {match.group(3)})"
+                )
+        current = None
+        for line in self.lines[tables[-1] :]:
+            match = _CIS_TRANSITION.match(line)
+            if match:
+                number = int(match.group(1))
+                current = states[number - 1] if number <= len(states) else None
+                continue
+            match = _STATE_OSC.match(line)
+            if match and current is not None:
+                current["osc"] = current["osc_len"] = float(match.group(1))
+                current = None
+        self.data["tddft"] = states
+
+    def _read_eomcc(self):
+        """Excited states of an EOM-CCSD job, which prints no oscillator strengths."""
+        start = self._last_index(lambda line: _EOM_TABLE in line)
+        if start is None:
+            return
+        amplitudes, pending = {}, []
+        for line in self.lines[:start]:
+            match = _EOM_AMPLITUDE.match(line)
+            if match:
+                pending.append(
+                    f"{int(match.group(2)) - 1} -> {int(match.group(3)) - 1} "
+                    f"(coeff: {match.group(1)})"
+                )
+                continue
+            match = _EOM_ROOT.match(line)
+            if match:
+                amplitudes[int(match.group(1))] = pending
+                pending = []
+        states = []
+        for line in self.lines[start + 1 :]:
+            match = _EOM_ROW.match(line)
+            if not match:
+                if states:
+                    break
+                continue
+            number = len(states) + 1
+            ev = float(match.group(2)) * EV_PER_HARTREE
+            states.append(
+                {
+                    "state": number,
+                    "label": match.group(1),
+                    "mult": self.data.get("mult") or 1,
+                    "energy_ev": ev,
+                    "energy_nm": EV_NM / ev if ev > 0 else 0.0,
+                    "energy_cm": ev * EV_TO_CM,
+                    "transitions": amplitudes.get(number, []),
+                }
+            )
+        self.data["tddft"] = states
 
     def _read_transition_moments(self):
         """Transitions from the lowest CI state of a RUNTYP=TRANSITN job (length form)."""

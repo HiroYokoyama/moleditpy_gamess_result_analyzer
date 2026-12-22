@@ -135,6 +135,7 @@ BOHR_TO_ANGSTROM = 0.529177249
 
 _VERSION = re.compile(r"GAMESS VERSION\s*=\s*(.+?)\s*\*")
 _FINAL = re.compile(r"^\s*FINAL\s+\S+\s+ENERGY IS\s+(-?\d+\.\d+)")
+_MP2_TOTAL = re.compile(r"^\s*E\(MP2\)=\s*(-?\d+\.\d+)")
 _SEARCH_POINT = re.compile(r"BEGINNING GEOMETRY SEARCH POINT NSERCH=\s*(\d+)")
 _SEARCH_RESULT = re.compile(
     r"^\s*NSERCH:\s*(\d+)\s+E=\s*(-?\d+\.\d+)\s+GRAD\. MAX=\s*(\d+\.\d+)"
@@ -160,6 +161,10 @@ _FMO_GRADIENT_ROW = re.compile(
 _IRC_POINT = re.compile(r"POINT\s+(\d+)\s+ON THE REACTION PATH")
 _IRC_STOTAL = re.compile(r"AT PATH DISTANCE STOTAL\s*=\s*(-?\d+\.\d+)")
 _IRC_ENERGY = re.compile(r"^\s*TOTAL ENERGY\s*=\s*(-?\d+\.\d+)\s+HARTREE")
+_SURFACE_POINT = re.compile(
+    r"^\s*COORD 1=\s*(-?\d+\.\d+)\s+COORD 2=\s*(-?\d+\.\d+)\s*$"
+)
+_SURFACE_ENERGY = re.compile(r"^\s*HAS ENERGY VALUE\s+(-?\d+\.\d+)")
 _NAMED_VECTOR = re.compile(
     r"^\s*([A-Za-z]\S*)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$"
 )
@@ -272,7 +277,7 @@ class _StructureParsingMixin:
                 displaced = "next"
                 continue
             if "BEGINNING GEOMETRY SEARCH POINT NSERCH" in line:
-                located = False
+                located = displaced = False
             elif "EQUILIBRIUM GEOMETRY LOCATED" in line or "SADDLE POINT LOCATED" in line:
                 self.data["converged"] = located = True
 
@@ -357,10 +362,16 @@ class _StructureParsingMixin:
                 point = i
                 continue
             result = _SEARCH_RESULT.match(line)
-            if result is None or point is None:
+            if result is None:
                 continue
             atoms, coords = [], []
-            for k in range(point, i):
+            if point is None:
+                if self.data["scan_steps"] or int(result.group(1)) != 0:
+                    continue
+                # HESS=CALC computes the starting point before announcing any.
+                atoms, coords = self._first_structure()
+                point = 0
+            for k in range(point if point else i, i):
                 if "COORDINATES OF ALL ATOMS ARE (ANGS)" in self.lines[k]:
                     atoms, coords = self._read_geometry(k)
                     break
@@ -402,6 +413,37 @@ class _StructureParsingMixin:
             self._read_drc()
         elif any(_MEX_STEP.match(l) for l in self.lines):
             self._read_mex()
+        elif any(_SURFACE_ENERGY.match(l) for l in self.lines):
+            self._read_surface()
+
+    def _read_surface(self):
+        """The points of a RUNTYP=SURFACE map; the results shown are the last one's."""
+        steps = self.data["scan_steps"]
+        points = []
+        for i, line in enumerate(self.lines[:-1]):
+            at = _SURFACE_POINT.match(line)
+            found = _SURFACE_ENERGY.match(self.lines[i + 1])
+            if not (at and found):
+                continue
+            rows = []
+            for row in self.lines[i + 2 :]:
+                match = _NAMED_VECTOR.match(row)
+                if not match:
+                    break
+                rows.append([float(match.group(k)) for k in (2, 3, 4)])
+            if rows and len(rows) == len(self.data["atoms"]):
+                energy = self._precise_energy(i, float(found.group(1)))
+                points.append((float(at.group(1)), float(at.group(2)), energy, rows))
+        two_dimensional = len({p[1] for p in points}) > 1
+        for number, (first, second, energy, coords) in enumerate(points, 1):
+            step = self._path_step(
+                number, energy, list(self.data["atoms"]), coords, [], first
+            )
+            if two_dimensional:
+                step["scan_coord2"] = second
+            steps.append(step)
+        if points:
+            self.data["coords"] = [list(xyz) for xyz in points[-1][3]]
 
     def _path_step(self, point, energy, atoms, coords, grads, coordinate):
         """One entry of data["scan_steps"] along a path."""
@@ -435,19 +477,26 @@ class _StructureParsingMixin:
                 return value if abs(value - rounded) < 1.0e-5 else rounded
         return rounded
 
+    def _saddle_energy(self, first_point):
+        """The energy the path starts from, at the level of its other points."""
+        energy = None
+        for line in self.lines[:first_point]:
+            if "JUMPING OFF SADDLE POINT" in line:
+                break
+            match = _MP2_TOTAL.match(line)
+            if match:
+                return float(match.group(1))
+            match = _FINAL.match(line)
+            if match and energy is None:
+                energy = float(match.group(1))
+        return energy
+
     def _read_irc(self):
         """The points of an IRC run, with the saddle point first when it starts there."""
         steps = self.data["scan_steps"]
         first_point = next(i for i, l in enumerate(self.lines) if _IRC_POINT.search(l))
         if any("JUMPING OFF SADDLE POINT" in l for l in self.lines[:first_point]):
-            energy = next(
-                (
-                    float(m.group(1))
-                    for l in self.lines[:first_point]
-                    if (m := _FINAL.match(l))
-                ),
-                None,
-            )
+            energy = self._saddle_energy(first_point)
             atoms, coords = self._first_structure()
             if energy is not None and atoms:
                 steps.append(self._path_step(0, energy, atoms, coords, [], 0.0))
