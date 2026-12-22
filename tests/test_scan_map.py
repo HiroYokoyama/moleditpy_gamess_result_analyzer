@@ -1,6 +1,8 @@
 """The 2D scan map, its graph settings and the trajectory window that shows them."""
 
+import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -49,6 +51,18 @@ class TestCoordinates(unittest.TestCase):
     def test_print_noise_does_not_make_a_second_grid_line(self):
         self.assertFalse(M.is_two_dimensional(grid_steps(ys=(90.0, 90.0004))))
 
+    def test_a_very_fine_scan_keeps_every_grid_line(self):
+        steps = grid_steps(xs=(1.0, 1.001, 1.002, 1.003), ys=(90.0, 91.0))
+        self.assertEqual(len(M._grid_lines([s["scan_coord"] for s in steps])), 4)
+        self.assertFalse(M.coordinate_repeats(steps[::2]))
+
+    def test_a_path_changing_both_coordinates_is_not_a_grid(self):
+        path = [{"scan_coord": 1 + 0.1 * i, "scan_coord2": 90 + i} for i in range(5)]
+        self.assertFalse(M.is_two_dimensional(path))
+
+    def test_an_unfinished_second_row_is_already_a_grid(self):
+        self.assertTrue(M.is_two_dimensional(grid_steps()[:3]))
+
     def test_repeated_coordinates_are_noticed(self):
         self.assertTrue(M.coordinate_repeats(grid_steps()))
         self.assertFalse(M.coordinate_repeats(grid_steps(ys=(90.0,))))
@@ -75,6 +89,18 @@ class TestOptions(unittest.TestCase):
         self.assertIs(got["fill"], True)
         self.assertEqual(got["font_size"], 10)
         self.assertNotIn("x", got)
+
+    def test_saved_numbers_are_brought_into_range(self):
+        got = M.merged_options(
+            {
+                "font_size": -5,
+                "marker_size": 10**30,
+                "line_width": float("nan"),
+                "max_energy": float("inf"),
+            }
+        )
+        for key, (low, high) in M.LIMITS.items():
+            self.assertTrue(low <= got[key] <= high, key)
 
     def test_usable_saved_values_are_kept(self):
         got = M.merged_options({"colormap": "turbo", "levels": 7, "max_energy": 50})
@@ -122,6 +148,31 @@ class TestDrawing(unittest.TestCase):
         self.draw(steps, [1.0] * len(steps))
         self.assertEqual(self.axes.get_xlabel(), "R")
 
+    def test_energies_equal_but_for_rounding_can_be_drawn(self):
+        energies = [-13127498.1975] * 6
+        energies[2] -= 1.9e-9
+        self.assertLess(energies[2], energies[0])
+        self.draw(grid_steps(), energies)
+        self.assertEqual(self.axes.get_xlabel(), "R")
+
+    def test_contour_labels_tell_absolute_energies_apart(self):
+        steps = grid_steps()
+        energies = [-262500.0 + 10 * i for i in range(6)]
+        self.draw(steps, energies, line_labels=True, levels=5)
+        texts = [t.get_text() for t in self.axes.texts]
+        self.assertGreater(len(texts), 1)
+        for text in texts:
+            self.assertAlmostEqual((float(text) + 262500.0) % 10, 0.0)
+
+    def test_contour_lines_of_negative_energies_are_solid(self):
+        self.draw(grid_steps())
+        lines = [
+            c for c in self.axes.collections if getattr(c, "filled", None) is False
+        ]
+        self.assertTrue(lines)
+        for style in lines[0].get_linestyle():
+            self.assertIsNone(style[1])
+
     def test_swapped_axes_swap_points_and_labels(self):
         scatter, _indices, _bar = self.draw(grid_steps(), swap_axes=True)
         self.assertEqual(tuple(scatter.get_offsets()[0]), (90.0, 1.3))
@@ -156,6 +207,25 @@ class TestDrawing(unittest.TestCase):
         self.assertEqual((line.get_color(), line.get_linewidth()), ("green", 3.0))
         self.assertAlmostEqual(self.axes.get_ylim()[1], 2.0)
         self.assertEqual(len(scatter.get_offsets()), 3)
+
+    def test_the_energy_limit_fills_the_profile(self):
+        options = {**M.DEFAULT_OPTIONS, "limit_energy": True, "max_energy": 10.0}
+        M.draw_profile(self.axes, [0, 1], [-5.0, 995.0], options)
+        self.assertEqual(self.axes.get_ylim(), (-5.5, 5.0))
+
+    def test_a_limit_above_every_point_changes_nothing(self):
+        M.draw_profile(self.axes, [0, 1], [0.0, 1.0], M.DEFAULT_OPTIONS)
+        expected = self.axes.get_ylim()
+        self.axes.clear()
+        options = {**M.DEFAULT_OPTIONS, "limit_energy": True, "max_energy": 100.0}
+        M.draw_profile(self.axes, [0, 1], [0.0, 1.0], options)
+        self.assertEqual(self.axes.get_ylim(), expected)
+
+    def test_a_label_with_unfinished_math_is_drawn_as_typed(self):
+        for text in (r"$\alph$", "$_$", "$", r"$\alpha$"):
+            M.apply_text(self.axes, {**M.DEFAULT_OPTIONS, "title": text})
+            self.fig.canvas.draw()
+        self.assertEqual(self.axes.get_title(), r"$\alpha$")
 
     def test_a_profile_without_its_line_keeps_the_points(self):
         options = {**M.DEFAULT_OPTIONS, "lines": False}
@@ -251,6 +321,133 @@ class TestTrajectoryWindow(unittest.TestCase):
         self.assertIsNone(window._highlight_marker)
         window.on_step_selected(2)
         self.assertIsNotNone(window._highlight_marker)
+
+    def test_playback_and_gif_frames_do_not_undo_unselect(self):
+        window = self.window(grid_steps())
+        for flag in ("is_playing", "_gif_saving"):
+            window.clear_selection()
+            setattr(window, flag, True)
+            window.on_step_selected(2)
+            self.assertIsNone(window._highlight_marker, flag)
+            setattr(window, flag, False)
+
+    def test_going_to_the_current_step_marks_it_again(self):
+        window = self.window(grid_steps())
+        window.clear_selection()
+        window.go_to_first_frame()
+        self.assertIsNotNone(window._highlight_marker)
+
+    def test_windows_keep_each_others_changes(self):
+        one, two = self.window(grid_steps()), self.window(grid_steps())
+        one.on_graph_options_changed({"colormap": "turbo"})
+        two.on_graph_options_changed({"font_size": 12})
+        with open(two.settings_file, encoding="utf-8") as fh:
+            saved = json.load(fh)["trajectory_graph"]
+        self.assertEqual((saved["colormap"], saved["font_size"]), ("turbo", 12))
+
+    def test_typed_labels_stay_with_their_coordinate(self):
+        window = self.window(grid_steps())
+        window.on_graph_options_changed({"xlabel": "Bond", "ylabel": "Angle"})
+        window.on_graph_options_changed({"swap_axes": True})
+        labels = [window.graph_options[k] for k in ("xlabel", "ylabel")]
+        self.assertEqual(labels, ["Angle", "Bond"])
+
+    def test_map_labels_are_not_put_on_the_profile(self):
+        window = self.window(grid_steps())
+        window.sender = lambda: None
+        window.on_graph_options_changed({"title": "Mine", "ylabel": "Angle"})
+        for to_map, ylabel in ((False, ""), (True, "Angle")):
+            window.radio_map.setChecked(to_map)
+            window.on_x_axis_mode_changed()
+            self.assertEqual(window.graph_options["ylabel"], ylabel)
+            self.assertEqual(window.graph_options["title"], "Mine")
+
+    @unittest.skipUnless(HAS_MATPLOTLIB, "matplotlib is not installed")
+    def test_the_lowest_point_is_marked_on_a_log_scale(self):
+        window = self.window(grid_steps())
+        window.show_map, window.use_log_scale = False, True
+        window.plot_data()
+        self.assertGreater(window._highlight_marker.get_ydata()[0], 0.0)
+
+
+REAL_WINDOW = r"""
+import gc, importlib, os, sys, tempfile, weakref
+root, package = sys.argv[1:]
+sys.path.insert(0, root)
+sys.dont_write_bytecode = True
+errors = []
+sys.excepthook = lambda kind, value, trace: errors.append(repr(value))
+from PySide6.QtCore import Qt
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication, QMainWindow
+app = QApplication([])
+T = importlib.import_module(package + ".traj_analysis")
+folder = tempfile.TemporaryDirectory()
+T.__file__ = os.path.join(folder.name, "traj_analysis.py")
+steps = [
+    {"energy": -1.0 + 0.1 * i + 0.01 * j - 0.001 * c, "scan_step_id": 3 * i + j,
+     "scan_coord": 1.3 + 0.1 * i, "scan_coord2": 90.0 + 10 * j,
+     "type": "opt_cycle", "atoms": ["H"], "coords": [[0.0, 0.0, 0.0]]}
+    for i in range(3) for j in range(3) for c in range(2)
+]
+w = T.TrajectoryResultDialog(QMainWindow(), steps)
+w.show()
+QTest.qWait(30)
+settings = w.graph_settings
+w.show_graph_settings()
+
+title = settings._widgets["title"]
+title.setText("Mine")
+QTest.keyClick(title, Qt.Key.Key_Return)
+assert w.graph_options["title"] == "Mine", "Enter pressed Reset"
+QTest.keyClick(w.spin_fps, Qt.Key.Key_Return)
+assert w.is_playing, "Enter pressed Unselect"
+w.toggle_play()
+
+limits = w.canvas.axes.get_xlim(), w.canvas.axes.get_ylim()
+w.radio_idx.click()
+w.chk_log.setChecked(True)
+w.radio_map.click()
+w.radio_full.click()
+assert (w.canvas.axes.get_xlim(), w.canvas.axes.get_ylim()) == limits, "map shrank"
+
+w.toolbar.push_current()
+w.canvas.axes.set_xlim(1.35, 1.45)
+w.toolbar.push_current()
+w.radio_idx.click()
+limits = w.canvas.axes.get_xlim()
+w.toolbar.home()
+assert w.canvas.axes.get_xlim() == limits, "Home used the zoom of the map"
+
+w.close()
+assert not settings.isVisible(), "the settings outlived the window"
+gone = weakref.ref(w)
+del w, settings, title
+gc.collect()
+assert gone() is None, "a closed window is kept"
+assert not errors, errors
+"""
+
+
+class TestRealWindow(unittest.TestCase):
+    def test_the_window_under_real_qt(self):
+        environment = {**os.environ, "QT_QPA_PLATFORM": "offscreen"}
+        probe = "import PySide6.QtTest, PySide6.QtWidgets, matplotlib"
+        if subprocess.run(
+            [sys.executable, "-c", probe], env=environment, capture_output=True
+        ).returncode:
+            self.skipTest("PySide6 or matplotlib is not installed")
+        root, package = os.path.split(os.path.abspath(H._PKG_DIR))
+        done = subprocess.run(
+            [sys.executable, "-c", REAL_WINDOW, root, package],
+            env=environment,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=300,
+            check=False,
+        )
+        self.assertEqual(done.returncode, 0, done.stderr)
 
 
 if __name__ == "__main__":

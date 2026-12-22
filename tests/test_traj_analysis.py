@@ -202,6 +202,8 @@ class _FakeDialog:
 
     _map_indices = None
     _unselected = False
+    use_log_scale = False
+    _select_step = TrajectoryResultDialog._select_step
 
     def __init__(self, steps, unit="kJ/mol", relative=True):
         self.steps = steps
@@ -540,6 +542,9 @@ class _FakeNavDialog:
         self.is_playing = is_playing
         self.slider = MagicMock()
         self.toggle_play_calls = 0
+
+    def _select_step(self, idx):
+        TrajectoryResultDialog._select_step(self, idx)
 
     def toggle_play(self):
         self.toggle_play_calls += 1

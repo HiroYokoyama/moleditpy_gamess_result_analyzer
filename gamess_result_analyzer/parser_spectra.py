@@ -20,12 +20,14 @@ _MODE_ATOM = re.compile(r"^\s*\d+\s+[A-Za-z]\S*\s+X\s+(.+)$")
 _MODE_AXIS = re.compile(r"^\s+([YZ])\s+(.+)$")
 _FINAL_ENERGY = re.compile(r"^\s*FINAL\s+\S+\s+ENERGY IS\s+(-?\d+\.\d+)")
 _MP2_ENERGY = re.compile(r"^\s*E\(MP2\)=\s*(-?\d+\.\d+)")
+_CC_ENERGY = re.compile(r"^\s*COUPLED-CLUSTER ENERGY E\(.*\)\s*=\s*(-?\d+\.\d+)")
 _THERMO_ROW = re.compile(r"^\s*(ELEC\.|TRANS\.|ROT\.|VIB\.|TOTAL)\s+(-?\d+\.\d+.*)$")
 _TDDFT_ROW = re.compile(
-    r"^\s*(\d+)\s+(?:(\S+)\s+)?(-?\d+\.\d+)\s+(-?\d+\.\d+)"
+    r"^\s*(\d+)\s+(?:([A-Za-z]\S*)\s+)?(-?\d+\.\d+)\s+(-?\d+\.\d+)"
     r"\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(\d+\.\d+)\s*$"
 )
 _TDDFT_MULT = re.compile(r"^\s*NSTATE=\s*\d+\s+IROOT\s*=\s*\d+\s+MULT\s*=\s*(\d+)")
+_TDDFT_KIND = re.compile(r"\bTDDFT\s*=\s*(SPNFLP|MRSF)\b")
 _TDDFT_REFERENCE = re.compile(r"TDDFT CALCULATION FOR SCFTYP=(\S+)")
 _STATE_DETAIL = re.compile(
     r"^\s*STATE #\s*(\d+)\s+ENERGY\s*=(?:\s*(-?\d+\.\d+)\s+EV\b)?"
@@ -34,8 +36,16 @@ _STATE_OSC = re.compile(r"^\s*OSCILLATOR STRENGTH\s*=\s*(-?\d+\.\d+)\s*$")
 _AMPLITUDE = re.compile(
     r"^\s*(\d+)\s+(\d+)\s+(?:\((ALP|BET)\)\s+)?(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$"
 )
+_SPIN_FLIP_TABLE = re.compile(r"SUMMARY OF (?:SPIN-FLIP|MRSF-DFT) RESULTS")
+_SPIN_FLIP_ROW = re.compile(
+    r"^\s*(\d+)\s+([A-Za-z]\S*)\s+(-?\d+\.\d+)\s+-?\d+\.\d+\s+(\d+\.\d+)"
+    r"(?:\s+-?\d+\.\d+\s+-?\d+\.\d+\s+-?\d+\.\d+\s+(\d+\.\d+))?\s*$"
+)
+_SPIN_FLIP_AMPLITUDE = re.compile(r"^\s*\d+\s+(-?\d+\.\d+)\s+(\d+)\s+->\s+(\d+)\s*$")
 _CIS_TABLE = "CI-SINGLES EXCITATION ENERGIES"
-_CIS_ROW = re.compile(r"^\s*(\d)([A-Z]\S*)\s+(-?\d+\.\d+)(?:\s+-?\d+\.\d+){4}\s*$")
+_CIS_ROW = re.compile(
+    r"^\s*(\d)([A-Z]\S*)\s+(-?\d+\.\d+)(?:\s+-?\d+\.\d+){4}(?:\s+(\d+\.\d+))?\s*$"
+)
 _CIS_STATE = re.compile(r"^\s*EXCITED STATE\s+(\d+)\s+ENERGY=")
 _CIS_AMPLITUDE = re.compile(r"^\s*(\d+)\s+(\d+)\s+(-?\d+\.\d+)\s*$")
 _CIS_TRANSITION = re.compile(
@@ -43,11 +53,20 @@ _CIS_TRANSITION = re.compile(
 )
 _EOM_TABLE = "SUMMARY OF EOM-CCSD CALCULATIONS"
 _EOM_ROW = re.compile(
-    r"^\s*(\S+)\s+(-?\d+\.\d+)\s+-?\d+\.\d+\s+-?\d+\.\d+\s+[A-Z ]+$"
+    r"^\s*(\S+)\s+(-?\d+\.\d+)\s+-?\d+\.\d+\s+(-?\d+\.\d+)\s+[A-Z ]+$"
 )
-_EOM_ROOT = re.compile(r"^\s*THE TOTAL ENERGY OF ROOT\s+(\d+)\s+IS")
+_EOM_ROOT = re.compile(r"^\s*THE TOTAL ENERGY OF ROOT\s+\d+\s+IS.*=\s*(-?\d+\.\d+)")
+_EOM_SYMMETRY = re.compile(r"^\s*SYMMETRY OF THE STATE:\s*(\S+)")
 _EOM_AMPLITUDE = re.compile(
     r"^\s*R1=\s*(-?\d+\.\d+)\s+FOR\s+I -> A\s*=\s*(\d+)\s+(\d+)\s*$"
+)
+_EOM_STATE_PROPERTIES = "EXCITED STATE EOMCCSD PROPERTIES"
+_EOM_PROPERTY_SYMMETRY = re.compile(r"^\s*SYMMETRY OF THE STATE\s+(\S+)\s*$")
+_EOM_TRANSITION = re.compile(
+    r"^\s*TRANSITION:\s+(-?\d+\.\d+) EV\s+==>\s+(-?\d+\.\d+) EV"
+)
+_EOM_OSC = re.compile(
+    r"^\s*OSCILLATOR\s+STRENGTH\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)"
 )
 _NMR_ATOM = re.compile(r"^\s*(\d+)\s+([A-Za-z]\S*)\s+X\s+-?\d")
 _NMR_ISOTROPIC = re.compile(r"^\s+(-?\d+\.\d+)\s*$")
@@ -235,9 +254,7 @@ class _SpectraParsingMixin:
             for ch_line, scale in reversed(coord_headers):
                 if ch_line < start:
                     atoms, cand_coords = self._read_geometry(ch_line, scale)
-                    if cand_coords and (
-                        not expected_atoms or atoms == expected_atoms
-                    ):
+                    if cand_coords and (not expected_atoms or atoms == expected_atoms):
                         coords = cand_coords
                     break
 
@@ -291,7 +308,8 @@ class _SpectraParsingMixin:
         """The electronic energy at the geometry of the analysis at line *start*.
 
         A search with a hessian at every step goes on to other geometries after it.
-        An MP2 hessian belongs to the MP2 energy, printed after the SCF one.
+        An MP2 or coupled-cluster hessian belongs to that energy, printed after
+        the SCF one.
         """
         before = [n for n in getattr(self, "_energy_lines", []) if n < start]
         if not before:
@@ -305,6 +323,8 @@ class _SpectraParsingMixin:
                 energy = float(match.group(1))
             elif (match := _MP2_ENERGY.match(line)) and self._is_mp2_job():
                 return float(match.group(1))
+            elif match := _CC_ENERGY.match(line):
+                energy = float(match.group(1))
         return energy
 
     def _is_mp2_job(self):
@@ -399,6 +419,8 @@ class _SpectraParsingMixin:
                 self._read_cis()
             if not self.data["tddft"]:
                 self._read_eomcc()
+            if not self.data["tddft"]:
+                self._read_spin_flip()
             return
         mult = self._tddft_multiplicity(start)
         states = {}
@@ -479,11 +501,11 @@ class _SpectraParsingMixin:
                     "energy_ev": ev,
                     "energy_nm": EV_NM / ev if ev > 0 else 0.0,
                     "energy_cm": ev * EV_TO_CM,
-                    "osc": 0.0,
-                    "osc_len": 0.0,
                     "transitions": [],
                 }
             )
+            if match.group(4):
+                states[-1]["osc"] = states[-1]["osc_len"] = float(match.group(4))
         first = tables[-2] if len(tables) > 1 else 0
         current = None
         for line in self.lines[first : tables[-1]]:
@@ -506,7 +528,12 @@ class _SpectraParsingMixin:
             if match:
                 number = int(match.group(1))
                 current = states[number - 1] if number <= len(states) else None
+                if current is not None and "OPTICALLY INACTIVE" in line:
+                    current["osc"] = current["osc_len"] = 0.0
+                    current = None
                 continue
+            if "TRANSITION BETWEEN EXCITED STATES" in line:
+                break
             match = _STATE_OSC.match(line)
             if match and current is not None:
                 current["osc"] = current["osc_len"] = float(match.group(1))
@@ -514,11 +541,11 @@ class _SpectraParsingMixin:
         self.data["tddft"] = states
 
     def _read_eomcc(self):
-        """Excited states of an EOM-CCSD job, which prints no oscillator strengths."""
+        """Excited states of an EOM-CCSD job; only CCPRPE=.T. prints strengths."""
         start = self._last_index(lambda line: _EOM_TABLE in line)
         if start is None:
             return
-        amplitudes, pending = {}, []
+        roots, pending, symmetry = [], [], ""
         for line in self.lines[:start]:
             match = _EOM_AMPLITUDE.match(line)
             if match:
@@ -527,9 +554,13 @@ class _SpectraParsingMixin:
                     f"(coeff: {match.group(1)})"
                 )
                 continue
+            match = _EOM_SYMMETRY.match(line)
+            if match:
+                symmetry = match.group(1)
+                continue
             match = _EOM_ROOT.match(line)
             if match:
-                amplitudes[int(match.group(1))] = pending
+                roots.append((symmetry, float(match.group(1)), pending))
                 pending = []
         states = []
         for line in self.lines[start + 1 :]:
@@ -538,19 +569,119 @@ class _SpectraParsingMixin:
                 if states:
                     break
                 continue
-            number = len(states) + 1
+            total = float(match.group(3))
+            # Each symmetry may number its roots from 1, so the energy names the root.
+            root = next(
+                (
+                    r
+                    for r in roots
+                    if r[0] == match.group(1) and abs(r[1] - total) < 1.0e-7
+                ),
+                None,
+            )
+            if root:
+                roots.remove(root)
             ev = float(match.group(2)) * EV_PER_HARTREE
             states.append(
                 {
-                    "state": number,
+                    "state": len(states) + 1,
                     "label": match.group(1),
                     "mult": self.data.get("mult") or 1,
                     "energy_ev": ev,
                     "energy_nm": EV_NM / ev if ev > 0 else 0.0,
                     "energy_cm": ev * EV_TO_CM,
-                    "transitions": amplitudes.get(number, []),
+                    "transitions": root[2] if root else [],
                 }
             )
+        self._read_eom_strengths(start, states)
+        self.data["tddft"] = states
+
+    def _read_eom_strengths(self, start, states):
+        """Add the strengths from the ground state, printed per component."""
+        waiting = list(states)
+        symmetry = current = None
+        for line in self.lines[start:]:
+            if _EOM_STATE_PROPERTIES in line:
+                symmetry = current = None
+                continue
+            match = _EOM_PROPERTY_SYMMETRY.match(line)
+            if match:
+                symmetry = match.group(1)
+                continue
+            match = _EOM_TRANSITION.match(line)
+            if match:
+                current = None
+                if float(match.group(1)) == 0.0:
+                    ev = float(match.group(2))
+                    current = next(
+                        (
+                            s
+                            for s in waiting
+                            if s["label"] == symmetry
+                            and abs(s["energy_ev"] - ev) < 2e-3
+                        ),
+                        None,
+                    )
+                continue
+            match = _EOM_OSC.match(line)
+            if match and current is not None:
+                total = sum(float(v) for v in match.groups())
+                current["osc"] = current["osc_len"] = total
+                waiting.remove(current)
+                current = None
+
+    def _read_spin_flip(self):
+        """States of a spin-flip or MRSF TD-DFT job above its lowest one.
+
+        State 0 is the high-spin reference and state 1 the lowest state found,
+        often the ground state, so the energies are counted from state 1, as
+        the MRSF strengths are. The amplitudes start from the reference.
+        """
+        tables = [i for i, l in enumerate(self.lines) if _SPIN_FLIP_TABLE.search(l)]
+        if not tables:
+            return
+        amplitudes, current = {}, None
+        for line in self.lines[tables[-2] if len(tables) > 1 else 0 : tables[-1]]:
+            match = _STATE_DETAIL.match(line)
+            if match:
+                current = amplitudes[int(match.group(1))] = []
+                continue
+            match = _SPIN_FLIP_AMPLITUDE.match(line)
+            if match and current is not None:
+                current.append(
+                    f"{int(match.group(2)) - 1}a -> {int(match.group(3)) - 1}b "
+                    f"(coeff: {match.group(1)})"
+                )
+        mult = self._tddft_multiplicity(tables[-1])
+        states, lowest = [], None
+        for line in self.lines[tables[-1] + 1 :]:
+            match = _SPIN_FLIP_ROW.match(line)
+            if not match:
+                if lowest is not None:
+                    break
+                continue
+            number, total = int(match.group(1)), float(match.group(3))
+            if lowest is None:
+                lowest = total
+                continue
+            ev = (total - lowest) * EV_PER_HARTREE
+            state = {
+                "state": number,
+                "label": match.group(2),
+                "mult": mult,
+                "s2": float(match.group(4)),
+                "energy_ev": ev,
+                "energy_nm": EV_NM / ev if ev > 0 else 0.0,
+                "energy_cm": ev * EV_TO_CM,
+                "transitions": [
+                    f"<S^2> = {match.group(4)}; energy from state 1",
+                    "Amplitudes, from the reference state 0:",
+                    *amplitudes.get(number, []),
+                ],
+            }
+            if match.group(5):
+                state["osc"] = state["osc_len"] = float(match.group(5))
+            states.append(state)
         self.data["tddft"] = states
 
     def _read_transition_moments(self):
@@ -609,7 +740,8 @@ class _SpectraParsingMixin:
         """Multiplicity of the excited states summarised at line *before*.
 
         A closed-shell run computes singlets or, with MULT=3, triplets; an
-        open-shell reference's states keep the ground multiplicity.
+        open-shell reference's states keep the ground multiplicity. Spin-flip
+        states mix multiplicities (None); MRSF computes the one asked for.
         """
         mult, reference = 1, "RHF"
         for line in self.lines[:before]:
@@ -621,7 +753,13 @@ class _SpectraParsingMixin:
                 reference = ref.group(1)
             if line.strip() == "TRIPLET  = T":
                 mult = 3
-        if reference not in ("RHF", "RKS"):
+        kind = next(
+            (m.group(1) for l in self.lines[:before] if (m := _TDDFT_KIND.search(l))),
+            None,
+        )
+        if kind == "SPNFLP":
+            return None
+        if reference not in ("RHF", "RKS") and kind != "MRSF":
             return self.data.get("mult") or 1
         return mult
 

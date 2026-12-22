@@ -172,6 +172,8 @@ _MEX_STEP = re.compile(
     r"^\s*NSERCH:\s*(\d+)\s+E=\s*(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+GM=\s*(\d+\.\d+)\s+GR=\s*(\d+\.\d+)"
 )
 _NUMERICAL_HESSIAN = re.compile(r"^\s*METHOD=(SEMINUM|NUMERIC|FULLNUM)\b")
+_NUMERICAL_GRADIENT = re.compile(r"\bNUMGRD\s*=\s*T\b")
+_COUPLED_CLUSTER = "COUPLED-CLUSTER ENERGY E("
 _OPTTOL = re.compile(r"OPTTOL\s*=\s*(\d*\.?\d+E[-+]\d+)")
 
 
@@ -222,6 +224,7 @@ class _StructureParsingMixin:
         """Version, charge/multiplicity, final energy and geometry, job status."""
         last_angs = last_bohr = None
         raman = any("RUNTYP=RAMAN" in line for line in self.lines)
+        numerical = any(_NUMERICAL_GRADIENT.search(line) for line in self.lines)
         displaced = False
         predicted = False
         located = False
@@ -234,8 +237,9 @@ class _StructureParsingMixin:
                 predicted = True
                 continue
             if "COORDINATES OF ALL ATOMS ARE (ANGS)" in line:
-                # A failed search ends on a geometry it never computed.
-                if not predicted:
+                # A failed search ends on a geometry it never computed, and a
+                # numerical gradient prints each displaced one.
+                if not (predicted or (numerical and displaced is True and not located)):
                     last_angs = i
                 predicted = False
                 continue
@@ -268,17 +272,22 @@ class _StructureParsingMixin:
                     if self._displaced_line is None:
                         self._displaced_line = i
                     continue
-                self.data["scf_energy"] = float(match.group(1))
+                # GAMESS prints 0 for an SCF that did not converge.
+                self.data["scf_energy"] = float(match.group(1)) or None
                 self._energy_line = i
-                self._energy_lines.append(i)
+                if self.data["scf_energy"] is not None:
+                    self._energy_lines.append(i)
                 self._displaced_line = None
                 continue
             if _NUMERICAL_HESSIAN.match(line):
                 displaced = "next"
                 continue
             if "BEGINNING GEOMETRY SEARCH POINT NSERCH" in line:
-                located = displaced = False
-            elif "EQUILIBRIUM GEOMETRY LOCATED" in line or "SADDLE POINT LOCATED" in line:
+                located = False
+                displaced = "next" if numerical else False
+            elif (
+                "EQUILIBRIUM GEOMETRY LOCATED" in line or "SADDLE POINT LOCATED" in line
+            ):
                 self.data["converged"] = located = True
 
         # Orbitals and properties printed before this line belong to another geometry.
@@ -420,6 +429,7 @@ class _StructureParsingMixin:
         """The points of a RUNTYP=SURFACE map; the results shown are the last one's."""
         steps = self.data["scan_steps"]
         points = []
+        last_line = 0
         for i, line in enumerate(self.lines[:-1]):
             at = _SURFACE_POINT.match(line)
             found = _SURFACE_ENERGY.match(self.lines[i + 1])
@@ -431,8 +441,16 @@ class _StructureParsingMixin:
                 if not match:
                     break
                 rows.append([float(match.group(k)) for k in (2, 3, 4)])
-            if rows and len(rows) == len(self.data["atoms"]):
-                energy = self._precise_energy(i, float(found.group(1)))
+            energy = float(found.group(1))
+            if energy:
+                energy = self._precise_energy(i, energy)
+            else:
+                energy = self._scf_energy_between(last_line, i)
+            last_line = i
+            if not rows or len(rows) != len(self.data["atoms"]):
+                continue
+            self.data["coords"] = [list(xyz) for xyz in rows]
+            if energy:
                 points.append((float(at.group(1)), float(at.group(2)), energy, rows))
         two_dimensional = len({p[1] for p in points}) > 1
         for number, (first, second, energy, coords) in enumerate(points, 1):
@@ -442,8 +460,32 @@ class _StructureParsingMixin:
             if two_dimensional:
                 step["scan_coord2"] = second
             steps.append(step)
-        if points:
-            self.data["coords"] = [list(xyz) for xyz in points[-1][3]]
+        headers = [
+            i
+            for i, line in enumerate(self.lines[: self._energy_line])
+            if "COORDINATES (BOHR)" in line
+        ]
+        if headers:
+            self._structure_start = headers[-1]
+            if (self._energy_line or 0) > last_line:  # cut short after a point's SCF
+                atoms, coords = self._read_geometry(headers[-1], BOHR_TO_ANGSTROM)
+                if len(atoms) == len(self.data["atoms"]):
+                    self.data["coords"] = coords
+
+    def _scf_energy_between(self, first, end):
+        """The SCF energy of a surface point listed with 0, or None.
+
+        GAMESS lists 0 for an SCF that did not converge, and for every point of
+        a job with two levels; a correlated energy is then not the SCF one.
+        """
+        energy = None
+        for line in self.lines[first:end]:
+            if _MP2_TOTAL.match(line) or _COUPLED_CLUSTER in line:
+                return None
+            match = _FINAL.match(line)
+            if match:
+                energy = float(match.group(1)) or None
+        return energy
 
     def _path_step(self, point, energy, atoms, coords, grads, coordinate):
         """One entry of data["scan_steps"] along a path."""
@@ -479,17 +521,27 @@ class _StructureParsingMixin:
 
     def _saddle_energy(self, first_point):
         """The energy the path starts from, at the level of its other points."""
-        energy = None
-        for line in self.lines[:first_point]:
-            if "JUMPING OFF SADDLE POINT" in line:
-                break
-            match = _MP2_TOTAL.match(line)
-            if match:
-                return float(match.group(1))
-            match = _FINAL.match(line)
-            if match and energy is None:
-                energy = float(match.group(1))
-        return energy
+        jump = next(
+            i for i, l in enumerate(self.lines) if "JUMPING OFF SADDLE POINT" in l
+        )
+        path = next(
+            (
+                float(match.group(1))
+                for l in self.lines[first_point:]
+                if (match := _IRC_ENERGY.match(l))
+            ),
+            None,
+        )
+        for pattern in (_MP2_TOTAL, _FINAL):
+            found = [
+                (i, float(match.group(1)))
+                for i, l in enumerate(self.lines[:first_point])
+                if (match := pattern.match(l))
+            ]
+            # The level is the one that gave the first point's own energy.
+            if found and path is not None and abs(found[-1][1] - path) < 1.0e-6:
+                return found[0][1] if found[0][0] < jump else None
+        return None
 
     def _read_irc(self):
         """The points of an IRC run, with the saddle point first when it starts there."""

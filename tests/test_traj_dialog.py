@@ -20,6 +20,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 import gui_harness
 
 T = gui_harness.load_isolated("traj_analysis")
+_settings_dir = tempfile.TemporaryDirectory()  # not the package's settings.json
+T.__file__ = os.path.join(_settings_dir.name, "traj_analysis.py")
 
 HARTREE_TO_KJ = 2625.4996395
 HARTREE_TO_KCAL = 627.50947406
@@ -492,11 +494,16 @@ class TestGifExport(_TrajCase):
         app = MagicMock()
         if on_events:
             app.processEvents.side_effect = on_events
-        with patch.object(T.QDialog, "exec", lambda *_a: accepted, create=True), patch.object(
-            T.QFileDialog, "getSaveFileName", return_value=(path, ""), create=True
-        ), patch.object(T, "QApplication", app), patch.object(T, "HAS_PIL", True), patch.object(
-            T, "Image", MagicMock()
-        ), patch.object(T, "encode_frames_to_gif", encode):
+        with (
+            patch.object(T.QDialog, "exec", lambda *_a: accepted, create=True),
+            patch.object(
+                T.QFileDialog, "getSaveFileName", return_value=(path, ""), create=True
+            ),
+            patch.object(T, "QApplication", app),
+            patch.object(T, "HAS_PIL", True),
+            patch.object(T, "Image", MagicMock()),
+            patch.object(T, "encode_frames_to_gif", encode),
+        ):
             self.dlg.save_gif()
         return encode
 

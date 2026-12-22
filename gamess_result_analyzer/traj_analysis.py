@@ -30,6 +30,7 @@ from PySide6.QtCore import Qt, QTimer
 from .gif_export import Image, HAS_PIL, encode_frames_to_gif
 from .scan_map import (
     DEFAULT_OPTIONS,
+    LOG_FLOOR,
     TEXT_OPTIONS,
     UNITS,
     apply_text,
@@ -78,6 +79,7 @@ class TrajectoryResultDialog(QDialog):
     _map_colorbar = None
     graph_options = DEFAULT_OPTIONS
     _unselected = False
+    _other_labels = ("", "")  # axis labels typed for the view not shown
 
     # pylint: disable=attribute-defined-outside-init
     # Qt pattern: widget attributes are set in init_ui(), called from __init__.
@@ -260,12 +262,14 @@ class TrajectoryResultDialog(QDialog):
         self.btn_unselect.setToolTip(
             "Hide the mark of the current step, for saving the graph without it"
         )
-        self.btn_unselect.clicked.connect(lambda: self.clear_selection())
+        self.btn_unselect.clicked.connect(self.clear_selection)
         toggle_layout.addWidget(self.btn_unselect)
 
         self.btn_graph_settings = QPushButton("Graph Settings...")
-        self.btn_graph_settings.clicked.connect(lambda: self.show_graph_settings())
+        self.btn_graph_settings.clicked.connect(self.show_graph_settings)
         toggle_layout.addWidget(self.btn_graph_settings)
+        for button in (self.btn_unselect, self.btn_graph_settings):
+            button.setAutoDefault(False)  # Enter in the FPS box would press it
         self.layout().addLayout(toggle_layout)
 
         # Disable Log Scale by default (if not relative)
@@ -426,7 +430,9 @@ class TrajectoryResultDialog(QDialog):
         # Update log scale enable state
         self.chk_log.setEnabled(self.show_relative and not self.show_map)
         if not self.show_relative:
+            self.chk_log.blockSignals(True)  # the energies are not updated yet
             self.chk_log.setChecked(False)
+            self.chk_log.blockSignals(False)
             self.use_log_scale = False
 
         self.recalc_energies()
@@ -435,9 +441,6 @@ class TrajectoryResultDialog(QDialog):
         self.slider.setValue(0)
         self.slider.blockSignals(False)
         self.plot_data()
-        self.canvas.axes.relim()
-        self.canvas.axes.autoscale_view()
-        self.canvas.draw()
         self.on_step_changed(0)
 
     def on_toggle_mode(self):
@@ -464,14 +467,21 @@ class TrajectoryResultDialog(QDialog):
 
     def on_graph_options_changed(self, options):
         """Apply edited graph options to the plot and keep them for the next file."""
-        self.graph_options = {**self.graph_options, **options}
-        self._save_graph_options()
+        old, options = self.graph_options, {**self.graph_options, **options}
+        changed = {k: v for k, v in options.items() if v != old[k]}
+        if "swap_axes" in changed:  # typed labels stay with their coordinate
+            options.update(xlabel=options["ylabel"], ylabel=options["xlabel"])
+            self.graph_settings.set_options(options)
+        self.graph_options = options
+        self._save_graph_options(changed)
         self.plot_data()
 
-    def _save_graph_options(self):
-        """Store the graph options, except the labels written for this file."""
-        saved = {k: v for k, v in self.graph_options.items() if k not in TEXT_OPTIONS}
-        save_section(self.settings_file, "trajectory_graph", saved)
+    def _save_graph_options(self, changed):
+        """Store the changed options, except the labels written for this file."""
+        changed = {k: v for k, v in changed.items() if k not in TEXT_OPTIONS}
+        if changed:  # merged, since another window may have saved others
+            saved = load_section(self.settings_file, "trajectory_graph")
+            save_section(self.settings_file, "trajectory_graph", {**saved, **changed})
 
     def on_log_changed(self):
         """Toggle log-scale plotting of the energy axis and redraw."""
@@ -487,7 +497,17 @@ class TrajectoryResultDialog(QDialog):
             return
 
         self.show_coord_x = self.radio_coord.isChecked()
-        self.show_map = self.radio_map.isChecked()
+        if self.show_map != self.radio_map.isChecked():
+            self.show_map = self.radio_map.isChecked()
+            shown = (self.graph_options["xlabel"], self.graph_options["ylabel"])
+            xlabel, ylabel = self._other_labels
+            self._other_labels = shown
+            self.graph_options = {
+                **self.graph_options,
+                "xlabel": xlabel,
+                "ylabel": ylabel,
+            }
+            self.graph_settings.set_options(self.graph_options)
         self.graph_settings.show_map_options(self.show_map)
         self.chk_log.setEnabled(self.show_relative and not self.show_map)
         # plot_data handles relim / autoscale / draw / highlight_point internally.
@@ -499,7 +519,7 @@ class TrajectoryResultDialog(QDialog):
         """Switch the displayed energy unit and refresh the plot and step label."""
         self.current_unit = unit
         self.graph_options = {**self.graph_options, "unit": unit}
-        self._save_graph_options()
+        self._save_graph_options({"unit": unit})
         self.update_display_values()
         self.plot_data()
         self.on_step_changed(self.slider.value())
@@ -527,6 +547,7 @@ class TrajectoryResultDialog(QDialog):
             self._map_colorbar = None
         self._map_indices = None
         self.canvas.axes.clear()
+        self.toolbar.update()  # its zoom history belongs to the previous axes
         self._highlight_marker = None
         self._highlight_line = None
 
@@ -658,6 +679,8 @@ class TrajectoryResultDialog(QDialog):
             return
 
         y = self.display_energies[idx]
+        if self.use_log_scale:
+            y = max(y, LOG_FLOOR)
 
         if self.show_coord_x:
             # Explicit None checks so that 0.0 is not treated as missing.
@@ -688,8 +711,16 @@ class TrajectoryResultDialog(QDialog):
 
     def on_step_selected(self, idx):
         """Mark and show a step the user picked, also after Unselect."""
-        self._unselected = False
+        if not self.is_playing and not getattr(self, "_gif_saving", False):
+            self._unselected = False
         self.on_step_changed(idx)
+
+    def _select_step(self, idx):
+        """Pick a step, also when the slider is already there and emits nothing."""
+        self._unselected = False
+        if idx == self.slider.value():
+            self.on_step_changed(idx)
+        self.slider.setValue(idx)
 
     def on_step_changed(self, idx):
         """Update the highlight, info label and 3D structure for a newly selected step index."""
@@ -786,9 +817,7 @@ class TrajectoryResultDialog(QDialog):
             idx = event.ind[0]  # Index of point
             if self._map_indices is not None:
                 idx = self._map_indices[idx]
-            if idx == self.slider.value():
-                self.on_step_selected(idx)  # the slider emits nothing
-            self.slider.setValue(idx)
+            self._select_step(idx)
 
     def on_hover(self, event):
         """Show or hide the tooltip annotation as the mouse moves over a plotted point."""
@@ -844,6 +873,7 @@ class TrajectoryResultDialog(QDialog):
                 if step.get("atoms"):
                     self.update_structure(step["atoms"], step["coords"])
         else:
+            self.is_playing = True
             # If loop is off and we are at the last frame, start from the beginning
             if (
                 not self.chk_loop.isChecked()
@@ -854,7 +884,6 @@ class TrajectoryResultDialog(QDialog):
             fps = self.spin_fps.value()
             self.timer.start(int(1000 / fps))
             self.btn_play.setText("Pause")
-            self.is_playing = True
 
     def on_fps_changed(self):
         """Apply a changed FPS spin box value to the running playback timer."""
@@ -888,13 +917,13 @@ class TrajectoryResultDialog(QDialog):
         """Stop playback and jump the slider to the first step."""
         if self.is_playing:
             self.toggle_play()
-        self.slider.setValue(0)
+        self._select_step(0)
 
     def go_to_last_frame(self):
         """Stop playback and jump the slider to the last step."""
         if self.is_playing:
             self.toggle_play()
-        self.slider.setValue(len(self.steps) - 1)
+        self._select_step(len(self.steps) - 1)
 
     def save_graph(self):
         """Prompt for a path and save the energy profile plot as an image."""
@@ -1091,11 +1120,12 @@ class TrajectoryResultDialog(QDialog):
         except Exception as e:  # pylint: disable=broad-exception-caught
             QMessageBox.critical(self, "Error", f"Failed to save GIF:\n{e}")
         finally:
-            self._gif_saving = False
             self.btn_save_gif.setEnabled(True)
             self.setCursor(Qt.CursorShape.ArrowCursor)
             if getattr(self, "_is_closing", False) is not True:
                 self.slider.setValue(original_idx)
+            self._gif_saving = False
+            if getattr(self, "_is_closing", False) is not True:
                 if was_playing:
                     self.toggle_play()
 
@@ -1109,6 +1139,7 @@ class TrajectoryResultDialog(QDialog):
     def closeEvent(self, event):
         """Stop animation, push final structure with full bond orders, then clean up."""
         self._is_closing = True
+        self.graph_settings.close()
         if getattr(self, "timer", None) is not None and self.timer.isActive():
             self.timer.stop()
         self.is_playing = False  # ensure bond orders run in update_structure below

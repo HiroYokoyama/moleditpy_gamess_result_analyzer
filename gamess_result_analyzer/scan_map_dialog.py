@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from .scan_map import CHOICES, DEFAULT_OPTIONS
+from .scan_map import CHOICES, DEFAULT_OPTIONS, LIMITS
 
 
 class GraphSettingsDialog(QDialog):
@@ -40,22 +40,22 @@ class GraphSettingsDialog(QDialog):
         self._add_text(form, "title", "Title:")
         self._add_text(form, "xlabel", "X label:")
         self._add_text(form, "ylabel", "Y label:")
-        self._add_number(form, "font_size", "Font size:", QSpinBox(), 6, 30)
-        self._add_number(form, "marker_size", "Marker size:", QSpinBox(), 1, 400)
+        self._add_number(form, "font_size", "Font size:", QSpinBox())
+        self._add_number(form, "marker_size", "Marker size:", QSpinBox())
         self._add_check(form, "points", "Calculated points")
         self._add_check(form, "lines", "Lines")
         self._add_check(form, "limit_energy", "Limit the energy range")
         energy = QDoubleSpinBox()
         energy.setDecimals(4)
         energy.setToolTip("Above the lowest point, in the unit shown on the plot")
-        self._add_number(form, "max_energy", "Highest energy:", energy, 0.0001, 1e6)
+        self._add_number(form, "max_energy", "Highest energy:", energy)
 
         self.profile_group = QGroupBox("Energy profile")
         form = QFormLayout(self.profile_group)
         self._add_choice(form, "line_color", "Line color:")
         width = QDoubleSpinBox()
         width.setSingleStep(0.5)
-        self._add_number(form, "line_width", "Line width:", width, 0.5, 10.0)
+        self._add_number(form, "line_width", "Line width:", width)
         self._add_choice(form, "point_color", "Point color:")
         self._add_check(form, "grid", "Grid")
         layout.addWidget(self.profile_group)
@@ -63,7 +63,7 @@ class GraphSettingsDialog(QDialog):
         self.map_group = QGroupBox("2D map")
         form = QFormLayout(self.map_group)
         self._add_choice(form, "colormap", "Color map:")
-        self._add_number(form, "levels", "Contour levels:", QSpinBox(), 2, 100)
+        self._add_number(form, "levels", "Contour levels:", QSpinBox())
         self._add_check(form, "fill", "Fill between contours")
         self._add_check(form, "line_labels", "Energies on the lines")
         self._add_check(form, "swap_axes", "Swap X and Y")
@@ -71,9 +71,11 @@ class GraphSettingsDialog(QDialog):
 
         buttons = QHBoxLayout()
         reset = QPushButton("Reset")
-        reset.clicked.connect(lambda: self.reset())
+        reset.clicked.connect(self.reset)
         close = QPushButton("Close")
         close.clicked.connect(self.close)
+        for button in (reset, close):
+            button.setAutoDefault(False)  # Enter in a field would press it
         buttons.addWidget(reset)
         buttons.addStretch()
         buttons.addWidget(close)
@@ -89,7 +91,7 @@ class GraphSettingsDialog(QDialog):
         """Add a line edit; left empty, the plot keeps its automatic text."""
         edit = QLineEdit()
         edit.setPlaceholderText("Automatic")
-        edit.textChanged.connect(lambda _text: self._changed())
+        edit.textChanged.connect(self._changed)
         self._widgets[key] = edit
         form.addRow(label, edit)
 
@@ -97,21 +99,21 @@ class GraphSettingsDialog(QDialog):
         """Add a combo box of the option's choices."""
         combo = QComboBox()
         combo.addItems(list(CHOICES[key]))
-        combo.currentTextChanged.connect(lambda _text: self._changed())
+        combo.currentTextChanged.connect(self._changed)
         self._widgets[key] = combo
         form.addRow(label, combo)
 
-    def _add_number(self, form, key, label, spin, low, high):
+    def _add_number(self, form, key, label, spin):
         """Add a spin box with its range."""
-        spin.setRange(low, high)
-        spin.valueChanged.connect(lambda _value: self._changed())
+        spin.setRange(*LIMITS[key])
+        spin.valueChanged.connect(self._changed)
         self._widgets[key] = spin
         form.addRow(label, spin)
 
     def _add_check(self, form, key, label):
         """Add a check box."""
         check = QCheckBox(label)
-        check.toggled.connect(lambda _on: self._changed())
+        check.toggled.connect(self._changed)
         self._widgets[key] = check
         form.addRow(check)
 
@@ -150,7 +152,7 @@ class GraphSettingsDialog(QDialog):
         self.set_options(DEFAULT_OPTIONS)
         self._changed()
 
-    def _changed(self):
+    def _changed(self, _value=None):
         """Hand the current options to the plot."""
         if not self._loading:
             self._on_change(self.options())

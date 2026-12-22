@@ -29,6 +29,8 @@ CLAIMS = [
     ("ch3_utddft", "show_tddft", "TDDFTDialog"),
     ("h2co_cis", "show_tddft", "TDDFTDialog"),
     ("h2co_eomccsd", "show_tddft", "TDDFTDialog"),
+    ("methylene_spnflp", "show_tddft", "TDDFTDialog"),
+    ("methylene_mrsf", "show_tddft", "TDDFTDialog"),
     ("water_surface2d", "show_trajectory", "TrajectoryResultDialog"),
     ("methanol_nmr", "show_nmr", "NMRDialog"),
     ("water_rhf_mo", "show_bond_analysis", "BondAnalysisDialog"),

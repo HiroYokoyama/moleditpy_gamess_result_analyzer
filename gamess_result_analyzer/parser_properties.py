@@ -24,6 +24,7 @@ _ESP_NAMES = {
     "CONNOLLY": "Connolly ESP",
     "GEODESIC": "Geodesic ESP",
 }
+_CIS_PROPERTIES = "PROPERTIES...FOR THE WAVEFUNCTION OF EXCITED STATE"
 _NBO_SPIN_BANNER = re.compile(r"^\s*\*{3,}\s*(Alpha|Beta)\s+spin orbitals\s*\*{3,}\s*$")
 _NBO_TOTAL = re.compile(
     r"^\s*(Total Lewis|Valence non-Lewis|Rydberg non-Lewis|Total non-Lewis)"
@@ -56,9 +57,18 @@ class _PropertyParsingMixin:
     def _last_index(self, predicate):
         """Last line index satisfying *predicate* at the final structure, or None."""
         # Earlier blocks belong to another geometry (an IRC's saddle point,
-        # a MEX search's start), not to the structure shown.
+        # a MEX search's start), not to the structure shown; those after a CIS
+        # state's title to that state, not to the SCF energy shown.
         start = getattr(self, "_structure_start", 0)
-        for i in range(len(self.lines) - 1, start - 1, -1):
+        end = next(
+            (
+                i
+                for i in range(start, len(self.lines))
+                if _CIS_PROPERTIES in self.lines[i]
+            ),
+            len(self.lines),
+        )
+        for i in range(end - 1, start - 1, -1):
             if predicate(self.lines[i]):
                 return i
         return None
@@ -96,6 +106,8 @@ class _PropertyParsingMixin:
         for line in lines:
             if first is not None and _FINAL_ENERGY.match(line):
                 break
+            if "CALCULATION FOR SCFTYP=" in line:
+                break  # spin-flip states print an <S**2> of their own
             match = _SZ.search(line)
             if match:
                 sz = abs(float(match.group(1)))
@@ -196,7 +208,9 @@ class _PropertyParsingMixin:
         under its own banner in the last NBO run; spin is then "alpha" or
         "beta". A closed-shell job has one range, the whole file, spin None.
         """
-        run = max((i for i, l in enumerate(self.lines) if _starts_nbo_run(l)), default=0)
+        run = max(
+            (i for i, l in enumerate(self.lines) if _starts_nbo_run(l)), default=0
+        )
         banners = [
             (i, match.group(1).lower())
             for i in range(run, len(self.lines))
@@ -211,7 +225,7 @@ class _PropertyParsingMixin:
     def _last_with(self, text, first, end):
         """Index of the last line in [first, end) containing *text*, or None."""
         for i in range(end - 1, first - 1, -1):
-            if text in self.lines[i]:
+            if text.upper() in self.lines[i].upper():
                 return i
         return None
 
@@ -240,7 +254,9 @@ class _PropertyParsingMixin:
                 continue
             found = False
             for line in self.lines[start + 1 : end]:
-                if "NBO analysis completed" in line or (found and "Total Lewis" in line):
+                if "NBO analysis completed" in line or (
+                    found and "Total Lewis" in line
+                ):
                     break
                 m = pattern.match(line)
                 if not m:
@@ -452,9 +468,7 @@ class _PropertyParsingMixin:
             r"(Cor|Val|Ryd)\(\s*([^)]+)\)\s+(\d+\.\d+)(?:\s+(-?\d+\.\d+))?\s*$"
         )
         rows = []
-        start = _first_in_last_nbo_run(
-            self.lines, "natural atomic orbital occupancies"
-        )
+        start = _first_in_last_nbo_run(self.lines, "natural atomic orbital occupancies")
         if start is not None:
             gap = 0
             has_energy = True
@@ -595,9 +609,7 @@ class _PropertyParsingMixin:
         for orb in orbitals:
             orb["hybrids"] = []
         for spin, first, end in self._nbo_spin_ranges():
-            start = self._last_with(
-                "Bond orbital / Coefficients / Hybrids", first, end
-            )
+            start = self._last_with("Bond orbital / Coefficients / Hybrids", first, end)
             if start is None:
                 continue
             hybrids = self._nbo_hybrid_rows(start, end)

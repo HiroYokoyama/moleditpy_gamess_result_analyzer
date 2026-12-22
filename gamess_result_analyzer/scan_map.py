@@ -1,7 +1,10 @@
 """Energy map of a surface scan over two coordinates, for the trajectory window."""
 
+import math
+
 from matplotlib.cm import ScalarMappable
 from matplotlib.colors import Normalize
+from matplotlib.mathtext import MathTextParser
 
 COLORMAPS = (
     "viridis",
@@ -47,6 +50,16 @@ DEFAULT_OPTIONS = {
     "max_energy": 100.0,
     "swap_axes": False,
 }
+#: Smallest and largest value of the numeric settings.
+LIMITS = {
+    "font_size": (6, 30),
+    "marker_size": (1, 400),
+    "line_width": (0.5, 10.0),
+    "levels": (2, 100),
+    "max_energy": (0.0001, 1e6),
+}
+#: Drawn in place of zero on a logarithmic axis.
+LOG_FLOOR = 1e-7
 #: Belong to one file's coordinates, so they are not kept for the next.
 TEXT_OPTIONS = ("title", "xlabel", "ylabel")
 
@@ -64,20 +77,19 @@ def merged_options(saved):
     for key, choices in CHOICES.items():
         if options[key] not in choices:
             options[key] = DEFAULT_OPTIONS[key]
-    options["levels"] = min(max(options["levels"], 2), 100)
+    for key, (low, high) in LIMITS.items():
+        options[key] = min(max(low, options[key]), high)  # low also replaces NaN
     return options
-
-
-def _same(a, b):
-    """Whether two printed coordinate values belong to one grid line."""
-    return abs(a - b) < 2e-3
 
 
 def _grid_lines(values):
     """Sorted distinct values, merging those that differ only by print noise."""
+    values = sorted(values)
+    widest = max((b - a for a, b in zip(values, values[1:])), default=0.0)
+    noise = 2e-3 if widest > 4e-3 else 5e-4  # keeps the points of a very fine scan
     lines = []
-    for value in sorted(values):
-        if not lines or not _same(lines[-1], value):
+    for value in values:
+        if not lines or value - lines[-1] >= noise:
             lines.append(value)
     return lines
 
@@ -95,6 +107,15 @@ def map_position(step, swap=False):
     return (y, x) if swap else (x, y)
 
 
+def _drawable(text):
+    """The text, its dollar signs taken literally where they enclose no valid math."""
+    try:
+        MathTextParser("agg").parse(text)
+    except ValueError:
+        return text.replace("$", r"\$")
+    return text
+
+
 def apply_text(axes, options):
     """Put the user's title, axis labels and font size on a drawn plot."""
     for key, get, put in (
@@ -103,14 +124,16 @@ def apply_text(axes, options):
         ("ylabel", axes.get_ylabel, axes.set_ylabel),
     ):
         size = options["font_size"] + (2 if key == "title" else 0)
-        put(options[key] or get(), fontsize=size)
+        put(_drawable(options[key]) or get(), fontsize=size)
     axes.tick_params(labelsize=options["font_size"])
 
 
 def is_two_dimensional(steps):
-    """Whether the steps span a grid of at least two values along both coordinates."""
+    """Whether the steps span a grid, not a path that changes both coordinates at once."""
     points = [p for p in map(map_position, steps) if p is not None]
-    return all(len(_grid_lines([p[k] for p in points])) > 1 for k in (0, 1))
+    xs, ys = (_grid_lines([p[k] for p in points]) for k in (0, 1))
+    cells = {(_nearest(xs, x), _nearest(ys, y)) for x, y in points}
+    return min(len(xs), len(ys)) > 1 and len(cells) > max(len(xs), len(ys))
 
 
 def coordinate_repeats(steps):
@@ -135,7 +158,7 @@ def coordinate_text(step, separator="\n"):
 def draw_profile(axes, x, y, options, log_scale=False):
     """Draw the energy against one axis; returns the scatter of its points."""
     if log_scale:
-        y = [max(value, 1e-7) for value in y]
+        y = [max(value, LOG_FLOOR) for value in y]
         axes.set_yscale("log")
     if options["lines"]:
         axes.plot(
@@ -159,8 +182,9 @@ def draw_profile(axes, x, y, options, log_scale=False):
     )
     if options["grid"]:
         axes.grid(True, which="both", ls="-", alpha=0.3)
-    if options["limit_energy"]:
-        axes.set_ylim(top=min(y) + options["max_energy"])
+    low, span = min(y), options["max_energy"]
+    if options["limit_energy"] and max(y) > low + span:
+        axes.set_ylim(None if log_scale else low - 0.05 * span, low + span)
     return scatter
 
 
@@ -225,7 +249,8 @@ def _draw_contours(axes, xs, ys, cells, energies, energy_range, options):
         for r in range(len(ys))
     ]
     count = options["levels"]
-    levels = [low + (high - low) * k / count for k in range(count + 1)]
+    # Energies equal but for rounding give the same level several times.
+    levels = sorted({low + (high - low) * k / count for k in range(count + 1)})
     if options["fill"]:
         axes.contourf(
             xs,
@@ -237,13 +262,14 @@ def _draw_contours(axes, xs, ys, cells, energies, energy_range, options):
             vmax=high,
             extend="max" if high < top else "neither",
         )
-    if options["lines"]:
+    if options["lines"] and len(levels) > 2:
         lines = axes.contour(
             xs,
             ys,
             grid,
             levels=levels[1:-1],
             linewidths=0.6,
+            linestyles="solid",
             **(
                 {"colors": "white", "alpha": 0.7}
                 if options["fill"]
@@ -251,4 +277,6 @@ def _draw_contours(axes, xs, ys, cells, energies, energy_range, options):
             ),
         )
         if options["line_labels"]:
-            axes.clabel(lines, fontsize=max(options["font_size"] - 2, 6), fmt="%.4g")
+            decimals = max(0, 1 - math.floor(math.log10(levels[1] - levels[0])))
+            size = max(options["font_size"] - 2, 6)
+            axes.clabel(lines, fontsize=size, fmt=f"%.{decimals}f")
