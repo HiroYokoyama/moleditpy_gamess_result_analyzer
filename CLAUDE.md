@@ -177,6 +177,12 @@ Files in `tests/sample_outputs/` must go through `tools/sanitize_gamess_log.py`
 and contain only textbook molecules. Never commit a raw log: it records the path,
 user and machine.
 
+`tests/sample_outputs/job_outputs/` holds every output of the reference jobs, failed
+runs included, sanitized with `tools/sanitize_gamess_log.py`. `tests/test_job_outputs.py`
+checks each against its own text and against `expected.json`, a digest of all parsed
+values. After an intended parser change run `python tests/test_job_outputs.py --update`
+and review which keys of `expected.json` moved.
+
 ## Conventions
 
 Error handling policy is in `CONTRIBUTING.md` and is enforced in review: never

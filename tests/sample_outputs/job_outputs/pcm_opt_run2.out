@@ -1,0 +1,3506 @@
+          *******************************************************
+          *                                                     *
+          *      GAMESS VERSION = 15 JUL 2024 (R2 Patch 1)          *
+          *                                                     *
+          *              doi.org/10.1063/5.0005188              *
+          *                                                     *
+          **************** 64 BIT LINUX VERSION *****************
+
+
+            ECHO OF THE FIRST FEW INPUT CARDS -
+ INPUT CARD> $CONTRL SCFTYP=RHF RUNTYP=OPTIMIZE DFTTYP=B3LYP $END
+ INPUT CARD> $PCM SOLVNT=WATER $END
+ INPUT CARD> $FORCE METHOD=SEMINUM $END
+ INPUT CARD> $STATPT HSSEND=.T. $END
+ INPUT CARD> $BASIS GBASIS=N31 NGAUSS=6 NDFUNC=1 $END
+ INPUT CARD> $SYSTEM MWORDS=50 MEMDDI=20 $END
+ INPUT CARD> $DATA
+ INPUT CARD>aud_pcm_opt
+ INPUT CARD>C1
+ INPUT CARD>O 8.0 0.0 0.0 0.1173
+ INPUT CARD>H 1.0 0.0 0.7572 -0.4692
+ INPUT CARD>H 1.0 0.0 -0.7572 -0.4692
+ INPUT CARD> $END
+     50000000 WORDS OF MEMORY AVAILABLE
+
+     BASIS OPTIONS
+     -------------
+     GBASIS=N31          IGAUSS=       6      POLAR=POPN31
+     NDFUNC=       1     NFFUNC=       0     DIFFSP=       F
+     NPFUNC=       0      DIFFS=       F     BASNAM=
+
+
+     RUN TITLE
+     ---------
+ aud_pcm_opt
+
+ THE POINT GROUP OF THE MOLECULE IS C1
+ THE ORDER OF THE PRINCIPAL AXIS IS     0
+
+ ATOM      ATOMIC                      COORDINATES (BOHR)
+           CHARGE         X                   Y                   Z
+ O           8.0     0.0000000000        0.0000000000        0.2216648584
+ H           1.0     0.0000000000        1.4309005179       -0.8866594334
+ H           1.0     0.0000000000       -1.4309005179       -0.8866594334
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9577756 *  0.9577756 *
+   2 H       0.9577756 *  0.0000000    1.5144000 *
+   3 H       0.9577756 *  1.5144000 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+
+     ATOMIC BASIS SET
+     ----------------
+ THE CONTRACTED PRIMITIVE FUNCTIONS HAVE BEEN UNNORMALIZED
+ THE CONTRACTED BASIS FUNCTIONS ARE NOW NORMALIZED TO UNITY
+
+  SHELL TYPE  PRIMITIVE        EXPONENT          CONTRACTION COEFFICIENT(S)
+
+ O
+
+      1   S       1          5484.6716600    0.001831074430
+      1   S       2           825.2349460    0.013950172200
+      1   S       3           188.0469580    0.068445078098
+      1   S       4            52.9645000    0.232714335992
+      1   S       5            16.8975704    0.470192897984
+      1   S       6             5.7996353    0.358520852987
+
+      2   L       7            15.5396162   -0.110777549525    0.070874268231
+      2   L       8             3.5999336   -0.148026262701    0.339752839147
+      2   L       9             1.0137618    1.130767015354    0.727158577316
+
+      3   L      10             0.2700058    1.000000000000    1.000000000000
+
+      4   D      11             0.8000000    1.000000000000
+
+ H
+
+      5   S      12            18.7311370    0.033494604338
+      5   S      13             2.8253944    0.234726953484
+      5   S      14             0.6401217    0.813757326146
+
+      6   S      15             0.1612778    1.000000000000
+
+ H
+
+      7   S      16            18.7311370    0.033494604338
+      7   S      17             2.8253944    0.234726953484
+      7   S      18             0.6401217    0.813757326146
+
+      8   S      19             0.1612778    1.000000000000
+
+ TOTAL NUMBER OF BASIS SET SHELLS             =    8
+ NUMBER OF CARTESIAN GAUSSIAN BASIS FUNCTIONS =   19
+ NUMBER OF ELECTRONS                          =   10
+ CHARGE OF MOLECULE                           =    0
+ SPIN MULTIPLICITY                            =    1
+ NUMBER OF OCCUPIED ORBITALS (ALPHA)          =    5
+ NUMBER OF OCCUPIED ORBITALS (BETA )          =    5
+ TOTAL NUMBER OF ATOMS                        =    3
+ THE NUCLEAR REPULSION ENERGY IS        9.1895344284
+
+ SELECTED MURRAY-HANDY-LAMING RADIAL GRID
+
+ LEGACY BECKE'S FUZZY CELL METHOD
+
+ SELECTED ORIGINAL BECKE'S PARTITION FUNCTION
+
+     LEBEDEV GRID-BASED DFT OPTIONS
+     DFTTYP=B3LYP
+     NRAD  =      96     NLEB  =     302
+     NRAD0 =      24     NLEB0 =     110
+     SWOFF =    5.00E-03 (PURE SCF -> DFT)
+     SWITCH=    3.00E-04 (COARSE -> TIGHT GRID)
+     THRESH=    0.00E+00 GTHRE=    1.00E+00
+
+ GRIMME'S EMPIRICAL DISPERSION CORRECTION= F
+
+     $CONTRL OPTIONS
+     ---------------
+ SCFTYP=RHF          RUNTYP=OPTIMIZE     EXETYP=RUN
+ MPLEVL=       0     CITYP =NONE         CCTYP =NONE         VBTYP =NONE
+ DFTTYP=B3LYP        TDDFT =NONE
+ MULT  =       1     ICHARG=       0     NZVAR =       0     COORD =UNIQUE
+ PP    =NONE         RELWFN=NONE         LOCAL =NONE         NUMGRD=       F
+ ISPHER=      -1     NOSYM =       0     MAXIT =      30     UNITS =ANGS
+ PLTORB=       F     MOLPLT=       F     AIMPAC=       F     FRIEND=
+ NPRINT=       7     IREST =       0     GEOM  =INPUT
+ NORMF =       0     NORMP =       0     ITOL  =      20     ICUT  =       9
+ INTTYP=BEST         GRDTYP=BEST         QMTTOL= 1.0E-06
+
+     $SYSTEM OPTIONS
+     ---------------
+  REPLICATED MEMORY=    50000000 WORDS (ON EVERY NODE).
+ DISTRIBUTED MEMDDI=          20 MILLION WORDS IN AGGREGATE,
+ MEMDDI DISTRIBUTED OVER   2 PROCESSORS IS    10000000 WORDS/PROCESSOR.
+ TOTAL MEMORY REQUESTED ON EACH PROCESSOR=    60000000 WORDS.
+ TIMLIM=      525600.00 MINUTES, OR     365.0 DAYS.
+ PARALL= T  BALTYP=  DLB     KDIAG=    0  COREFL= F
+ MXSEQ2=     300 MXSEQ3=     150  mem10=         0  mem22=         0
+
+ ** LOOKING UP INTERNALLY STORED DATA FOR SOLVENT=WATER    **
+ OPTICAL AND PHYSICAL CONSTANTS:
+ EPS= 78.390; EPSINF=  1.776; RSOLV=  1.385 A; VMOL=  18.070 ML/MOL;
+ TCE= .25700E-03 1/K; STEN= 71.810 DYN/CM;  DSTEN=  0.6500; CMF=  1.2770
+
+
+     INPUT FOR PCM SOLVATION CALCULATION
+     IEF   =     -10
+     ICOMP =       0     IFIELD=       0     ICAV  =       0
+     IDISP =       0     IREP  =       0     IDP   =       0
+
+     SOLVNT=WATER        EPS   = 78.3900     EPSINF=  1.7760
+     VMOL  = 18.0700     TCE   =  0.00025700 STEN  = 71.8100
+     DSTEN =  0.6500     CMF   =  1.2770     RSOLV =  1.3850
+
+     NESFP =       0
+     OMEGA = 40.0000     RET   =100.0000     FRO   =  0.7000
+
+     TABS  =298.0000     IPRINT=       0
+
+     INPUT FOR ITERATIVE C-PCM METHOD
+     IPCMIT  =         1     MXDIIS  =        50
+     MXITR1  =        50     MXITR2  =        50
+     THRES   = 0.100E-09     IMUL    =         3
+     RCUT(1) =   15.0000     RCUT(2) =   30.0000
+
+     IDIRCT  =         1
+     IMGABI  =         0     RABI    =    4.0000
+     IMGASC  =         0     RASC    =   20.0000
+     THRSLS  = 0.500E-03     DENSLS  =    0.0100
+     IEFPOL  =         1     REFPOL  =    0.0000
+
+     INPUT FOR ISOTROPIC DIELECTRICS
+     EPS=    78.39
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000      0.0000      0.1173      1.5000     78.3900
+      2      0.0000      0.7572     -0.4692      1.2000     78.3900
+      3      0.0000     -0.7572     -0.4692      1.2000     78.3900
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR PCM GRADIENT METHOD
+     IPCDER  =         3     IFAST   =         0
+     FIXPVA GRADIENTS BY PEIFENG SU AND HUI LI
+
+
+ PCM DIMENSIONS: MXSP=  2000, MXTS=       180, MEMORY=         31963
+
+          ----------------
+          PROPERTIES INPUT
+          ----------------
+
+     MOMENTS            FIELD           POTENTIAL          DENSITY
+ IEMOM =       1   IEFLD =       0   IEPOT =       0   IEDEN =       0
+ WHERE =COMASS     WHERE =NUCLEI     WHERE =NUCLEI     WHERE =NUCLEI
+ OUTPUT=BOTH       OUTPUT=BOTH       OUTPUT=BOTH       OUTPUT=BOTH
+ IEMINT=       0   IEFINT=       0                     IEDINT=       0
+                                                       MORB  =       0
+          EXTRAPOLATION IN EFFECT
+          DIIS IN EFFECT
+ ORBITAL PRINTING OPTION: NPREO=     1    19     2     1
+
+     TARGET OFFLOAD OPTIONS
+     RHF    =       F
+     CPHF    =       F
+     MAKEFP =       F
+
+     INTEGRAL TRANSFORMATION OPTIONS
+     NWORD  =            0
+     CUTTRF = 1.0E-09     MPTRAN =       0
+     DIRTRF =       F     AOINTS =DUP
+
+          INTEGRAL INPUT OPTIONS
+ NOPK  =       1 NORDER=       0 SCHWRZ=       F
+
+     THE POINT GROUP IS C1 , NAXIS= 1, ORDER= 1
+
+     DIMENSIONS OF THE SYMMETRY SUBSPACES ARE
+ A   =   19
+
+ ..... DONE SETTING UP THE RUN .....
+
+
+          STATIONARY POINT LOCATION RUN
+
+ OBTAINING INITIAL HESSIAN, HESS=GUESS
+ CARTESIAN COORDINATE OPTIMIZATION USING BADGER'S RULE FORCE CONSTANT GUESS
+
+          PARAMETERS CONTROLLING GEOMETRY SEARCH ARE
+          METHOD =QA                  UPHESS =BFGS
+          NNEG   =         0          NFRZ   =         0
+          NSTEP  =        50          IFOLOW =         1
+          HESS   =GUESS               RESTAR =         F
+          IHREP  =         0          HSSEND =         T
+          NPRT   =         0          NPUN   =         0
+          OPTTOL = 1.000E-04          RMIN   = 1.500E-03
+          RMAX   = 1.000E-01          RLIM   = 7.000E-02
+          DXMAX  = 3.000E-01          PURIFY =         F
+          MOVIE  =         F          TRUPD  =         T
+          TRMAX  = 5.000E-01          TRMIN  = 5.000E-02
+          ITBMAT =         5          STPT   =         F
+          STSTEP = 1.000E-02          PROJCT=          T
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   0 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000   0.0000000000   0.1173000000
+ H           1.0   0.0000000000   0.7572000000  -0.4692000000
+ H           1.0   0.0000000000  -0.7572000000  -0.4692000000
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          -------------
+          GUESS OPTIONS
+          -------------
+          GUESS =HUCKEL            NORB  =       0          NORDER=       0
+          MIX   =       F          PRTMO =       F          PUNMO =       F
+          TOLZ  = 1.0E-08          TOLE  = 1.0E-05
+          SYMDEN=       F          PURIFY=       F
+
+ INITIAL GUESS ORBITALS GENERATED BY HUCKEL   ROUTINE.
+ HUCKEL GUESS REQUIRES      5056 WORDS.
+
+ SYMMETRIES FOR INITIAL GUESS ORBITALS FOLLOW.   BOTH SET(S).
+     5 ORBITALS ARE OCCUPIED (    1 CORE ORBITALS).
+     2=A        3=A        4=A        5=A        6=A        7=A        8=A
+     9=A       10=A       11=A       12=A       13=A       14=A       15=A
+ ...... END OF INITIAL ORBITAL SELECTION ......
+
+                    AO INTEGRAL TECHNOLOGY
+     S,P,L SHELL ROTATED AXIS INTEGRALS, REPROGRAMMED BY
+        KAZUYA ISHIMURA (IMS) AND JOSE SIERRA (SYNSTAR).
+     S,P,D,L SHELL ROTATED AXIS INTEGRALS PROGRAMMED BY
+        KAZUYA ISHIMURA (INSTITUTE FOR MOLECULAR SCIENCE).
+     S,P,D,F,G SHELL TO TOTAL QUARTET ANGULAR MOMENTUM SUM 5,
+        ERIC PROGRAM BY GRAHAM FLETCHER (ELORET AND NASA ADVANCED
+        SUPERCOMPUTING DIVISION, AMES RESEARCH CENTER).
+     S,P,D,F,G,L SHELL GENERAL RYS QUADRATURE PROGRAMMED BY
+        MICHEL DUPUIS (PACIFIC NORTHWEST NATIONAL LABORATORY).
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   90432 WORDS OF MEMORY.
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    2
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =   34
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =  160
+ II,JST,KST,LST =  5  1  1  1 NREC =         1 INTLOC =  853
+ II,JST,KST,LST =  6  1  1  1 NREC =         1 INTLOC = 1017
+ II,JST,KST,LST =  7  1  1  1 NREC =         1 INTLOC = 1442
+ II,JST,KST,LST =  8  1  1  1 NREC =         1 INTLOC = 2121
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7563
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+          ---- POLARISABLE CONTINUUM MODEL ----
+          ----      UNIVERSITY OF PISA     ----
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000      0.0000      0.1173      1.5000     78.3900
+      2      0.0000      0.7572     -0.4692      1.2000     78.3900
+      3      0.0000     -0.7572     -0.4692      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000   0.000000000   0.117300000   1.800000000  22.262505245
+     2   0.000000000   0.757200000  -0.469200000   1.440000000   9.962035226
+     3   0.000000000  -0.757200000  -0.469200000   1.440000000   9.962035212
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.18657568(A**2)    CAVITY VOLUME=     26.85906097 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE GENERATING CAVITY .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+
+     NUCLEAR ENERGY =         9.1895344284
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=T  DEM=F  SOSCF=F
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+     MEMORY REQUIRED FOR RHF ITERS=    224635 WORDS.
+
+     EXCHANGE FUNCTIONAL   =B88&HFX
+     CORRELATION FUNCTIONAL=LYP88&VWN5
+     DFT THRESHOLD         =.115E-07
+     GRID CHANGE THRESHOLD =.300E-03
+ FOR AN EULER-MACLAURIN QUADRATURE USING  96 RADIAL POINTS:
+ SMALLEST GAUSSIAN PRIMITIVE EXPONENT=        0.1612777588 OF TYPE -S-
+ ON ATOM NUMBER   2 HAS RADIAL NORMALIZATION=  1.000000
+  LARGEST GAUSSIAN PRIMITIVE EXPONENT=     5484.6716600000 OF TYPE -S-
+ ON ATOM NUMBER   1 HAS RADIAL NORMALIZATION=  1.000000
+ DFT IS SWITCHED OFF, PERFORMING PURE SCF UNTIL SWOFF THRESHOLD IS REACHED.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+   1  0  0      -75.7718799223   -75.7718799223   0.248379227   0.725282174
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   2  1  0      -76.0081372191    -0.2362572969   0.074321581   0.086077026
+   3  2  0      -76.0195692095    -0.0114319903   0.026616245   0.027295533
+   4  3  0      -76.0208043342    -0.0012351248   0.005241266   0.006716629
+   5  4  0      -76.0208422544    -0.0000379202   0.002162379   0.003271702
+ CONVERGED TO SWOFF, SO DFT CALCULATION IS NOW SWITCHED ON.
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   6  5  0      -76.3775772101    -0.3567349558   0.095141558   0.086845893
+   7  6  0      -76.3804521799    -0.0028749698   0.020659908   0.021200283
+   8  7  0      -76.3803174129     0.0001347671   0.011312828   0.025713934
+   9  8  0      -76.3807735886    -0.0004561757   0.000180629   0.000250369
+  10  9  0      -76.3807736461    -0.0000000575   0.000022574   0.000057848
+  11 10  0      -76.3807736490    -0.0000000029   0.000002520   0.000002968
+  12 11  0      -76.3807736491    -0.0000000000   0.000000160   0.000000145
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.5 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3807736491 AFTER  12 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5288252528
+ TOTAL ELECTRON NUMBER             =        10.0000002174
+
+ Alpha HOMO=    -7.982720 eV, LUMO=    2.317160 eV, gap=   10.299880 eV
+
+   PCM ASC=     -0.0014885719
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -19.1328    -0.9976    -0.5171    -0.3738    -0.2934
+                     A          A          A          A          A
+    1  O  1  S    0.992842  -0.210396   0.000000  -0.083332  -0.000005
+    2  O  1  S    0.026238   0.469615   0.000001   0.163687  -0.000066
+    3  O  1  X    0.000001   0.000046  -0.000000  -0.000211   0.640528
+    4  O  1  Y    0.000000  -0.000000   0.522407  -0.000000   0.000000
+    5  O  1  Z   -0.001029  -0.124382  -0.000000   0.557707   0.000292
+    6  O  1  S    0.010248   0.443582  -0.000003   0.388323   0.000139
+    7  O  1  X   -0.000000   0.000084  -0.000000  -0.000244   0.510544
+    8  O  1  Y   -0.000000   0.000001   0.281282  -0.000001  -0.000000
+    9  O  1  Z   -0.000043  -0.054150   0.000001   0.387989   0.000117
+   10  O  1 XX   -0.007763  -0.010439   0.000001  -0.001041   0.000009
+   11  O  1 YY   -0.007799   0.019156   0.000000  -0.001710  -0.000038
+   12  O  1 ZZ   -0.007780   0.014806   0.000000  -0.050383  -0.000039
+   13  O  1 XY   -0.000000  -0.000000   0.000025  -0.000000  -0.000000
+   14  O  1 XZ   -0.000000  -0.000031   0.000000   0.000046  -0.032512
+   15  O  1 YZ    0.000000  -0.000000  -0.040543   0.000000   0.000000
+   16  H  2  S    0.000369   0.139033   0.233872  -0.140808  -0.000127
+   17  H  2  S   -0.001068   0.003805   0.124438  -0.093490   0.000060
+   18  H  3  S    0.000369   0.139034  -0.233871  -0.140809  -0.000127
+   19  H  3  S   -0.001068   0.003806  -0.124435  -0.093492   0.000060
+
+                      6          7          8          9         10
+                    0.0852     0.1729     0.7856     0.8663     0.8860
+                     A          A          A          A          A
+    1  O  1  S   -0.102002  -0.000000   0.000000   0.027745  -0.000235
+    2  O  1  S    0.140574   0.000001  -0.000003   0.359718   0.003875
+    3  O  1  X    0.000203   0.000000   0.000000   0.000106  -0.962110
+    4  O  1  Y    0.000001  -0.411667   0.127967  -0.000002   0.000000
+    5  O  1  Z   -0.258878  -0.000001   0.000003   0.899306   0.000775
+    6  O  1  S    1.247233  -0.000002   0.000007  -0.721347  -0.005319
+    7  O  1  X   -0.000074  -0.000000  -0.000000  -0.000108   1.036579
+    8  O  1  Y    0.000000  -0.754951   0.521051   0.000000  -0.000000
+    9  O  1  Z   -0.468593   0.000000  -0.000003  -0.758028  -0.003614
+   10  O  1 XX   -0.050224   0.000001  -0.000001   0.083149   0.001857
+   11  O  1 YY   -0.038730  -0.000000  -0.000000   0.232162  -0.000057
+   12  O  1 ZZ   -0.023046   0.000000  -0.000001   0.163964   0.001125
+   13  O  1 XY    0.000000   0.000001  -0.000005   0.000000  -0.000000
+   14  O  1 XZ   -0.000003   0.000000  -0.000000  -0.000011  -0.012211
+   15  O  1 YZ    0.000000   0.014454   0.200172  -0.000001   0.000000
+   16  H  2  S   -0.100389   0.111574  -0.838891   0.337782  -0.004877
+   17  H  2  S   -0.972550   1.290004   0.596998  -0.231638   0.003102
+   18  H  3  S   -0.100388  -0.111573   0.838894   0.337778  -0.004877
+   19  H  3  S   -0.972550  -1.290004  -0.597003  -0.231634   0.003102
+
+                     11         12         13         14         15
+                    0.8974     1.0709     1.2003     1.7267     1.7417
+                     A          A          A          A          A
+    1  O  1  S    0.031111   0.000000  -0.081155   0.007607  -0.000000
+    2  O  1  S   -0.744633   0.000003  -1.474891   0.089413  -0.000000
+    3  O  1  X   -0.005718  -0.000000   0.000354  -0.000007  -0.000000
+    4  O  1  Y   -0.000002  -0.996074  -0.000002   0.000000   0.000013
+    5  O  1  Z   -0.086155  -0.000001   0.405647  -0.005139   0.000000
+    6  O  1  S    1.175528  -0.000007   3.651072  -0.254580   0.000000
+    7  O  1  X    0.006228   0.000000  -0.000468  -0.000007   0.000000
+    8  O  1  Y    0.000002   1.626155   0.000001  -0.000000  -0.000009
+    9  O  1  Z    0.501491   0.000001  -1.101688   0.135950  -0.000000
+   10  O  1 XX   -0.338315   0.000001  -0.255585  -0.358509   0.000000
+   11  O  1 YY   -0.029689   0.000001  -0.654626  -0.583641   0.000000
+   12  O  1 ZZ   -0.216878   0.000001  -0.393932   1.009739  -0.000000
+   13  O  1 XY   -0.000000   0.000026  -0.000000   0.000000   1.000000
+   14  O  1 XZ   -0.000028  -0.000000  -0.000156  -0.000541   0.000000
+   15  O  1 YZ   -0.000001   0.000911  -0.000000  -0.000000  -0.000053
+   16  H  2  S    0.789676   0.055796  -0.323812   0.082862  -0.000052
+   17  H  2  S   -0.603016  -0.982675  -0.811010   0.041879   0.000026
+   18  H  3  S    0.789673  -0.055799  -0.323815   0.082862   0.000052
+   19  H  3  S   -0.603011   0.982680  -0.811007   0.041879  -0.000026
+
+                     16         17         18         19
+                    1.7759     2.2954     2.5984     3.5577
+                     A          A          A          A
+    1  O  1  S   -0.000016  -0.053877   0.000000  -0.469355
+    2  O  1  S   -0.000121  -0.515794   0.000000   0.279188
+    3  O  1  X    0.009081   0.000040   0.000000   0.000011
+    4  O  1  Y   -0.000000  -0.000000   0.023801  -0.000000
+    5  O  1  Z    0.000055   0.052894   0.000000   0.119755
+    6  O  1  S    0.000366   1.587971  -0.000000   3.721914
+    7  O  1  X    0.029274  -0.000042  -0.000000  -0.000012
+    8  O  1  Y    0.000000  -0.000001  -0.876120   0.000000
+    9  O  1  Z   -0.000126  -0.751015   0.000000  -0.334101
+   10  O  1 XX   -0.000188  -1.131431   0.000000  -1.579641
+   11  O  1 YY   -0.000464   0.751636  -0.000000  -1.534974
+   12  O  1 ZZ    0.000478   0.051161  -0.000000  -1.555818
+   13  O  1 XY   -0.000000   0.000000   0.000043  -0.000000
+   14  O  1 XZ    0.999397   0.000042   0.000000  -0.000010
+   15  O  1 YZ   -0.000000   0.000000   1.284112  -0.000000
+   16  H  2  S    0.000003  -0.835393   0.949472   0.124756
+   17  H  2  S   -0.000081  -0.151029  -0.037244  -0.567607
+   18  H  3  S    0.000003  -0.835395  -0.949470   0.124756
+   19  H  3  S   -0.000081  -0.151030   0.037243  -0.567607
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTIES FOR THE B3LYP    DFT FUNCTIONAL (RHF  TYPE) DENSITY MATRIX
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.000261   1.711890   1.331891   1.792883   2.000000
+    2            -0.000131   0.144054   0.334056   0.103558   0.000000
+    3            -0.000131   0.144056   0.334053   0.103559   0.000000
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99251     1.97633
+              2  O  1  S      0.89465     0.70996
+              3  O  1  X      1.14856     1.12839
+              4  O  1  Y      0.83470     0.76829
+              5  O  1  Z      0.96336     0.91497
+              6  O  1  S      0.97498     0.49374
+              7  O  1  X      0.84932     0.86950
+              8  O  1  Y      0.48033     0.56663
+              9  O  1  Z      0.66261     0.72887
+             10  O  1 XX     -0.01384     0.16357
+             11  O  1 YY      0.02562     0.20290
+             12  O  1 ZZ      0.00514     0.17764
+             13  O  1 XY      0.00000     0.00000
+             14  O  1 XZ      0.00211     0.00211
+             15  O  1 YZ      0.01686     0.02433
+             16  H  2  S      0.46967     0.42889
+             17  H  2  S      0.11187     0.20750
+             18  H  3  S      0.46967     0.42889
+             19  H  3  S      0.11187     0.20750
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    8.3267845
+    2    0.2550697   0.3488753
+    3    0.2550712  -0.0224076   0.3488735
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.836925   -0.836925         8.727221   -0.727221
+    2 H             0.581537    0.418463         0.636390    0.363610
+    3 H             0.581537    0.418463         0.636389    0.363611
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.958  0.795        1   3  0.958  0.795
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.590       1.590       0.000
+    2 H                 0.790       0.790      -0.000
+    3 H                 0.790       0.790      -0.000
+
+    **** A SOLVENT MODEL IS IN USE IN THIS RUN ****
+ ELECTRICAL PROPERTIES (MOMENTS, DENSITY, FIELD/GRADIENT, AND/OR POTENTIAL)
+ ARE COMPUTED USING THE SOLVATED SYSTEM'S DENSITY MATRIX, BUT
+ ONLY WITH AO INTEGRAL CONTRIBUTIONS FROM THE QUANTUM SOLUTE.
+ WITH THE EXCEPTIONS THAT THE DIPOLE AND, OPTIONALLY,
+ POTENTIAL ARE PRINTED WITH THE SOLUTE CONTRIBUTION.
+
+          SOLUTE ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.000000    0.097627        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+    -0.001132   -0.000004   -2.321258    2.321258
+
+          SYSTEM ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.000000    0.097627        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+    -0.001132   -0.000004   -2.321258    2.321258
+ INCLUDING PCM SURFACE CHARGES, TOTAL CHARGE=   -0.001489, AND TOTAL DIPOLE IS
+         DX          DY          DZ         /D/  (DEBYE)
+     0.011975   -0.000000   -0.054026    0.055338
+ ...... END OF PROPERTY EVALUATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+
+ BEGINNING ONE ELECTRON GRADIENT...
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+          GRADIENT OF THE ENERGY
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135324 WORDS.
+
+ THE MINIMUM MEMORY REQUIRED FOR THIS RUN IS      70959 WORDS.
+ USING    1046479 WORDS FOR 2E- DERIVATIVE INTEGRAL CONTRIBUTIONS.
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED            0/           0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS       599
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  0     ENERGY=     -76.3807736
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000001    -0.0172103
+    2  H            1.0     0.0000000    -0.0081472     0.0086052
+    3  H            1.0     0.0000000     0.0081472     0.0086051
+
+          MAXIMUM GRADIENT = 0.0172103    RMS GRADIENT = 0.0080073
+
+ NSERCH:   0  E=      -76.3807736491  GRAD. MAX=  0.0172103  R.M.S.=  0.0080073
+
+          FORCE CONSTANT MATRIX NOT UPDATED --- TAKING FIRST STEP
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.084760
+          RADIUS OF STEP TAKEN=   0.08476  CURRENT TRUST RADIUS=   0.30000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   1 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000  -0.0000000396   0.1507679930
+ H           1.0   0.0000000000   0.7443234144  -0.4859340118
+ H           1.0  -0.0000000000  -0.7443233748  -0.4859339811
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9794932 *  0.9794930 *
+   2 H       0.9794932 *  0.0000000    1.4886468 *
+   3 H       0.9794930 *  1.4886468 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7577
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1508      1.5000     78.3900
+      2      0.0000      0.7443     -0.4859      1.2000     78.3900
+      3     -0.0000     -0.7443     -0.4859      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000040   0.150767993   1.800000000  22.265672638
+     2   0.000000000   0.744323414  -0.485934012   1.440000000   9.907115615
+     3  -0.000000000  -0.744323375  -0.485933981   1.440000000   9.907113908
+
+ TOTAL NUMBER OF TESSERAE=      91
+ SURFACE AREA=    42.07990216(A**2)    CAVITY VOLUME=     26.88059816 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  5.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  1.50E-03 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3799060230   -76.3799060230   0.033484900   0.019488259
+   2  1  0      -76.3803950762    -0.0004890532   0.010621355   0.016889832
+   3  2  0      -76.3805439299    -0.0001488538   0.003542111   0.006819759
+   4  3  0      -76.3805807533    -0.0000368233   0.000059156   0.000169696
+   5  4  0      -76.3805807778    -0.0000000246   0.000023093   0.000023370
+   6  5  0      -76.3805807788    -0.0000000010   0.000001809   0.000002758
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.3 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3805807788 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5129301826
+ TOTAL ELECTRON NUMBER             =        10.0000013192
+
+ Alpha HOMO=    -7.977359 eV, LUMO=    2.153254 eV, gap=   10.130613 eV
+
+   PCM ASC=     -0.0018170361
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135324 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  1     ENERGY=     -76.3805808
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000     0.0177227
+    2  H            1.0     0.0000000     0.0007315    -0.0088614
+    3  H            1.0     0.0000000    -0.0007315    -0.0088614
+
+          MAXIMUM GRADIENT = 0.0177227    RMS GRADIENT = 0.0072435
+
+ NSERCH:   1  E=      -76.3805807788  GRAD. MAX=  0.0177227  R.M.S.=  0.0072435
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS   0.0001928703
+          PREDICTED ENERGY CHANGE WAS  -0.0006181063 RATIO= -0.312
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.072068
+          TRIM/QA LAMBDA FOR NON-TS MODES =  -0.07022556
+          TRIM/QA STEP HAS LENGTH         =   0.050000
+          RADIUS OF STEP TAKEN=   0.05000  CURRENT TRUST RADIUS=   0.05000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   2 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000  -0.0000000406   0.1333388170
+ H           1.0   0.0000000000   0.7553779874  -0.4772194252
+ H           1.0  -0.0000000000  -0.7553779466  -0.4772193918
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9712761 *  0.9712760 *
+   2 H       0.9712761 *  0.0000000    1.5107559 *
+   3 H       0.9712760 *  1.5107559 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7577
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1333      1.5000     78.3900
+      2      0.0000      0.7554     -0.4772      1.2000     78.3900
+      3     -0.0000     -0.7554     -0.4772      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000041   0.133338817   1.800000000  22.365892418
+     2   0.000000000   0.755377987  -0.477219425   1.440000000   9.986950794
+     3  -0.000000000  -0.755377947  -0.477219392   1.440000000   9.986949002
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.33979221(A**2)    CAVITY VOLUME=     27.00336054 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  5.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  1.50E-03 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3809149967   -76.3809149967   0.015331671   0.009917196
+   2  1  0      -76.3810465834    -0.0001315867   0.004708601   0.006469000
+   3  2  0      -76.3810623719    -0.0000157885   0.001922823   0.003945583
+   4  3  0      -76.3810740826    -0.0000117107   0.000029901   0.000033292
+   5  4  0      -76.3810740845    -0.0000000019   0.000002951   0.000005439
+   6  5  0      -76.3810740845    -0.0000000000   0.000000243   0.000000538
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.3 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810740845 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5188915313
+ TOTAL ELECTRON NUMBER             =        10.0000007845
+
+ Alpha HOMO=    -7.971658 eV, LUMO=    2.215822 eV, gap=   10.187480 eV
+
+   PCM ASC=     -0.0016484306
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135324 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  2     ENERGY=     -76.3810741
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000    -0.0000000     0.0026243
+    2  H            1.0     0.0000000    -0.0004472    -0.0013122
+    3  H            1.0     0.0000000     0.0004472    -0.0013121
+
+          MAXIMUM GRADIENT = 0.0026243    RMS GRADIENT = 0.0010919
+
+ NSERCH:   2  E=      -76.3810740845  GRAD. MAX=  0.0026243  R.M.S.=  0.0010919
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS  -0.0004933057
+          PREDICTED ENERGY CHANGE WAS  -0.0005102911 RATIO=  0.967
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.013449
+          RADIUS OF STEP TAKEN=   0.01345  CURRENT TRUST RADIUS=   0.10000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   3 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000  -0.0000000230   0.1294810483
+ H           1.0   0.0000000000   0.7591412198  -0.4752905340
+ H           1.0  -0.0000000000  -0.7591411965  -0.4752905143
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9705896 *  0.9705895 *
+   2 H       0.9705896 *  0.0000000    1.5182824 *
+   3 H       0.9705895 *  1.5182824 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7572
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1295      1.5000     78.3900
+      2      0.0000      0.7591     -0.4753      1.2000     78.3900
+      3     -0.0000     -0.7591     -0.4753      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000023   0.129481048   1.800000000  22.344170857
+     2   0.000000000   0.759141220  -0.475290534   1.440000000  10.026892901
+     3  -0.000000000  -0.759141196  -0.475290514   1.440000000  10.026891892
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.39795565(A**2)    CAVITY VOLUME=     27.03403789 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810847242   -76.3810847242   0.002756698   0.002233976
+   2  1  0      -76.3810914364    -0.0000067122   0.000644699   0.000671354
+   3  2  0      -76.3810913714     0.0000000650   0.000353411   0.000754601
+   4  3  0      -76.3810917845    -0.0000004131   0.000013168   0.000027912
+   5  4  0      -76.3810917853    -0.0000000008   0.000001726   0.000001781
+   6  5  0      -76.3810917853     0.0000000000   0.000000161   0.000000282
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.3 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810917853 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5193944785
+ TOTAL ELECTRON NUMBER             =        10.0000006422
+
+ Alpha HOMO=    -7.967283 eV, LUMO=    2.220155 eV, gap=   10.187438 eV
+
+   PCM ASC=     -0.0016356689
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135324 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  3     ENERGY=     -76.3810918
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000     0.0003002
+    2  H            1.0     0.0000000     0.0002010    -0.0001501
+    3  H            1.0     0.0000000    -0.0002010    -0.0001501
+
+          MAXIMUM GRADIENT = 0.0003002    RMS GRADIENT = 0.0001549
+
+ NSERCH:   3  E=      -76.3810917853  GRAD. MAX=  0.0003002  R.M.S.=  0.0001549
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS  -0.0000177008
+          PREDICTED ENERGY CHANGE WAS  -0.0000175291 RATIO=  1.010
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.000763
+          RADIUS OF STEP TAKEN=   0.00076  CURRENT TRUST RADIUS=   0.05000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   4 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000  -0.0000000308   0.1293234036
+ H           1.0   0.0000000000   0.7588904468  -0.4752117147
+ H           1.0  -0.0000000000  -0.7588904158  -0.4752116889
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9702461 *  0.9702460 *
+   2 H       0.9702461 *  0.0000000    1.5177809 *
+   3 H       0.9702460 *  1.5177809 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7575
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1293      1.5000     78.3900
+      2      0.0000      0.7589     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7589     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000031   0.129323404   1.800000000  22.344386255
+     2   0.000000000   0.758890447  -0.475211715   1.440000000  10.022849515
+     3  -0.000000000  -0.758890416  -0.475211689   1.440000000  10.022848171
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.39008394(A**2)    CAVITY VOLUME=     27.02815587 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810918282   -76.3810918282   0.000297329   0.000255206
+   2  1  0      -76.3810918635    -0.0000000353   0.000129664   0.000235801
+   3  2  0      -76.3810918963    -0.0000000328   0.000034322   0.000052644
+   4  3  0      -76.3810918989    -0.0000000026   0.000002497   0.000005649
+   5  4  0      -76.3810918989    -0.0000000000   0.000000243   0.000000263
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.3 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810918989 AFTER   5 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5196442687
+ TOTAL ELECTRON NUMBER             =        10.0000006357
+
+ Alpha HOMO=    -7.967966 eV, LUMO=    2.222817 eV, gap=   10.190784 eV
+
+   PCM ASC=     -0.0016309379
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135324 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  4     ENERGY=     -76.3810919
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000    -0.0000818
+    2  H            1.0     0.0000000    -0.0000638     0.0000409
+    3  H            1.0     0.0000000     0.0000638     0.0000409
+
+          MAXIMUM GRADIENT = 0.0000818    RMS GRADIENT = 0.0000450
+
+ NSERCH:   4  E=      -76.3810918989  GRAD. MAX=  0.0000818  R.M.S.=  0.0000450
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS  -0.0000001136
+          PREDICTED ENERGY CHANGE WAS  -0.0000001623 RATIO=  0.700
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.000197
+          RADIUS OF STEP TAKEN=   0.00020  CURRENT TRUST RADIUS=   0.05000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   5 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000  -0.0000000299   0.1293479788
+ H           1.0   0.0000000000   0.7589608482  -0.4752240020
+ H           1.0  -0.0000000000  -0.7589608180  -0.4752239769
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9703241 *  0.9703240 *
+   2 H       0.9703241 *  0.0000000    1.5179217 *
+   3 H       0.9703240 *  1.5179217 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7574
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1293      1.5000     78.3900
+      2      0.0000      0.7590     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7590     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000030   0.129347979   1.800000000  22.344235841
+     2   0.000000000   0.758960848  -0.475224002   1.440000000  10.023919970
+     3  -0.000000000  -0.758960818  -0.475223977   1.440000000  10.023918663
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.39207447(A**2)    CAVITY VOLUME=     27.02960686 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810919068   -76.3810919068   0.000060758   0.000056750
+   2  1  0      -76.3810919083    -0.0000000015   0.000029483   0.000052996
+   3  2  0      -76.3810919101    -0.0000000018   0.000007965   0.000012434
+   4  3  0      -76.3810919103    -0.0000000001   0.000000604   0.000001288
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.3 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810919103 AFTER   4 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5195868542
+ TOTAL ELECTRON NUMBER             =        10.0000006368
+
+ Alpha HOMO=    -7.967792 eV, LUMO=    2.222209 eV, gap=   10.190001 eV
+
+   PCM ASC=     -0.0016320166
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135324 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  5     ENERGY=     -76.3810919
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000     0.0000001
+    2  H            1.0     0.0000000     0.0000001    -0.0000001
+    3  H            1.0     0.0000000    -0.0000001    -0.0000001
+
+          MAXIMUM GRADIENT = 0.0000001    RMS GRADIENT = 0.0000001
+
+ NSERCH:   5  E=      -76.3810919103  GRAD. MAX=  0.0000001  R.M.S.=  0.0000001
+
+
+      ***** EQUILIBRIUM GEOMETRY LOCATED *****
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000  -0.0000000299   0.1293479788
+ H           1.0   0.0000000000   0.7589608482  -0.4752240020
+ H           1.0  -0.0000000000  -0.7589608180  -0.4752239769
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9703241 *  0.9703240 *
+   2 H       0.9703241 *  0.0000000    1.5179217 *
+   3 H       0.9703240 *  1.5179217 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+
+          NUCLEAR ENERGY    =        9.0744012305
+          ELECTRONIC ENERGY =      -85.4855752210
+          TOTAL ENERGY      =      -76.3810919103
+
+          ------------------
+          MOLECULAR ORBITALS
+          ------------------
+
+                      1          2          3          4          5
+                  -19.1354    -0.9934    -0.5096    -0.3758    -0.2928
+                     A          A          A          A          A
+    1  O  1  S   -0.992858   0.210554  -0.000000   0.084034   0.000009
+    2  O  1  S   -0.026228  -0.469608  -0.000001  -0.165332   0.000047
+    3  O  1  X   -0.000000  -0.000040   0.000000   0.000214  -0.640849
+    4  O  1  Y   -0.000000   0.000000  -0.521391   0.000000  -0.000000
+    5  O  1  Z    0.001026   0.123425  -0.000000  -0.554503  -0.000288
+    6  O  1  S   -0.010124  -0.448587   0.000004  -0.390010  -0.000142
+    7  O  1  X    0.000000  -0.000074   0.000000   0.000246  -0.510207
+    8  O  1  Y    0.000000  -0.000001  -0.284983   0.000001   0.000000
+    9  O  1  Z    0.000034   0.055665  -0.000001  -0.384405  -0.000117
+   10  O  1 XX    0.007728   0.010792  -0.000001   0.001258  -0.000008
+   11  O  1 YY    0.007770  -0.018293  -0.000000   0.002350   0.000034
+   12  O  1 ZZ    0.007750  -0.015124  -0.000000   0.050335   0.000035
+   13  O  1 XY    0.000000   0.000000  -0.000020   0.000000   0.000000
+   14  O  1 XZ    0.000000   0.000029  -0.000000  -0.000041   0.032254
+   15  O  1 YZ   -0.000000   0.000000   0.040774  -0.000000  -0.000000
+   16  H  2  S   -0.000370  -0.136633  -0.231971   0.143239   0.000121
+   17  H  2  S    0.001039  -0.004039  -0.128561   0.097104  -0.000045
+   18  H  3  S   -0.000370  -0.136633   0.231970   0.143239   0.000121
+   19  H  3  S    0.001039  -0.004040   0.128558   0.097105  -0.000045
+
+                      6          7          8          9         10
+                    0.0817     0.1679     0.7750     0.8616     0.8858
+                     A          A          A          A          A
+    1  O  1  S    0.100820  -0.000000  -0.000000  -0.030766  -0.000225
+    2  O  1  S   -0.140964   0.000002  -0.000003  -0.269638   0.005609
+    3  O  1  X   -0.000177   0.000000   0.000000  -0.000153  -0.961891
+    4  O  1  Y   -0.000002  -0.415923   0.129689   0.000002   0.000000
+    5  O  1  Z    0.267520  -0.000001   0.000003  -0.879192   0.001682
+    6  O  1  S   -1.215511  -0.000002   0.000006   0.560565  -0.008697
+    7  O  1  X    0.000065  -0.000000  -0.000000   0.000156   1.036727
+    8  O  1  Y   -0.000001  -0.744961   0.467448  -0.000001  -0.000000
+    9  O  1  Z    0.475439   0.000000  -0.000002   0.691231  -0.004734
+   10  O  1 XX    0.048890   0.000001  -0.000001  -0.043462   0.002501
+   11  O  1 YY    0.037893   0.000000  -0.000000  -0.220906   0.000395
+   12  O  1 ZZ    0.021347   0.000000  -0.000001  -0.141596   0.001639
+   13  O  1 XY   -0.000000   0.000002  -0.000011  -0.000000  -0.000000
+   14  O  1 XZ    0.000002   0.000000  -0.000000   0.000002  -0.012593
+   15  O  1 YZ   -0.000000   0.013395   0.198032   0.000001   0.000000
+   16  H  2  S    0.103123   0.118708  -0.836273  -0.434739  -0.005544
+   17  H  2  S    0.958253   1.264413   0.644284   0.315147   0.003966
+   18  H  3  S    0.103123  -0.118708   0.836276  -0.434736  -0.005544
+   19  H  3  S    0.958251  -1.264414  -0.644289   0.315142   0.003966
+
+                     11         12         13         14         15
+                    0.8941     1.0661     1.2038     1.7251     1.7458
+                     A          A          A          A          A
+    1  O  1  S    0.024681   0.000000   0.081546  -0.007165  -0.000000
+    2  O  1  S   -0.821066   0.000003   1.443740  -0.086642  -0.000000
+    3  O  1  X   -0.007125  -0.000000  -0.000316   0.000004  -0.000000
+    4  O  1  Y   -0.000002  -0.992122   0.000001  -0.000000   0.000005
+    5  O  1  Z   -0.187333  -0.000001  -0.414798   0.007020   0.000000
+    6  O  1  S    1.367314  -0.000005  -3.570825   0.241730   0.000000
+    7  O  1  X    0.007738   0.000000   0.000420   0.000012   0.000000
+    8  O  1  Y    0.000002   1.612665  -0.000001  -0.000000   0.000011
+    9  O  1  Z    0.556693   0.000001   1.127014  -0.132987  -0.000000
+   10  O  1 XX   -0.355346   0.000001   0.234999   0.328640   0.000000
+   11  O  1 YY   -0.080035   0.000001   0.653142   0.610127   0.000000
+   12  O  1 ZZ   -0.239539   0.000001   0.396834  -1.004385  -0.000000
+   13  O  1 XY   -0.000000   0.000015   0.000000  -0.000000   1.000000
+   14  O  1 XZ   -0.000056  -0.000000   0.000149   0.000496   0.000001
+   15  O  1 YZ   -0.000001   0.007799   0.000000   0.000000  -0.000048
+   16  H  2  S    0.729881   0.046833   0.352249  -0.077405  -0.000052
+   17  H  2  S   -0.594861  -0.954654   0.774950  -0.039959   0.000018
+   18  H  3  S    0.729879  -0.046836   0.352253  -0.077405   0.000052
+   19  H  3  S   -0.594857   0.954658   0.774948  -0.039959  -0.000018
+
+     PROPERTIES FOR THE B3LYP    DFT FUNCTIONAL (RHF  TYPE) DENSITY MATRIX
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.000251   1.720116   1.333758   1.779600   2.000000
+    2            -0.000125   0.139941   0.333123   0.110200   0.000000
+    3            -0.000125   0.139943   0.333119   0.110201   0.000000
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99256     1.97637
+              2  O  1  S      0.89597     0.71283
+              3  O  1  X      1.14934     1.12906
+              4  O  1  Y      0.82975     0.76424
+              5  O  1  Z      0.95336     0.90435
+              6  O  1  S      0.98407     0.49869
+              7  O  1  X      0.84858     0.86886
+              8  O  1  Y      0.48711     0.57259
+              9  O  1  Z      0.65845     0.72559
+             10  O  1 XX     -0.01438     0.16505
+             11  O  1 YY      0.02414     0.20214
+             12  O  1 ZZ      0.00580     0.17947
+             13  O  1 XY      0.00000     0.00000
+             14  O  1 XZ      0.00208     0.00208
+             15  O  1 YZ      0.01690     0.02421
+             16  H  2  S      0.46477     0.42555
+             17  H  2  S      0.11837     0.21169
+             18  H  3  S      0.46477     0.42555
+             19  H  3  S      0.11837     0.21169
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    8.3314930
+    2    0.2511155   0.3545459
+    3    0.2511170  -0.0225239   0.3545439
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.833725   -0.833725         8.725521   -0.725521
+    2 H             0.583138    0.416862         0.637240    0.362760
+    3 H             0.583137    0.416863         0.637239    0.362761
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.970  0.797        1   3  0.970  0.797
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.593       1.593       0.000
+    2 H                 0.791       0.791       0.000
+    3 H                 0.791       0.791       0.000
+
+    **** A SOLVENT MODEL IS IN USE IN THIS RUN ****
+ ELECTRICAL PROPERTIES (MOMENTS, DENSITY, FIELD/GRADIENT, AND/OR POTENTIAL)
+ ARE COMPUTED USING THE SOLVATED SYSTEM'S DENSITY MATRIX, BUT
+ ONLY WITH AO INTEGRAL CONTRIBUTIONS FROM THE QUANTUM SOLUTE.
+ WITH THE EXCEPTIONS THAT THE DIPOLE AND, OPTIONALLY,
+ POTENTIAL ARE PRINTED WITH THE SOLUTE CONTRIBUTION.
+
+          SOLUTE ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                -0.000000   -0.000000    0.116572        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+    -0.000973   -0.000004   -2.360538    2.360538
+
+          SYSTEM ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                -0.000000   -0.000000    0.116572        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+    -0.000973   -0.000004   -2.360538    2.360538
+ INCLUDING PCM SURFACE CHARGES, TOTAL CHARGE=   -0.001632, AND TOTAL DIPOLE IS
+         DX          DY          DZ         /D/  (DEBYE)
+     0.010434   -0.000000   -0.053957    0.054957
+ ...... END OF PROPERTY EVALUATION ......
+  $VIB
+          IVIB=   0 IATOM=   0 ICOORD=   0 E=      -76.3810919103
+  0.000000000E+00 0.000000000E+00 1.425782621E-07 0.000000000E+00 6.592354114E-08
+ -7.224155659E-08 0.000000000E+00-6.353224250E-08-7.033670554E-08
+ -9.725079872E-04-3.773926594E-06-2.360537813E+00
+ ......END OF GEOMETRY SEARCH......
+
+
+     *********************************************************
+     THE HESSIAN WILL NOW BE COMPUTED AT THE STATIONARY POINT.
+     *********************************************************
+
+     HESSIAN MATRIX CONTROL PARAMETERS
+     METHOD=SEMINUM    NVIB  =       2   VIBSIZ= 0.01000
+     RDHESS=       F   PURIFY=       F   PRTIFC=       F
+     VIBANL=       F   DECOMP=       F   PROJCT=       F
+     SCLFAC= 1.00000   PRTSCN=       F   NPRT  =       0
+     PULCOR=       F   NPUN  =       0   REDOVB=       T
+     HSSTYP=GENERAL
+
+               * * * EFFICIENCY NOTE * * *
+ THIS CALCULATION CAN BE RUN WITH DIFFERENTIATION METHOD=ANALYTIC
+ THIS MIGHT BE MORE ACCURATE AND/OR FASTER THAN YOUR CHOICE,
+ BUT THE REQUESTED CALCULATION METHOD=SEMINUM  IS PROCEEDING.
+
+
+ THE VIB 0 GEOMETRY GRADIENT IS
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.000000000       0.000000143
+    2 H                0.000000000       0.000000066      -0.000000072
+    3 H                0.000000000      -0.000000064      -0.000000070
+  $VIB
+          IVIB=   0 IATOM=   0 ICOORD=   0 E=      -76.3810919103
+  0.000000000E+00 0.000000000E+00 1.425782621E-07 0.000000000E+00 6.592354114E-08
+ -7.224155659E-08 0.000000000E+00-6.353224250E-08-7.033670554E-08
+ -9.725079872E-04-3.773926594E-06-2.360537813E+00
+1   ATOM  1
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.010000      -0.000000       0.244432
+                 2  H                0.000000       1.434228      -0.898043
+                 3  H               -0.000000      -1.434228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               11996
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0053     -0.0000      0.1293      1.5000     78.3900
+      2      0.0000      0.7590     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7590     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.005291772  -0.000000030   0.129347979   1.800000000  22.317332824
+     2   0.000000000   0.758960848  -0.475224002   1.440000000  10.059784187
+     3  -0.000000000  -0.758960818  -0.475223977   1.440000000  10.059782984
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.43690000(A**2)    CAVITY VOLUME=     27.05365416 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810862212   -76.3810862212   0.002556956   0.002491848
+   2  1  0      -76.3810925744    -0.0000063532   0.000374316   0.000217813
+   3  2  0      -76.3810926477    -0.0000000733   0.000024624   0.000034577
+   4  3  0      -76.3810926488    -0.0000000011   0.000014145   0.000024277
+   5  4  0      -76.3810926493    -0.0000000005   0.000003580   0.000008083
+   6  5  0      -76.3810926493    -0.0000000000   0.000000240   0.000000167
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810926493 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5195770270
+ TOTAL ELECTRON NUMBER             =        10.0000006341
+
+ Alpha HOMO=    -7.967724 eV, LUMO=    2.222222 eV, gap=   10.189946 eV
+
+   PCM ASC=     -0.0016522063
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000370       0.000000000       0.000042236
+    2 H               -0.000000185       0.000020081      -0.000021119
+    3 H               -0.000000185      -0.000020079      -0.000021117
+  $VIB
+          IVIB=   1 IATOM=   1 ICOORD=   1 E=      -76.3810926493
+  3.696865223E-07 0.000000000E+00 4.223577426E-05-1.848523323E-07 2.008126400E-05
+ -2.111892382E-05-1.848341900E-07-2.007865883E-05-2.111685044E-05
+ -2.168661205E-02-3.779976983E-06-2.360464031E+00
+1   ATOM  1
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.010000       0.244432
+                 2  H                0.000000       1.434228      -0.898043
+                 3  H               -0.000000      -1.434228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7617
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000      0.0053      0.1293      1.5000     78.3900
+      2      0.0000      0.7590     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7590     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000   0.005291743   0.129347979   1.800000000  22.341630439
+     2   0.000000000   0.758960848  -0.475224002   1.440000000   9.950573230
+     3  -0.000000000  -0.758960818  -0.475223977   1.440000000  10.094906275
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.38710994(A**2)    CAVITY VOLUME=     27.02661057 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810489857   -76.3810489857   0.001616652   0.002185110
+   2  1  0      -76.3810598794    -0.0000108938   0.000249267   0.000467680
+   3  2  0      -76.3810601010    -0.0000002216   0.000040019   0.000168065
+   4  3  0      -76.3810601217    -0.0000000207   0.000008380   0.000008438
+   5  4  0      -76.3810601217     0.0000000000   0.000004742   0.000010693
+   6  5  0      -76.3810601218    -0.0000000001   0.000000123   0.000000116
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810601218 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5195961913
+ TOTAL ELECTRON NUMBER             =        10.0000006158
+
+ Alpha HOMO=    -7.967830 eV, LUMO=    2.221465 eV, gap=   10.189294 eV
+
+   PCM ASC=     -0.0016322046
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.006353698      -0.000086239
+    2 H                0.000000000      -0.003209941       0.002574030
+    3 H                0.000000000      -0.003143758      -0.002487791
+  $VIB
+          IVIB=   1 IATOM=   1 ICOORD=   2 E=      -76.3810601218
+  0.000000000E+00 6.353698348E-03-8.623903943E-05 0.000000000E+00-3.209940847E-03
+  2.574030275E-03 0.000000000E+00-3.143757500E-03-2.487791235E-03
+ -9.700191456E-04-1.397289244E-02-2.360538171E+00
+1   ATOM  1
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.000000       0.254432
+                 2  H                0.000000       1.434228      -0.898043
+                 3  H               -0.000000      -1.434228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7574
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1346      1.5000     78.3900
+      2      0.0000      0.7590     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7590     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000030   0.134639751   1.800000000  22.356957492
+     2   0.000000000   0.758960848  -0.475224002   1.440000000  10.036100374
+     3  -0.000000000  -0.758960818  -0.475223977   1.440000000  10.036099069
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.42915693(A**2)    CAVITY VOLUME=     27.06448828 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810592608   -76.3810592608   0.004072769   0.002667483
+   2  1  0      -76.3810655432    -0.0000062824   0.001374821   0.002384983
+   3  2  0      -76.3810688339    -0.0000032907   0.000396907   0.000684005
+   4  3  0      -76.3810692116    -0.0000003777   0.000015247   0.000043411
+   5  4  0      -76.3810692131    -0.0000000015   0.000003383   0.000002781
+   6  5  0      -76.3810692131    -0.0000000000   0.000000216   0.000000346
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.3 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810692131 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5171874840
+ TOTAL ELECTRON NUMBER             =        10.0000007716
+
+ Alpha HOMO=    -7.964515 eV, LUMO=    2.197198 eV, gap=   10.161713 eV
+
+   PCM ASC=     -0.0016794336
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.000000000       0.004532996
+    2 H                0.000000000       0.001856594      -0.002266498
+    3 H                0.000000000      -0.001856594      -0.002266498
+  $VIB
+          IVIB=   1 IATOM=   1 ICOORD=   3 E=      -76.3810692131
+  0.000000000E+00 0.000000000E+00 4.532996167E-03 0.000000000E+00 1.856593903E-03
+ -2.266498063E-03 0.000000000E+00-1.856593694E-03-2.266498103E-03
+ -9.108293778E-04-3.809910522E-06-2.372179981E+00
+1   ATOM  2
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.000000       0.244432
+                 2  H                0.010000       1.434228      -0.898043
+                 3  H               -0.000000      -1.434228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               10128
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1293      1.5000     78.3900
+      2      0.0053      0.7590     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7590     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000030   0.129347979   1.800000000  22.341567933
+     2   0.005291772   0.758960848  -0.475224002   1.440000000   9.986884368
+     3  -0.000000000  -0.758960818  -0.475223977   1.440000000  10.023901975
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.35235428(A**2)    CAVITY VOLUME=     27.00653755 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810882003   -76.3810882003   0.001936423   0.001246161
+   2  1  0      -76.3810915231    -0.0000033228   0.000239251   0.000134335
+   3  2  0      -76.3810915647    -0.0000000416   0.000021139   0.000017219
+   4  3  0      -76.3810915650    -0.0000000003   0.000008453   0.000014086
+   5  4  0      -76.3810915651    -0.0000000002   0.000002317   0.000005239
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810915651 AFTER   5 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5195854446
+ TOTAL ELECTRON NUMBER             =        10.0000006357
+
+ Alpha HOMO=    -7.967770 eV, LUMO=    2.222123 eV, gap=   10.189894 eV
+
+   PCM ASC=     -0.0016249669
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000014       0.000001157      -0.000002385
+    2 H                0.000000000      -0.000000398       0.000001654
+    3 H                0.000000000      -0.000000760       0.000000732
+  $VIB
+          IVIB=   1 IATOM=   2 ICOORD=   1 E=      -76.3810915651
+  1.447450871E-08 1.157495048E-06-2.385318270E-06 0.000000000E+00-3.975826960E-07
+  1.653676962E-06 0.000000000E+00-7.599123517E-07 7.316413085E-07
+  9.388590271E-03-7.744607772E-05-2.360543109E+00
+1   ATOM  2
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.000000       0.244432
+                 2  H                0.000000       1.444228      -0.898043
+                 3  H               -0.000000      -1.434228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7617
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1293      1.5000     78.3900
+      2      0.0000      0.7643     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7590     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000030   0.129347979   1.800000000  22.333051702
+     2   0.000000000   0.764252621  -0.475224002   1.440000000  10.095750016
+     3  -0.000000000  -0.758960818  -0.475223977   1.440000000  10.024740700
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.45354242(A**2)    CAVITY VOLUME=     27.07293604 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810692183   -76.3810692183   0.001236393   0.001665161
+   2  1  0      -76.3810732601    -0.0000040418   0.000926866   0.001368641
+   3  2  0      -76.3810741923    -0.0000009322   0.000344360   0.000681372
+   4  3  0      -76.3810745445    -0.0000003523   0.000027824   0.000046918
+   5  4  0      -76.3810745478    -0.0000000033   0.000002117   0.000002252
+   6  5  0      -76.3810745478     0.0000000000   0.000000263   0.000000583
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810745478 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5180867995
+ TOTAL ELECTRON NUMBER             =        10.0000006369
+
+ Alpha HOMO=    -7.962144 eV, LUMO=    2.205601 eV, gap=   10.167745 eV
+
+   PCM ASC=     -0.0016607791
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000      -0.003143495       0.001844654
+    2 H                0.000000000       0.003459225      -0.002166793
+    3 H                0.000000000      -0.000315730       0.000322140
+  $VIB
+          IVIB=   1 IATOM=   2 ICOORD=   2 E=      -76.3810745478
+  0.000000000E+00-3.143494952E-03 1.844653507E-03 0.000000000E+00 3.459225148E-03
+ -2.166793289E-03 0.000000000E+00-3.157301967E-04 3.221397823E-04
+ -9.869015076E-04 6.968545399E-03-2.358543671E+00
+1   ATOM  2
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.000000       0.244432
+                 2  H                0.000000       1.434228      -0.888043
+                 3  H               -0.000000      -1.434228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7601
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1293      1.5000     78.3900
+      2      0.0000      0.7590     -0.4699      1.2000     78.3900
+      3     -0.0000     -0.7590     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000030   0.129347979   1.800000000  22.334429444
+     2   0.000000000   0.758960848  -0.469932229   1.440000000  10.011758263
+     3  -0.000000000  -0.758960818  -0.475223977   1.440000000  10.024769678
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.37095738(A**2)    CAVITY VOLUME=     27.01115090 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810763290   -76.3810763290   0.002045529   0.001475929
+   2  1  0      -76.3810802488    -0.0000039199   0.000833610   0.001184138
+   3  2  0      -76.3810808832    -0.0000006344   0.000328497   0.000656467
+   4  3  0      -76.3810812103    -0.0000003271   0.000015146   0.000041354
+   5  4  0      -76.3810812124    -0.0000000021   0.000003311   0.000001703
+   6  5  0      -76.3810812124     0.0000000000   0.000000237   0.000000322
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810812124 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5207882187
+ TOTAL ELECTRON NUMBER             =        10.0000005706
+
+ Alpha HOMO=    -7.969407 eV, LUMO=    2.234530 eV, gap=   10.203937 eV
+
+   PCM ASC=     -0.0016111769
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.002549524      -0.002288380
+    2 H                0.000000000      -0.002231503       0.002151858
+    3 H                0.000000000      -0.000318021       0.000136521
+  $VIB
+          IVIB=   1 IATOM=   2 ICOORD=   3 E=      -76.3810812124
+  0.000000000E+00 2.549524127E-03-2.288379504E-03 0.000000000E+00-2.231503018E-03
+  2.151858441E-03 0.000000000E+00-3.180211091E-04 1.365210637E-04
+ -1.000680344E-03 2.680441884E-03-2.354673478E+00
+1   ATOM  3
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.000000       0.244432
+                 2  H                0.000000       1.434228      -0.898043
+                 3  H                0.010000      -1.434228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               10128
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1293      1.5000     78.3900
+      2      0.0000      0.7590     -0.4752      1.2000     78.3900
+      3      0.0053     -0.7590     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000030   0.129347979   1.800000000  22.341567861
+     2   0.000000000   0.758960848  -0.475224002   1.440000000  10.023903281
+     3   0.005291772  -0.758960818  -0.475223977   1.440000000   9.986882967
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.35235411(A**2)    CAVITY VOLUME=     27.00653746 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810882002   -76.3810882002   0.001936421   0.001246156
+   2  1  0      -76.3810915231    -0.0000033228   0.000239252   0.000134336
+   3  2  0      -76.3810915647    -0.0000000416   0.000021139   0.000017219
+   4  3  0      -76.3810915650    -0.0000000003   0.000008453   0.000014086
+   5  4  0      -76.3810915651    -0.0000000002   0.000002317   0.000005239
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810915651 AFTER   5 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5195854446
+ TOTAL ELECTRON NUMBER             =        10.0000006357
+
+ Alpha HOMO=    -7.967770 eV, LUMO=    2.222123 eV, gap=   10.189894 eV
+
+   PCM ASC=     -0.0016249668
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000014      -0.000001163      -0.000002386
+    2 H                0.000000000       0.000000763       0.000000730
+    3 H                0.000000000       0.000000400       0.000001656
+  $VIB
+          IVIB=   1 IATOM=   3 ICOORD=   1 E=      -76.3810915651
+  1.449605048E-08-1.162693911E-06-2.386098833E-06 0.000000000E+00 7.628969513E-07
+  7.299607910E-07 0.000000000E+00 3.997969593E-07 1.656138042E-06
+  9.388612391E-03 6.990936491E-05-2.360543109E+00
+1   ATOM  3
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.000000       0.244432
+                 2  H                0.000000       1.434228      -0.898043
+                 3  H               -0.000000      -1.424228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7617
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1293      1.5000     78.3900
+      2      0.0000      0.7590     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7537     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000030   0.129347979   1.800000000  22.352814517
+     2   0.000000000   0.758960848  -0.475224002   1.440000000  10.022788939
+     3  -0.000000000  -0.753669046  -0.475223977   1.440000000   9.949465274
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.32506873(A**2)    CAVITY VOLUME=     26.98300229 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810689219   -76.3810689219   0.001247968   0.001523372
+   2  1  0      -76.3810730251    -0.0000041031   0.000929665   0.001369378
+   3  2  0      -76.3810739493    -0.0000009242   0.000344466   0.000682616
+   4  3  0      -76.3810743053    -0.0000003560   0.000027762   0.000047112
+   5  4  0      -76.3810743084    -0.0000000031   0.000002114   0.000002258
+   6  5  0      -76.3810743084    -0.0000000000   0.000000263   0.000000581
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810743084 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5210966951
+ TOTAL ELECTRON NUMBER             =        10.0000006257
+
+ Alpha HOMO=    -7.973481 eV, LUMO=    2.238289 eV, gap=   10.211770 eV
+
+   PCM ASC=     -0.0016031970
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000      -0.003210279      -0.001926479
+    2 H                0.000000000      -0.000321118      -0.000323224
+    3 H                0.000000000       0.003531397       0.002249702
+  $VIB
+          IVIB=   1 IATOM=   3 ICOORD=   2 E=      -76.3810743084
+  0.000000000E+00-3.210279479E-03-1.926478510E-03 0.000000000E+00-3.211175555E-04
+ -3.232236614E-04 0.000000000E+00 3.531397035E-03 2.249702172E-03
+ -9.557141240E-04 6.993290466E-03-2.362523224E+00
+1   ATOM  3
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.000000       0.244432
+                 2  H                0.000000       1.434228      -0.898043
+                 3  H               -0.000000      -1.434228      -0.888043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7601
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1293      1.5000     78.3900
+      2      0.0000      0.7590     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7590     -0.4699      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000030   0.129347979   1.800000000  22.334429481
+     2   0.000000000   0.758960848  -0.475224002   1.440000000  10.024770984
+     3  -0.000000000  -0.758960818  -0.469932204   1.440000000  10.011756954
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.37095742(A**2)    CAVITY VOLUME=     27.01115092 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810763252   -76.3810763252   0.002045562   0.001475935
+   2  1  0      -76.3810802481    -0.0000039229   0.000833609   0.001184133
+   3  2  0      -76.3810808826    -0.0000006344   0.000328497   0.000656470
+   4  3  0      -76.3810812097    -0.0000003272   0.000015146   0.000037717
+   5  4  0      -76.3810812118    -0.0000000021   0.000003313   0.000001703
+   6  5  0      -76.3810812118     0.0000000000   0.000000237   0.000000385
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810812118 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5207882194
+ TOTAL ELECTRON NUMBER             =        10.0000005706
+
+ Alpha HOMO=    -7.969407 eV, LUMO=    2.234530 eV, gap=   10.203938 eV
+
+   PCM ASC=     -0.0016111768
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000      -0.002549531      -0.002288381
+    2 H                0.000000000       0.000318025       0.000136519
+    3 H                0.000000000       0.002231507       0.002151862
+  $VIB
+          IVIB=   1 IATOM=   3 ICOORD=   3 E=      -76.3810812118
+  0.000000000E+00-2.549531388E-03-2.288381292E-03 0.000000000E+00 3.180247833E-04
+  1.365189744E-04 0.000000000E+00 2.231506604E-03 2.151862318E-03
+ -1.000680312E-03-2.687965452E-03-2.354673455E+00
+1   ATOM  1
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O               -0.010000      -0.000000       0.244432
+                 2  H                0.000000       1.434228      -0.898043
+                 3  H               -0.000000      -1.434228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               11996
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1     -0.0053     -0.0000      0.1293      1.5000     78.3900
+      2      0.0000      0.7590     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7590     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1  -0.005291772  -0.000000030   0.129347979   1.800000000  22.338899955
+     2   0.000000000   0.758960848  -0.475224002   1.440000000   9.986833004
+     3  -0.000000000  -0.758960818  -0.475223977   1.440000000   9.986831603
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.31256456(A**2)    CAVITY VOLUME=     26.98514671 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810848014   -76.3810848014   0.002557381   0.002492156
+   2  1  0      -76.3810911551    -0.0000063537   0.000374173   0.000217499
+   3  2  0      -76.3810912283    -0.0000000732   0.000024817   0.000034485
+   4  3  0      -76.3810912294    -0.0000000011   0.000013782   0.000023194
+   5  4  0      -76.3810912298    -0.0000000004   0.000003714   0.000008376
+   6  5  0      -76.3810912298    -0.0000000000   0.000000240   0.000000167
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810912298 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5195766514
+ TOTAL ELECTRON NUMBER             =        10.0000006342
+
+ Alpha HOMO=    -7.967763 eV, LUMO=    2.222040 eV, gap=   10.189802 eV
+
+   PCM ASC=     -0.0016177864
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000011       0.000000000      -0.000001226
+    2 H                0.000000000      -0.000002148       0.000000612
+    3 H                0.000000000       0.000002151       0.000000614
+  $VIB
+          IVIB=   2 IATOM=   1 ICOORD=   1 E=      -76.3810912298
+  1.073542280E-08 0.000000000E+00-1.226495603E-06 0.000000000E+00-2.147768952E-06
+  6.121590711E-07 0.000000000E+00 2.150502466E-06 6.143365318E-07
+  1.974883022E-02-3.779489050E-06-2.360535993E+00
+1   ATOM  1
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.010000       0.244432
+                 2  H                0.000000       1.434228      -0.898043
+                 3  H               -0.000000      -1.434228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7617
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0053      0.1293      1.5000     78.3900
+      2      0.0000      0.7590     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7590     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.005291802   0.129347979   1.800000000  22.341630376
+     2   0.000000000   0.758960848  -0.475224002   1.440000000  10.094907528
+     3  -0.000000000  -0.758960818  -0.475223977   1.440000000   9.950571892
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.38710980(A**2)    CAVITY VOLUME=     27.02661048 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810489887   -76.3810489887   0.001616652   0.002185093
+   2  1  0      -76.3810598790    -0.0000108903   0.000249267   0.000472058
+   3  2  0      -76.3810600998    -0.0000002208   0.000040026   0.000168065
+   4  3  0      -76.3810601204    -0.0000000206   0.000008408   0.000008471
+   5  4  0      -76.3810601204     0.0000000000   0.000004755   0.000010724
+   6  5  0      -76.3810601205    -0.0000000001   0.000000123   0.000000116
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810601205 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5195961936
+ TOTAL ELECTRON NUMBER             =        10.0000006158
+
+ Alpha HOMO=    -7.967830 eV, LUMO=    2.221467 eV, gap=   10.189296 eV
+
+   PCM ASC=     -0.0016322038
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000      -0.006353704      -0.000086239
+    2 H                0.000000000       0.003143761      -0.002487793
+    3 H                0.000000000       0.003209943       0.002574033
+  $VIB
+          IVIB=   2 IATOM=   1 ICOORD=   2 E=      -76.3810601205
+  0.000000000E+00-6.353703754E-03-8.623945061E-05 0.000000000E+00 3.143760578E-03
+ -2.487793188E-03 0.000000000E+00 3.209943176E-03 2.574032639E-03
+ -9.700189863E-04 1.396536676E-02-2.360538251E+00
+1   ATOM  1
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.000000       0.234432
+                 2  H                0.000000       1.434228      -0.898043
+                 3  H               -0.000000      -1.434228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7574
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1241      1.5000     78.3900
+      2      0.0000      0.7590     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7590     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000030   0.124056206   1.800000000  22.324623097
+     2   0.000000000   0.758960848  -0.475224002   1.440000000  10.012560991
+     3  -0.000000000  -0.758960818  -0.475223977   1.440000000  10.012559682
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.34974377(A**2)    CAVITY VOLUME=     26.99136847 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810590724   -76.3810590724   0.004095377   0.002684803
+   2  1  0      -76.3810654668    -0.0000063944   0.001372414   0.002363799
+   3  2  0      -76.3810686693    -0.0000032025   0.000394204   0.000688313
+   4  3  0      -76.3810690507    -0.0000003814   0.000013704   0.000042184
+   5  4  0      -76.3810690521    -0.0000000014   0.000003485   0.000002722
+   6  5  0      -76.3810690521    -0.0000000000   0.000000213   0.000000347
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810690521 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5219883286
+ TOTAL ELECTRON NUMBER             =        10.0000005066
+
+ Alpha HOMO=    -7.971040 eV, LUMO=    2.247035 eV, gap=   10.218075 eV
+
+   PCM ASC=     -0.0015899959
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.000000000      -0.004577668
+    2 H                0.000000000      -0.001913862       0.002288832
+    3 H                0.000000000       0.001913866       0.002288836
+  $VIB
+          IVIB=   2 IATOM=   1 ICOORD=   3 E=      -76.3810690521
+  0.000000000E+00 0.000000000E+00-4.577667735E-03 0.000000000E+00-1.913861694E-03
+  2.288832003E-03 0.000000000E+00 1.913866153E-03 2.288835732E-03
+ -1.029423171E-03-3.749298164E-06-2.348791075E+00
+1   ATOM  2
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.000000       0.244432
+                 2  H               -0.010000       1.434228      -0.898043
+                 3  H               -0.000000      -1.434228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               10128
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1293      1.5000     78.3900
+      2     -0.0053      0.7590     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7590     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000030   0.129347979   1.800000000  22.330784298
+     2  -0.005291772   0.758960848  -0.475224002   1.440000000  10.059793547
+     3  -0.000000000  -0.758960818  -0.475223977   1.440000000  10.023937329
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.41451517(A**2)    CAVITY VOLUME=     27.04261054 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810889109   -76.3810889109   0.001935970   0.001245975
+   2  1  0      -76.3810922339    -0.0000033229   0.000239368   0.000134352
+   3  2  0      -76.3810922754    -0.0000000416   0.000020989   0.000017269
+   4  3  0      -76.3810922758    -0.0000000003   0.000008750   0.000014888
+   5  4  0      -76.3810922760    -0.0000000002   0.000002255   0.000005101
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810922760 AFTER   5 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5195855505
+ TOTAL ELECTRON NUMBER             =        10.0000006357
+
+ Alpha HOMO=    -7.967751 eV, LUMO=    2.222214 eV, gap=   10.189966 eV
+
+   PCM ASC=     -0.0016421207
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000169      -0.000024038       0.000019354
+    2 H               -0.000000166       0.000023313      -0.000019251
+    3 H                0.000000000       0.000000725      -0.000000103
+  $VIB
+          IVIB=   2 IATOM=   2 ICOORD=   1 E=      -76.3810922760
+  1.685022438E-07-2.403796434E-05 1.935380557E-05-1.655238987E-07 2.331274000E-05
+ -1.925096655E-05 0.000000000E+00 7.252243425E-07-1.028390145E-07
+ -1.132993576E-02 5.236715043E-05-2.360507102E+00
+1   ATOM  2
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.000000       0.244432
+                 2  H                0.000000       1.424228      -0.898043
+                 3  H               -0.000000      -1.434228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7617
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1293      1.5000     78.3900
+      2      0.0000      0.7537     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7590     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000030   0.129347979   1.800000000  22.352814548
+     2   0.000000000   0.753669076  -0.475224002   1.440000000   9.949466612
+     3  -0.000000000  -0.758960818  -0.475223977   1.440000000  10.022787633
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.32506879(A**2)    CAVITY VOLUME=     26.98300232 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810689204   -76.3810689204   0.001247988   0.001523344
+   2  1  0      -76.3810730253    -0.0000041049   0.000929659   0.001369363
+   3  2  0      -76.3810739498    -0.0000009245   0.000344467   0.000682617
+   4  3  0      -76.3810743059    -0.0000003561   0.000027762   0.000047112
+   5  4  0      -76.3810743091    -0.0000000031   0.000002114   0.000002462
+   6  5  0      -76.3810743091    -0.0000000000   0.000000263   0.000000581
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810743091 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5210966940
+ TOTAL ELECTRON NUMBER             =        10.0000006257
+
+ Alpha HOMO=    -7.973481 eV, LUMO=    2.238288 eV, gap=   10.211769 eV
+
+   PCM ASC=     -0.0016031974
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.003210273      -0.001926477
+    2 H                0.000000000      -0.003531394       0.002249699
+    3 H                0.000000000       0.000321121      -0.000323222
+  $VIB
+          IVIB=   2 IATOM=   2 ICOORD=   2 E=      -76.3810743091
+  0.000000000E+00 3.210273180E-03-1.926477355E-03 0.000000000E+00-3.531393688E-03
+  2.249699024E-03 0.000000000E+00 3.211205080E-04-3.232216687E-04
+ -9.557142222E-04-7.000649433E-03-2.362523202E+00
+1   ATOM  2
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.000000       0.244432
+                 2  H                0.000000       1.434228      -0.908043
+                 3  H               -0.000000      -1.434228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7601
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1293      1.5000     78.3900
+      2      0.0000      0.7590     -0.4805      1.2000     78.3900
+      3     -0.0000     -0.7590     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000030   0.129347979   1.800000000  22.350596683
+     2   0.000000000   0.758960848  -0.480515774   1.440000000  10.037032743
+     3  -0.000000000  -0.758960818  -0.475223977   1.440000000  10.023064096
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.41069352(A**2)    CAVITY VOLUME=     27.04646720 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810764243   -76.3810764243   0.002038492   0.001328182
+   2  1  0      -76.3810803105    -0.0000038862   0.000834500   0.001190242
+   3  2  0      -76.3810809619    -0.0000006514   0.000329176   0.000655601
+   4  3  0      -76.3810812862    -0.0000003244   0.000015081   0.000042915
+   5  4  0      -76.3810812885    -0.0000000022   0.000003301   0.000001518
+   6  5  0      -76.3810812885    -0.0000000000   0.000000237   0.000000329
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.5 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810812885 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5183876890
+ TOTAL ELECTRON NUMBER             =        10.0000007032
+
+ Alpha HOMO=    -7.966143 eV, LUMO=    2.209611 eV, gap=   10.175755 eV
+
+   PCM ASC=     -0.0016559488
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000      -0.002486941       0.002266912
+    2 H                0.000000000       0.002171937      -0.002131550
+    3 H                0.000000000       0.000315005      -0.000135362
+  $VIB
+          IVIB=   2 IATOM=   2 ICOORD=   3 E=      -76.3810812885
+  0.000000000E+00-2.486941218E-03 2.266911620E-03 0.000000000E+00 2.171936591E-03
+ -2.131549648E-03 0.000000000E+00 3.150046268E-04-1.353619711E-04
+ -9.413285773E-04-2.722434889E-03-2.366367698E+00
+1   ATOM  3
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.000000       0.244432
+                 2  H                0.000000       1.434228      -0.898043
+                 3  H               -0.010000      -1.434228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               10128
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1293      1.5000     78.3900
+      2      0.0000      0.7590     -0.4752      1.2000     78.3900
+      3     -0.0053     -0.7590     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000030   0.129347979   1.800000000  22.330784366
+     2   0.000000000   0.758960848  -0.475224002   1.440000000  10.023938636
+     3  -0.005291772  -0.758960818  -0.475223977   1.440000000  10.059792344
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.41451535(A**2)    CAVITY VOLUME=     27.04261064 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810889110   -76.3810889110   0.001935968   0.001245969
+   2  1  0      -76.3810922339    -0.0000033229   0.000239369   0.000134352
+   3  2  0      -76.3810922755    -0.0000000416   0.000020989   0.000017269
+   4  3  0      -76.3810922758    -0.0000000003   0.000008750   0.000014888
+   5  4  0      -76.3810922760    -0.0000000002   0.000002255   0.000005101
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810922760 AFTER   5 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5195855505
+ TOTAL ELECTRON NUMBER             =        10.0000006357
+
+ Alpha HOMO=    -7.967751 eV, LUMO=    2.222214 eV, gap=   10.189966 eV
+
+   PCM ASC=     -0.0016421208
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000168       0.000024033       0.000019353
+    2 H                0.000000000      -0.000000722      -0.000000105
+    3 H               -0.000000166      -0.000023311      -0.000019249
+  $VIB
+          IVIB=   2 IATOM=   3 ICOORD=   1 E=      -76.3810922760
+  1.684813963E-07 2.403284912E-05 1.935311358E-05 0.000000000E+00-7.222291781E-07
+ -1.045295876E-07-1.655060939E-07-2.331061994E-05-1.924858400E-05
+ -1.132995783E-02-5.990462925E-05-2.360507102E+00
+1   ATOM  3
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.000000       0.244432
+                 2  H                0.000000       1.434228      -0.898043
+                 3  H               -0.000000      -1.444228      -0.898043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7617
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1293      1.5000     78.3900
+      2      0.0000      0.7590     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7643     -0.4752      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000030   0.129347979   1.800000000  22.333051734
+     2   0.000000000   0.758960848  -0.475224002   1.440000000  10.024742007
+     3  -0.000000000  -0.764252590  -0.475223977   1.440000000  10.095748762
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.45354250(A**2)    CAVITY VOLUME=     27.07293609 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810692168   -76.3810692168   0.001236393   0.001665156
+   2  1  0      -76.3810732603    -0.0000040434   0.000926872   0.001368655
+   3  2  0      -76.3810741927    -0.0000009325   0.000344360   0.000681373
+   4  3  0      -76.3810745452    -0.0000003524   0.000027823   0.000046967
+   5  4  0      -76.3810745485    -0.0000000033   0.000002117   0.000002453
+   6  5  0      -76.3810745485     0.0000000000   0.000000263   0.000000664
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810745485 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5180867988
+ TOTAL ELECTRON NUMBER             =        10.0000006369
+
+ Alpha HOMO=    -7.962144 eV, LUMO=    2.205600 eV, gap=   10.167744 eV
+
+   PCM ASC=     -0.0016607795
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.003143489       0.001844655
+    2 H                0.000000000       0.000315733       0.000322137
+    3 H                0.000000000      -0.003459222      -0.002166792
+  $VIB
+          IVIB=   2 IATOM=   3 ICOORD=   2 E=      -76.3810745485
+  0.000000000E+00 3.143488586E-03 1.844654933E-03 0.000000000E+00 3.157334464E-04
+  3.221365872E-04 0.000000000E+00-3.459222033E-03-2.166791520E-03
+ -9.869015638E-04-6.976174640E-03-2.358543652E+00
+1   ATOM  3
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.000000       0.244432
+                 2  H                0.000000       1.434228      -0.898043
+                 3  H               -0.000000      -1.434228      -0.908043
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7601
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+     INPUT FOR TESSERA DEFINITION
+     NTSALL  =        60     MTHALL  =         4
+     MTHAUT  =         0     AUTFRE  =    2.0000
+     NTSFRZ  =        60     KEEPSM  =         0
+     AREAKP  =   10.0000     BONDRY  =    1.0000
+     AREATL  =    0.0100
+
+     SPHERE     INITS       METHOD
+          1        60       FIXPVA
+          2        60       FIXPVA
+          3        60       FIXPVA
+
+      FIXPVA TESSELLATION FOR PCM
+         PEIFENG SU AND HUI LI
+     UNIVERSITY OF NEBRASKA-LINCOLN
+
+
+     INPUT FOR CAVITY DEFINITION
+   ATOM               COORDINATES                RADIUS       EPS
+      1      0.0000     -0.0000      0.1293      1.5000     78.3900
+      2      0.0000      0.7590     -0.4752      1.2000     78.3900
+      3     -0.0000     -0.7590     -0.4805      1.2000     78.3900
+
+ MEMORY USED TO GENERATE CAVITY=    176782
+
+
+ TOTAL NUMBER OF SPHERES=     3
+ SPHERE           CENTER  (X,Y,Z) (A)               RADIUS (A)      AREA(A*A)
+     1   0.000000000  -0.000000030   0.129347979   1.800000000  22.350596647
+     2   0.000000000   0.758960848  -0.475224002   1.440000000  10.023065403
+     3  -0.000000000  -0.758960818  -0.480515749   1.440000000  10.037031437
+
+ TOTAL NUMBER OF TESSERAE=      92
+ SURFACE AREA=    42.41069349(A**2)    CAVITY VOLUME=     27.04646718 (A**3)
+
+          THE SOLUTE IS ENCLOSED IN ONE CAVITY
+ DONE CHECKING SEPARATION.
+
+ ..... DONE SETTING UP PCM CALCULATION .....
+ NUCLEI-NUCLEAR CHARGE POLARIZATION ADJUSTMENT TO VNN=        0.0000000000
+
+             R-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0  0      -76.3810764281   -76.3810764281   0.002038527   0.001328182
+   2  1  0      -76.3810803112    -0.0000038831   0.000834499   0.001190238
+   3  2  0      -76.3810809625    -0.0000006513   0.000329176   0.000655603
+   4  3  0      -76.3810812868    -0.0000003243   0.000015081   0.000037521
+   5  4  0      -76.3810812890    -0.0000000022   0.000003301   0.000001518
+   6  5  0      -76.3810812890    -0.0000000000   0.000000237   0.000000383
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL R-B3LYP ENERGY IS      -76.3810812890 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.5183876877
+ TOTAL ELECTRON NUMBER             =        10.0000007032
+
+ Alpha HOMO=    -7.966143 eV, LUMO=    2.209611 eV, gap=   10.175754 eV
+
+   PCM ASC=     -0.0016559489
+   GCAVP  =      0.0000000000
+   GDISP  =      0.0000000000
+   GREP   =      0.0000000000
+ ...... END OF RHF CALCULATION ......
+
+ .... DONE WITH PCM CONTRIBUTION TO GRADIENT ....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    135315 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.002486938       0.002266913
+    2 H                0.000000000      -0.000315003      -0.000135364
+    3 H                0.000000000      -0.002171935      -0.002131549
+  $VIB
+          IVIB=   2 IATOM=   3 ICOORD=   3 E=      -76.3810812890
+  0.000000000E+00 2.486938413E-03 2.266912673E-03 0.000000000E+00-3.150032308E-04
+ -1.353635161E-04 0.000000000E+00-2.171935183E-03-2.131549157E-03
+ -9.413286058E-04 2.714865737E-03-2.366367704E+00
+ ...... END OF NUMERICAL HESSIAN CALCULATION ......
+
+          ---------------
+          ENERGY GRADIENT
+          ---------------
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.000000000       0.000000143
+    2 H                0.000000000       0.000000066      -0.000000072
+    3 H                0.000000000      -0.000000064      -0.000000070
+
+          CARTESIAN FORCE CONSTANT MATRIX
+
+                                   1                          2
+                               O                          H
+                          X        Y        Z        X        Y        Z
+  1   O            X 0.000018 0.000000 0.001087-0.000008 0.000556-0.000543
+                   Y 0.000000 0.635370 0.000000 0.000630-0.317687 0.252457
+                   Z 0.001087 0.000000 0.455533-0.000543 0.188540-0.227766
+  2   H            X-0.000008 0.000630-0.000543 0.000008-0.000593 0.000523
+                   Y 0.000556-0.317687 0.188540-0.000593 0.349531-0.220498
+                   Z-0.000543 0.252457-0.227766 0.000523-0.220498 0.214170
+  3   H            X-0.000008-0.000630-0.000543 0.000000 0.000037 0.000021
+                   Y-0.000556-0.317687-0.188540-0.000037-0.031843-0.031960
+                   Z-0.000543-0.252457-0.227766 0.000021 0.031960 0.013594
+
+                                   3
+                               H
+                          X        Y        Z
+  3   H            X 0.000008 0.000593 0.000523
+                   Y 0.000593 0.349531 0.220498
+                   Z 0.000523 0.220498 0.214171
+
+          ------------------------          ----------------
+          DIPOLE DERIVATIVE TENSOR          (DEBYE/ANGSTROM)
+          ------------------------          ----------------
+
+        ATOM                 MU-X           MU-Y           MU-Z
+     O          D/DX    -3.915081604   -0.000000046    0.006799448
+                D/DY    -0.000000015   -2.639782724    0.000007599
+                D/DZ     0.011205489   -0.000005727   -2.209931134
+     H          D/DX     1.957616854   -0.012265572   -0.003402191
+                D/DY    -0.002946771    1.319897525    0.376011130
+                D/DZ    -0.005607929    0.510497832    1.104943558
+     H          D/DX     1.957621029    0.012265644   -0.003402178
+                D/DY     0.002946786    1.319923062   -0.376014977
+                D/DZ    -0.005607923   -0.510493525    1.104946293
+
+          NORMAL COORDINATE ANALYSIS IN THE HARMONIC APPROXIMATION
+
+          ATOMIC WEIGHTS (AMU)
+
+    1     O                15.99491
+    2     H                 1.00782
+    3     H                 1.00782
+
+ MODES    1 TO    6 ARE TAKEN AS ROTATIONS AND TRANSLATIONS.
+
+ ANALYZING SYMMETRY OF NORMAL MODES...
+
+     FREQUENCIES IN CM**-1, IR INTENSITIES IN DEBYE**2/AMU-ANGSTROM**2,
+     REDUCED MASSES IN AMU.
+
+                            1           2           3           4           5
+       FREQUENCY:        27.52        0.38        0.41        0.94       13.60
+        SYMMETRY:         A           A           A           A           A
+    REDUCED MASS:      1.04933     5.97163     5.96753     5.78801     1.00785
+    IR INTENSITY:      3.09062     0.00004     0.00005     0.00094     0.00110
+
+  1   O            X  0.00000039  0.00070014  0.00117912  0.23474247 -0.00005181
+                   Y  0.05137568  0.16057904  0.17207047 -0.00134293  0.00131236
+                   Z  0.00001063  0.17227027 -0.16076627  0.00030521 -0.00000104
+  2   H            X  0.01947329  0.00023002  0.00081940  0.24256348 -0.70365941
+                   Y -0.39642444  0.16222032  0.17380017 -0.00135228 -0.01197051
+                   Z -0.56358619  0.17433868 -0.15858842  0.00027311 -0.01496015
+  3   H            X -0.01947333  0.00108879  0.00172677  0.24253673  0.70451240
+                   Y -0.39642435  0.16222081  0.17379970 -0.00135907 -0.01197096
+                   Z  0.56360730  0.17020308 -0.16294562  0.00030526  0.01495615
+
+ TRANS. SAYVETZ    X  0.00000621  0.01252786  0.02142609  4.24358086  0.00003099
+                   Y  0.02269662  2.89542723  3.10257150 -0.02421269 -0.00313767
+                   Z  0.00019132  3.10268519 -2.89549210  0.00546476 -0.00002072
+               TOTAL  0.02269743  4.24385569  4.24385244  4.24365345  0.00313790
+
+   ROT. SAYVETZ    X -2.54510294  0.00933489  0.00983508 -0.00007252 -0.07040793
+                   Y  0.00000084  0.00008332 -0.00019216 -0.01596746 -0.00097815
+                   Z -0.05629544  0.00124131  0.00131157 -0.00003868  2.03544313
+               TOTAL  2.54572547  0.00941743  0.00992401  0.01596767  2.03666074
+
+                            6           7           8           9
+       FREQUENCY:        14.35     1693.12     3722.53     3826.10
+        SYMMETRY:         A           A           A           A
+    REDUCED MASS:      1.13381     1.08142     1.04634     1.08042
+    IR INTENSITY:      8.56251     2.70421     0.30455     1.31861
+
+  1   O            X -0.08610428 -0.00010975  0.00013255 -0.00000000
+                   Y  0.00000034  0.00000003 -0.00000019 -0.06695541
+                   Z  0.00019351 -0.06738635  0.04955804 -0.00000015
+  2   H            X  0.66172444  0.00087238 -0.00105193 -0.00105437
+                   Y  0.00035947  0.41730426  0.56742964  0.53131629
+                   Z -0.00129010  0.53473380 -0.39326008 -0.42218814
+  3   H            X  0.66082343  0.00087238 -0.00105193  0.00105438
+                   Y -0.00034227 -0.41730457 -0.56742679  0.53131913
+                   Z -0.00130864  0.53473374 -0.39325783  0.42219049
+
+ TRANS. SAYVETZ    X -0.04433343  0.00000297 -0.00000013 -0.00000000
+                   Y  0.00002273  0.00000024 -0.00000009  0.00000477
+                   Z  0.00047608 -0.00000249  0.00000404  0.00000002
+               TOTAL  0.04433599  0.00000388  0.00000404  0.00000477
+
+   ROT. SAYVETZ    X  0.00004369 -0.00000020  0.00000000  0.00302618
+                   Y -1.52847023 -0.00200857  0.00242239 -0.00000001
+                   Z -0.00130247 -0.00000000  0.00000000  0.00304810
+               TOTAL  1.52847079  0.00200857  0.00242239  0.00429520
+
+ REFERENCE ON SAYVETZ CONDITIONS - A. SAYVETZ, J.CHEM.PHYS., 7, 383-389(1939).
+
+ NOTE - THE MODES J,K ARE ORTHONORMALIZED ACCORDING TO
+ SUM ON I   M(I) * (X(I,J)*X(I,K) + Y(I,J)*Y(I,K) + Z(I,J)*Z(I,K)) = DELTA(J,K)
+
+  MODE FREQ(CM**-1)  SYMMETRY  RED. MASS  IR INTENS.
+     1      27.523    A        1.049334    3.090617
+     2       0.381    A        5.971629    0.000042
+     3       0.408    A        5.967531    0.000046
+     4       0.937    A        5.788013    0.000937
+     5      13.598    A        1.007851    0.001097
+     6      14.353    A        1.133807    8.562506
+     7    1693.122    A        1.081422    2.704209
+     8    3722.528    A        1.046339    0.304547
+     9    3826.104    A        1.080415    1.318605
+
+     THERMOCHEMISTRY AT T=  298.15 K
+
+ USING IDEAL GAS, RIGID ROTOR, HARMONIC NORMAL MODE APPROXIMATIONS.
+ P=  1.01325E+05 PASCAL.
+ V=  4.06261E-26 M**3.
+ ALL FREQUENCIES ARE SCALED BY   1.00000
+ THE MOMENTS OF INERTIA ARE (IN AMU*BOHR**2)
+              2.33649             4.14621             6.48270
+ THE ROTATIONAL SYMMETRY NUMBER IS  1.0
+ THE ROTATIONAL CONSTANTS ARE (IN GHZ)
+    771.70904   434.87602   278.13850
+      7 -      9 VIBRATIONAL MODES ARE USED IN THERMOCHEMISTRY.
+ THE HARMONIC ZERO POINT ENERGY IS (SCALED BY   1.000)
+        0.021054 HARTREE/MOLECULE     4620.876710 CM**-1/MOLECULE
+       13.211763 KCAL/MOL               55.278015 KJ/MOL
+
+               Q               LN Q
+ ELEC.     1.00000E+00       0.000000
+ TRANS.    3.00431E+06      14.915558
+ ROT.      8.97071E+01       4.496550
+ VIB.      1.00028E+00       0.000283
+ TOT.      2.69584E+08      19.412391
+
+              E         H         G         CV        CP        S
+           KJ/MOL    KJ/MOL    KJ/MOL   J/MOL-K   J/MOL-K   J/MOL-K
+ ELEC.      0.000     0.000     0.000     0.000     0.000     0.000
+ TRANS.     3.718     6.197   -36.975    12.472    20.786   144.800
+ ROT.       3.718     3.718   -11.147    12.472    12.472    49.858
+ VIB.      55.284    55.284    55.277     0.157     0.157     0.022
+ TOTAL     62.721    65.200     7.156    25.100    33.415   194.679
+ VIB. THERMAL CORRECTION E(T)-E(0) = H(T)-H(0) =         5.732 J/MOL
+
+              E         H         G         CV        CP        S
+         KCAL/MOL  KCAL/MOL  KCAL/MOL CAL/MOL-K CAL/MOL-K CAL/MOL-K
+ ELEC.      0.000     0.000     0.000     0.000     0.000     0.000
+ TRANS.     0.889     1.481    -8.837     2.981     4.968    34.608
+ ROT.       0.889     0.889    -2.664     2.981     2.981    11.916
+ VIB.      13.213    13.213    13.212     0.038     0.038     0.005
+ TOTAL     14.991    15.583     1.710     5.999     7.986    46.529
+ VIB. THERMAL CORRECTION E(T)-E(0) = H(T)-H(0) =         1.370 CAL/MOL
+ ......END OF NORMAL COORDINATE ANALYSIS......
+
+             -------   RESULTS OF PCM CALCULATION   -------
+
+ FREE ENERGY IN SOLVENT = <PSI| H(0)+V/2 |PSI>       =      -76.3810812890 A.U.
+ INTERNAL ENERGY IN SOLVENT = <PSI| H(0) |PSI>       =      -76.3708306020 A.U.
+ DELTA INTERNAL ENERGY =  <D-PSI| H(0) |D-PSI>       =        0.0000000000 A.U.
+ ELECTROSTATIC INTERACTION                           =       -0.0102506871 A.U.
+ PIEROTTI CAVITATION ENERGY                          =        0.0000000000 A.U.
+ DISPERSION FREE ENERGY                              =        0.0000000000 A.U.
+ REPULSION FREE ENERGY                               =        0.0000000000 A.U.
+ TOTAL INTERACTION (DELTA + ES + CAV + DISP + REP)   =       -0.0102506871 A.U.
+ TOTAL FREE ENERGY IN SOLVENT                        =      -76.3810812890 A.U.
+
+ FREE ENERGY IN SOLVENT       =      -47929.86 KCAL/MOL
+ INTERNAL ENERGY IN SOLVENT   =      -47923.42 KCAL/MOL
+ DELTA INTERNAL ENERGY        =           0.00 KCAL/MOL
+ ELECTROSTATIC INTERACTION    =          -6.43 KCAL/MOL
+ PIEROTTI CAVITATION ENERGY   =           0.00 KCAL/MOL
+ DISPERSION FREE ENERGY       =           0.00 KCAL/MOL
+ REPULSION FREE ENERGY        =           0.00 KCAL/MOL
+ TOTAL INTERACTION            =          -6.43 KCAL/MOL
+ TOTAL FREE ENERGY IN SOLVENT =      -47929.86 KCAL/MOL
+
+ -INTERNAL ENERGY IN SOLVENT-
+    OMITS ES,CAV,DISP,REP (USES SOLVATED ORBITALS IN THE GAS PHASE HAMILTONIAN)
+ -FREE ENERGY IN SOLVENT-
+    INCLUDES ES+DISP+REP WHICH ARE IN THE SELF-CONSISTENT WAVEFUNCTION.
+ -TOTAL FREE ENERGY IN SOLVENT-
+    INCLUDES ES+DISP+REP+CAV, MEANING CAVITATION IS NOT IN THE SCF ENERGY.
+
+ .... DONE PRINTING PCM SOLVENT SUMMARY ....
+ EXECUTION OF GAMESS TERMINATED NORMALLY DATE
+
+Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG

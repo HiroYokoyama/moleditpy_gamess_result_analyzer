@@ -1,0 +1,3364 @@
+          *******************************************************
+          *                                                     *
+          *      GAMESS VERSION = 15 JUL 2024 (R2 Patch 1)          *
+          *                                                     *
+          *              doi.org/10.1063/5.0005188              *
+          *                                                     *
+          **************** 64 BIT LINUX VERSION *****************
+
+
+            ECHO OF THE FIRST FEW INPUT CARDS -
+ INPUT CARD> $CONTRL SCFTYP=UHF MULT=2 RUNTYP=OPTIMIZE DFTTYP=B3LYP $END
+ INPUT CARD> $FORCE METHOD=SEMINUM $END
+ INPUT CARD> $STATPT HSSEND=.T. $END
+ INPUT CARD> $BASIS GBASIS=N31 NGAUSS=6 NDFUNC=1 $END
+ INPUT CARD> $SYSTEM MWORDS=50 MEMDDI=20 $END
+ INPUT CARD> $DATA
+ INPUT CARD>aud_udft_opthss
+ INPUT CARD>C1
+ INPUT CARD>C 6.0 0.0 0.0 0.0
+ INPUT CARD>H 1.0 1.079 0.0 0.0
+ INPUT CARD>H 1.0 -0.5395 0.934441 0.0
+ INPUT CARD>H 1.0 -0.5395 -0.934441 0.0
+ INPUT CARD> $END
+     50000000 WORDS OF MEMORY AVAILABLE
+
+     BASIS OPTIONS
+     -------------
+     GBASIS=N31          IGAUSS=       6      POLAR=POPN31
+     NDFUNC=       1     NFFUNC=       0     DIFFSP=       F
+     NPFUNC=       0      DIFFS=       F     BASNAM=
+
+
+     RUN TITLE
+     ---------
+ aud_udft_opthss
+
+ THE POINT GROUP OF THE MOLECULE IS C1
+ THE ORDER OF THE PRINCIPAL AXIS IS     0
+
+ ATOM      ATOMIC                      COORDINATES (BOHR)
+           CHARGE         X                   Y                   Z
+ C           6.0     0.0000000000        0.0000000000        0.0000000000
+ H           1.0     2.0390143408        0.0000000000        0.0000000000
+ H           1.0    -1.0195071704        1.7658374417        0.0000000000
+ H           1.0    -1.0195071704       -1.7658374417        0.0000000000
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 C          2 H          3 H          4 H
+
+   1 C       0.0000000    1.0790000 *  1.0789996 *  1.0789996 *
+   2 H       1.0790000 *  0.0000000    1.8688826 *  1.8688826 *
+   3 H       1.0789996 *  1.8688826 *  0.0000000    1.8688820 *
+   4 H       1.0789996 *  1.8688826 *  1.8688820 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+
+     ATOMIC BASIS SET
+     ----------------
+ THE CONTRACTED PRIMITIVE FUNCTIONS HAVE BEEN UNNORMALIZED
+ THE CONTRACTED BASIS FUNCTIONS ARE NOW NORMALIZED TO UNITY
+
+  SHELL TYPE  PRIMITIVE        EXPONENT          CONTRACTION COEFFICIENT(S)
+
+ C
+
+      1   S       1          3047.5248800    0.001834737132
+      1   S       2           457.3695180    0.014037322813
+      1   S       3           103.9486850    0.068842622264
+      1   S       4            29.2101553    0.232184443216
+      1   S       5             9.2866630    0.467941348435
+      1   S       6             3.1639270    0.362311985337
+
+      2   L       7             7.8682723   -0.119332419775    0.068999066591
+      2   L       8             1.8812885   -0.160854151696    0.316423960957
+      2   L       9             0.5442493    1.143456437840    0.744308290898
+
+      3   L      10             0.1687145    1.000000000000    1.000000000000
+
+      4   D      11             0.8000000    1.000000000000
+
+ H
+
+      5   S      12            18.7311370    0.033494604338
+      5   S      13             2.8253944    0.234726953484
+      5   S      14             0.6401217    0.813757326146
+
+      6   S      15             0.1612778    1.000000000000
+
+ H
+
+      7   S      16            18.7311370    0.033494604338
+      7   S      17             2.8253944    0.234726953484
+      7   S      18             0.6401217    0.813757326146
+
+      8   S      19             0.1612778    1.000000000000
+
+ H
+
+      9   S      20            18.7311370    0.033494604338
+      9   S      21             2.8253944    0.234726953484
+      9   S      22             0.6401217    0.813757326146
+
+     10   S      23             0.1612778    1.000000000000
+
+ TOTAL NUMBER OF BASIS SET SHELLS             =   10
+ NUMBER OF CARTESIAN GAUSSIAN BASIS FUNCTIONS =   21
+ NUMBER OF ELECTRONS                          =    9
+ CHARGE OF MOLECULE                           =    0
+ SPIN MULTIPLICITY                            =    2
+ NUMBER OF OCCUPIED ORBITALS (ALPHA)          =    5
+ NUMBER OF OCCUPIED ORBITALS (BETA )          =    4
+ TOTAL NUMBER OF ATOMS                        =    4
+ THE NUCLEAR REPULSION ENERGY IS        9.6772517727
+
+ SELECTED MURRAY-HANDY-LAMING RADIAL GRID
+
+ LEGACY BECKE'S FUZZY CELL METHOD
+
+ SELECTED ORIGINAL BECKE'S PARTITION FUNCTION
+
+     LEBEDEV GRID-BASED DFT OPTIONS
+     DFTTYP=B3LYP
+     NRAD  =      96     NLEB  =     302
+     NRAD0 =      24     NLEB0 =     110
+     SWOFF =    5.00E-03 (PURE SCF -> DFT)
+     SWITCH=    3.00E-04 (COARSE -> TIGHT GRID)
+     THRESH=    0.00E+00 GTHRE=    1.00E+00
+
+ GRIMME'S EMPIRICAL DISPERSION CORRECTION= F
+
+     $CONTRL OPTIONS
+     ---------------
+ SCFTYP=UHF          RUNTYP=OPTIMIZE     EXETYP=RUN
+ MPLEVL=       0     CITYP =NONE         CCTYP =NONE         VBTYP =NONE
+ DFTTYP=B3LYP        TDDFT =NONE
+ MULT  =       2     ICHARG=       0     NZVAR =       0     COORD =UNIQUE
+ PP    =NONE         RELWFN=NONE         LOCAL =NONE         NUMGRD=       F
+ ISPHER=      -1     NOSYM =       0     MAXIT =      30     UNITS =ANGS
+ PLTORB=       F     MOLPLT=       F     AIMPAC=       F     FRIEND=
+ NPRINT=       7     IREST =       0     GEOM  =INPUT
+ NORMF =       0     NORMP =       0     ITOL  =      20     ICUT  =       9
+ INTTYP=BEST         GRDTYP=BEST         QMTTOL= 1.0E-06
+
+     $SYSTEM OPTIONS
+     ---------------
+  REPLICATED MEMORY=    50000000 WORDS (ON EVERY NODE).
+ DISTRIBUTED MEMDDI=          20 MILLION WORDS IN AGGREGATE,
+ MEMDDI DISTRIBUTED OVER   2 PROCESSORS IS    10000000 WORDS/PROCESSOR.
+ TOTAL MEMORY REQUESTED ON EACH PROCESSOR=    60000000 WORDS.
+ TIMLIM=      525600.00 MINUTES, OR     365.0 DAYS.
+ PARALL= T  BALTYP=  DLB     KDIAG=    0  COREFL= F
+ MXSEQ2=     300 MXSEQ3=     150  mem10=         0  mem22=         0
+
+          ----------------
+          PROPERTIES INPUT
+          ----------------
+
+     MOMENTS            FIELD           POTENTIAL          DENSITY
+ IEMOM =       1   IEFLD =       0   IEPOT =       0   IEDEN =       0
+ WHERE =COMASS     WHERE =NUCLEI     WHERE =NUCLEI     WHERE =NUCLEI
+ OUTPUT=BOTH       OUTPUT=BOTH       OUTPUT=BOTH       OUTPUT=BOTH
+ IEMINT=       0   IEFINT=       0                     IEDINT=       0
+                                                       MORB  =       0
+          EXTRAPOLATION IN EFFECT
+          DIIS IN EFFECT
+          DIIS or SOSCF will be reset if energy rises
+ ORBITAL PRINTING OPTION: NPREO=     1    21     2     1
+
+     TARGET OFFLOAD OPTIONS
+     RHF    =       F
+     CPHF    =       F
+     MAKEFP =       F
+
+     INTEGRAL TRANSFORMATION OPTIONS
+     NWORD  =            0
+     CUTTRF = 1.0E-09     MPTRAN =       0
+     DIRTRF =       F     AOINTS =DUP
+
+          INTEGRAL INPUT OPTIONS
+ NOPK  =       1 NORDER=       0 SCHWRZ=       F
+
+     THE POINT GROUP IS C1 , NAXIS= 0, ORDER= 1
+
+     DIMENSIONS OF THE SYMMETRY SUBSPACES ARE
+ A   =   21
+
+ ..... DONE SETTING UP THE RUN .....
+
+
+          STATIONARY POINT LOCATION RUN
+
+ OBTAINING INITIAL HESSIAN, HESS=GUESS
+ CARTESIAN COORDINATE OPTIMIZATION USING BADGER'S RULE FORCE CONSTANT GUESS
+
+          PARAMETERS CONTROLLING GEOMETRY SEARCH ARE
+          METHOD =QA                  UPHESS =BFGS
+          NNEG   =         0          NFRZ   =         0
+          NSTEP  =        50          IFOLOW =         1
+          HESS   =GUESS               RESTAR =         F
+          IHREP  =         0          HSSEND =         T
+          NPRT   =         0          NPUN   =         0
+          OPTTOL = 1.000E-04          RMIN   = 1.500E-03
+          RMAX   = 1.000E-01          RLIM   = 7.000E-02
+          DXMAX  = 3.000E-01          PURIFY =         F
+          MOVIE  =         F          TRUPD  =         T
+          TRMAX  = 5.000E-01          TRMIN  = 5.000E-02
+          ITBMAT =         5          STPT   =         F
+          STSTEP = 1.000E-02          PROJCT=          T
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   0 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ C           6.0   0.0000000000   0.0000000000   0.0000000000
+ H           1.0   1.0790000000   0.0000000000   0.0000000000
+ H           1.0  -0.5395000000   0.9344410000   0.0000000000
+ H           1.0  -0.5395000000  -0.9344410000   0.0000000000
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          -------------
+          GUESS OPTIONS
+          -------------
+          GUESS =HUCKEL            NORB  =       0          NORDER=       0
+          MIX   =       F          PRTMO =       F          PUNMO =       F
+          TOLZ  = 1.0E-08          TOLE  = 1.0E-05
+          SYMDEN=       F          PURIFY=       F
+
+ INITIAL GUESS ORBITALS GENERATED BY HUCKEL   ROUTINE.
+ HUCKEL GUESS REQUIRES      6369 WORDS.
+
+ SYMMETRIES FOR INITIAL GUESS ORBITALS FOLLOW.  ALPHA SET(S).
+     5 ORBITALS ARE OCCUPIED (    1 CORE ORBITALS).
+     2=A        3=A        4=A        5=A        6=A        7=A        8=A
+     9=A       10=A       11=A       12=A       13=A       14=A       15=A
+
+ SYMMETRIES FOR INITIAL GUESS ORBITALS FOLLOW.   BETA SET(S).
+     4 ORBITALS ARE OCCUPIED (    1 CORE ORBITALS).
+     2=A        3=A        4=A        5=A        6=A        7=A        8=A
+     9=A       10=A       11=A       12=A       13=A       14=A
+ ...... END OF INITIAL ORBITAL SELECTION ......
+
+                    AO INTEGRAL TECHNOLOGY
+     S,P,L SHELL ROTATED AXIS INTEGRALS, REPROGRAMMED BY
+        KAZUYA ISHIMURA (IMS) AND JOSE SIERRA (SYNSTAR).
+     S,P,D,L SHELL ROTATED AXIS INTEGRALS PROGRAMMED BY
+        KAZUYA ISHIMURA (INSTITUTE FOR MOLECULAR SCIENCE).
+     S,P,D,F,G SHELL TO TOTAL QUARTET ANGULAR MOMENTUM SUM 5,
+        ERIC PROGRAM BY GRAHAM FLETCHER (ELORET AND NASA ADVANCED
+        SUPERCOMPUTING DIVISION, AMES RESEARCH CENTER).
+     S,P,D,F,G,L SHELL GENERAL RYS QUADRATURE PROGRAMMED BY
+        MICHEL DUPUIS (PACIFIC NORTHWEST NATIONAL LABORATORY).
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   90451 WORDS OF MEMORY.
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  5  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  6  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  7  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  8  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  9  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST = 10  1  1  1 NREC =         1 INTLOC =    1
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               11829
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+
+     NUCLEAR ENERGY =         9.6772517727
+     MAXIT = 30     NPUNCH=  2     MULT=  2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=T  SOSCF=F
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+     MEMORY REQUIRED FOR UHF/ROHF ITERS=    199498 WORDS.
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+     EXCHANGE FUNCTIONAL   =B88&HFX
+     CORRELATION FUNCTIONAL=LYP88&VWN5
+     DFT THRESHOLD         =.345E-07
+     GRID CHANGE THRESHOLD =.300E-03
+ FOR AN EULER-MACLAURIN QUADRATURE USING  96 RADIAL POINTS:
+ SMALLEST GAUSSIAN PRIMITIVE EXPONENT=        0.1612777588 OF TYPE -S-
+ ON ATOM NUMBER   2 HAS RADIAL NORMALIZATION=  1.000000
+  LARGEST GAUSSIAN PRIMITIVE EXPONENT=     3047.5248800000 OF TYPE -S-
+ ON ATOM NUMBER   1 HAS RADIAL NORMALIZATION=  1.000000
+ DFT IS SWITCHED OFF, PERFORMING PURE SCF UNTIL SWOFF THRESHOLD IS REACHED.
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.4759719813   -39.4759719813   0.136951549   0.416940913
+   2  1      -39.5534006483    -0.0774286669   0.072690260   0.066201316
+   3  2      -39.5581438031    -0.0047431548   0.017846042   0.015966318
+   4  3      -39.5587314149    -0.0005876118   0.015541611   0.010251415
+   5  4      -39.5588869598    -0.0001555449   0.002549004   0.001813765
+ CONVERGED TO SWOFF, SO DFT CALCULATION IS NOW SWITCHED ON.
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   6  5      -39.8018124655    -0.2429255057   0.044513793   0.103471334
+   7  6      -39.8046662727    -0.0028538072   0.026104343   0.021476260
+   8  7      -39.8048347184    -0.0001684456   0.012843086   0.018500976
+   9  8      -39.8051792752    -0.0003445568   0.001413098   0.000836021
+  10  9      -39.8051828472    -0.0000035720   0.000279784   0.000149223
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+  11 10      -39.8059813576    -0.0007985105   0.000463772   0.000854810
+  12 11      -39.8059818621    -0.0000005045   0.000068185   0.000065470
+  13 12      -39.8059818670    -0.0000000049   0.000022391   0.000025107
+  14 13      -39.8059818679    -0.0000000009   0.000012312   0.000014563
+  15 14      -39.8059818680    -0.0000000001   0.000003143   0.000002898
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.8 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8059818680 AFTER  15 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2254756865
+ TOTAL ELECTRON NUMBER             =         9.0000071678
+
+ Alpha HOMO=    -6.016333 eV, LUMO=    3.240025 eV, gap=    9.256358 eV
+
+  Beta HOMO=   -10.993523 eV, LUMO=   -1.208878 eV, gap=    9.784645 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+
+  ----- ALPHA SET -----
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -10.1869    -0.6789    -0.4138    -0.4138    -0.2211
+                     A          A          A          A          A
+    1  C  1  S    0.992439  -0.205314   0.000001   0.000000   0.000000
+    2  C  1  S    0.050582   0.405040   0.000000   0.000001   0.000000
+    3  C  1  X    0.000000   0.000001   0.460850  -0.009012   0.000000
+    4  C  1  Y   -0.000000  -0.000000   0.009012   0.460853   0.000000
+    5  C  1  Z   -0.000000   0.000000  -0.000000   0.000000   0.601315
+    6  C  1  S   -0.010700   0.397428  -0.000010  -0.000007   0.000000
+    7  C  1  X    0.000000   0.000007   0.195011  -0.003810   0.000000
+    8  C  1  Y    0.000000   0.000002   0.003810   0.195004   0.000000
+    9  C  1  Z   -0.000000   0.000000  -0.000000   0.000000   0.526764
+   10  C  1 XX   -0.010220   0.003583   0.020659  -0.000404   0.000000
+   11  C  1 YY   -0.010220   0.003581  -0.020661   0.000404   0.000000
+   12  C  1 ZZ   -0.009911  -0.009162  -0.000000   0.000000   0.000000
+   13  C  1 XY   -0.000000  -0.000000  -0.000466  -0.023856   0.000000
+   14  C  1 XZ   -0.000000   0.000000  -0.000000   0.000000   0.000000
+   15  C  1 YZ   -0.000000   0.000000  -0.000000   0.000000  -0.000000
+   16  H  2  S   -0.000332   0.145255   0.278926  -0.005454   0.000000
+   17  H  2  S    0.002163   0.040528   0.217079  -0.004246   0.000000
+   18  H  3  S   -0.000332   0.145254  -0.134740   0.244288   0.000000
+   19  H  3  S    0.002163   0.040532  -0.104855   0.190121   0.000000
+   20  H  4  S   -0.000332   0.145255  -0.144188  -0.238832   0.000000
+   21  H  4  S    0.002163   0.040536  -0.112213  -0.185867   0.000000
+
+                      6          7          8          9         10
+                    0.1191     0.1863     0.1863     0.5401     0.5469
+                     A          A          A          A          A
+    1  C  1  S   -0.152350   0.000000  -0.000011  -0.000000  -0.000001
+    2  C  1  S    0.240523   0.000001   0.000024  -0.000000  -0.000046
+    3  C  1  X    0.000022   0.013796  -0.402179  -0.000000  -0.598935
+    4  C  1  Y    0.000001  -0.402168  -0.013796  -0.000000   0.457301
+    5  C  1  Z    0.000000  -0.000000   0.000000  -1.057860  -0.000000
+    6  C  1  S    2.212765  -0.000011   0.000136  -0.000000   0.000093
+    7  C  1  X    0.000121   0.049799  -1.451520  -0.000000   1.365665
+    8  C  1  Y   -0.000003  -1.451542  -0.049798  -0.000000  -1.042701
+    9  C  1  Z    0.000000  -0.000000   0.000000   1.096890  -0.000000
+   10  C  1 XX   -0.015358  -0.000543   0.015826  -0.000000  -0.074105
+   11  C  1 YY   -0.015356   0.000542  -0.015822  -0.000000   0.074092
+   12  C  1 ZZ    0.001969   0.000000   0.000004  -0.000000  -0.000002
+   13  C  1 XY    0.000000  -0.018273  -0.000627  -0.000000  -0.065327
+   14  C  1 XZ    0.000000  -0.000000   0.000000   0.000000  -0.000000
+   15  C  1 YZ    0.000000  -0.000000   0.000000   0.000000  -0.000000
+   16  H  2  S   -0.071979  -0.003043   0.088682  -0.000000  -0.361542
+   17  H  2  S   -1.097279  -0.065050   1.896166  -0.000000  -0.395588
+   18  H  3  S   -0.071965   0.078331  -0.041721  -0.000000   0.419808
+   19  H  3  S   -1.097063   1.674732  -0.891848  -0.000000   0.459333
+   20  H  4  S   -0.071965  -0.075290  -0.046990  -0.000000  -0.058290
+   21  H  4  S   -1.097072  -1.609664  -1.004528  -0.000000  -0.063785
+
+                     11         12         13         14         15
+                    0.5469     0.6867     0.9209     0.9209     0.9642
+                     A          A          A          A          A
+    1  C  1  S   -0.000000  -0.074350  -0.000000  -0.000002   0.019658
+    2  C  1  S   -0.000037  -0.741269  -0.000001   0.000191  -1.773422
+    3  C  1  X   -0.457293   0.000023  -0.108091   0.859781   0.000108
+    4  C  1  Y   -0.598944   0.000001  -0.859774  -0.108089  -0.000011
+    5  C  1  Z    0.000000  -0.000000  -0.000000   0.000000   0.000000
+    6  C  1  S    0.000072   1.805276   0.000003  -0.000405   3.782329
+    7  C  1  X    1.042702  -0.000046   0.154417  -1.228289  -0.000179
+    8  C  1  Y    1.365664   0.000004   1.228266   0.154413   0.000013
+    9  C  1  Z    0.000000  -0.000000  -0.000000   0.000000   0.000000
+   10  C  1 XX   -0.056580  -0.162561   0.023071  -0.183504  -0.052726
+   11  C  1 YY    0.056571  -0.162570  -0.023072   0.183517  -0.052698
+   12  C  1 ZZ   -0.000003   0.108226   0.000001   0.000018  -0.161561
+   13  C  1 XY    0.085561   0.000001  -0.211901  -0.026641  -0.000004
+   14  C  1 XZ    0.000000  -0.000000  -0.000000   0.000000   0.000000
+   15  C  1 YZ    0.000000  -0.000000  -0.000000   0.000000   0.000000
+   16  H  2  S   -0.276041  -0.589635   0.106839  -0.849873   0.383420
+   17  H  2  S   -0.302037  -0.055526  -0.200327   1.593589  -1.193752
+   18  H  3  S   -0.175073  -0.589656   0.682558   0.517402   0.383557
+   19  H  3  S   -0.191577  -0.055540  -1.279805  -0.970089  -1.194064
+   20  H  4  S    0.451106  -0.589649  -0.789403   0.332346   0.383534
+   21  H  4  S    0.493576  -0.055542   1.480131  -0.623117  -1.194031
+
+                     16         17         18         19         20
+                    1.6529     1.6529     2.0172     2.1946     2.1946
+                     A          A          A          A          A
+    1  C  1  S   -0.000000  -0.000000   0.057090  -0.000000   0.000000
+    2  C  1  S   -0.000000  -0.000000   0.159355  -0.000013  -0.000001
+    3  C  1  X   -0.000000  -0.000000  -0.000002  -0.159309   0.000222
+    4  C  1  Y   -0.000000  -0.000000   0.000000  -0.000222  -0.159310
+    5  C  1  Z    0.000000   0.000000   0.000000  -0.000000  -0.000000
+    6  C  1  S   -0.000000  -0.000000  -0.916677   0.000028   0.000002
+    7  C  1  X   -0.000000  -0.000000  -0.000006  -0.557403   0.000775
+    8  C  1  Y   -0.000000  -0.000000  -0.000000  -0.000776  -0.557406
+    9  C  1  Z   -0.000001   0.000000   0.000000  -0.000000  -0.000000
+   10  C  1 XX   -0.000000  -0.000000  -0.507311  -0.969743   0.001350
+   11  C  1 YY   -0.000000  -0.000000  -0.507287   0.969759  -0.001350
+   12  C  1 ZZ   -0.000000  -0.000000   1.102011  -0.000011   0.000000
+   13  C  1 XY   -0.000000  -0.000000  -0.000000   0.001559   1.119772
+   14  C  1 XZ    1.000000  -0.000818   0.000000  -0.000000  -0.000000
+   15  C  1 YZ    0.000818   1.000000   0.000000  -0.000000  -0.000000
+   16  H  2  S   -0.000000  -0.000000   0.434224   0.783565  -0.001091
+   17  H  2  S   -0.000000  -0.000000   0.091468   0.016126  -0.000022
+   18  H  3  S   -0.000000  -0.000000   0.434211  -0.390845   0.679138
+   19  H  3  S   -0.000000  -0.000000   0.091467  -0.008052   0.013982
+   20  H  4  S   -0.000000  -0.000000   0.434212  -0.392735  -0.678046
+   21  H  4  S   -0.000000  -0.000000   0.091467  -0.008091  -0.013962
+
+                     21
+                    4.0721
+                     A
+    1  C  1  S   -0.466225
+    2  C  1  S    3.061660
+    3  C  1  X    0.000000
+    4  C  1  Y   -0.000000
+    5  C  1  Z    0.000000
+    6  C  1  S    1.809957
+    7  C  1  X   -0.000006
+    8  C  1  Y    0.000000
+    9  C  1  Z    0.000000
+   10  C  1 XX   -1.862926
+   11  C  1 YY   -1.862924
+   12  C  1 ZZ   -1.802270
+   13  C  1 XY    0.000000
+   14  C  1 XZ    0.000000
+   15  C  1 YZ    0.000000
+   16  H  2  S    0.184543
+   17  H  2  S   -0.448760
+   18  H  3  S    0.184541
+   19  H  3  S   -0.448766
+   20  H  4  S    0.184541
+   21  H  4  S   -0.448766
+
+  ----- BETA SET -----
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -10.1727    -0.6380    -0.4040    -0.4040    -0.0444
+                     A          A          A          A          A
+    1  C  1  S    0.992995  -0.197085   0.000001   0.000000  -0.000000
+    2  C  1  S    0.046967   0.384567   0.000001   0.000001  -0.000000
+    3  C  1  X    0.000000   0.000001   0.442695  -0.009750  -0.000000
+    4  C  1  Y   -0.000000  -0.000000   0.009750   0.442698  -0.000000
+    5  C  1  Z   -0.000000   0.000000   0.000000   0.000000   0.501913
+    6  C  1  S   -0.010722   0.334452  -0.000011  -0.000007  -0.000000
+    7  C  1  X   -0.000000   0.000006   0.174977  -0.003850  -0.000000
+    8  C  1  Y    0.000000   0.000003   0.003850   0.174969  -0.000000
+    9  C  1  Z   -0.000000   0.000000   0.000000   0.000000   0.624999
+   10  C  1 XX   -0.008583   0.015382   0.020210  -0.000445  -0.000000
+   11  C  1 YY   -0.008583   0.015380  -0.020212   0.000445  -0.000000
+   12  C  1 ZZ   -0.009706  -0.032352  -0.000000   0.000000  -0.000000
+   13  C  1 XY   -0.000000  -0.000000  -0.000514  -0.023337  -0.000000
+   14  C  1 XZ   -0.000000   0.000000   0.000000   0.000000   0.000000
+   15  C  1 YZ   -0.000000   0.000000   0.000000   0.000000  -0.000000
+   16  H  2  S   -0.000480   0.159680   0.291627  -0.006422  -0.000000
+   17  H  2  S    0.002197   0.067826   0.241360  -0.005316  -0.000000
+   18  H  3  S   -0.000480   0.159679  -0.140252   0.255771  -0.000000
+   19  H  3  S    0.002197   0.067828  -0.116067   0.211685  -0.000000
+   20  H  4  S   -0.000480   0.159680  -0.151377  -0.249347  -0.000000
+   21  H  4  S    0.002197   0.067833  -0.125280  -0.206360  -0.000000
+
+                      6          7          8          9         10
+                    0.1352     0.1918     0.1918     0.5552     0.5552
+                     A          A          A          A          A
+    1  C  1  S   -0.158250   0.000000  -0.000014  -0.000000   0.000000
+    2  C  1  S    0.237094   0.000001   0.000027  -0.000051  -0.000006
+    3  C  1  X    0.000029   0.013593  -0.401402  -0.738396  -0.056695
+    4  C  1  Y    0.000001  -0.401392  -0.013593   0.056697  -0.738408
+    5  C  1  Z    0.000000   0.000000  -0.000000  -0.000000   0.000000
+    6  C  1  S    2.267207  -0.000011   0.000183   0.000098   0.000009
+    7  C  1  X    0.000150   0.049874  -1.472565   1.690186   0.129778
+    8  C  1  Y   -0.000002  -1.472586  -0.049873  -0.129778   1.690186
+    9  C  1  Z    0.000000   0.000000  -0.000000  -0.000000   0.000000
+   10  C  1 XX   -0.001724  -0.000459   0.013568  -0.094087  -0.007225
+   11  C  1 YY   -0.001722   0.000459  -0.013563   0.094073   0.007224
+   12  C  1 ZZ   -0.024104   0.000000   0.000001  -0.000003  -0.000001
+   13  C  1 XY    0.000000  -0.015666  -0.000530  -0.008341   0.108633
+   14  C  1 XZ    0.000000   0.000000  -0.000000  -0.000000   0.000000
+   15  C  1 YZ    0.000000   0.000000  -0.000000  -0.000000   0.000000
+   16  H  2  S   -0.052225  -0.002580   0.076151  -0.468161  -0.035946
+   17  H  2  S   -1.116777  -0.064615   1.907879  -0.465327  -0.035730
+   18  H  3  S   -0.052211   0.067247  -0.035856   0.265202  -0.387447
+   19  H  3  S   -1.116510   1.684677  -0.898114   0.263581  -0.385110
+   20  H  4  S   -0.052210  -0.064669  -0.040323   0.202941   0.423400
+   21  H  4  S   -1.116516  -1.620044  -1.010041   0.201702   0.420831
+
+                     11         12         13         14         15
+                    0.6190     0.7137     0.9259     0.9259     0.9932
+                     A          A          A          A          A
+    1  C  1  S   -0.000000  -0.085234  -0.000000  -0.000002   0.022834
+    2  C  1  S   -0.000000  -0.683745   0.000000   0.000126  -1.783646
+    3  C  1  X   -0.000000   0.000019  -0.092067   0.882523   0.000076
+    4  C  1  Y   -0.000000   0.000001  -0.882516  -0.092065  -0.000007
+    5  C  1  Z    1.108481  -0.000000  -0.000000   0.000000   0.000000
+    6  C  1  S   -0.000000   1.807033   0.000002  -0.000262   3.755724
+    7  C  1  X   -0.000000  -0.000035   0.129457  -1.240955  -0.000130
+    8  C  1  Y   -0.000000   0.000002   1.240931   0.129453   0.000006
+    9  C  1  Z   -1.044042  -0.000000  -0.000000   0.000000   0.000000
+   10  C  1 XX   -0.000000  -0.151746   0.018752  -0.179747  -0.078877
+   11  C  1 YY   -0.000000  -0.151753  -0.018753   0.179759  -0.078862
+   12  C  1 ZZ   -0.000000   0.080838   0.000001   0.000009  -0.129761
+   13  C  1 XY   -0.000000   0.000001  -0.207562  -0.021654  -0.000003
+   14  C  1 XZ   -0.000000  -0.000000  -0.000000   0.000000   0.000000
+   15  C  1 YZ   -0.000000  -0.000000  -0.000000   0.000000   0.000000
+   16  H  2  S   -0.000000  -0.606585   0.088108  -0.844620   0.382493
+   17  H  2  S   -0.000000  -0.057261  -0.165797   1.589378  -1.174292
+   18  H  3  S   -0.000000  -0.606602   0.687386   0.498576   0.382578
+   19  H  3  S   -0.000000  -0.057269  -1.293462  -0.938150  -1.174504
+   20  H  4  S   -0.000000  -0.606595  -0.775502   0.345962   0.382564
+   21  H  4  S   -0.000000  -0.057272   1.459261  -0.650984  -1.174485
+
+                     16         17         18         19         20
+                    1.7250     1.7250     2.1038     2.2060     2.2060
+                     A          A          A          A          A
+    1  C  1  S    0.000000  -0.000000   0.047570  -0.000001   0.000000
+    2  C  1  S    0.000000  -0.000000   0.218161  -0.000014  -0.000001
+    3  C  1  X    0.000000  -0.000000  -0.000003  -0.159310   0.000265
+    4  C  1  Y    0.000000  -0.000000   0.000000  -0.000264  -0.159311
+    5  C  1  Z   -0.000000   0.000000  -0.000000  -0.000000   0.000000
+    6  C  1  S    0.000000  -0.000000  -0.938790   0.000034   0.000002
+    7  C  1  X    0.000000  -0.000000  -0.000010  -0.557739   0.000925
+    8  C  1  Y    0.000000  -0.000000  -0.000000  -0.000926  -0.557741
+    9  C  1  Z   -0.000000   0.000000  -0.000000  -0.000000   0.000000
+   10  C  1 XX    0.000000  -0.000000  -0.513974  -0.970470   0.001611
+   11  C  1 YY    0.000000  -0.000000  -0.513936   0.970493  -0.001611
+   12  C  1 ZZ    0.000000  -0.000000   1.103625  -0.000020   0.000000
+   13  C  1 XY    0.000000  -0.000000  -0.000000   0.001860   1.120616
+   14  C  1 XZ    1.000000  -0.000442  -0.000000  -0.000000   0.000000
+   15  C  1 YZ    0.000442   1.000000  -0.000000  -0.000000   0.000000
+   16  H  2  S    0.000000  -0.000000   0.409376   0.779582  -0.001294
+   17  H  2  S    0.000000  -0.000000   0.106473   0.018328  -0.000030
+   18  H  3  S    0.000000  -0.000000   0.409354  -0.388683   0.675794
+   19  H  3  S    0.000000  -0.000000   0.106472  -0.009147   0.015894
+   20  H  4  S    0.000000  -0.000000   0.409355  -0.390924  -0.674498
+   21  H  4  S    0.000000  -0.000000   0.106472  -0.009200  -0.015865
+
+                     21
+                    4.1103
+                     A
+    1  C  1  S   -0.465687
+    2  C  1  S    3.068440
+    3  C  1  X    0.000000
+    4  C  1  Y   -0.000000
+    5  C  1  Z    0.000000
+    6  C  1  S    1.797584
+    7  C  1  X   -0.000005
+    8  C  1  Y    0.000000
+    9  C  1  Z    0.000000
+   10  C  1 XX   -1.861100
+   11  C  1 YY   -1.861098
+   12  C  1 ZZ   -1.804861
+   13  C  1 XY    0.000000
+   14  C  1 XZ    0.000000
+   15  C  1 YZ    0.000000
+   16  H  2  S    0.183135
+   17  H  2  S   -0.445435
+   18  H  3  S    0.183134
+   19  H  3  S   -0.445441
+   20  H  4  S    0.183133
+   21  H  4  S   -0.445441
+ ...... END OF UHF CALCULATION ......
+
+     PROPERTIES FOR THE B3LYP    DFT FUNCTIONAL (UHF  TYPE) DENSITY MATRIX
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =     -71.6789433962
+                TWO ELECTRON ENERGY =      22.1957097555
+           NUCLEAR REPULSION ENERGY =       9.6772517727
+                                      ------------------
+                       TOTAL ENERGY =     -39.8059818680
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      22.1957097555
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -111.1304352180
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       9.6772517727
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =     -79.2574736898
+               TOTAL KINETIC ENERGY =      39.4514918218
+                 VIRIAL RATIO (V/T) =       2.0089854662
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+        ALPHA ORBITALS
+
+                      1          2          3          4          5
+
+                  1.000000   1.000000   1.000000   1.000000   1.000000
+
+    1             0.999381   0.725708   0.548538   0.548534   1.000000
+    2             0.000206   0.091428   0.300860   0.000115   0.000000
+    3             0.000206   0.091430   0.070205   0.230773   0.000000
+    4             0.000206   0.091433   0.080397   0.220577   0.000000
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+         BETA ORBITALS
+
+                      1          2          3          4
+
+                  1.000000   1.000000   1.000000   1.000000
+
+    1             0.999391   0.643903   0.511051   0.511046
+    2             0.000203   0.118697   0.325809   0.000158
+    3             0.000203   0.118698   0.075355   0.250615
+    4             0.000203   0.118702   0.087785   0.238181
+
+     ATOMIC SPIN POPULATION (ALPHA MINUS BETA)
+       ATOM         MULL.POP.                    LOW.POP.
+    1 C             1.156772                     1.082385
+    2 H            -0.052257                    -0.027517
+    3 H            -0.052257                    -0.027434
+    4 H            -0.052257                    -0.027434
+
+
+          ********* ALL ELECTRONS ********
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  C  1  S      1.99156     1.98118
+              2  C  1  S      0.69735     0.38049
+              3  C  1  X      0.73199     0.65246
+              4  C  1  Y      0.73199     0.65298
+              5  C  1  Z      0.54205     0.53456
+              6  C  1  S      0.68252     0.38889
+              7  C  1  X      0.31936     0.47881
+              8  C  1  Y      0.31935     0.47976
+              9  C  1  Z      0.45795     0.46544
+             10  C  1 XX      0.01563     0.18052
+             11  C  1 YY      0.01563     0.18052
+             12  C  1 ZZ     -0.02607     0.11056
+             13  C  1 XY      0.00824     0.01522
+             14  C  1 XZ      0.00000     0.00000
+             15  C  1 YZ      0.00000     0.00000
+             16  H  2  S      0.52373     0.47578
+             17  H  2  S      0.31375     0.35839
+             18  H  3  S      0.52373     0.47399
+             19  H  3  S      0.31375     0.35823
+             20  H  4  S      0.52373     0.47399
+             21  H  4  S      0.31375     0.35823
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3           4
+
+    1    5.3424723
+    2    0.3816877   0.5156617
+    3    0.3816928  -0.0299356   0.5156661
+    4    0.3816997  -0.0299364  -0.0299381   0.5156598
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 C             6.487553   -0.487553         6.501393   -0.501393
+    2 H             0.837477    0.162523         0.834166    0.165834
+    3 H             0.837485    0.162515         0.832221    0.167779
+    4 H             0.837485    0.162515         0.832220    0.167780
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  1.079  0.949        1   3  1.079  0.949        1   4  1.079  0.949
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 C                 3.858       2.848       1.010
+    2 H                 0.941       0.938       0.003
+    3 H                 0.941       0.938       0.003
+    4 H                 0.941       0.938       0.003
+
+          ATOMIC SPIN DENSITY AT THE NUCLEUS (A.U.)
+                            SPIN DENS    ALPHA DENS     BETA DENS
+    1  C            6.0     0.1101605      58.86361      58.75345
+    2  H            1.0    -0.0159827       0.20086       0.21684
+    3  H            1.0    -0.0159829       0.20086       0.21684
+    4  H            1.0    -0.0159830       0.20086       0.21684
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                -0.000000    0.000000    0.000000       -0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+    -0.000011   -0.000015    0.000000    0.000018
+ ...... END OF PROPERTY EVALUATION ......
+
+ BEGINNING ONE ELECTRON GRADIENT...
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+          GRADIENT OF THE ENERGY
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166073 WORDS.
+
+ THE MINIMUM MEMORY REQUIRED FOR THIS RUN IS      72623 WORDS.
+ USING    1048143 WORDS FOR 2E- DERIVATIVE INTEGRAL CONTRIBUTIONS.
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED            0/           0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      1467
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  0     ENERGY=     -39.8059819
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  C            6.0     0.0000651     0.0000002     0.0000000
+    2  H            1.0    -0.0029464    -0.0000001     0.0000000
+    3  H            1.0     0.0014406    -0.0025383     0.0000000
+    4  H            1.0     0.0014407     0.0025382     0.0000000
+
+          MAXIMUM GRADIENT = 0.0029464    RMS GRADIENT = 0.0014641
+
+ NSERCH:   0  E=      -39.8059818680  GRAD. MAX=  0.0029464  R.M.S.=  0.0014641
+
+          FORCE CONSTANT MATRIX NOT UPDATED --- TAKING FIRST STEP
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.011435
+          RADIUS OF STEP TAKEN=   0.01144  CURRENT TRUST RADIUS=   0.30000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   1 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ C           6.0  -0.0002638243  -0.0000012678  -0.0000000000
+ H           1.0   1.0822785505   0.0000018989   0.0000000000
+ H           1.0  -0.5410060846   0.9377006973   0.0000000000
+ H           1.0  -0.5410086416  -0.9377013284   0.0000000000
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 C          2 H          3 H          4 H
+
+   1 C       0.0000000    1.0825424 *  1.0824450 *  1.0824446 *
+   2 H       1.0825424 *  0.0000000    1.8746552 *  1.8746596 *
+   3 H       1.0824450 *  1.8746552 *  0.0000000    1.8754020 *
+   4 H       1.0824446 *  1.8746596 *  1.8754020 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12952
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052092061   -39.8052092061   0.002282442   0.002296089
+   2  1      -39.8052132495    -0.0000040434   0.001388954   0.001625843
+   3  2      -39.8052156245    -0.0000023749   0.000224804   0.000365586
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060142420    -0.0007986175   0.000472601   0.000862608
+   5  4      -39.8060147516    -0.0000005096   0.000063976   0.000065899
+   6  5      -39.8060147566    -0.0000000050   0.000021557   0.000024997
+   7  6      -39.8060147575    -0.0000000009   0.000012275   0.000014529
+   8  7      -39.8060147577    -0.0000000002   0.000003465   0.000003087
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.8 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060147577 AFTER   8 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2224306446
+ TOTAL ELECTRON NUMBER             =         9.0000073236
+
+ Alpha HOMO=    -6.016889 eV, LUMO=    3.205577 eV, gap=    9.222467 eV
+
+  Beta HOMO=   -10.972128 eV, LUMO=   -1.207563 eV, gap=    9.764566 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166073 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  1     ENERGY=     -39.8060148
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  C            6.0    -0.0001039    -0.0000005     0.0000000
+    2  H            1.0    -0.0004112     0.0000003     0.0000000
+    3  H            1.0     0.0002577    -0.0003451     0.0000000
+    4  H            1.0     0.0002575     0.0003453     0.0000000
+
+          MAXIMUM GRADIENT = 0.0004112    RMS GRADIENT = 0.0002143
+
+ NSERCH:   1  E=      -39.8060147577  GRAD. MAX=  0.0004112  R.M.S.=  0.0002143
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS  -0.0000328897
+          PREDICTED ENERGY CHANGE WAS  -0.0000288842 RATIO=  1.139
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.003562
+          RADIUS OF STEP TAKEN=   0.00356  CURRENT TRUST RADIUS=   0.05000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   2 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ C           6.0   0.0004131853   0.0000020825  -0.0000000000
+ H           1.0   1.0834423478  -0.0000030873   0.0000000000
+ H           1.0  -0.5419298391   0.9375498252   0.0000000000
+ H           1.0  -0.5419256939  -0.9375488204   0.0000000000
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 C          2 H          3 H          4 H
+
+   1 C       0.0000000    1.0830292 *  1.0831121 *  1.0831127 *
+   2 H       1.0830292 *  0.0000000    1.8763902 *  1.8763830 *
+   3 H       1.0831121 *  1.8763902 *  0.0000000    1.8750986 *
+   4 H       1.0831127 *  1.8763830 *  1.8750986 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12966
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052180212   -39.8052180212   0.000725767   0.000864446
+   2  1      -39.8052189594    -0.0000009383   0.000414592   0.000331877
+   3  2      -39.8052190039    -0.0000000445   0.000146946   0.000237969
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060146923    -0.0007956883   0.000469063   0.000863536
+   5  4      -39.8060152079    -0.0000005156   0.000074616   0.000066422
+   6  5      -39.8060152128    -0.0000000049   0.000026145   0.000029576
+   7  6      -39.8060152139    -0.0000000012   0.000013064   0.000015841
+   8  7      -39.8060152141    -0.0000000002   0.000003199   0.000002952
+   9  8      -39.8060152142    -0.0000000000   0.000001116   0.000000901
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.9 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060152142 AFTER   9 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219021911
+ TOTAL ELECTRON NUMBER             =         9.0000065415
+
+ Alpha HOMO=    -6.016983 eV, LUMO=    3.199545 eV, gap=    9.216527 eV
+
+  Beta HOMO=   -10.967307 eV, LUMO=   -1.207320 eV, gap=    9.759987 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166073 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  2     ENERGY=     -39.8060152
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  C            6.0     0.0002876     0.0000014     0.0000000
+    2  H            1.0    -0.0000196    -0.0000008     0.0000000
+    3  H            1.0    -0.0001343    -0.0000485     0.0000000
+    4  H            1.0    -0.0001337     0.0000479     0.0000000
+
+          MAXIMUM GRADIENT = 0.0002876    RMS GRADIENT = 0.0001015
+
+ NSERCH:   2  E=      -39.8060152142  GRAD. MAX=  0.0002876  R.M.S.=  0.0001015
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS  -0.0000004565
+          PREDICTED ENERGY CHANGE WAS  -0.0000008678 RATIO=  0.526
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.003674
+          RADIUS OF STEP TAKEN=   0.00367  CURRENT TRUST RADIUS=   0.05000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   3 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ C           6.0  -0.0004147536  -0.0000020265  -0.0000000000
+ H           1.0   1.0829585105   0.0000030295   0.0000000000
+ H           1.0  -0.5412698398   0.9385489395   0.0000000000
+ H           1.0  -0.5412739171  -0.9385499425   0.0000000000
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 C          2 H          3 H          4 H
+
+   1 C       0.0000000    1.0833733 *  1.0832369 *  1.0832363 *
+   2 H       1.0833733 *  0.0000000    1.8758961 *  1.8759032 *
+   3 H       1.0832369 *  1.8758961 *  0.0000000    1.8770989 *
+   4 H       1.0832363 *  1.8759032 *  1.8770989 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12964
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052156661   -39.8052156661   0.000509586   0.000910882
+   2  1      -39.8052164250    -0.0000007589   0.000190723   0.000146177
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   3  2      -39.8060147654    -0.0007983404   0.000564963   0.000881660
+   4  3      -39.8060152710    -0.0000005055   0.000110659   0.000093739
+   5  4      -39.8060152764    -0.0000000054   0.000063887   0.000075505
+   6  5      -39.8060152815    -0.0000000051   0.000009075   0.000015449
+   7  6      -39.8060152818    -0.0000000003   0.000002938   0.000002278
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.7 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060152818 AFTER   7 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2217297811
+ TOTAL ELECTRON NUMBER             =         9.0000074610
+
+ Alpha HOMO=    -6.017017 eV, LUMO=    3.197575 eV, gap=    9.214592 eV
+
+  Beta HOMO=   -10.966319 eV, LUMO=   -1.207254 eV, gap=    9.759065 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166073 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  3     ENERGY=     -39.8060153
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  C            6.0    -0.0001907    -0.0000010     0.0000000
+    2  H            1.0     0.0001702     0.0000005     0.0000000
+    3  H            1.0     0.0000105     0.0001689     0.0000000
+    4  H            1.0     0.0000101    -0.0001685     0.0000000
+
+          MAXIMUM GRADIENT = 0.0001907    RMS GRADIENT = 0.0001010
+
+ NSERCH:   3  E=      -39.8060152818  GRAD. MAX=  0.0001907  R.M.S.=  0.0001010
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS  -0.0000000677
+          PREDICTED ENERGY CHANGE WAS  -0.0000004732 RATIO=  0.143
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.001601
+          RADIUS OF STEP TAKEN=   0.00160  CURRENT TRUST RADIUS=   0.05000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   4 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ C           6.0  -0.0000928047  -0.0000004170  -0.0000000000
+ H           1.0   1.0829906939   0.0000006337   0.0000000000
+ H           1.0  -0.5414485163   0.9380247854   0.0000000000
+ H           1.0  -0.5414493730  -0.9380250021   0.0000000000
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 C          2 H          3 H          4 H
+
+   1 C       0.0000000    1.0830835 *  1.0830315 *  1.0830314 *
+   2 H       1.0830835 *  0.0000000    1.8758177 *  1.8758192 *
+   3 H       1.0830315 *  1.8758177 *  0.0000000    1.8760498 *
+   4 H       1.0830314 *  1.8758192 *  1.8760498 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12899
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052170361   -39.8052170361   0.000525266   0.000861874
+   2  1      -39.8052175597    -0.0000005236   0.000108968   0.000093654
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   3  2      -39.8060149745    -0.0007974148   0.000470915   0.000832401
+   4  3      -39.8060154854    -0.0000005109   0.000171333   0.000115608
+   5  4      -39.8060154899    -0.0000000045   0.000067730   0.000100380
+   6  5      -39.8060155003    -0.0000000104   0.000006860   0.000007147
+   7  6      -39.8060155004    -0.0000000001   0.000002976   0.000002522
+   8  7      -39.8060155004    -0.0000000000   0.000001086   0.000000816
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.9 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060155004 AFTER   8 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219334344
+ TOTAL ELECTRON NUMBER             =         9.0000071087
+
+ Alpha HOMO=    -6.016977 eV, LUMO=    3.199904 eV, gap=    9.216881 eV
+
+  Beta HOMO=   -10.970619 eV, LUMO=   -1.207334 eV, gap=    9.763285 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166073 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  4     ENERGY=     -39.8060155
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  C            6.0    -0.0000055    -0.0000000     0.0000000
+    2  H            1.0    -0.0000142     0.0000000     0.0000000
+    3  H            1.0     0.0000099    -0.0000121     0.0000000
+    4  H            1.0     0.0000099     0.0000121     0.0000000
+
+          MAXIMUM GRADIENT = 0.0000142    RMS GRADIENT = 0.0000078
+
+ NSERCH:   4  E=      -39.8060155004  GRAD. MAX=  0.0000142  R.M.S.=  0.0000078
+
+
+      ***** EQUILIBRIUM GEOMETRY LOCATED *****
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ C           6.0  -0.0000928047  -0.0000004170  -0.0000000000
+ H           1.0   1.0829906939   0.0000006337   0.0000000000
+ H           1.0  -0.5414485163   0.9380247854   0.0000000000
+ H           1.0  -0.5414493730  -0.9380250021   0.0000000000
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 C          2 H          3 H          4 H
+
+   1 C       0.0000000    1.0830835 *  1.0830315 *  1.0830314 *
+   2 H       1.0830835 *  0.0000000    1.8758177 *  1.8758192 *
+   3 H       1.0830315 *  1.8758177 *  0.0000000    1.8760498 *
+   4 H       1.0830314 *  1.8758192 *  1.8760498 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+
+          NUCLEAR ENERGY    =        9.6410727199
+          ELECTRONIC ENERGY =      -49.4470882203
+          TOTAL ENERGY      =      -39.8060155004
+
+          SPIN SZ   =   0.500
+          S-SQUARED =   0.754
+
+          ------------------
+          MOLECULAR ORBITALS
+          ------------------
+
+          **** ALPHA SET ****
+
+                      1          2          3          4          5
+                  -10.1880    -0.6778    -0.4130    -0.4129    -0.2211
+                     A          A          A          A          A
+    1  C  1  S    0.992446   0.205200   0.000000   0.000011   0.000000
+    2  C  1  S    0.050524  -0.404996   0.000001  -0.000021   0.000000
+    3  C  1  X    0.000000  -0.000013   0.001498   0.460189   0.000000
+    4  C  1  Y   -0.000000   0.000000   0.460197  -0.001498   0.000000
+    5  C  1  Z    0.000000   0.000000   0.000000   0.000000  -0.601484
+    6  C  1  S   -0.010654  -0.398661  -0.000008  -0.000029   0.000000
+    7  C  1  X   -0.000001  -0.000019   0.000640   0.195613   0.000000
+    8  C  1  Y   -0.000000  -0.000002   0.195574  -0.000640   0.000000
+    9  C  1  Z    0.000000   0.000000   0.000000   0.000000  -0.526589
+   10  C  1 XX   -0.010210  -0.003523   0.000068   0.020655   0.000000
+   11  C  1 YY   -0.010210  -0.003535  -0.000067  -0.020653   0.000000
+   12  C  1 ZZ   -0.009892   0.009115   0.000000  -0.000001   0.000000
+   13  C  1 XY    0.000000   0.000000  -0.023839   0.000078   0.000000
+   14  C  1 XZ    0.000000   0.000000   0.000000   0.000000  -0.000001
+   15  C  1 YZ    0.000000   0.000000   0.000000   0.000000   0.000000
+   16  H  2  S   -0.000330  -0.144828   0.000908   0.278764   0.000000
+   17  H  2  S    0.002150  -0.040739   0.000708   0.217896   0.000000
+   18  H  3  S   -0.000330  -0.144837   0.240967  -0.140158   0.000000
+   19  H  3  S    0.002149  -0.040753   0.188308  -0.109544   0.000000
+   20  H  4  S   -0.000330  -0.144838  -0.241873  -0.138588   0.000000
+   21  H  4  S    0.002149  -0.040757  -0.189008  -0.108322   0.000000
+
+                      6          7          8          9         10
+                    0.1176     0.1851     0.1851     0.5399     0.5482
+                     A          A          A          A          A
+    1  C  1  S   -0.152556   0.000003  -0.000000   0.000000  -0.000014
+    2  C  1  S    0.241219  -0.000012  -0.000002   0.000000  -0.000257
+    3  C  1  X    0.000027   0.403698   0.003283   0.000000   0.757097
+    4  C  1  Y    0.000001  -0.003282   0.403707   0.000000  -0.003084
+    5  C  1  Z    0.000000   0.000000   0.000000  -1.057764   0.000000
+    6  C  1  S    2.194007  -0.000001   0.000009   0.000000   0.000403
+    7  C  1  X    0.000152   1.443776   0.011735   0.000000  -1.714728
+    8  C  1  Y   -0.000004  -0.011738   1.444246   0.000000   0.006986
+    9  C  1  Z    0.000000   0.000000   0.000000   1.096974   0.000000
+   10  C  1 XX   -0.015480  -0.015784  -0.000128   0.000000   0.093660
+   11  C  1 YY   -0.015488   0.015786   0.000129   0.000000  -0.093741
+   12  C  1 ZZ    0.002154  -0.000008  -0.000001   0.000000   0.000016
+   13  C  1 XY    0.000000  -0.000148   0.018214   0.000000   0.000441
+   14  C  1 XZ    0.000000   0.000000   0.000000   0.000001   0.000000
+   15  C  1 YZ    0.000000   0.000000   0.000000   0.000000   0.000000
+   16  H  2  S   -0.073590  -0.089850  -0.000729   0.000000   0.454079
+   17  H  2  S   -1.089823  -1.882803  -0.015307   0.000000   0.492942
+   18  H  3  S   -0.073620   0.045604  -0.077380   0.000000  -0.228924
+   19  H  3  S   -1.089796   0.954579  -1.623324   0.000000  -0.248060
+   20  H  4  S   -0.073620   0.044338   0.078113   0.000000  -0.225717
+   21  H  4  S   -1.089807   0.928071   1.638616   0.000000  -0.244583
+
+                     11         12         13         14         15
+                    0.5483     0.6863     0.9174     0.9175     0.9610
+                     A          A          A          A          A
+    1  C  1  S   -0.000001   0.074054  -0.000013   0.000001   0.019382
+    2  C  1  S   -0.000001   0.733538   0.000263  -0.000025  -1.773420
+    3  C  1  X    0.003083   0.000359   0.861911   0.000319   0.000119
+    4  C  1  Y    0.757109   0.000001  -0.000318   0.861977  -0.000012
+    5  C  1  Z    0.000000   0.000000   0.000000   0.000000   0.000000
+    6  C  1  S    0.000003  -1.769389  -0.000521   0.000051   3.774175
+    7  C  1  X   -0.006988  -0.001083  -1.232328  -0.000453  -0.000059
+    8  C  1  Y   -1.715718  -0.000009   0.000452  -1.232301   0.000015
+    9  C  1  Z    0.000000   0.000000   0.000000   0.000000   0.000000
+   10  C  1 XX    0.000381   0.162983  -0.183861  -0.000069  -0.054011
+   11  C  1 YY   -0.000383   0.162979   0.183827   0.000068  -0.053880
+   12  C  1 ZZ    0.000001  -0.108094   0.000057  -0.000003  -0.159527
+   13  C  1 XY   -0.108206  -0.000001  -0.000079   0.212293  -0.000004
+   14  C  1 XZ    0.000000   0.000000   0.000000   0.000000   0.000000
+   15  C  1 YZ    0.000000   0.000000   0.000000   0.000000   0.000000
+   16  H  2  S    0.001848   0.591720  -0.857381  -0.000311   0.379551
+   17  H  2  S    0.002012   0.042802   1.601952   0.000574  -1.189119
+   18  H  3  S    0.392458   0.591570   0.428725  -0.742284   0.379850
+   19  H  3  S    0.426698   0.041893  -0.801132   1.386747  -1.189633
+   20  H  4  S   -0.394319   0.591562   0.428174   0.742616   0.379826
+   21  H  4  S   -0.428701   0.041889  -0.800109  -1.387371  -1.189597
+
+          **** BETA SET ****
+
+                      1          2          3          4          5
+                  -10.1738    -0.6369    -0.4032    -0.4032    -0.0444
+                     A          A          A          A          A
+    1  C  1  S    0.993002   0.196919  -0.000000  -0.000012   0.000000
+    2  C  1  S    0.046910  -0.384375  -0.000001   0.000022   0.000000
+    3  C  1  X    0.000000  -0.000015  -0.001497  -0.441930   0.000000
+    4  C  1  Y   -0.000000   0.000000  -0.441941   0.001497   0.000000
+    5  C  1  Z    0.000000   0.000000   0.000000   0.000000   0.501978
+    6  C  1  S   -0.010676  -0.335859   0.000008   0.000031   0.000000
+    7  C  1  X   -0.000001  -0.000015  -0.000598  -0.175501   0.000000
+    8  C  1  Y   -0.000000  -0.000003  -0.175457   0.000598   0.000000
+    9  C  1  Z    0.000000   0.000000   0.000000   0.000000   0.624939
+   10  C  1 XX   -0.008575  -0.015345  -0.000069  -0.020218   0.000000
+   11  C  1 YY   -0.008575  -0.015358   0.000069   0.020217   0.000000
+   12  C  1 ZZ   -0.009687   0.032332  -0.000000  -0.000001   0.000000
+   13  C  1 XY    0.000000   0.000000   0.023335  -0.000079   0.000000
+   14  C  1 XZ    0.000000   0.000000   0.000000   0.000000   0.000001
+   15  C  1 YZ    0.000000   0.000000   0.000000   0.000000  -0.000000
+   16  H  2  S   -0.000476  -0.159316  -0.000988  -0.291527   0.000000
+   17  H  2  S    0.002183  -0.068059  -0.000820  -0.242272   0.000000
+   18  H  3  S   -0.000476  -0.159325  -0.251981   0.146611   0.000000
+   19  H  3  S    0.002182  -0.068069  -0.209364   0.121829   0.000000
+   20  H  4  S   -0.000476  -0.159326   0.252967   0.144902   0.000000
+   21  H  4  S    0.002182  -0.068074   0.210174   0.120414   0.000000
+
+                      6          7          8          9         10
+                    0.1338     0.1907     0.1907     0.5565     0.5566
+                     A          A          A          A          A
+    1  C  1  S    0.158541   0.000006  -0.000000  -0.000015   0.000001
+    2  C  1  S   -0.237835  -0.000018   0.000002  -0.000221   0.000001
+    3  C  1  X   -0.000031   0.402925  -0.003476   0.743987  -0.002878
+    4  C  1  Y   -0.000001  -0.003475  -0.402932  -0.002879  -0.744004
+    5  C  1  Z    0.000000   0.000000   0.000000   0.000000   0.000000
+    6  C  1  S   -2.249004  -0.000033  -0.000008   0.000357  -0.000002
+    7  C  1  X   -0.000172   1.465021  -0.012632  -1.691257   0.006549
+    8  C  1  Y    0.000003  -0.012636  -1.465488   0.006548   1.692260
+    9  C  1  Z    0.000000   0.000000   0.000000   0.000000   0.000000
+   10  C  1 XX    0.001812  -0.013515   0.000117   0.094831  -0.000367
+   11  C  1 YY    0.001817   0.013517  -0.000117  -0.094900   0.000368
+   12  C  1 ZZ    0.023981  -0.000006   0.000000   0.000008  -0.000001
+   13  C  1 XY   -0.000000  -0.000135  -0.015595   0.000424   0.109551
+   14  C  1 XZ    0.000000   0.000000   0.000000   0.000000   0.000000
+   15  C  1 YZ    0.000000   0.000000   0.000000   0.000000   0.000000
+   16  H  2  S    0.053872  -0.077262   0.000665   0.469020  -0.001814
+   17  H  2  S    1.109376  -1.894478   0.016339   0.461377  -0.001789
+   18  H  3  S    0.053901   0.039255   0.066510  -0.236349  -0.405400
+   19  H  3  S    1.109315   0.961334   1.632936  -0.232083  -0.399487
+   20  H  4  S    0.053901   0.038101  -0.067179  -0.233202   0.407226
+   21  H  4  S    1.109325   0.933037  -1.649262  -0.228992   0.401268
+
+                     11         12         13         14         15
+                    0.6188     0.7129     0.9223     0.9224     0.9900
+                     A          A          A          A          A
+    1  C  1  S    0.000000   0.084927   0.000014  -0.000000   0.022418
+    2  C  1  S    0.000000   0.674581  -0.000145   0.000015  -1.783892
+    3  C  1  X    0.000000   0.000347  -0.882990  -0.000337   0.000064
+    4  C  1  Y    0.000000   0.000001   0.000336  -0.883051  -0.000007
+    5  C  1  Z   -1.108452   0.000000   0.000000   0.000000   0.000000
+    6  C  1  S    0.000000  -1.767293   0.000250  -0.000029   3.749394
+    7  C  1  X    0.000000  -0.001053   1.242517   0.000471   0.000020
+    8  C  1  Y    0.000000  -0.000008  -0.000470   1.242486   0.000008
+    9  C  1  Z    1.044078   0.000000   0.000000   0.000000   0.000000
+   10  C  1 XX    0.000000   0.152036   0.179568   0.000069  -0.080140
+   11  C  1 YY    0.000000   0.152040  -0.179535  -0.000068  -0.080033
+   12  C  1 ZZ    0.000000  -0.080802  -0.000038   0.000002  -0.128044
+   13  C  1 XY    0.000000  -0.000001   0.000080  -0.207337  -0.000003
+   14  C  1 XZ    0.000001   0.000000   0.000000   0.000000   0.000000
+   15  C  1 YZ    0.000000   0.000000   0.000000   0.000000   0.000000
+   16  H  2  S    0.000000   0.608879   0.849895   0.000320   0.377865
+   17  H  2  S    0.000000   0.043310  -1.593933  -0.000596  -1.169763
+   18  H  3  S    0.000000   0.608748  -0.425016   0.735818   0.378072
+   19  H  3  S    0.000000   0.042408   0.797258  -1.379877  -1.170104
+   20  H  4  S    0.000000   0.608741  -0.424453  -0.736153   0.378057
+   21  H  4  S    0.000000   0.042406   0.796209   1.380502  -1.170084
+
+     PROPERTIES FOR THE B3LYP    DFT FUNCTIONAL (UHF  TYPE) DENSITY MATRIX
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =     -71.6123048162
+                TWO ELECTRON ENERGY =      22.1652165958
+           NUCLEAR REPULSION ENERGY =       9.6410727199
+                                      ------------------
+                       TOTAL ENERGY =     -39.8060155004
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      22.1652165958
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -111.0474540030
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       9.6410727199
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =     -79.2411646873
+               TOTAL KINETIC ENERGY =      39.4351491868
+                 VIRIAL RATIO (V/T) =       2.0094044608
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+        ALPHA ORBITALS
+
+                      1          2          3          4          5
+
+                  1.000000   1.000000   1.000000   1.000000   1.000000
+
+    1             0.999388   0.726685   0.547899   0.547912   1.000000
+    2             0.000204   0.091093   0.000003   0.301411   0.000000
+    3             0.000204   0.091109   0.225202   0.076187   0.000000
+    4             0.000204   0.091112   0.226896   0.074490   0.000000
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+         BETA ORBITALS
+
+                      1          2          3          4
+
+                  1.000000   1.000000   1.000000   1.000000
+
+    1             0.999397   0.644839   0.510184   0.510197
+    2             0.000201   0.118378   0.000004   0.326552
+    3             0.000201   0.118390   0.243951   0.082582
+    4             0.000201   0.118394   0.245861   0.080669
+
+     ATOMIC SPIN POPULATION (ALPHA MINUS BETA)
+       ATOM         MULL.POP.                    LOW.POP.
+    1 C             1.157267                     1.083105
+    2 H            -0.052423                    -0.027757
+    3 H            -0.052422                    -0.027674
+    4 H            -0.052422                    -0.027674
+
+
+          ********* ALL ELECTRONS ********
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  C  1  S      1.99156     1.98113
+              2  C  1  S      0.69671     0.38050
+              3  C  1  X      0.72937     0.65008
+              4  C  1  Y      0.72942     0.65061
+              5  C  1  Z      0.54224     0.53472
+              6  C  1  S      0.68518     0.39057
+              7  C  1  X      0.32052     0.47991
+              8  C  1  Y      0.32046     0.48083
+              9  C  1  Z      0.45776     0.46528
+             10  C  1 XX      0.01554     0.18032
+             11  C  1 YY      0.01556     0.18036
+             12  C  1 ZZ     -0.02602     0.11083
+             13  C  1 XY      0.00821     0.01513
+             14  C  1 XZ      0.00000     0.00000
+             15  C  1 YZ      0.00000     0.00000
+             16  H  2  S      0.52231     0.47468
+             17  H  2  S      0.31554     0.35987
+             18  H  3  S      0.52232     0.47291
+             19  H  3  S      0.31551     0.35968
+             20  H  4  S      0.52232     0.47291
+             21  H  4  S      0.31551     0.35968
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3           4
+
+    1    5.3437051
+    2    0.3809172   0.5165364
+    3    0.3809358  -0.0298033   0.5164770
+    4    0.3809427  -0.0298040  -0.0297827   0.5164704
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 C             6.486501   -0.486501         6.500249   -0.500249
+    2 H             0.837846    0.162154         0.834555    0.165445
+    3 H             0.837827    0.162173         0.832598    0.167402
+    4 H             0.837826    0.162174         0.832597    0.167403
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  1.083  0.949        1   3  1.083  0.949        1   4  1.083  0.949
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 C                 3.857       2.847       1.010
+    2 H                 0.941       0.939       0.003
+    3 H                 0.941       0.939       0.003
+    4 H                 0.941       0.939       0.003
+
+          ATOMIC SPIN DENSITY AT THE NUCLEUS (A.U.)
+                            SPIN DENS    ALPHA DENS     BETA DENS
+    1  C            6.0     0.1112169      58.86217      58.75096
+    2  H            1.0    -0.0160319       0.19987       0.21590
+    3  H            1.0    -0.0160329       0.19988       0.21591
+    4  H            1.0    -0.0160330       0.19988       0.21591
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                -0.000128   -0.000001   -0.000000       -0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     0.000034   -0.000014    0.000000    0.000037
+ ...... END OF PROPERTY EVALUATION ......
+  $VIB
+          IVIB=   0 IATOM=   0 ICOORD=   0 E=      -39.8060155004
+ -5.482726801E-06-1.707522506E-08 0.000000000E+00-1.424800386E-05 1.083756518E-08
+  0.000000000E+00 9.869821334E-06-1.212252494E-05 0.000000000E+00 9.860909328E-06
+  1.212876260E-05 0.000000000E+00
+  3.363894362E-05-1.428011735E-05 2.862269482E-14
+ ......END OF GEOMETRY SEARCH......
+
+
+     *********************************************************
+     THE HESSIAN WILL NOW BE COMPUTED AT THE STATIONARY POINT.
+     *********************************************************
+
+     HESSIAN MATRIX CONTROL PARAMETERS
+     METHOD=SEMINUM    NVIB  =       2   VIBSIZ= 0.01000
+     RDHESS=       F   PURIFY=       F   PRTIFC=       F
+     VIBANL=       F   DECOMP=       F   PROJCT=       F
+     SCLFAC= 1.00000   PRTSCN=       F   NPRT  =       0
+     PULCOR=       F   NPUN  =       0   REDOVB=       T
+     HSSTYP=GENERAL
+
+               * * * EFFICIENCY NOTE * * *
+ THIS CALCULATION CAN BE RUN WITH DIFFERENTIATION METHOD=ANALYTIC
+ THIS MIGHT BE MORE ACCURATE AND/OR FASTER THAN YOUR CHOICE,
+ BUT THE REQUESTED CALCULATION METHOD=SEMINUM  IS PROCEEDING.
+
+
+ THE VIB 0 GEOMETRY GRADIENT IS
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.000005483      -0.000000017       0.000000000
+    2 H               -0.000014248       0.000000011       0.000000000
+    3 H                0.000009870      -0.000012123       0.000000000
+    4 H                0.000009861       0.000012129       0.000000000
+  $VIB
+          IVIB=   0 IATOM=   0 ICOORD=   0 E=      -39.8060155004
+ -5.482726801E-06-1.707522506E-08 0.000000000E+00-1.424800386E-05 1.083756518E-08
+  0.000000000E+00 9.869821334E-06-1.212252494E-05 0.000000000E+00 9.860909328E-06
+  1.212876260E-05 0.000000000E+00
+  3.363894362E-05-1.428011735E-05 2.862269482E-14
+1   ATOM  1
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  C                0.009825      -0.000001      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12902
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8051935019   -39.8051935019   0.001685585   0.001784262
+   2  1      -39.8052031679    -0.0000096660   0.000221536   0.000349647
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   3  2      -39.8059835921    -0.0007804242   0.000472331   0.000827495
+   4  3      -39.8059840978    -0.0000005057   0.000042284   0.000062314
+   5  4      -39.8059841015    -0.0000000037   0.000010498   0.000011223
+   6  5      -39.8059841017    -0.0000000002   0.000005590   0.000005630
+   7  6      -39.8059841017    -0.0000000000   0.000002443   0.000002176
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.7 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8059841017 AFTER   7 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219350380
+ TOTAL ELECTRON NUMBER             =         9.0000034079
+
+ Alpha HOMO=    -6.017042 eV, LUMO=    3.199594 eV, gap=    9.216636 eV
+
+  Beta HOMO=   -10.936667 eV, LUMO=   -1.207381 eV, gap=    9.729286 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C                0.006306912      -0.000000011       0.000000000
+    2 H               -0.003679173       0.000000000       0.000000000
+    3 H               -0.001313863       0.001293466       0.000000000
+    4 H               -0.001313876      -0.001293463       0.000000000
+  $VIB
+          IVIB=   1 IATOM=   1 ICOORD=   1 E=      -39.8059841017
+  6.306912086E-03-1.104156997E-08 0.000000000E+00-3.679173014E-03 0.000000000E+00
+  0.000000000E+00-1.313862753E-03 1.293466289E-03 0.000000000E+00-1.313876319E-03
+ -1.293463235E-03 0.000000000E+00
+  1.232885519E-03-1.439497743E-05 2.862162056E-14
+1   ATOM  1
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175       0.009999      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12984
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8051794276   -39.8051794276   0.001649826   0.001896888
+   2  1      -39.8051884941    -0.0000090665   0.000174213   0.000284975
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   3  2      -39.8059836900    -0.0007951959   0.000462794   0.000862158
+   4  3      -39.8059842051    -0.0000005151   0.000050330   0.000063283
+   5  4      -39.8059842107    -0.0000000057   0.000012668   0.000019282
+   6  5      -39.8059842113    -0.0000000005   0.000004832   0.000004402
+   7  6      -39.8059842113    -0.0000000000   0.000002030   0.000001755
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.7 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8059842113 AFTER   7 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219351848
+ TOTAL ELECTRON NUMBER             =         9.0000071002
+
+ Alpha HOMO=    -6.017059 eV, LUMO=    3.199578 eV, gap=    9.216637 eV
+
+  Beta HOMO=   -10.935782 eV, LUMO=   -1.207399 eV, gap=    9.728383 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.000067982       0.006258426       0.000000000
+    2 H               -0.000006424      -0.000565231       0.000000000
+    3 H                0.001353912      -0.002892576       0.000000000
+    4 H               -0.001279507      -0.002800619       0.000000000
+  $VIB
+          IVIB=   1 IATOM=   1 ICOORD=   2 E=      -39.8059842113
+ -6.798150048E-05 6.258426008E-03 0.000000000E+00-6.423627084E-06-5.652313094E-04
+  0.000000000E+00 1.353912229E-03-2.892575901E-03 0.000000000E+00-1.279507102E-03
+ -2.800618797E-03 0.000000000E+00
+  8.693904629E-05 1.230021855E-03 2.862200612E-14
+1   ATOM  1
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001       0.010000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               19814
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052095434   -39.8052095434   0.001745664   0.002291457
+   2  1      -39.8052162037    -0.0000066602   0.000964721   0.000441952
+   3  2      -39.8052166022    -0.0000003985   0.000195613   0.000164864
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060140303    -0.0007974281   0.000474781   0.000853377
+   5  4      -39.8060145523    -0.0000005219   0.000121370   0.000082296
+   6  5      -39.8060145574    -0.0000000051   0.000047164   0.000063428
+   7  6      -39.8060145618    -0.0000000044   0.000011525   0.000013458
+   8  7      -39.8060145619    -0.0000000002   0.000003399   0.000002886
+   9  8      -39.8060145620    -0.0000000000   0.000001086   0.000000890
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.9 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060145620 AFTER   9 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219235149
+ TOTAL ELECTRON NUMBER             =         9.0000071026
+
+ Alpha HOMO=    -6.017189 eV, LUMO=    3.199858 eV, gap=    9.217047 eV
+
+  Beta HOMO=   -10.970479 eV, LUMO=   -1.207475 eV, gap=    9.763004 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.000005575      -0.000000017       0.000187654
+    2 H               -0.000007073       0.000000011      -0.000062555
+    3 H                0.000006329      -0.000005948      -0.000062550
+    4 H                0.000006320       0.000005954      -0.000062550
+  $VIB
+          IVIB=   1 IATOM=   1 ICOORD=   3 E=      -39.8060145620
+ -5.575038873E-06-1.718395426E-08 1.876544961E-04-7.073450529E-06 1.097959232E-08
+ -6.255536559E-05 6.328792275E-06-5.948178122E-06-6.254955810E-05 6.319697128E-06
+  5.954382484E-06-6.254957239E-05
+  3.364145894E-05-1.426763261E-05-1.196941102E-02
+1   ATOM  2
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.056556       0.000001       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12898
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8051916285   -39.8051916285   0.001785155   0.002085658
+   2  1      -39.8051956359    -0.0000040075   0.000923749   0.000864252
+   3  2      -39.8051962001    -0.0000005641   0.000262502   0.000403413
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8059965490    -0.0008003489   0.000467959   0.000867258
+   5  4      -39.8059970685    -0.0000005195   0.000098052   0.000077288
+   6  5      -39.8059970740    -0.0000000055   0.000038040   0.000046464
+   7  6      -39.8059970766    -0.0000000026   0.000013451   0.000016288
+   8  7      -39.8059970768    -0.0000000002   0.000003526   0.000003182
+   9  8      -39.8059970768    -0.0000000000   0.000001211   0.000000929
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.9 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8059970768 AFTER   9 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2204011535
+ TOTAL ELECTRON NUMBER             =         9.0000080479
+
+ Alpha HOMO=    -6.017290 eV, LUMO=    3.182102 eV, gap=    9.199392 eV
+
+  Beta HOMO=   -10.949818 eV, LUMO=   -1.206683 eV, gap=    9.743135 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.003552635      -0.000000020       0.000000000
+    2 H                0.003678423       0.000000013       0.000000000
+    3 H               -0.000062891      -0.000046635       0.000000000
+    4 H               -0.000062898       0.000046642       0.000000000
+  $VIB
+          IVIB=   1 IATOM=   2 ICOORD=   1 E=      -39.8059970768
+ -3.552634568E-03-2.016141389E-08 0.000000000E+00 3.678423318E-03 1.319618899E-08
+  0.000000000E+00-6.289078984E-05-4.663456734E-05 0.000000000E+00-6.289795999E-05
+  4.664153257E-05 0.000000000E+00
+ -1.823497896E-03-1.428685619E-05 2.861427950E-14
+1   ATOM  2
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556       0.010001       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12957
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052134440   -39.8052134440   0.000811798   0.000920998
+   2  1      -39.8052151575    -0.0000017135   0.000092586   0.000162459
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   3  2      -39.8060126419    -0.0007974844   0.000470172   0.000857642
+   4  3      -39.8060131519    -0.0000005100   0.000052013   0.000060571
+   5  4      -39.8060131567    -0.0000000048   0.000010192   0.000016086
+   6  5      -39.8060131571    -0.0000000004   0.000004799   0.000004718
+   7  6      -39.8060131571    -0.0000000000   0.000002290   0.000002031
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.7 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060131571 AFTER   7 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219299681
+ TOTAL ELECTRON NUMBER             =         9.0000071238
+
+ Alpha HOMO=    -6.016966 eV, LUMO=    3.199815 eV, gap=    9.216781 eV
+
+  Beta HOMO=   -10.958781 eV, LUMO=   -1.207326 eV, gap=    9.751455 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.000013282      -0.000564845       0.000000000
+    2 H               -0.000007603       0.000468908       0.000000000
+    3 H                0.000253490       0.000035978       0.000000000
+    4 H               -0.000232606       0.000059959       0.000000000
+  $VIB
+          IVIB=   1 IATOM=   2 ICOORD=   2 E=      -39.8060131571
+ -1.328174639E-05-5.648452164E-04 0.000000000E+00-7.602742032E-06 4.689077573E-04
+  0.000000000E+00 2.534902423E-04 3.597822152E-05 0.000000000E+00-2.326057538E-04
+  5.995923750E-05 0.000000000E+00
+  2.127139716E-05 9.840691741E-04 2.862232809E-14
+1   ATOM  2
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556       0.000001       0.010000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               15392
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052143617   -39.8052143617   0.001254314   0.001057747
+   2  1      -39.8052172759    -0.0000029142   0.000445948   0.000256099
+   3  2      -39.8052174332    -0.0000001573   0.000095834   0.000072645
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060148629    -0.0007974297   0.000474273   0.000854491
+   5  4      -39.8060153839    -0.0000005210   0.000121499   0.000082787
+   6  5      -39.8060153889    -0.0000000050   0.000047176   0.000063426
+   7  6      -39.8060153933    -0.0000000044   0.000011523   0.000013466
+   8  7      -39.8060153935    -0.0000000002   0.000003419   0.000002918
+   9  8      -39.8060153935    -0.0000000000   0.000001131   0.000000897
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.9 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060153935 AFTER   9 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219298743
+ TOTAL ELECTRON NUMBER             =         9.0000070951
+
+ Alpha HOMO=    -6.017001 eV, LUMO=    3.199870 eV, gap=    9.216871 eV
+
+  Beta HOMO=   -10.970550 eV, LUMO=   -1.207349 eV, gap=    9.763202 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.000014570      -0.000000017      -0.000062236
+    2 H               -0.000005426       0.000000011       0.000020723
+    3 H                0.000010002      -0.000012200       0.000020757
+    4 H                0.000009993       0.000012206       0.000020757
+  $VIB
+          IVIB=   1 IATOM=   2 ICOORD=   3 E=      -39.8060153935
+ -1.456953336E-05-1.687847534E-08-6.223594138E-05-5.426299198E-06 1.078571650E-08
+  2.072289635E-05 1.000237914E-05-1.219963651E-05 2.075653450E-05 9.993453417E-06
+  1.220572927E-05 2.075651053E-05
+  1.696520513E-05-1.429089894E-05 3.989434771E-03
+1   ATOM  3
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.013189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12924
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052034879   -39.8052034879   0.000882334   0.001094738
+   2  1      -39.8052054289    -0.0000019410   0.000425969   0.000379161
+   3  2      -39.8052055314    -0.0000001024   0.000192810   0.000257523
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060084542    -0.0008029228   0.000469282   0.000863156
+   5  4      -39.8060089636    -0.0000005094   0.000051775   0.000062151
+   6  5      -39.8060089684    -0.0000000049   0.000012739   0.000017889
+   7  6      -39.8060089689    -0.0000000004   0.000004846   0.000004804
+   8  7      -39.8060089689    -0.0000000000   0.000002059   0.000001759
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.8 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060089689 AFTER   8 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2227000783
+ TOTAL ELECTRON NUMBER             =         9.0000085583
+
+ Alpha HOMO=    -6.016853 eV, LUMO=    3.208531 eV, gap=    9.225384 eV
+
+  Beta HOMO=   -10.963133 eV, LUMO=   -1.207687 eV, gap=    9.755446 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.001327567       0.001326486       0.000000000
+    2 H               -0.000087505       0.000243812       0.000000000
+    3 H                0.001297349      -0.001443856       0.000000000
+    4 H                0.000117723      -0.000126442       0.000000000
+  $VIB
+          IVIB=   1 IATOM=   3 ICOORD=   1 E=      -39.8060089689
+ -1.327566857E-03 1.326486053E-03 0.000000000E+00-8.750495689E-05 2.438120096E-04
+  0.000000000E+00 1.297348502E-03-1.443856462E-03 0.000000000E+00 1.177233124E-04
+ -1.264416010E-04 0.000000000E+00
+  3.263423918E-04 1.189446292E-03 2.862641606E-14
+1   ATOM  3
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.782610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12927
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052016879   -39.8052016879   0.001291355   0.001409470
+   2  1      -39.8052055823    -0.0000038944   0.000822598   0.000737224
+   3  2      -39.8052060282    -0.0000004460   0.000251107   0.000390389
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060005486    -0.0007945204   0.000475981   0.000846411
+   5  4      -39.8060010625    -0.0000005139   0.000107193   0.000071976
+   6  5      -39.8060010668    -0.0000000043   0.000041641   0.000055028
+   7  6      -39.8060010701    -0.0000000033   0.000011298   0.000013567
+   8  7      -39.8060010703    -0.0000000002   0.000003366   0.000002693
+   9  8      -39.8060010703    -0.0000000000   0.000001062   0.000000866
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.9 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060010703 AFTER   9 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2206043064
+ TOTAL ELECTRON NUMBER             =         9.0000072638
+
+ Alpha HOMO=    -6.017246 eV, LUMO=    3.184488 eV, gap=    9.201734 eV
+
+  Beta HOMO=   -10.951499 eV, LUMO=   -1.206768 eV, gap=    9.744730 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C                0.001285953      -0.002813780       0.000000000
+    2 H               -0.000048225       0.000047458       0.000000000
+    3 H               -0.001385810       0.002885528       0.000000000
+    4 H                0.000148082      -0.000119206       0.000000000
+  $VIB
+          IVIB=   1 IATOM=   3 ICOORD=   2 E=      -39.8060010703
+  1.285953414E-03-2.813779676E-03 0.000000000E+00-4.822500420E-05 4.745789908E-05
+  0.000000000E+00-1.385810428E-03 2.885527552E-03 0.000000000E+00 1.480820181E-04
+ -1.192057749E-04 0.000000000E+00
+  1.265264905E-03-1.155187997E-03 2.861538708E-14
+1   ATOM  3
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.772610       0.010000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               16161
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052144264   -39.8052144264   0.001196253   0.001025871
+   2  1      -39.8052173521    -0.0000029257   0.000429100   0.000237035
+   3  2      -39.8052175097    -0.0000001576   0.000091983   0.000072695
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060148623    -0.0007973526   0.000474317   0.000854442
+   5  4      -39.8060153833    -0.0000005210   0.000121508   0.000082817
+   6  5      -39.8060153883    -0.0000000050   0.000047198   0.000063452
+   7  6      -39.8060153927    -0.0000000044   0.000011526   0.000013467
+   8  7      -39.8060153929    -0.0000000002   0.000003419   0.000002919
+   9  8      -39.8060153929    -0.0000000000   0.000001130   0.000000898
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.9 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060153929 AFTER   9 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219298726
+ TOTAL ELECTRON NUMBER             =         9.0000070758
+
+ Alpha HOMO=    -6.017001 eV, LUMO=    3.199870 eV, gap=    9.216870 eV
+
+  Beta HOMO=   -10.970606 eV, LUMO=   -1.207349 eV, gap=    9.763257 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.000001017      -0.000007840      -0.000062651
+    2 H               -0.000014369       0.000000086       0.000020897
+    3 H                0.000005505      -0.000004520       0.000020864
+    4 H                0.000009881       0.000012274       0.000020890
+  $VIB
+          IVIB=   1 IATOM=   3 ICOORD=   3 E=      -39.8060153929
+ -1.017012972E-06-7.839659912E-06-6.265056441E-05-1.436909711E-05 8.597988310E-08
+  2.089668314E-05 5.505279548E-06-4.520432856E-06 2.086417128E-05 9.880830529E-06
+  1.227411288E-05 2.088970999E-05
+  4.196861037E-05-2.874104684E-05 3.990219967E-03
+1   ATOM  4
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.013191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12924
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052034863   -39.8052034863   0.000882583   0.001094819
+   2  1      -39.8052054299    -0.0000019436   0.000425946   0.000379152
+   3  2      -39.8052055324    -0.0000001025   0.000192819   0.000257495
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060084552    -0.0008029228   0.000469330   0.000863169
+   5  4      -39.8060089646    -0.0000005094   0.000051785   0.000062154
+   6  5      -39.8060089695    -0.0000000048   0.000012726   0.000017891
+   7  6      -39.8060089699    -0.0000000004   0.000004817   0.000004806
+   8  7      -39.8060089699    -0.0000000000   0.000002055   0.000001747
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.8 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060089699 AFTER   8 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2227000887
+ TOTAL ELECTRON NUMBER             =         9.0000085583
+
+ Alpha HOMO=    -6.016853 eV, LUMO=    3.208532 eV, gap=    9.225385 eV
+
+  Beta HOMO=   -10.963134 eV, LUMO=   -1.207687 eV, gap=    9.755447 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.001327572      -0.001326524       0.000000000
+    2 H               -0.000087501      -0.000243789       0.000000000
+    3 H                0.000117732       0.000126448       0.000000000
+    4 H                0.001297341       0.001443865       0.000000000
+  $VIB
+          IVIB=   1 IATOM=   4 ICOORD=   1 E=      -39.8060089699
+ -1.327571670E-03-1.326524126E-03 0.000000000E+00-8.750124533E-05-2.437892519E-04
+  0.000000000E+00 1.177316371E-04 1.264483117E-04 0.000000000E+00 1.297341278E-03
+  1.443865066E-03 0.000000000E+00
+  3.264448373E-04-1.217725812E-03 2.862627472E-14
+1   ATOM  4
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.762610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12927
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8051984574   -39.8051984574   0.001179058   0.001141418
+   2  1      -39.8052013492    -0.0000028918   0.000698604   0.000648737
+   3  2      -39.8052017119    -0.0000003627   0.000239381   0.000337230
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060001036    -0.0007983917   0.000467857   0.000873002
+   5  4      -39.8060006181    -0.0000005145   0.000053534   0.000066254
+   6  5      -39.8060006235    -0.0000000053   0.000014024   0.000020988
+   7  6      -39.8060006240    -0.0000000005   0.000006075   0.000004953
+   8  7      -39.8060006240    -0.0000000000   0.000002218   0.000002253
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.7 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060006240 AFTER   8 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2232685773
+ TOTAL ELECTRON NUMBER             =         9.0000069462
+
+ Alpha HOMO=    -6.016752 eV, LUMO=    3.214879 eV, gap=    9.231631 eV
+
+  Beta HOMO=   -10.968230 eV, LUMO=   -1.207934 eV, gap=    9.760296 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.001348261      -0.002879909       0.000000000
+    2 H                0.000020450       0.000048941       0.000000000
+    3 H               -0.000128859      -0.000145011       0.000000000
+    4 H                0.001456669       0.002975979       0.000000000
+  $VIB
+          IVIB=   1 IATOM=   4 ICOORD=   2 E=      -39.8060006240
+ -1.348260666E-03-2.879909246E-03 0.000000000E+00 2.045028911E-05 4.894126787E-05
+  0.000000000E+00-1.288587118E-04-1.450114108E-04 0.000000000E+00 1.456669089E-03
+  2.975979389E-03 0.000000000E+00
+ -1.177149089E-03-1.115283259E-03 2.862867038E-14
+1   ATOM  4
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610       0.010000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               16172
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052144264   -39.8052144264   0.001196251   0.001025873
+   2  1      -39.8052173521    -0.0000029257   0.000429099   0.000237043
+   3  2      -39.8052175097    -0.0000001576   0.000091983   0.000072695
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060148623    -0.0007973526   0.000474318   0.000854440
+   5  4      -39.8060153833    -0.0000005210   0.000121508   0.000082817
+   6  5      -39.8060153883    -0.0000000050   0.000047198   0.000063453
+   7  6      -39.8060153927    -0.0000000044   0.000011525   0.000013466
+   8  7      -39.8060153929    -0.0000000002   0.000003419   0.000002919
+   9  8      -39.8060153929    -0.0000000000   0.000001130   0.000000898
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.8 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060153929 AFTER   9 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219298726
+ TOTAL ELECTRON NUMBER             =         9.0000070758
+
+ Alpha HOMO=    -6.017001 eV, LUMO=    3.199870 eV, gap=    9.216871 eV
+
+  Beta HOMO=   -10.970606 eV, LUMO=   -1.207349 eV, gap=    9.763258 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.000001017       0.000007806      -0.000062651
+    2 H               -0.000014369      -0.000000065       0.000020897
+    3 H                0.000009889      -0.000012268       0.000020890
+    4 H                0.000005497       0.000004527       0.000020864
+  $VIB
+          IVIB=   1 IATOM=   4 ICOORD=   3 E=      -39.8060153929
+ -1.016795303E-06 7.806171666E-06-6.265050663E-05-1.436907030E-05-6.492676217E-08
+  2.089663556E-05 9.889277770E-06-1.226802114E-05 2.088968564E-05 5.496587837E-06
+  4.526776237E-06 2.086418544E-05
+  4.197289191E-05 1.548484521E-07 3.990308159E-03
+1   ATOM  1
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.010175      -0.000001      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12898
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8051642810   -39.8051642810   0.001590515   0.001905874
+   2  1      -39.8051727000    -0.0000084190   0.000187811   0.000255469
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   3  2      -39.8059838689    -0.0008111689   0.000475455   0.000896606
+   4  3      -39.8059843899    -0.0000005210   0.000059682   0.000085468
+   5  4      -39.8059843971    -0.0000000072   0.000015017   0.000027530
+   6  5      -39.8059843979    -0.0000000008   0.000004891   0.000004674
+   7  6      -39.8059843979    -0.0000000000   0.000002025   0.000001452
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.6 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8059843979 AFTER   7 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219353779
+ TOTAL ELECTRON NUMBER             =         9.0000109714
+
+ Alpha HOMO=    -6.017064 eV, LUMO=    3.199568 eV, gap=    9.216633 eV
+
+  Beta HOMO=   -10.934881 eV, LUMO=   -1.207403 eV, gap=    9.727478 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.006193789      -0.000000026       0.000000000
+    2 H                0.003531043       0.000000015       0.000000000
+    3 H                0.001331376      -0.001340199       0.000000000
+    4 H                0.001331370       0.001340210       0.000000000
+  $VIB
+          IVIB=   2 IATOM=   1 ICOORD=   1 E=      -39.8059843979
+ -6.193789157E-03-2.622325097E-08 0.000000000E+00 3.531042663E-03 1.535892806E-08
+  0.000000000E+00 1.331376025E-03-1.340199410E-03 0.000000000E+00 1.331370468E-03
+  1.340210275E-03 0.000000000E+00
+ -1.276861755E-03-1.401526691E-05 2.862174387E-14
+1   ATOM  1
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.010001      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12984
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8051794280   -39.8051794280   0.001651000   0.001896878
+   2  1      -39.8051884897    -0.0000090617   0.000174344   0.000285174
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   3  2      -39.8059836853    -0.0007951956   0.000462751   0.000862140
+   4  3      -39.8059842005    -0.0000005153   0.000050325   0.000063258
+   5  4      -39.8059842061    -0.0000000056   0.000012661   0.000019268
+   6  5      -39.8059842067    -0.0000000006   0.000004844   0.000004409
+   7  6      -39.8059842067    -0.0000000000   0.000002031   0.000001760
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.7 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8059842067 AFTER   7 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219351761
+ TOTAL ELECTRON NUMBER             =         9.0000071002
+
+ Alpha HOMO=    -6.017059 eV, LUMO=    3.199579 eV, gap=    9.216638 eV
+
+  Beta HOMO=   -10.935770 eV, LUMO=   -1.207399 eV, gap=    9.728371 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.000067998      -0.006258461       0.000000000
+    2 H               -0.000006419       0.000565253       0.000000000
+    3 H               -0.001279493       0.002800627       0.000000000
+    4 H                0.001353909       0.002892580       0.000000000
+  $VIB
+          IVIB=   2 IATOM=   1 ICOORD=   2 E=      -39.8059842067
+ -6.799768509E-05-6.258460516E-03 0.000000000E+00-6.418685922E-06 5.652531236E-04
+  0.000000000E+00-1.279492654E-03 2.800627148E-03 0.000000000E+00 1.353909025E-03
+  2.892580245E-03 0.000000000E+00
+  8.665792704E-05-1.258679631E-03 2.862144956E-14
+1   ATOM  1
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.010000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               19814
+          3 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052095434   -39.8052095434   0.001745664   0.002291457
+   2  1      -39.8052162037    -0.0000066602   0.000964721   0.000441952
+   3  2      -39.8052166022    -0.0000003985   0.000195613   0.000164864
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060140303    -0.0007974281   0.000474781   0.000853377
+   5  4      -39.8060145523    -0.0000005219   0.000121370   0.000082296
+   6  5      -39.8060145574    -0.0000000051   0.000047164   0.000063428
+   7  6      -39.8060145618    -0.0000000044   0.000011525   0.000013458
+   8  7      -39.8060145619    -0.0000000002   0.000003399   0.000002886
+   9  8      -39.8060145620    -0.0000000000   0.000001086   0.000000890
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.9 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060145620 AFTER   9 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219235149
+ TOTAL ELECTRON NUMBER             =         9.0000071026
+
+ Alpha HOMO=    -6.017189 eV, LUMO=    3.199858 eV, gap=    9.217047 eV
+
+  Beta HOMO=   -10.970479 eV, LUMO=   -1.207475 eV, gap=    9.763004 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.000005575      -0.000000017      -0.000187654
+    2 H               -0.000007073       0.000000011       0.000062555
+    3 H                0.000006329      -0.000005948       0.000062550
+    4 H                0.000006320       0.000005954       0.000062550
+  $VIB
+          IVIB=   2 IATOM=   1 ICOORD=   3 E=      -39.8060145620
+ -5.575038872E-06-1.718396011E-08-1.876544961E-04-7.073450531E-06 1.097959354E-08
+  6.255536559E-05 6.328792275E-06-5.948178118E-06 6.254955810E-05 6.319697129E-06
+  5.954382485E-06 6.254957239E-05
+  3.364145897E-05-1.426763257E-05 1.196941102E-02
+1   ATOM  2
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.036556       0.000001       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12902
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8051994362   -39.8051994362   0.001772364   0.001696388
+   2  1      -39.8052033191    -0.0000038829   0.000831707   0.000784903
+   3  2      -39.8052038679    -0.0000005488   0.000271437   0.000360324
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8059959142    -0.0007920464   0.000478765   0.000857897
+   5  4      -39.8059964228    -0.0000005085   0.000050721   0.000063093
+   6  5      -39.8059964271    -0.0000000044   0.000012586   0.000015331
+   7  6      -39.8059964274    -0.0000000003   0.000005016   0.000005479
+   8  7      -39.8059964275    -0.0000000001   0.000002745   0.000003137
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.7 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8059964275 AFTER   8 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2234797175
+ TOTAL ELECTRON NUMBER             =         9.0000061679
+
+ Alpha HOMO=    -6.016697 eV, LUMO=    3.217187 eV, gap=    9.233885 eV
+
+  Beta HOMO=   -10.970711 eV, LUMO=   -1.208008 eV, gap=    9.762703 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C                0.003657504      -0.000000014       0.000000000
+    2 H               -0.003821428       0.000000000       0.000000000
+    3 H                0.000081967       0.000022509       0.000000000
+    4 H                0.000081957      -0.000022504       0.000000000
+  $VIB
+          IVIB=   2 IATOM=   2 ICOORD=   1 E=      -39.8059964275
+  3.657503689E-03-1.408604714E-08 0.000000000E+00-3.821427890E-03 0.000000000E+00
+  0.000000000E+00 8.196737753E-05 2.250943011E-05 0.000000000E+00 8.195682408E-05
+ -2.250370723E-05 0.000000000E+00
+  1.832446722E-03-1.427700391E-05 2.862936016E-14
+1   ATOM  2
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556      -0.009999       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12957
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052134470   -39.8052134470   0.000811855   0.000920967
+   2  1      -39.8052151604    -0.0000017134   0.000092547   0.000162667
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   3  2      -39.8060126447    -0.0007974843   0.000470153   0.000857643
+   4  3      -39.8060131547    -0.0000005101   0.000052012   0.000060568
+   5  4      -39.8060131595    -0.0000000047   0.000010196   0.000016098
+   6  5      -39.8060131598    -0.0000000004   0.000004797   0.000004718
+   7  6      -39.8060131599    -0.0000000000   0.000002287   0.000002026
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.8 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060131599 AFTER   7 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219299687
+ TOTAL ELECTRON NUMBER             =         9.0000071238
+
+ Alpha HOMO=    -6.016966 eV, LUMO=    3.199815 eV, gap=    9.216781 eV
+
+  Beta HOMO=   -10.958793 eV, LUMO=   -1.207326 eV, gap=    9.751467 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.000013275       0.000564812       0.000000000
+    2 H               -0.000007609      -0.000468887       0.000000000
+    3 H               -0.000232598      -0.000059954       0.000000000
+    4 H                0.000253481      -0.000035971       0.000000000
+  $VIB
+          IVIB=   2 IATOM=   2 ICOORD=   2 E=      -39.8060131599
+ -1.327505788E-05 5.648123202E-04 0.000000000E+00-7.608626745E-06-4.688868505E-04
+  0.000000000E+00-2.325975713E-04-5.995397072E-05 0.000000000E+00 2.534812559E-04
+ -3.597149901E-05 0.000000000E+00
+  2.136651787E-05-1.012823265E-03 2.862214141E-14
+1   ATOM  2
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556       0.000001      -0.010000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               15392
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052143617   -39.8052143617   0.001254314   0.001057747
+   2  1      -39.8052172759    -0.0000029142   0.000445948   0.000256099
+   3  2      -39.8052174332    -0.0000001573   0.000095834   0.000072645
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060148629    -0.0007974297   0.000474273   0.000854491
+   5  4      -39.8060153839    -0.0000005210   0.000121499   0.000082787
+   6  5      -39.8060153889    -0.0000000050   0.000047176   0.000063426
+   7  6      -39.8060153933    -0.0000000044   0.000011523   0.000013466
+   8  7      -39.8060153935    -0.0000000002   0.000003419   0.000002918
+   9  8      -39.8060153935    -0.0000000000   0.000001131   0.000000897
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.9 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060153935 AFTER   9 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219298743
+ TOTAL ELECTRON NUMBER             =         9.0000070951
+
+ Alpha HOMO=    -6.017001 eV, LUMO=    3.199870 eV, gap=    9.216871 eV
+
+  Beta HOMO=   -10.970550 eV, LUMO=   -1.207349 eV, gap=    9.763202 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.000014570      -0.000000017       0.000062236
+    2 H               -0.000005426       0.000000011      -0.000020723
+    3 H                0.000010002      -0.000012200      -0.000020757
+    4 H                0.000009993       0.000012206      -0.000020757
+  $VIB
+          IVIB=   2 IATOM=   2 ICOORD=   3 E=      -39.8060153935
+ -1.456953336E-05-1.687847529E-08 6.223594145E-05-5.426299193E-06 1.078571489E-08
+ -2.072289637E-05 1.000237914E-05-1.219963651E-05-2.075653453E-05 9.993453415E-06
+  1.220572927E-05-2.075651056E-05
+  1.696520519E-05-1.429089891E-05-3.989434771E-03
+1   ATOM  3
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.033189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12923
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052142146   -39.8052142146   0.001132411   0.001224167
+   2  1      -39.8052168462    -0.0000026316   0.000568287   0.000461143
+   3  2      -39.8052169752    -0.0000001290   0.000208266   0.000318247
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060086345    -0.0007916593   0.000472931   0.000855791
+   5  4      -39.8060091540    -0.0000005195   0.000099574   0.000070770
+   6  5      -39.8060091588    -0.0000000048   0.000038612   0.000048674
+   7  6      -39.8060091615    -0.0000000027   0.000012659   0.000015366
+   8  7      -39.8060091617    -0.0000000002   0.000003331   0.000002868
+   9  8      -39.8060091617    -0.0000000000   0.000001137   0.000000885
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.9 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060091617 AFTER   9 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2211626718
+ TOTAL ELECTRON NUMBER             =         9.0000057110
+
+ Alpha HOMO=    -6.017128 eV, LUMO=    3.191003 eV, gap=    9.208132 eV
+
+  Beta HOMO=   -10.955219 eV, LUMO=   -1.207003 eV, gap=    9.748215 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C                0.001317692      -0.001305485       0.000000000
+    2 H                0.000057674      -0.000241871       0.000000000
+    3 H               -0.001277770       0.001397490       0.000000000
+    4 H               -0.000097596       0.000149867       0.000000000
+  $VIB
+          IVIB=   2 IATOM=   3 ICOORD=   1 E=      -39.8060091617
+  1.317691737E-03-1.305485391E-03 0.000000000E+00 5.767444493E-05-2.418713453E-04
+  0.000000000E+00-1.277769900E-03 1.397490068E-03 0.000000000E+00-9.759628130E-05
+  1.498666685E-04 0.000000000E+00
+ -2.463183709E-04-1.243183603E-03 2.861817636E-14
+1   ATOM  3
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.762610       0.000000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12927
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8051984557   -39.8051984557   0.001178835   0.001141772
+   2  1      -39.8052013500    -0.0000028943   0.000698605   0.000648732
+   3  2      -39.8052017127    -0.0000003628   0.000239375   0.000337241
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060001045    -0.0007983918   0.000467870   0.000873004
+   5  4      -39.8060006190    -0.0000005145   0.000053528   0.000066264
+   6  5      -39.8060006244    -0.0000000054   0.000014030   0.000020994
+   7  6      -39.8060006249    -0.0000000005   0.000006089   0.000004961
+   8  7      -39.8060006250    -0.0000000000   0.000002220   0.000002259
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.8 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060006250 AFTER   8 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2232685746
+ TOTAL ELECTRON NUMBER             =         9.0000069462
+
+ Alpha HOMO=    -6.016751 eV, LUMO=    3.214879 eV, gap=    9.231630 eV
+
+  Beta HOMO=   -10.968241 eV, LUMO=   -1.207934 eV, gap=    9.760307 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.001348255       0.002879875       0.000000000
+    2 H                0.000020449      -0.000048920       0.000000000
+    3 H                0.001456674      -0.002975975       0.000000000
+    4 H               -0.000128868       0.000145020       0.000000000
+  $VIB
+          IVIB=   2 IATOM=   3 ICOORD=   2 E=      -39.8060006250
+ -1.348255015E-03 2.879875130E-03 0.000000000E+00 2.044911893E-05-4.891975656E-05
+  0.000000000E+00 1.456673758E-03-2.975974901E-03 0.000000000E+00-1.288678619E-04
+  1.450195277E-04 0.000000000E+00
+ -1.177038517E-03 1.086825390E-03 2.862866169E-14
+1   ATOM  3
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.772610      -0.010000
+                 4  H               -1.023191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               16161
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052144264   -39.8052144264   0.001196253   0.001025871
+   2  1      -39.8052173521    -0.0000029257   0.000429100   0.000237035
+   3  2      -39.8052175097    -0.0000001576   0.000091983   0.000072695
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060148623    -0.0007973526   0.000474317   0.000854442
+   5  4      -39.8060153833    -0.0000005210   0.000121508   0.000082817
+   6  5      -39.8060153883    -0.0000000050   0.000047198   0.000063452
+   7  6      -39.8060153927    -0.0000000044   0.000011526   0.000013467
+   8  7      -39.8060153929    -0.0000000002   0.000003419   0.000002919
+   9  8      -39.8060153929    -0.0000000000   0.000001130   0.000000898
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.9 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060153929 AFTER   9 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219298726
+ TOTAL ELECTRON NUMBER             =         9.0000070758
+
+ Alpha HOMO=    -6.017001 eV, LUMO=    3.199870 eV, gap=    9.216870 eV
+
+  Beta HOMO=   -10.970606 eV, LUMO=   -1.207349 eV, gap=    9.763257 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.000001017      -0.000007840       0.000062651
+    2 H               -0.000014369       0.000000086      -0.000020897
+    3 H                0.000005505      -0.000004520      -0.000020864
+    4 H                0.000009881       0.000012274      -0.000020890
+  $VIB
+          IVIB=   2 IATOM=   3 ICOORD=   3 E=      -39.8060153929
+ -1.017012972E-06-7.839659911E-06 6.265056448E-05-1.436909711E-05 8.597988238E-08
+ -2.089668316E-05 5.505279549E-06-4.520432857E-06-2.086417130E-05 9.880830531E-06
+  1.227411289E-05-2.088971001E-05
+  4.196861028E-05-2.874104697E-05-3.990219966E-03
+1   ATOM  4
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.033191      -1.772610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12923
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052142161   -39.8052142161   0.001132407   0.001224190
+   2  1      -39.8052168452    -0.0000026291   0.000568303   0.000461135
+   3  2      -39.8052169741    -0.0000001289   0.000208260   0.000318267
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060086335    -0.0007916594   0.000472928   0.000855798
+   5  4      -39.8060091529    -0.0000005194   0.000099526   0.000070738
+   6  5      -39.8060091577    -0.0000000048   0.000038593   0.000048637
+   7  6      -39.8060091604    -0.0000000027   0.000012666   0.000015376
+   8  7      -39.8060091606    -0.0000000002   0.000003330   0.000002868
+   9  8      -39.8060091606    -0.0000000000   0.000001137   0.000000886
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.9 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060091606 AFTER   9 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2211626698
+ TOTAL ELECTRON NUMBER             =         9.0000057110
+
+ Alpha HOMO=    -6.017128 eV, LUMO=    3.191003 eV, gap=    9.208132 eV
+
+  Beta HOMO=   -10.955218 eV, LUMO=   -1.207003 eV, gap=    9.748215 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C                0.001317696       0.001305456       0.000000000
+    2 H                0.000057673       0.000241891       0.000000000
+    3 H               -0.000097588      -0.000149860       0.000000000
+    4 H               -0.001277781      -0.001397487       0.000000000
+  $VIB
+          IVIB=   2 IATOM=   4 ICOORD=   1 E=      -39.8060091606
+  1.317695661E-03 1.305455806E-03 0.000000000E+00 5.767333660E-05 2.418914083E-04
+  0.000000000E+00-9.758790542E-05-1.498604897E-04 0.000000000E+00-1.277781092E-03
+ -1.397486725E-03 0.000000000E+00
+ -2.463912797E-04 1.214457814E-03 2.861817721E-14
+1   ATOM  4
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.782610       0.000000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               12927
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052016861   -39.8052016861   0.001291381   0.001409572
+   2  1      -39.8052055830    -0.0000038969   0.000822617   0.000737231
+   3  2      -39.8052060290    -0.0000004460   0.000251104   0.000390409
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060005496    -0.0007945205   0.000475983   0.000846422
+   5  4      -39.8060010635    -0.0000005139   0.000107164   0.000071968
+   6  5      -39.8060010678    -0.0000000043   0.000041632   0.000055007
+   7  6      -39.8060010711    -0.0000000033   0.000011306   0.000013577
+   8  7      -39.8060010712    -0.0000000002   0.000003365   0.000002694
+   9  8      -39.8060010712    -0.0000000000   0.000001063   0.000000866
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.9 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060010712 AFTER   9 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2206043075
+ TOTAL ELECTRON NUMBER             =         9.0000072638
+
+ Alpha HOMO=    -6.017245 eV, LUMO=    3.184488 eV, gap=    9.201734 eV
+
+  Beta HOMO=   -10.951510 eV, LUMO=   -1.206768 eV, gap=    9.744742 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C                0.001285959       0.002813743       0.000000000
+    2 H               -0.000048225      -0.000047435       0.000000000
+    3 H                0.000148091       0.000119211       0.000000000
+    4 H               -0.001385824      -0.002885519       0.000000000
+  $VIB
+          IVIB=   2 IATOM=   4 ICOORD=   2 E=      -39.8060010712
+  1.285958755E-03 2.813743211E-03 0.000000000E+00-4.822518617E-05-4.743472785E-05
+  0.000000000E+00 1.480907740E-04 1.192109169E-04 0.000000000E+00-1.385824343E-03
+ -2.885519401E-03 0.000000000E+00
+  1.265384124E-03 1.126746993E-03 2.861523940E-14
+1   ATOM  4
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  C               -0.000175      -0.000001      -0.000000
+                 2  H                2.046556       0.000001       0.000000
+                 3  H               -1.023189       1.772610       0.000000
+                 4  H               -1.023191      -1.772610      -0.010000
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               16172
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -39.8052144264   -39.8052144264   0.001196251   0.001025873
+   2  1      -39.8052173521    -0.0000029257   0.000429099   0.000237043
+   3  2      -39.8052175097    -0.0000001576   0.000091983   0.000072695
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -39.8060148623    -0.0007973526   0.000474318   0.000854440
+   5  4      -39.8060153833    -0.0000005210   0.000121508   0.000082817
+   6  5      -39.8060153883    -0.0000000050   0.000047198   0.000063453
+   7  6      -39.8060153927    -0.0000000044   0.000011525   0.000013466
+   8  7      -39.8060153929    -0.0000000002   0.000003419   0.000002919
+   9  8      -39.8060153929    -0.0000000000   0.000001130   0.000000898
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.9 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -39.8060153929 AFTER   9 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -5.2219298726
+ TOTAL ELECTRON NUMBER             =         9.0000070758
+
+ Alpha HOMO=    -6.017001 eV, LUMO=    3.199870 eV, gap=    9.216871 eV
+
+  Beta HOMO=   -10.970606 eV, LUMO=   -1.207349 eV, gap=    9.763258 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.754
+ ...... END OF UHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE DFT GRADIENT=    166061 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.000001017       0.000007806       0.000062651
+    2 H               -0.000014369      -0.000000065      -0.000020897
+    3 H                0.000009889      -0.000012268      -0.000020890
+    4 H                0.000005497       0.000004527      -0.000020864
+  $VIB
+          IVIB=   2 IATOM=   4 ICOORD=   3 E=      -39.8060153929
+ -1.016795302E-06 7.806171665E-06 6.265050670E-05-1.436907031E-05-6.492676183E-08
+ -2.089663558E-05 9.889277772E-06-1.226802114E-05-2.088968566E-05 5.496587838E-06
+  4.526776238E-06-2.086418546E-05
+  4.197289186E-05 1.548484148E-07-3.990308159E-03
+ ...... END OF NUMERICAL HESSIAN CALCULATION ......
+
+          ---------------
+          ENERGY GRADIENT
+          ---------------
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 C               -0.000005483      -0.000000017       0.000000000
+    2 H               -0.000014248       0.000000011       0.000000000
+    3 H                0.000009870      -0.000012123       0.000000000
+    4 H                0.000009861       0.000012129       0.000000000
+
+          CARTESIAN FORCE CONSTANT MATRIX
+
+                                   1                          2
+                               C                          H
+                          X        Y        Z        X        Y        Z
+  1   C            X 0.625035 0.000001-0.000000-0.360509-0.000001-0.000000
+                   Y 0.000001 0.625844 0.000000-0.000000-0.056504-0.000000
+                   Z-0.000000 0.000000 0.018765 0.000000-0.000000-0.006240
+  2   H            X-0.360509-0.000000 0.000000 0.374993 0.000000-0.000000
+                   Y-0.000001-0.056504-0.000000 0.000000 0.046890 0.000000
+                   Z-0.000000-0.000000-0.006240-0.000000 0.000000 0.002072
+  3   H            X-0.132262 0.131634 0.000000-0.007251 0.024294 0.000000
+                   Y 0.131697-0.284671-0.000000-0.003445 0.004808-0.000000
+                   Z-0.000000-0.000000-0.006260 0.000000 0.000000 0.002083
+  4   H            X-0.132263-0.131635-0.000000-0.007251-0.024294 0.000000
+                   Y-0.131697-0.284671-0.000000 0.003446 0.004808 0.000000
+                   Z-0.000000 0.000000-0.006260 0.000000-0.000000 0.002083
+
+                                   3                          4
+                               H                          H
+                          X        Y        Z        X        Y        Z
+  3   H            X 0.128756-0.142096-0.000000 0.010766-0.013831-0.000000
+                   Y-0.142096 0.293075 0.000000 0.013831-0.013211 0.000000
+                   Z-0.000000 0.000000 0.002086-0.000000-0.000000 0.002089
+  4   H            X 0.010766 0.013831-0.000000 0.128756 0.142096-0.000000
+                   Y-0.013831-0.013211-0.000000 0.142096 0.293075-0.000000
+                   Z-0.000000 0.000000 0.002089-0.000000-0.000000 0.002086
+
+          ------------------------          ----------------
+          DIPOLE DERIVATIVE TENSOR          (DEBYE/ANGSTROM)
+          ------------------------          ----------------
+
+        ATOM                 MU-X           MU-Y           MU-Z
+     C          D/DX     0.237136732   -0.000035877    0.000000000
+                D/DY     0.000026562    0.235148194    0.000000000
+                D/DZ     0.000000000    0.000000000   -2.261890706
+     H          D/DX    -0.345436678   -0.000000931    0.000000000
+                D/DY    -0.000008988    0.188678977    0.000000000
+                D/DZ    -0.000000000   -0.000000000    0.753893856
+     H          D/DX     0.054108596    0.229850197    0.000000000
+                D/DY     0.230764212   -0.211839548   -0.000000000
+                D/DZ     0.000000000    0.000000000    0.754042237
+     H          D/DX     0.054125165   -0.229808030    0.000000000
+                D/DY    -0.230785924   -0.211841142    0.000000000
+                D/DZ     0.000000000    0.000000000    0.754058903
+
+          NORMAL COORDINATE ANALYSIS IN THE HARMONIC APPROXIMATION
+
+          ATOMIC WEIGHTS (AMU)
+
+    1     C                12.00000
+    2     H                 1.00782
+    3     H                 1.00782
+    4     H                 1.00782
+
+ MODES    1 TO    6 ARE TAKEN AS ROTATIONS AND TRANSLATIONS.
+
+ ANALYZING SYMMETRY OF NORMAL MODES...
+
+     FREQUENCIES IN CM**-1, IR INTENSITIES IN DEBYE**2/AMU-ANGSTROM**2,
+     REDUCED MASSES IN AMU.
+
+                            1           2           3           4           5
+       FREQUENCY:        18.85        9.68        8.18        0.09        0.06
+        SYMMETRY:         A           A           A           A           A
+    REDUCED MASS:      1.00794     1.00783     1.00783     3.75579     3.75458
+    IR INTENSITY:      0.00000     0.00000     0.00000     0.00000     0.00000
+
+  1   C            X -0.00002813  0.00000000  0.00000000  0.25063122  0.00000000
+                   Y  0.00328840  0.00000000  0.00000000 -0.06120447 -0.00000000
+                   Z  0.00000000 -0.00009277 -0.00000008 -0.00000000  0.25798087
+  2   H            X -0.00002908  0.00000000  0.00000000  0.25064310  0.00000000
+                   Y  0.57824720  0.00000000  0.00000000 -0.05939777 -0.00000000
+                   Z -0.00000000  0.81411060 -0.00197734 -0.00000000  0.25779163
+  3   H            X -0.49817052 -0.00000000  0.00000000  0.24906020  0.00000000
+                   Y -0.28411694 -0.00000000  0.00000000 -0.06209897 -0.00000000
+                   Z  0.00000000 -0.40757614 -0.70336884 -0.00000000  0.25819545
+  4   H            X  0.49811450  0.00000000  0.00000000  0.25218644  0.00000000
+                   Y -0.28411759 -0.00000000  0.00000000 -0.06211374 -0.00000000
+                   Z  0.00000000 -0.40415502  0.70533972 -0.00000000  0.25819705
+
+ TRANS. SAYVETZ    X -0.00042332  0.00000000  0.00000000  3.76534793  0.00000001
+                   Y  0.04955181  0.00000000  0.00000000 -0.91950089 -0.00000002
+                   Z  0.00000000  0.00128483 -0.00000752 -0.00000001  3.87601253
+               TOTAL  0.04955362  0.00128483  0.00000752  3.87599367  3.87601253
+
+   ROT. SAYVETZ    X  0.00000000 -0.00611061 -2.51663065  0.00000000 -0.00000285
+                   Y  0.00000000 -2.51621483  0.00611191  0.00000000  0.00083448
+                   Z  3.55848022  0.00000000  0.00000000  0.01117147  0.00000000
+               TOTAL  3.55848022  2.51622225  2.51663807  0.01117147  0.00083449
+
+                            6           7           8           9          10
+       FREQUENCY:         0.25      453.02     1428.65     1430.67     3141.09
+        SYMMETRY:         A           A           A           A           A
+    REDUCED MASS:      3.75436     1.23575     1.10206     1.10194     1.00783
+    IR INTENSITY:      0.00000     2.11864     0.05412     0.05453     0.00000
+
+  1   C            X  0.06120971  0.00000000 -0.08819708 -0.00005877 -0.00005148
+                   Y  0.25061137  0.00000000  0.00005889 -0.08814591 -0.00000009
+                   Z  0.00000000 -0.12953454 -0.00000000 -0.00000000  0.00000000
+  2   H            X  0.06121243  0.00000000 -0.07118606 -0.00004853  0.57529649
+                   Y  0.24347812 -0.00000000 -0.00051476  0.77125197  0.00000090
+                   Z  0.00000000  0.51283453  0.00000000  0.00000000 -0.00000000
+  3   H            X  0.06737873 -0.00000000  0.56043252  0.36517727 -0.28737904
+                   Y  0.25417369 -0.00000000  0.36448476  0.13940238  0.49804466
+                   Z  0.00000000  0.51451417 -0.00000000  0.00000000  0.00000000
+  4   H            X  0.05503672  0.00000000  0.56091839 -0.36442886 -0.28737908
+                   Y  0.25417023  0.00000000 -0.36467089  0.13891638 -0.49804391
+                   Z  0.00000000  0.51451399 -0.00000000 -0.00000000  0.00000000
+
+ TRANS. SAYVETZ    X  0.91958129  0.00000000  0.00001746  0.00000016 -0.00007518
+                   Y  3.76504153  0.00000000  0.00000034  0.00003276  0.00000056
+                   Z  0.00000002 -0.00048670  0.00000000  0.00000000  0.00000000
+               TOTAL  3.87571509  0.00048670  0.00001746  0.00003276  0.00007518
+
+   ROT. SAYVETZ    X  0.00000000  0.00000195 -0.00000000  0.00000000 -0.00000000
+                   Y  0.00000000  0.00310071 -0.00000000 -0.00000000  0.00000000
+                   Z -0.04410495  0.00000000 -0.00000184  0.00051801  0.00000102
+               TOTAL  0.04410495  0.00310071  0.00000184  0.00051801  0.00000102
+
+                           11          12
+       FREQUENCY:      3315.09     3315.51
+        SYMMETRY:         A           A
+    REDUCED MASS:      1.11837     1.11849
+    IR INTENSITY:      0.18047     0.17928
+
+  1   C            X -0.09482580 -0.00017881
+                   Y  0.00017881 -0.09487221
+                   Z  0.00000000 -0.00000000
+  2   H            X  0.76787448  0.00144714
+                   Y  0.00002944 -0.01504579
+                   Z -0.00000000 -0.00000000
+  3   H            X  0.18123623 -0.33855380
+                   Y -0.34042001  0.57169602
+                   Z  0.00000000 -0.00000000
+  4   H            X  0.17995897  0.33923569
+                   Y  0.33826198  0.57297540
+                   Z  0.00000000 -0.00000000
+
+ TRANS. SAYVETZ    X -0.00000494 -0.00000005
+                   Y  0.00000046 -0.00000153
+                   Z  0.00000000 -0.00000000
+               TOTAL  0.00000496  0.00000154
+
+   ROT. SAYVETZ    X -0.00000000 -0.00000000
+                   Y  0.00000000  0.00000000
+                   Z  0.00000161 -0.00035678
+               TOTAL  0.00000161  0.00035678
+
+ REFERENCE ON SAYVETZ CONDITIONS - A. SAYVETZ, J.CHEM.PHYS., 7, 383-389(1939).
+
+ NOTE - THE MODES J,K ARE ORTHONORMALIZED ACCORDING TO
+ SUM ON I   M(I) * (X(I,J)*X(I,K) + Y(I,J)*Y(I,K) + Z(I,J)*Z(I,K)) = DELTA(J,K)
+
+  MODE FREQ(CM**-1)  SYMMETRY  RED. MASS  IR INTENS.
+     1      18.853    A        1.007945    0.000002
+     2       9.677    A        1.007825    0.000004
+     3       8.180    A        1.007825    0.000000
+     4       0.088    A        3.755792    0.000000
+     5       0.057    A        3.754582    0.000000
+     6       0.249    A        3.754360    0.000000
+     7     453.020    A        1.235746    2.118640
+     8    1428.650    A        1.102056    0.054117
+     9    1430.670    A        1.101937    0.054530
+    10    3141.092    A        1.007825    0.000000
+    11    3315.086    A        1.118366    0.180468
+    12    3315.510    A        1.118486    0.179278
+
+     THERMOCHEMISTRY AT T=  298.15 K
+
+ USING IDEAL GAS, RIGID ROTOR, HARMONIC NORMAL MODE APPROXIMATIONS.
+ P=  1.01325E+05 PASCAL.
+ V=  4.06261E-26 M**3.
+ ALL FREQUENCIES ARE SCALED BY   1.00000
+ THE MOMENTS OF INERTIA ARE (IN AMU*BOHR**2)
+              6.33138             6.33347            12.66485
+ THE ROTATIONAL SYMMETRY NUMBER IS  1.0
+ THE ROTATIONAL CONSTANTS ARE (IN GHZ)
+    284.78577   284.69213   142.36947
+      7 -     12 VIBRATIONAL MODES ARE USED IN THERMOCHEMISTRY.
+ THE HARMONIC ZERO POINT ENERGY IS (SCALED BY   1.000)
+        0.029808 HARTREE/MOLECULE     6542.014107 CM**-1/MOLECULE
+       18.704576 KCAL/MOL               78.259945 KJ/MOL
+
+               Q               LN Q
+ ELEC.     2.00000E+00       0.693147
+ TRANS.    2.28881E+06      14.643542
+ ROT.      2.55101E+02       5.541658
+ VIB.      1.12885E+00       0.121196
+ TOT.      1.31821E+09      20.999543
+
+              E         H         G         CV        CP        S
+           KJ/MOL    KJ/MOL    KJ/MOL   J/MOL-K   J/MOL-K   J/MOL-K
+ ELEC.      0.000     0.000    -1.718     0.000     0.000     5.763
+ TRANS.     3.718     6.197   -36.300    12.472    20.786   142.538
+ ROT.       3.718     3.718   -13.737    12.472    12.472    58.547
+ VIB.      78.980    78.980    77.960     6.467     6.467     3.424
+ TOTAL     86.417    88.896    26.203    31.410    39.725   210.273
+ VIB. THERMAL CORRECTION E(T)-E(0) = H(T)-H(0) =       720.475 J/MOL
+
+              E         H         G         CV        CP        S
+         KCAL/MOL  KCAL/MOL  KCAL/MOL CAL/MOL-K CAL/MOL-K CAL/MOL-K
+ ELEC.      0.000     0.000    -0.411     0.000     0.000     1.377
+ TRANS.     0.889     1.481    -8.676     2.981     4.968    34.067
+ ROT.       0.889     0.889    -3.283     2.981     2.981    13.993
+ VIB.      18.877    18.877    18.633     1.546     1.546     0.818
+ TOTAL     20.654    21.247     6.263     7.507     9.494    50.256
+ VIB. THERMAL CORRECTION E(T)-E(0) = H(T)-H(0) =       172.198 CAL/MOL
+ ......END OF NORMAL COORDINATE ANALYSIS......
+ EXECUTION OF GAMESS TERMINATED NORMALLY DATE
+
+Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
