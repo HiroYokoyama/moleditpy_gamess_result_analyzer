@@ -17,6 +17,8 @@ IR_TO_KM_MOL = 42.2561
 _SKIPPED_MODES = re.compile(r"MODES\s+(\d+) TO\s+(\d+) ARE TAKEN AS ROTATIONS")
 _MODE_ATOM = re.compile(r"^\s*\d+\s+[A-Za-z]\S*\s+X\s+(.+)$")
 _MODE_AXIS = re.compile(r"^\s+([YZ])\s+(.+)$")
+_FINAL_ENERGY = re.compile(r"^\s*FINAL\s+\S+\s+ENERGY IS\s+(-?\d+\.\d+)")
+_MP2_ENERGY = re.compile(r"^\s*E\(MP2\)=\s*(-?\d+\.\d+)")
 _THERMO_ROW = re.compile(r"^\s*(ELEC\.|TRANS\.|ROT\.|VIB\.|TOTAL)\s+(-?\d+\.\d+.*)$")
 _TDDFT_ROW = re.compile(
     r"^\s*(\d+)\s+(\S+)\s+(-?\d+\.\d+)\s+(\d+\.\d+)"
@@ -267,9 +269,29 @@ class _SpectraParsingMixin:
             modes.append({"freq": frequency, "ir": 0.0, "raman": 0.0, "vector": []})
         return modes
 
-    def _final_energy(self):
-        """The last SCF energy, which the thermal contributions are added to."""
-        return self.data.get("scf_energy")
+    def _thermal_energy(self, start):
+        """The electronic energy at the geometry of the analysis at line *start*.
+
+        A search with a hessian at every step goes on to other geometries after it.
+        An MP2 hessian belongs to the MP2 energy, printed after the SCF one.
+        """
+        before = [n for n in getattr(self, "_energy_lines", []) if n < start]
+        if not before:
+            return self.data.get("scf_energy")
+        energy = None
+        for n in range(before[-1], start):
+            line = self.lines[n]
+            if "FINAL" in line and (match := _FINAL_ENERGY.match(line)):
+                if n != before[-1]:
+                    break  # a displaced geometry
+                energy = float(match.group(1))
+            elif (match := _MP2_ENERGY.match(line)) and self._is_mp2_job():
+                return float(match.group(1))
+        return energy
+
+    def _is_mp2_job(self):
+        """Whether the job's own level of theory is MP2 (MPLEVL=2)."""
+        return any(re.search(r"\bMPLEVL\s*=\s*2\b", line) for line in self.lines)
 
     def parse_thermal(self):
         """Thermochemistry in Hartree, from the kcal/mol table of the last analysis.
@@ -281,8 +303,8 @@ class _SpectraParsingMixin:
         for i, line in enumerate(self.lines):
             if "THERMOCHEMISTRY AT T=" in line:
                 start = i
-        energy = self._final_energy()
-        if start is None or energy is None:
+        energy = None if start is None else self._thermal_energy(start)
+        if energy is None:
             return
         data = self.data["thermal"]
         match = re.search(r"T=\s*(\d+\.\d+)", self.lines[start])

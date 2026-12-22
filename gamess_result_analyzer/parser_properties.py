@@ -136,7 +136,8 @@ class _PropertyParsingMixin:
             ("CCSD(T) Total", re.compile(rf"CCSD\(T\) ENERGY:\s*{_NUMBER}"), False),
             ("T1 Diagnostic", re.compile(rf"T1 DIAGNOSTIC\s*=\s*{_NUMBER}"), True),
         )
-        for line in self.lines:
+        # Past here a numerical hessian repeats the method at displaced geometries.
+        for line in self.lines[: getattr(self, "_displaced_line", None)]:
             for label, pattern, dimensionless in patterns:
                 match = pattern.search(line)
                 if match:

@@ -25,6 +25,19 @@ def get_default_export_path(base_path, suffix="_analyzed", extension=""):
     return os.path.join(dirname, new_filename)
 
 
+def cube_is_current(path, source):
+    """Whether the cube at *path* exists and is not older than the output *source*.
+
+    Rerunning a job under the same name leaves the old cubes beside the new output.
+    """
+    if not path or not os.path.exists(path):
+        return False
+    try:
+        return os.path.getmtime(path) >= os.path.getmtime(source)
+    except (OSError, TypeError):
+        return True  # no output on disk to compare with
+
+
 def _replace_with_retry(tmp_path, path, attempts=5, delay=0.05):
     """``os.replace`` with Windows-specific recovery.
 

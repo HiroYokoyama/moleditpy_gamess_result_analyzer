@@ -20,6 +20,8 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, QRect
 from PySide6.QtGui import QPainter, QPen, QColor, QFont, QAction
 
+from .utils import cube_is_current
+
 #: CODATA 2018 Hartree energy in eV.
 HARTREE_TO_EV = 27.211386245988
 
@@ -367,12 +369,13 @@ class EnergyDiagramDialog(QDialog):
 
         # 1. Try to find the exact _cubes subfolder from parser filename
         own_cube_dir_name = None
-        base = None
+        base = source = None
         parent_dlg = self.parent()
         if parent_dlg and hasattr(parent_dlg, "parent_dlg") and parent_dlg.parent_dlg:
             main_dlg = parent_dlg.parent_dlg
             if hasattr(main_dlg, "parser") and main_dlg.parser:
                 if hasattr(main_dlg.parser, "filename") and main_dlg.parser.filename:
+                    source = main_dlg.parser.filename
                     res_dir = os.path.dirname(main_dlg.parser.filename)
                     base = os.path.splitext(os.path.basename(main_dlg.parser.filename))[
                         0
@@ -418,7 +421,7 @@ class EnergyDiagramDialog(QDialog):
                     ]
             for p in search_patterns:
                 full_p = os.path.join(s_dir, p)
-                files = glob.glob(full_p)
+                files = [f for f in glob.glob(full_p) if cube_is_current(f, source)]
                 if files:
                     break
             if files:
