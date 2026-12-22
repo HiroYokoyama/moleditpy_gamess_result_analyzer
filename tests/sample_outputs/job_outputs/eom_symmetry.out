@@ -1,0 +1,34 @@
+          *******************************************************
+          *                                                     *
+          *      GAMESS VERSION = 15 JUL 2024 (R2 Patch 1)          *
+          *                                                     *
+          *              doi.org/10.1063/5.0005188              *
+          *                                                     *
+          **************** 64 BIT LINUX VERSION *****************
+
+
+            ECHO OF THE FIRST FEW INPUT CARDS -
+ INPUT CARD> $CONTRL SCFTYP=RHF RUNTYP=ENERGY CCTYP=EOM-CCSD $END
+ INPUT CARD> $EOMINP NSTATE(1)=2,1,1,1 $END
+ INPUT CARD> $BASIS GBASIS=N31 NGAUSS=6 NDFUNC=1 $END
+ INPUT CARD> $SYSTEM MWORDS=50 MEMDDI=20 $END
+ INPUT CARD> $DATA
+ INPUT CARD>more_eom_symmetry
+ INPUT CARD>CNV 2
+ INPUT CARD>
+ INPUT CARD>C 6.0 0.0 0.0 -0.5265
+ INPUT CARD>O 8.0 0.0 0.0 0.6735
+ INPUT CARD>H 1.0 0.0 0.9378 -1.1148
+ INPUT CARD> $END
+     50000000 WORDS OF MEMORY AVAILABLE
+
+ ERROR: ONLY CCTYP=CCSD OR CCTYP=CCSD(T) CAN RUN IN PARALLEL.
+ ALL OTHER CCTYP CALCULATIONS MUST RUN ON A SINGLE CPU,
+ WITH $SYSTEM SETTING PARALL=.FALSE. AND WITH NO MEMDDI.
+
+              *** ERROR(S) DETECTED ***
+ YOUR $CONTRL INPUT HAS AT LEAST ONE SPELLING OR LOGIC MISTAKE.
+ PLEASE REVIEW THE REASON(S) JUST LISTED, AND TRY YOUR RUN AGAIN.
+
+ EXECUTION OF GAMESS TERMINATED -ABNORMALLY- AT DATE
+ DDI Process 1: error code 911

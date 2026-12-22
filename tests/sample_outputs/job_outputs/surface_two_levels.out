@@ -1,0 +1,1759 @@
+          *******************************************************
+          *                                                     *
+          *      GAMESS VERSION = 15 JUL 2024 (R2 Patch 1)          *
+          *                                                     *
+          *              doi.org/10.1063/5.0005188              *
+          *                                                     *
+          **************** 64 BIT LINUX VERSION *****************
+
+
+            ECHO OF THE FIRST FEW INPUT CARDS -
+ INPUT CARD> $CONTRL SCFTYP=RHF RUNTYP=SURFACE $END
+ INPUT CARD> $SURF IVEC1(1)=1,2 IGRP1(1)=2 ORIG1=0.0 DISP1=0.1 NDISP1=3
+ INPUT CARD>  RUNTP1=ENERGY MPLEV1=0 RUNTP2=ENERGY MPLEV2=2 $END
+ INPUT CARD> $BASIS GBASIS=N31 NGAUSS=6 NDFUNC=1 $END
+ INPUT CARD> $SYSTEM MWORDS=50 MEMDDI=20 $END
+ INPUT CARD> $DATA
+ INPUT CARD>more_surface_two_levels
+ INPUT CARD>C1
+ INPUT CARD>O 8.0 0.0 0.0 0.1173
+ INPUT CARD>H 1.0 0.0 0.7572 -0.4692
+ INPUT CARD>H 1.0 0.0 -0.7572 -0.4692
+ INPUT CARD> $END
+     50000000 WORDS OF MEMORY AVAILABLE
+
+     BASIS OPTIONS
+     -------------
+     GBASIS=N31          IGAUSS=       6      POLAR=POPN31
+     NDFUNC=       1     NFFUNC=       0     DIFFSP=       F
+     NPFUNC=       0      DIFFS=       F     BASNAM=
+
+
+     RUN TITLE
+     ---------
+ more_surface_two_levels
+
+ THE POINT GROUP OF THE MOLECULE IS C1
+ THE ORDER OF THE PRINCIPAL AXIS IS     0
+
+ ATOM      ATOMIC                      COORDINATES (BOHR)
+           CHARGE         X                   Y                   Z
+ O           8.0     0.0000000000        0.0000000000        0.2216648584
+ H           1.0     0.0000000000        1.4309005179       -0.8866594334
+ H           1.0     0.0000000000       -1.4309005179       -0.8866594334
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9577756 *  0.9577756 *
+   2 H       0.9577756 *  0.0000000    1.5144000 *
+   3 H       0.9577756 *  1.5144000 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+
+     ATOMIC BASIS SET
+     ----------------
+ THE CONTRACTED PRIMITIVE FUNCTIONS HAVE BEEN UNNORMALIZED
+ THE CONTRACTED BASIS FUNCTIONS ARE NOW NORMALIZED TO UNITY
+
+  SHELL TYPE  PRIMITIVE        EXPONENT          CONTRACTION COEFFICIENT(S)
+
+ O
+
+      1   S       1          5484.6716600    0.001831074430
+      1   S       2           825.2349460    0.013950172200
+      1   S       3           188.0469580    0.068445078098
+      1   S       4            52.9645000    0.232714335992
+      1   S       5            16.8975704    0.470192897984
+      1   S       6             5.7996353    0.358520852987
+
+      2   L       7            15.5396162   -0.110777549525    0.070874268231
+      2   L       8             3.5999336   -0.148026262701    0.339752839147
+      2   L       9             1.0137618    1.130767015354    0.727158577316
+
+      3   L      10             0.2700058    1.000000000000    1.000000000000
+
+      4   D      11             0.8000000    1.000000000000
+
+ H
+
+      5   S      12            18.7311370    0.033494604338
+      5   S      13             2.8253944    0.234726953484
+      5   S      14             0.6401217    0.813757326146
+
+      6   S      15             0.1612778    1.000000000000
+
+ H
+
+      7   S      16            18.7311370    0.033494604338
+      7   S      17             2.8253944    0.234726953484
+      7   S      18             0.6401217    0.813757326146
+
+      8   S      19             0.1612778    1.000000000000
+
+ TOTAL NUMBER OF BASIS SET SHELLS             =    8
+ NUMBER OF CARTESIAN GAUSSIAN BASIS FUNCTIONS =   19
+ NUMBER OF ELECTRONS                          =   10
+ CHARGE OF MOLECULE                           =    0
+ SPIN MULTIPLICITY                            =    1
+ NUMBER OF OCCUPIED ORBITALS (ALPHA)          =    5
+ NUMBER OF OCCUPIED ORBITALS (BETA )          =    5
+ TOTAL NUMBER OF ATOMS                        =    3
+ THE NUCLEAR REPULSION ENERGY IS        9.1895344284
+
+     $CONTRL OPTIONS
+     ---------------
+ SCFTYP=RHF          RUNTYP=SURFACE      EXETYP=RUN
+ MPLEVL=       0     CITYP =NONE         CCTYP =NONE         VBTYP =NONE
+ DFTTYP=NONE         TDDFT =NONE
+ MULT  =       1     ICHARG=       0     NZVAR =       0     COORD =UNIQUE
+ PP    =NONE         RELWFN=NONE         LOCAL =NONE         NUMGRD=       F
+ ISPHER=      -1     NOSYM =       0     MAXIT =      30     UNITS =ANGS
+ PLTORB=       F     MOLPLT=       F     AIMPAC=       F     FRIEND=
+ NPRINT=       7     IREST =       0     GEOM  =INPUT
+ NORMF =       0     NORMP =       0     ITOL  =      20     ICUT  =       9
+ INTTYP=BEST         GRDTYP=BEST         QMTTOL= 1.0E-06
+
+     $SYSTEM OPTIONS
+     ---------------
+  REPLICATED MEMORY=    50000000 WORDS (ON EVERY NODE).
+ DISTRIBUTED MEMDDI=          20 MILLION WORDS IN AGGREGATE,
+ MEMDDI DISTRIBUTED OVER   2 PROCESSORS IS    10000000 WORDS/PROCESSOR.
+ TOTAL MEMORY REQUESTED ON EACH PROCESSOR=    60000000 WORDS.
+ TIMLIM=      525600.00 MINUTES, OR     365.0 DAYS.
+ PARALL= T  BALTYP=  DLB     KDIAG=    0  COREFL= F
+ MXSEQ2=     300 MXSEQ3=     150  mem10=         0  mem22=         0
+
+          ----------------
+          PROPERTIES INPUT
+          ----------------
+
+     MOMENTS            FIELD           POTENTIAL          DENSITY
+ IEMOM =       1   IEFLD =       0   IEPOT =       0   IEDEN =       0
+ WHERE =COMASS     WHERE =NUCLEI     WHERE =NUCLEI     WHERE =NUCLEI
+ OUTPUT=BOTH       OUTPUT=BOTH       OUTPUT=BOTH       OUTPUT=BOTH
+ IEMINT=       0   IEFINT=       0                     IEDINT=       0
+                                                       MORB  =       0
+          EXTRAPOLATION IN EFFECT
+          SOSCF IN EFFECT
+ ORBITAL PRINTING OPTION: NPREO=     1    19     2     1
+
+     TARGET OFFLOAD OPTIONS
+     RHF    =       F
+     CPHF    =       F
+     MAKEFP =       F
+
+     INTEGRAL TRANSFORMATION OPTIONS
+     NWORD  =            0
+     CUTTRF = 1.0E-09     MPTRAN =       0
+     DIRTRF =       F     AOINTS =DUP
+
+          INTEGRAL INPUT OPTIONS
+ NOPK  =       1 NORDER=       0 SCHWRZ=       F
+
+     THE POINT GROUP IS C1 , NAXIS= 0, ORDER= 1
+
+     DIMENSIONS OF THE SYMMETRY SUBSPACES ARE
+ A   =   19
+
+ ..... DONE SETTING UP THE RUN .....
+
+     POTENTIAL SURFACE MAP INPUT
+ JOB 1 IS RUNTYP=ENERGY   SCFTYP=RHF       CITYP=NONE
+          MPLEVL=       0  CCTYP=NONE     DFTTYP=NONE
+ JOB 2 IS RUNTYP=ENERGY   SCFTYP=RHF       CITYP=NONE
+          MPLEVL=       2  CCTYP=NONE     DFTTYP=NONE
+ COORD 1 LYING ALONG ATOM PAIR    1    2
+ HAS ORIGIN= 0.000, DISPLACEMENT= 0.100  AND  3 STEPS.
+ GROUP 1 CONTAINS    1 ATOMS:
+     2
+
+ ATOM      ATOMIC                      COORDINATES (BOHR)
+           CHARGE         X                   Y                   Z
+ O           8.0     0.0000000000        0.0000000000        0.2216648584
+ H           1.0     0.0000000000        1.4309005179       -0.8866594334
+ H           1.0     0.0000000000       -1.4309005179       -0.8866594334
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9577756 *  0.9577756 *
+   2 H       0.9577756 *  0.0000000    1.5144000 *
+   3 H       0.9577756 *  1.5144000 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          -------------
+          GUESS OPTIONS
+          -------------
+          GUESS =HUCKEL            NORB  =       0          NORDER=       0
+          MIX   =       F          PRTMO =       F          PUNMO =       F
+          TOLZ  = 1.0E-08          TOLE  = 1.0E-05
+          SYMDEN=       F          PURIFY=       F
+
+ INITIAL GUESS ORBITALS GENERATED BY HUCKEL   ROUTINE.
+ HUCKEL GUESS REQUIRES      5056 WORDS.
+
+ SYMMETRIES FOR INITIAL GUESS ORBITALS FOLLOW.   BOTH SET(S).
+     5 ORBITALS ARE OCCUPIED (    1 CORE ORBITALS).
+     2=A        3=A        4=A        5=A        6=A        7=A        8=A
+     9=A       10=A       11=A       12=A       13=A       14=A       15=A
+ ...... END OF INITIAL ORBITAL SELECTION ......
+
+                    AO INTEGRAL TECHNOLOGY
+     S,P,L SHELL ROTATED AXIS INTEGRALS, REPROGRAMMED BY
+        KAZUYA ISHIMURA (IMS) AND JOSE SIERRA (SYNSTAR).
+     S,P,D,L SHELL ROTATED AXIS INTEGRALS PROGRAMMED BY
+        KAZUYA ISHIMURA (INSTITUTE FOR MOLECULAR SCIENCE).
+     S,P,D,F,G SHELL TO TOTAL QUARTET ANGULAR MOMENTUM SUM 5,
+        ERIC PROGRAM BY GRAHAM FLETCHER (ELORET AND NASA ADVANCED
+        SUPERCOMPUTING DIVISION, AMES RESEARCH CENTER).
+     S,P,D,F,G,L SHELL GENERAL RYS QUADRATURE PROGRAMMED BY
+        MICHEL DUPUIS (PACIFIC NORTHWEST NATIONAL LABORATORY).
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   90432 WORDS OF MEMORY.
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    2
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =   34
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =  213
+ II,JST,KST,LST =  5  1  1  1 NREC =         1 INTLOC =  906
+ II,JST,KST,LST =  6  1  1  1 NREC =         1 INTLOC = 1070
+ II,JST,KST,LST =  7  1  1  1 NREC =         1 INTLOC = 1740
+ II,JST,KST,LST =  8  1  1  1 NREC =         1 INTLOC = 2828
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7563
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =         9.1895344284
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-05
+     SOSCF WILL OPTIMIZE      70 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     33073 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -75.7620993217   -75.7620993217   0.250238093   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -75.9979527523    -0.2358534306   0.079847910   0.048801769
+   3  2  0      -76.0094123706    -0.0114596183   0.030372271   0.012451034
+   4  3  0      -76.0104800269    -0.0010676563   0.003096740   0.001661928
+   5  4  0      -76.0105007621    -0.0000207353   0.002077622   0.000750280
+   6  5  0      -76.0105047542    -0.0000039921   0.000394270   0.000300326
+   7  6  0      -76.0105049915    -0.0000002373   0.000061596   0.000054950
+   8  7  0      -76.0105049977    -0.0000000062   0.000022355   0.000012200
+   9  8  0      -76.0105049982    -0.0000000005   0.000004787   0.000001652
+  10  9  0      -76.0105049982    -0.0000000000   0.000000401   0.000000304
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0105049982 AFTER  10 ITERATIONS
+
+ Alpha HOMO=   -13.548058 eV, LUMO=    5.731361 eV, gap=   19.279419 eV
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.5605    -1.3415    -0.7066    -0.5710    -0.4979
+                     A          A          A          A          A
+    1  O  1  S    0.994638  -0.209695   0.000000  -0.073350   0.000000
+    2  O  1  S    0.021139   0.475881   0.000000   0.164592   0.000000
+    3  O  1  X   -0.000000  -0.000000   0.000000  -0.000000   0.639639
+    4  O  1  Y   -0.000000  -0.000000   0.507524  -0.000000   0.000000
+    5  O  1  Z   -0.001336  -0.093070   0.000000   0.555311   0.000000
+    6  O  1  S    0.004084   0.439545   0.000000   0.325432   0.000000
+    7  O  1  X   -0.000000  -0.000000   0.000000  -0.000000   0.511446
+    8  O  1  Y   -0.000000  -0.000000   0.306665  -0.000000   0.000000
+    9  O  1  Z    0.000472  -0.050781   0.000000   0.403131   0.000000
+   10  O  1 XX   -0.003912  -0.001234   0.000000   0.011842   0.000000
+   11  O  1 YY   -0.004195   0.026324   0.000000   0.000201   0.000000
+   12  O  1 ZZ   -0.004071   0.021412   0.000000  -0.046350   0.000000
+   13  O  1 XY   -0.000000  -0.000000   0.000000  -0.000000   0.000000
+   14  O  1 XZ   -0.000000  -0.000000   0.000000  -0.000000  -0.033902
+   15  O  1 YZ   -0.000000  -0.000000  -0.051159  -0.000000   0.000000
+   16  H  2  S    0.000332   0.130908   0.230878  -0.141434   0.000000
+   17  H  2  S   -0.000195   0.002005   0.111029  -0.085721   0.000000
+   18  H  3  S    0.000332   0.130908  -0.230878  -0.141434   0.000000
+   19  H  3  S   -0.000195   0.002005  -0.111029  -0.085721   0.000000
+
+                      6          7          8          9         10
+                    0.2106     0.3040     1.0222     1.1316     1.1678
+                     A          A          A          A          A
+    1  O  1  S   -0.100651  -0.000000  -0.000000   0.003815   0.000000
+    2  O  1  S    0.056974  -0.000000  -0.000000  -0.922404   0.000000
+    3  O  1  X    0.000000  -0.000000  -0.000000   0.000000  -0.962730
+    4  O  1  Y    0.000000   0.329546  -0.096311   0.000000   0.000000
+    5  O  1  Z   -0.217421  -0.000000  -0.000000  -0.411742   0.000000
+    6  O  1  S    1.413650  -0.000000  -0.000000   1.636809   0.000000
+    7  O  1  X    0.000000  -0.000000  -0.000000   0.000000   1.036060
+    8  O  1  Y    0.000000   0.833349  -0.659091   0.000000   0.000000
+    9  O  1  Z   -0.508478  -0.000000  -0.000000   0.703477   0.000000
+   10  O  1 XX   -0.071579  -0.000000  -0.000000  -0.388290   0.000000
+   11  O  1 YY   -0.056039  -0.000000  -0.000000  -0.182546   0.000000
+   12  O  1 ZZ   -0.043221  -0.000000  -0.000000  -0.317514   0.000000
+   13  O  1 XY    0.000000  -0.000000  -0.000000   0.000000   0.000000
+   14  O  1 XZ    0.000000  -0.000000  -0.000000   0.000000  -0.014494
+   15  O  1 YZ    0.000000  -0.022479  -0.198158   0.000000   0.000000
+   16  H  2  S   -0.055335  -0.050196   0.838924   0.554320   0.000000
+   17  H  2  S   -1.040664  -1.393375  -0.462029  -0.478441   0.000000
+   18  H  3  S   -0.055335   0.050196  -0.838924   0.554320   0.000000
+   19  H  3  S   -1.040664   1.393375   0.462029  -0.478441   0.000000
+
+                     11         12         13         14         15
+                    1.1712     1.3806     1.4341     2.0202     2.0339
+                     A          A          A          A          A
+    1  O  1  S    0.049666   0.000000  -0.085858   0.007219   0.000000
+    2  O  1  S    0.106145   0.000000  -1.416891   0.077508   0.000000
+    3  O  1  X    0.000000   0.000000   0.000000  -0.000000   0.000000
+    4  O  1  Y    0.000000  -1.037156   0.000000  -0.000000   0.000000
+    5  O  1  Z    0.764679   0.000000   0.506995  -0.004873   0.000000
+    6  O  1  S   -0.476708   0.000000   3.569739  -0.226834   0.000000
+    7  O  1  X    0.000000   0.000000   0.000000  -0.000000   0.000000
+    8  O  1  Y    0.000000   1.537021   0.000000  -0.000000   0.000000
+    9  O  1  Z   -0.377346   0.000000  -1.175216   0.129411   0.000000
+   10  O  1 XX   -0.054286   0.000000  -0.276227  -0.366152   0.000000
+   11  O  1 YY    0.250614   0.000000  -0.644392  -0.581192   0.000000
+   12  O  1 ZZ    0.088064   0.000000  -0.402196   1.008723   0.000000
+   13  O  1 XY    0.000000   0.000000   0.000000  -0.000000   1.000000
+   14  O  1 XZ    0.000000   0.000000   0.000000  -0.000000   0.000000
+   15  O  1 YZ    0.000000  -0.018242   0.000000  -0.000000   0.000000
+   16  H  2  S    0.656100   0.097724  -0.323988   0.077100   0.000000
+   17  H  2  S   -0.353736  -0.913384  -0.783135   0.036317   0.000000
+   18  H  3  S    0.656100  -0.097724  -0.323988   0.077100   0.000000
+   19  H  3  S   -0.353736   0.913384  -0.783135   0.036317   0.000000
+
+                     16         17         18         19
+                    2.0678     2.6216     2.9463     3.9702
+                     A          A          A          A
+    1  O  1  S    0.000000  -0.057449  -0.000000  -0.465764
+    2  O  1  S    0.000000  -0.489014  -0.000000   0.326948
+    3  O  1  X    0.007736   0.000000  -0.000000   0.000000
+    4  O  1  Y    0.000000   0.000000   0.018311   0.000000
+    5  O  1  Z    0.000000   0.047801  -0.000000   0.116157
+    6  O  1  S    0.000000   1.567765  -0.000000   3.621964
+    7  O  1  X    0.032378   0.000000  -0.000000   0.000000
+    8  O  1  Y    0.000000   0.000000  -0.864399   0.000000
+    9  O  1  Z    0.000000  -0.739663  -0.000000  -0.317983
+   10  O  1 XX    0.000000  -1.134456  -0.000000  -1.561078
+   11  O  1 YY    0.000000   0.751514  -0.000000  -1.526174
+   12  O  1 ZZ    0.000000   0.039842  -0.000000  -1.543139
+   13  O  1 XY    0.000000   0.000000  -0.000000   0.000000
+   14  O  1 XZ    0.999320   0.000000  -0.000000   0.000000
+   15  O  1 YZ    0.000000   0.000000   1.283800   0.000000
+   16  H  2  S    0.000000  -0.840696   0.952011   0.128397
+   17  H  2  S    0.000000  -0.141709  -0.038538  -0.545258
+   18  H  3  S    0.000000  -0.840696  -0.952011   0.128397
+   19  H  3  S    0.000000  -0.141709   0.038538  -0.545258
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -123.0451308548
+                TWO ELECTRON ENERGY =      37.8450914282
+           NUCLEAR REPULSION ENERGY =       9.1895344284
+                                      ------------------
+                       TOTAL ENERGY =     -76.0105049982
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.8450914282
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -198.8644462527
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       9.1895344284
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -151.8298203962
+               TOTAL KINETIC ENERGY =      75.8193153980
+                 VIRIAL RATIO (V/T) =       2.0025216477
+
+  ...... PI ENERGY ANALYSIS ......
+
+ ENERGY ANALYSIS:
+            FOCK ENERGY=    -47.3549446868
+          BARE H ENERGY=   -123.0451308548
+     ELECTRONIC ENERGY =    -85.2000377708
+         KINETIC ENERGY=     75.8193153980
+          N-N REPULSION=      9.1895344284
+           TOTAL ENERGY=    -76.0105033424
+        SIGMA PART(1+2)=    -77.6055813540
+               (K,V1,2)=     71.2644310838   -180.1164131109     31.2464006731
+           PI PART(1+2)=     -7.5944564168
+               (K,V1,2)=      4.5548843142    -18.7480331418      6.5986924109
+  SIGMA SKELETON, ERROR=    -68.4160469256     -0.0000000000
+             MIXED PART= 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+ ...... END OF PI ENERGY ANALYSIS ......
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.000007   1.738236   1.352888   1.775097   2.000000
+    2            -0.000003   0.130882   0.323556   0.112452   0.000000
+    3            -0.000003   0.130882   0.323556   0.112452   0.000000
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99532     1.97770
+              2  O  1  S      0.90352     0.71418
+              3  O  1  X      1.14641     1.12651
+              4  O  1  Y      0.80418     0.74509
+              5  O  1  Z      0.94456     0.90049
+              6  O  1  S      0.92087     0.48248
+              7  O  1  X      0.85129     0.87119
+              8  O  1  Y      0.52671     0.58790
+              9  O  1  Z      0.69135     0.74057
+             10  O  1 XX      0.00278     0.16870
+             11  O  1 YY      0.03670     0.20348
+             12  O  1 ZZ      0.01824     0.18008
+             13  O  1 XY      0.00000     0.00000
+             14  O  1 XZ      0.00230     0.00230
+             15  O  1 YZ      0.02200     0.02772
+             16  H  2  S      0.46329     0.42988
+             17  H  2  S      0.10360     0.20592
+             18  H  3  S      0.46329     0.42988
+             19  H  3  S      0.10360     0.20592
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    8.3357442
+    2    0.2652419   0.3203636
+    3    0.2652419  -0.0187196   0.3203636
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.866228   -0.866228         8.728402   -0.728402
+    2 H             0.566886    0.433114         0.635799    0.364201
+    3 H             0.566886    0.433114         0.635799    0.364201
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.958  0.786        1   3  0.958  0.786
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.573       1.573      -0.000
+    2 H                 0.782       0.782       0.000
+    3 H                 0.782       0.782      -0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.000000    0.097627       -0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     0.000000    0.000000   -2.226043    2.226043
+ ...... END OF PROPERTY EVALUATION ......
+
+
+ START OF SECOND JOB TYPE AT THIS GEOMETRY...
+
+
+          -------------
+          GUESS OPTIONS
+          -------------
+          GUESS =MOSAVED           NORB  =       0          NORDER=       0
+          MIX   =       F          PRTMO =       F          PUNMO =       F
+          TOLZ  = 1.0E-08          TOLE  = 1.0E-05
+          SYMDEN=       F          PURIFY=       F
+
+ INITIAL GUESS ORBITALS GENERATED BY MOSAVED  ROUTINE.
+ ...... END OF INITIAL ORBITAL SELECTION ......
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =         9.1895344284
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-05
+     SOSCF WILL OPTIMIZE      70 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     33073 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -76.0105049982   -76.0105049982   0.000000209   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -76.0105049982    -0.0000000000   0.000000095   0.000000051
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0105049982 AFTER   2 ITERATIONS
+
+ Alpha HOMO=   -13.548063 eV, LUMO=    5.731361 eV, gap=   19.279424 eV
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.5605    -1.3415    -0.7066    -0.5710    -0.4979
+                     A          A          A          A          A
+    1  O  1  S    0.994638  -0.209695   0.000000  -0.073350   0.000000
+    2  O  1  S    0.021139   0.475881   0.000000   0.164592   0.000000
+    3  O  1  X   -0.000000  -0.000000   0.000000  -0.000000   0.639639
+    4  O  1  Y   -0.000000  -0.000000   0.507524  -0.000000   0.000000
+    5  O  1  Z   -0.001336  -0.093070   0.000000   0.555311   0.000000
+    6  O  1  S    0.004084   0.439545   0.000000   0.325432   0.000000
+    7  O  1  X   -0.000000  -0.000000   0.000000  -0.000000   0.511446
+    8  O  1  Y   -0.000000  -0.000000   0.306665  -0.000000   0.000000
+    9  O  1  Z    0.000472  -0.050781   0.000000   0.403131   0.000000
+   10  O  1 XX   -0.003912  -0.001234   0.000000   0.011842   0.000000
+   11  O  1 YY   -0.004195   0.026324   0.000000   0.000201   0.000000
+   12  O  1 ZZ   -0.004071   0.021412   0.000000  -0.046350   0.000000
+   13  O  1 XY   -0.000000  -0.000000   0.000000  -0.000000   0.000000
+   14  O  1 XZ   -0.000000  -0.000000   0.000000  -0.000000  -0.033902
+   15  O  1 YZ   -0.000000  -0.000000  -0.051159  -0.000000   0.000000
+   16  H  2  S    0.000332   0.130908   0.230878  -0.141434   0.000000
+   17  H  2  S   -0.000195   0.002005   0.111029  -0.085721   0.000000
+   18  H  3  S    0.000332   0.130908  -0.230878  -0.141434   0.000000
+   19  H  3  S   -0.000195   0.002005  -0.111029  -0.085721   0.000000
+
+                      6          7          8          9         10
+                    0.2106     0.3040     1.0222     1.1316     1.1678
+                     A          A          A          A          A
+    1  O  1  S   -0.100651   0.000000   0.000000   0.003815   0.000000
+    2  O  1  S    0.056974   0.000000   0.000000  -0.922405   0.000000
+    3  O  1  X    0.000000   0.000000   0.000000   0.000000  -0.962730
+    4  O  1  Y    0.000000   0.329546   0.096311   0.000000   0.000000
+    5  O  1  Z   -0.217421   0.000000   0.000000  -0.411743   0.000000
+    6  O  1  S    1.413650   0.000000   0.000000   1.636810   0.000000
+    7  O  1  X    0.000000   0.000000   0.000000   0.000000   1.036060
+    8  O  1  Y    0.000000   0.833349   0.659091   0.000000   0.000000
+    9  O  1  Z   -0.508478   0.000000   0.000000   0.703478   0.000000
+   10  O  1 XX   -0.071579   0.000000   0.000000  -0.388290   0.000000
+   11  O  1 YY   -0.056039   0.000000   0.000000  -0.182546   0.000000
+   12  O  1 ZZ   -0.043221   0.000000   0.000000  -0.317514   0.000000
+   13  O  1 XY    0.000000   0.000000   0.000000   0.000000   0.000000
+   14  O  1 XZ    0.000000   0.000000   0.000000   0.000000  -0.014494
+   15  O  1 YZ    0.000000  -0.022479   0.198158   0.000000   0.000000
+   16  H  2  S   -0.055335  -0.050196  -0.838924   0.554319   0.000000
+   17  H  2  S   -1.040664  -1.393375   0.462029  -0.478440   0.000000
+   18  H  3  S   -0.055335   0.050196   0.838924   0.554319   0.000000
+   19  H  3  S   -1.040664   1.393375  -0.462029  -0.478440   0.000000
+
+                     11         12         13         14         15
+                    1.1712     1.3806     1.4341     2.0202     2.0339
+                     A          A          A          A          A
+    1  O  1  S    0.049666   0.000000  -0.085858   0.007219   0.000000
+    2  O  1  S    0.106144   0.000000  -1.416891   0.077508   0.000000
+    3  O  1  X    0.000000   0.000000   0.000000  -0.000000   0.000000
+    4  O  1  Y    0.000000  -1.037156   0.000000  -0.000000   0.000000
+    5  O  1  Z    0.764678   0.000000   0.506995  -0.004873   0.000000
+    6  O  1  S   -0.476706   0.000000   3.569739  -0.226834   0.000000
+    7  O  1  X    0.000000   0.000000   0.000000  -0.000000   0.000000
+    8  O  1  Y    0.000000   1.537021   0.000000  -0.000000   0.000000
+    9  O  1  Z   -0.377345   0.000000  -1.175216   0.129411   0.000000
+   10  O  1 XX   -0.054286   0.000000  -0.276227  -0.366152   0.000000
+   11  O  1 YY    0.250614   0.000000  -0.644392  -0.581192   0.000000
+   12  O  1 ZZ    0.088063   0.000000  -0.402196   1.008723   0.000000
+   13  O  1 XY    0.000000   0.000000   0.000000  -0.000000   1.000000
+   14  O  1 XZ    0.000000   0.000000   0.000000  -0.000000   0.000000
+   15  O  1 YZ    0.000000  -0.018242   0.000000  -0.000000   0.000000
+   16  H  2  S    0.656101   0.097724  -0.323988   0.077100   0.000000
+   17  H  2  S   -0.353737  -0.913384  -0.783135   0.036317   0.000000
+   18  H  3  S    0.656101  -0.097724  -0.323988   0.077100   0.000000
+   19  H  3  S   -0.353737   0.913384  -0.783135   0.036317   0.000000
+
+                     16         17         18         19
+                    2.0678     2.6216     2.9463     3.9702
+                     A          A          A          A
+    1  O  1  S    0.000000  -0.057449   0.000000  -0.465764
+    2  O  1  S    0.000000  -0.489014   0.000000   0.326948
+    3  O  1  X    0.007736   0.000000   0.000000   0.000000
+    4  O  1  Y    0.000000   0.000000   0.018311   0.000000
+    5  O  1  Z    0.000000   0.047801   0.000000   0.116157
+    6  O  1  S    0.000000   1.567765   0.000000   3.621965
+    7  O  1  X    0.032378   0.000000   0.000000   0.000000
+    8  O  1  Y    0.000000   0.000000  -0.864399   0.000000
+    9  O  1  Z    0.000000  -0.739663   0.000000  -0.317983
+   10  O  1 XX    0.000000  -1.134456   0.000000  -1.561078
+   11  O  1 YY    0.000000   0.751514   0.000000  -1.526174
+   12  O  1 ZZ    0.000000   0.039842   0.000000  -1.543139
+   13  O  1 XY    0.000000   0.000000   0.000000   0.000000
+   14  O  1 XZ    0.999320   0.000000   0.000000   0.000000
+   15  O  1 YZ    0.000000   0.000000   1.283800   0.000000
+   16  H  2  S    0.000000  -0.840696   0.952011   0.128397
+   17  H  2  S    0.000000  -0.141709  -0.038538  -0.545258
+   18  H  3  S    0.000000  -0.840696  -0.952011   0.128397
+   19  H  3  S    0.000000  -0.141709   0.038538  -0.545258
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -123.0451315204
+                TWO ELECTRON ENERGY =      37.8450920938
+           NUCLEAR REPULSION ENERGY =       9.1895344284
+                                      ------------------
+                       TOTAL ENERGY =     -76.0105049982
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.8450920938
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -198.8644479350
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       9.1895344284
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -151.8298214128
+               TOTAL KINETIC ENERGY =      75.8193164146
+                 VIRIAL RATIO (V/T) =       2.0025216342
+
+  ...... PI ENERGY ANALYSIS ......
+
+ ENERGY ANALYSIS:
+            FOCK ENERGY=    -47.3549462211
+          BARE H ENERGY=   -123.0451315204
+     ELECTRONIC ENERGY =    -85.2000388708
+         KINETIC ENERGY=     75.8193164146
+          N-N REPULSION=      9.1895344284
+           TOTAL ENERGY=    -76.0105044424
+        SIGMA PART(1+2)=    -77.6055820368
+               (K,V1,2)=     71.2644315759   -180.1164137560     31.2464001433
+           PI PART(1+2)=     -7.5944568340
+               (K,V1,2)=      4.5548848387    -18.7480341791      6.5986925064
+  SIGMA SKELETON, ERROR=    -68.4160476084      0.0000000000
+             MIXED PART= 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+ ...... END OF PI ENERGY ANALYSIS ......
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.000007   1.738236   1.352888   1.775097   2.000000
+    2            -0.000003   0.130882   0.323556   0.112452   0.000000
+    3            -0.000003   0.130882   0.323556   0.112452   0.000000
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99532     1.97770
+              2  O  1  S      0.90352     0.71418
+              3  O  1  X      1.14641     1.12651
+              4  O  1  Y      0.80418     0.74509
+              5  O  1  Z      0.94456     0.90049
+              6  O  1  S      0.92087     0.48248
+              7  O  1  X      0.85129     0.87119
+              8  O  1  Y      0.52671     0.58790
+              9  O  1  Z      0.69135     0.74057
+             10  O  1 XX      0.00278     0.16870
+             11  O  1 YY      0.03670     0.20348
+             12  O  1 ZZ      0.01824     0.18008
+             13  O  1 XY      0.00000     0.00000
+             14  O  1 XZ      0.00230     0.00230
+             15  O  1 YZ      0.02200     0.02772
+             16  H  2  S      0.46329     0.42988
+             17  H  2  S      0.10360     0.20592
+             18  H  3  S      0.46329     0.42988
+             19  H  3  S      0.10360     0.20592
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    8.3357439
+    2    0.2652419   0.3203638
+    3    0.2652419  -0.0187196   0.3203638
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.866228   -0.866228         8.728402   -0.728402
+    2 H             0.566886    0.433114         0.635799    0.364201
+    3 H             0.566886    0.433114         0.635799    0.364201
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.958  0.786        1   3  0.958  0.786
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.573       1.573      -0.000
+    2 H                 0.782       0.782       0.000
+    3 H                 0.782       0.782      -0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.000000    0.097627        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     0.000000    0.000000   -2.226043    2.226043
+ ...... END OF PROPERTY EVALUATION ......
+ ..... DONE WITH MP2 ENERGY .....
+ ---- SURFACE MAPPING GEOMETRY ----
+ COORD 1= 0.000 COORD 2= 0.000
+ HAS ENERGY VALUE       0.000000
+ O      0.00000   0.00000   0.11730
+ H      0.00000   0.75720  -0.46920
+ H      0.00000  -0.75720  -0.46920
+
+ ATOM      ATOMIC                      COORDINATES (BOHR)
+           CHARGE         X                   Y                   Z
+ O           8.0     0.0000000000        0.0000000000        0.2216648584
+ H           1.0     0.0000000000        1.5802988243       -1.0023780107
+ H           1.0     0.0000000000       -1.4309005179       -0.8866594334
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    1.0577756 *  0.9577756 *
+   2 H       1.0577756 *  0.0000000    1.5946344 *
+   3 H       0.9577756 *  1.5946344 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   90432 WORDS OF MEMORY.
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =   55
+ II,JST,KST,LST =  5  1  1  1 NREC =         1 INTLOC =  751
+ II,JST,KST,LST =  6  1  1  1 NREC =         1 INTLOC =  751
+ II,JST,KST,LST =  7  1  1  1 NREC =         1 INTLOC = 1184
+ II,JST,KST,LST =  8  1  1  1 NREC =         1 INTLOC = 1617
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7617
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =         8.7540898397
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-05
+     SOSCF WILL OPTIMIZE      70 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     33073 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -75.9972094716   -75.9972094716   0.023820557   0.019585318
+   2  1  0      -75.9998490978    -0.0026396262   0.013093243   0.009484368
+   3  2  0      -76.0002194507    -0.0003703529   0.002607327   0.001548862
+   4  3  0      -76.0002546726    -0.0000352219   0.000989859   0.000434448
+   5  4  0      -76.0002579297    -0.0000032571   0.000195568   0.000101006
+   6  5  0      -76.0002580689    -0.0000001392   0.000072862   0.000032292
+   7  6  0      -76.0002580824    -0.0000000135   0.000025378   0.000009844
+   8  7  0      -76.0002580835    -0.0000000012   0.000004190   0.000002246
+   9  8  0      -76.0002580836    -0.0000000001   0.000001204   0.000000497
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0002580836 AFTER   9 ITERATIONS
+
+ Alpha HOMO=   -13.473293 eV, LUMO=    5.350032 eV, gap=   18.823324 eV
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.5698    -1.3196    -0.6812    -0.5609    -0.4951
+                     A          A          A          A          A
+    1  O  1  S    0.994693  -0.211114  -0.014273  -0.070288  -0.000000
+    2  O  1  S    0.020997   0.477657   0.027707   0.160007  -0.000000
+    3  O  1  X   -0.000000  -0.000000   0.000000  -0.000000   0.641272
+    4  O  1  Y   -0.000067  -0.021281   0.497257  -0.042521  -0.000000
+    5  O  1  Z   -0.001309  -0.081662   0.061473   0.545978  -0.000000
+    6  O  1  S    0.003927   0.457773   0.069467   0.309370  -0.000000
+    7  O  1  X   -0.000000  -0.000000   0.000000  -0.000000   0.509776
+    8  O  1  Y    0.000006  -0.004417   0.312623  -0.035524  -0.000000
+    9  O  1  Z    0.000486  -0.051653   0.030815   0.402194  -0.000000
+   10  O  1 XX   -0.003815  -0.002143   0.000278   0.011632  -0.000000
+   11  O  1 YY   -0.004140   0.025089  -0.002408  -0.002418  -0.000000
+   12  O  1 ZZ   -0.004008   0.019268  -0.003356  -0.044116  -0.000000
+   13  O  1 XY   -0.000000  -0.000000   0.000000  -0.000000  -0.003509
+   14  O  1 XZ   -0.000000  -0.000000   0.000000  -0.000000  -0.031414
+   15  O  1 YZ    0.000049   0.002768  -0.050270   0.003544  -0.000000
+   16  H  2  S    0.000370   0.104929   0.209000  -0.164300  -0.000000
+   17  H  2  S   -0.000195   0.006081   0.124214  -0.121962  -0.000000
+   18  H  3  S    0.000315   0.136293  -0.239302  -0.121656  -0.000000
+   19  H  3  S   -0.000162   0.001294  -0.121123  -0.077131  -0.000000
+
+                      6          7          8          9         10
+                    0.1966     0.2910     0.9897     1.1075     1.1504
+                     A          A          A          A          A
+    1  O  1  S   -0.096879   0.017881   0.008633   0.023952  -0.041494
+    2  O  1  S    0.065468  -0.001182  -0.143580  -0.707115  -0.655468
+    3  O  1  X   -0.000000   0.000000   0.000000   0.000000   0.000000
+    4  O  1  Y    0.069366   0.337727  -0.149143  -0.037482  -0.020897
+    5  O  1  Z   -0.236500   0.019852   0.125036   0.031977  -0.829343
+    6  O  1  S    1.272292  -0.333260   0.319343   1.175121   1.413082
+    7  O  1  X   -0.000000   0.000000   0.000000   0.000000   0.000000
+    8  O  1  Y    0.112150   0.799784  -0.388055   0.356127  -0.111016
+    9  O  1  Z   -0.507468   0.079776  -0.063811   0.350704   0.646311
+   10  O  1 XX   -0.063951   0.017352  -0.075184  -0.332604  -0.191950
+   11  O  1 YY   -0.052663   0.008643   0.025153  -0.050363  -0.317247
+   12  O  1 ZZ   -0.037134   0.013464  -0.030443  -0.214472  -0.265462
+   13  O  1 XY   -0.000000   0.000000   0.000000   0.000000   0.000000
+   14  O  1 XZ   -0.000000   0.000000   0.000000   0.000000   0.000000
+   15  O  1 YZ   -0.000457  -0.020098  -0.187003   0.068317  -0.042309
+   16  H  2  S   -0.088807  -0.065655   1.060466   0.494186  -0.144111
+   17  H  2  S   -1.098043  -1.078827  -0.866158  -0.531038  -0.013904
+   18  H  3  S   -0.048651   0.055765  -0.520945   1.014209  -0.377194
+   19  H  3  S   -0.851746   1.498889   0.330054  -0.646031   0.050464
+
+                     11         12         13         14         15
+                    1.1678     1.3708     1.4325     2.0319     2.0444
+                     A          A          A          A          A
+    1  O  1  S    0.000000  -0.002695  -0.082018   0.006294  -0.000000
+    2  O  1  S    0.000000   0.087233  -1.350801   0.073589  -0.000000
+    3  O  1  X   -0.961653  -0.000000   0.000000   0.000000   0.003948
+    4  O  1  Y    0.000000  -1.022245   0.006720   0.003843  -0.000000
+    5  O  1  Z    0.000000  -0.006083   0.550042  -0.011473  -0.000000
+    6  O  1  S    0.000000  -0.197094   3.331168  -0.200516  -0.000000
+    7  O  1  X    1.036902  -0.000000   0.000000   0.000000   0.005870
+    8  O  1  Y    0.000000   1.511359  -0.091168  -0.002165  -0.000000
+    9  O  1  Z    0.000000  -0.021722  -1.175311   0.120644  -0.000000
+   10  O  1 XX    0.000000   0.052013  -0.255850  -0.361825  -0.000000
+   11  O  1 YY    0.000000  -0.024545  -0.633635  -0.587079  -0.000000
+   12  O  1 ZZ    0.000000   0.016344  -0.393015   1.007649  -0.000000
+   13  O  1 XY    0.000890  -0.000000   0.000000   0.000000   0.987437
+   14  O  1 XZ   -0.015158  -0.000000   0.000000   0.000000   0.157782
+   15  O  1 YZ    0.000000   0.019156   0.019103   0.005869  -0.000000
+   16  H  2  S    0.000000  -0.039237  -0.355816   0.072460  -0.000000
+   17  H  2  S    0.000000  -0.705147  -0.567731   0.024178  -0.000000
+   18  H  3  S    0.000000  -0.136959  -0.314003   0.065633  -0.000000
+   19  H  3  S    0.000000   0.904291  -0.835113   0.036114  -0.000000
+
+                     16         17         18         19
+                    2.0767     2.5439     2.8796     3.9464
+                     A          A          A          A
+    1  O  1  S   -0.000000  -0.045396  -0.022295  -0.461382
+    2  O  1  S   -0.000000  -0.466226  -0.109482   0.350781
+    3  O  1  X    0.005011   0.000000   0.000000  -0.000000
+    4  O  1  Y   -0.000000  -0.058053   0.054372   0.015345
+    5  O  1  Z   -0.000000   0.090066  -0.014969   0.108444
+    6  O  1  S   -0.000000   1.302234   0.505756   3.516418
+    7  O  1  X    0.031216   0.000000   0.000000  -0.000000
+    8  O  1  Y   -0.000000   0.105616  -0.777289  -0.010814
+    9  O  1  Z   -0.000000  -0.632363  -0.230409  -0.313271
+   10  O  1 XX   -0.000000  -1.072915  -0.294017  -1.556534
+   11  O  1 YY   -0.000000   0.711003   0.186414  -1.497601
+   12  O  1 ZZ   -0.000000   0.046801  -0.004150  -1.523864
+   13  O  1 XY   -0.157972   0.000000   0.000000  -0.000000
+   14  O  1 XZ    0.986858   0.000000   0.000000  -0.000000
+   15  O  1 YZ   -0.000000  -0.243170   1.207190  -0.030960
+   16  H  2  S   -0.000000  -0.842338   0.587591   0.061958
+   17  H  2  S   -0.000000  -0.040935  -0.110293  -0.452026
+   18  H  3  S   -0.000000  -0.577371  -1.127851   0.142523
+   19  H  3  S   -0.000000  -0.147320  -0.002264  -0.563177
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -122.2553560171
+                TWO ELECTRON ENERGY =      37.5010080938
+           NUCLEAR REPULSION ENERGY =       8.7540898397
+                                      ------------------
+                       TOTAL ENERGY =     -76.0002580836
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.5010080938
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -197.9069256948
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       8.7540898397
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -151.6518277613
+               TOTAL KINETIC ENERGY =      75.6515696777
+                 VIRIAL RATIO (V/T) =       2.0046091364
+
+  ...... PI ENERGY ANALYSIS ......
+
+ ENERGY ANALYSIS:
+            FOCK ENERGY=    -47.2533383494
+          BARE H ENERGY=   -122.2553560171
+     ELECTRONIC ENERGY =    -84.7543471832
+         KINETIC ENERGY=     75.6515696777
+          N-N REPULSION=      8.7540898397
+           TOTAL ENERGY=    -76.0002573436
+        SIGMA PART(1+2)=    -77.1922192811
+               (K,V1,2)=     71.0825551886   -179.2039242237     30.9291497541
+           PI PART(1+2)=     -7.5621279021
+               (K,V1,2)=      4.5690144892    -18.7030014711      6.5718590798
+  SIGMA SKELETON, ERROR=    -68.4381294414      0.0000000000
+             MIXED PART= 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+ ...... END OF PI ENERGY ANALYSIS ......
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.000007   1.768465   1.354564   1.731850   2.000000
+    2            -0.000007   0.091912   0.306508   0.182648   0.000000
+    3             0.000000   0.139623   0.338929   0.085502   0.000000
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99541     1.97775
+              2  O  1  S      0.90512     0.72030
+              3  O  1  X      1.15036     1.12995
+              4  O  1  Y      0.77804     0.72141
+              5  O  1  Z      0.91973     0.87658
+              6  O  1  S      0.94437     0.49626
+              7  O  1  X      0.84764     0.86805
+              8  O  1  Y      0.54414     0.60393
+              9  O  1  Z      0.69507     0.74248
+             10  O  1 XX      0.00124     0.17240
+             11  O  1 YY      0.03420     0.20335
+             12  O  1 ZZ      0.01670     0.18240
+             13  O  1 XY      0.00002     0.00002
+             14  O  1 XZ      0.00197     0.00197
+             15  O  1 YZ      0.02086     0.02581
+             16  H  2  S      0.42036     0.39697
+             17  H  2  S      0.16070     0.24358
+             18  H  3  S      0.46315     0.43002
+             19  H  3  S      0.10090     0.20675
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    8.3461595
+    2    0.2514485   0.3468565
+    3    0.2572775  -0.0172445   0.3240209
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.854886   -0.854886         8.722668   -0.722668
+    2 H             0.581060    0.418940         0.640557    0.359443
+    3 H             0.564054    0.435946         0.636775    0.363225
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  1.058  0.802        1   3  0.958  0.780
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.582       1.582      -0.000
+    2 H                 0.799       0.799       0.000
+    3 H                 0.778       0.778       0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.008360    0.091152        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     0.000000    0.056775   -2.263095    2.263807
+ ...... END OF PROPERTY EVALUATION ......
+
+
+ START OF SECOND JOB TYPE AT THIS GEOMETRY...
+
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =         8.7540898397
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-05
+     SOSCF WILL OPTIMIZE      70 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     33073 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0002580836   -76.0002580836   0.000000416   0.000000203
+   2  1  0      -76.0002580836    -0.0000000000   0.000000329   0.000000088
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0002580836 AFTER   2 ITERATIONS
+
+ Alpha HOMO=   -13.473293 eV, LUMO=    5.350032 eV, gap=   18.823325 eV
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.5698    -1.3196    -0.6812    -0.5609    -0.4951
+                     A          A          A          A          A
+    1  O  1  S    0.994693  -0.211114  -0.014273  -0.070288  -0.000000
+    2  O  1  S    0.020997   0.477657   0.027707   0.160008  -0.000000
+    3  O  1  X   -0.000000  -0.000000   0.000000  -0.000000   0.641272
+    4  O  1  Y   -0.000067  -0.021281   0.497257  -0.042521  -0.000000
+    5  O  1  Z   -0.001309  -0.081662   0.061472   0.545978  -0.000000
+    6  O  1  S    0.003927   0.457772   0.069467   0.309371  -0.000000
+    7  O  1  X   -0.000000  -0.000000   0.000000  -0.000000   0.509776
+    8  O  1  Y    0.000006  -0.004417   0.312623  -0.035524  -0.000000
+    9  O  1  Z    0.000486  -0.051653   0.030815   0.402194  -0.000000
+   10  O  1 XX   -0.003815  -0.002143   0.000278   0.011632  -0.000000
+   11  O  1 YY   -0.004140   0.025089  -0.002408  -0.002418  -0.000000
+   12  O  1 ZZ   -0.004008   0.019268  -0.003356  -0.044116  -0.000000
+   13  O  1 XY   -0.000000  -0.000000   0.000000  -0.000000  -0.003509
+   14  O  1 XZ   -0.000000  -0.000000   0.000000  -0.000000  -0.031414
+   15  O  1 YZ    0.000049   0.002768  -0.050270   0.003544  -0.000000
+   16  H  2  S    0.000370   0.104929   0.209000  -0.164300  -0.000000
+   17  H  2  S   -0.000195   0.006081   0.124214  -0.121962  -0.000000
+   18  H  3  S    0.000315   0.136293  -0.239302  -0.121656  -0.000000
+   19  H  3  S   -0.000162   0.001294  -0.121123  -0.077132  -0.000000
+
+                      6          7          8          9         10
+                    0.1966     0.2910     0.9897     1.1075     1.1504
+                     A          A          A          A          A
+    1  O  1  S   -0.096879   0.017881   0.008633   0.023952  -0.041494
+    2  O  1  S    0.065468  -0.001182  -0.143579  -0.707116  -0.655468
+    3  O  1  X   -0.000000   0.000000  -0.000000  -0.000000   0.000000
+    4  O  1  Y    0.069366   0.337727  -0.149143  -0.037482  -0.020897
+    5  O  1  Z   -0.236500   0.019852   0.125036   0.031976  -0.829343
+    6  O  1  S    1.272291  -0.333260   0.319342   1.175122   1.413081
+    7  O  1  X   -0.000000   0.000000  -0.000000  -0.000000   0.000000
+    8  O  1  Y    0.112151   0.799783  -0.388055   0.356127  -0.111017
+    9  O  1  Z   -0.507468   0.079777  -0.063811   0.350705   0.646310
+   10  O  1 XX   -0.063951   0.017352  -0.075184  -0.332604  -0.191950
+   11  O  1 YY   -0.052663   0.008643   0.025153  -0.050364  -0.317247
+   12  O  1 ZZ   -0.037134   0.013464  -0.030443  -0.214472  -0.265461
+   13  O  1 XY   -0.000000   0.000000  -0.000000  -0.000000   0.000000
+   14  O  1 XZ   -0.000000   0.000000  -0.000000  -0.000000   0.000000
+   15  O  1 YZ   -0.000457  -0.020098  -0.187003   0.068317  -0.042309
+   16  H  2  S   -0.088807  -0.065655   1.060466   0.494186  -0.144111
+   17  H  2  S   -1.098044  -1.078826  -0.866159  -0.531038  -0.013903
+   18  H  3  S   -0.048651   0.055765  -0.520945   1.014208  -0.377195
+   19  H  3  S   -0.851746   1.498890   0.330054  -0.646031   0.050464
+
+                     11         12         13         14         15
+                    1.1678     1.3708     1.4325     2.0319     2.0444
+                     A          A          A          A          A
+    1  O  1  S   -0.000000  -0.002695  -0.082018   0.006294  -0.000000
+    2  O  1  S   -0.000000   0.087232  -1.350801   0.073589  -0.000000
+    3  O  1  X   -0.961653  -0.000000   0.000000   0.000000   0.003948
+    4  O  1  Y   -0.000000  -1.022245   0.006721   0.003843  -0.000000
+    5  O  1  Z   -0.000000  -0.006083   0.550042  -0.011473  -0.000000
+    6  O  1  S   -0.000000  -0.197092   3.331168  -0.200516  -0.000000
+    7  O  1  X    1.036902  -0.000000   0.000000   0.000000   0.005870
+    8  O  1  Y   -0.000000   1.511359  -0.091169  -0.002165  -0.000000
+    9  O  1  Z   -0.000000  -0.021722  -1.175311   0.120644  -0.000000
+   10  O  1 XX   -0.000000   0.052013  -0.255850  -0.361825  -0.000000
+   11  O  1 YY   -0.000000  -0.024545  -0.633635  -0.587079  -0.000000
+   12  O  1 ZZ   -0.000000   0.016343  -0.393015   1.007649  -0.000000
+   13  O  1 XY    0.000890  -0.000000   0.000000   0.000000   0.987437
+   14  O  1 XZ   -0.015158  -0.000000   0.000000   0.000000   0.157782
+   15  O  1 YZ   -0.000000   0.019156   0.019103   0.005869  -0.000000
+   16  H  2  S   -0.000000  -0.039238  -0.355816   0.072460  -0.000000
+   17  H  2  S   -0.000000  -0.705148  -0.567730   0.024178  -0.000000
+   18  H  3  S   -0.000000  -0.136959  -0.314003   0.065633  -0.000000
+   19  H  3  S   -0.000000   0.904291  -0.835114   0.036114  -0.000000
+
+                     16         17         18         19
+                    2.0767     2.5439     2.8796     3.9464
+                     A          A          A          A
+    1  O  1  S   -0.000000  -0.045396  -0.022295  -0.461382
+    2  O  1  S   -0.000000  -0.466226  -0.109482   0.350781
+    3  O  1  X    0.005011   0.000000   0.000000  -0.000000
+    4  O  1  Y   -0.000000  -0.058053   0.054372   0.015345
+    5  O  1  Z   -0.000000   0.090066  -0.014969   0.108444
+    6  O  1  S   -0.000000   1.302234   0.505756   3.516418
+    7  O  1  X    0.031216   0.000000   0.000000  -0.000000
+    8  O  1  Y   -0.000000   0.105616  -0.777289  -0.010814
+    9  O  1  Z   -0.000000  -0.632363  -0.230409  -0.313271
+   10  O  1 XX   -0.000000  -1.072915  -0.294017  -1.556534
+   11  O  1 YY   -0.000000   0.711003   0.186414  -1.497601
+   12  O  1 ZZ   -0.000000   0.046801  -0.004150  -1.523864
+   13  O  1 XY   -0.157973   0.000000   0.000000  -0.000000
+   14  O  1 XZ    0.986858   0.000000   0.000000  -0.000000
+   15  O  1 YZ   -0.000000  -0.243170   1.207190  -0.030960
+   16  H  2  S   -0.000000  -0.842338   0.587591   0.061958
+   17  H  2  S   -0.000000  -0.040935  -0.110293  -0.452026
+   18  H  3  S   -0.000000  -0.577371  -1.127851   0.142523
+   19  H  3  S   -0.000000  -0.147320  -0.002264  -0.563177
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -122.2553561910
+                TWO ELECTRON ENERGY =      37.5010082678
+           NUCLEAR REPULSION ENERGY =       8.7540898397
+                                      ------------------
+                       TOTAL ENERGY =     -76.0002580836
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.5010082678
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -197.9069265298
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       8.7540898397
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -151.6518284224
+               TOTAL KINETIC ENERGY =      75.6515703388
+                 VIRIAL RATIO (V/T) =       2.0046091277
+
+  ...... PI ENERGY ANALYSIS ......
+
+ ENERGY ANALYSIS:
+            FOCK ENERGY=    -47.2533391364
+          BARE H ENERGY=   -122.2553561910
+     ELECTRONIC ENERGY =    -84.7543476637
+         KINETIC ENERGY=     75.6515703388
+          N-N REPULSION=      8.7540898397
+           TOTAL ENERGY=    -76.0002578240
+        SIGMA PART(1+2)=    -77.1922199403
+               (K,V1,2)=     71.0825562841   -179.2039259141     30.9291496897
+           PI PART(1+2)=     -7.5621277234
+               (K,V1,2)=      4.5690140547    -18.7030006157      6.5718588376
+  SIGMA SKELETON, ERROR=    -68.4381301007      0.0000000000
+             MIXED PART= 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+ ...... END OF PI ENERGY ANALYSIS ......
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.000007   1.768465   1.354564   1.731850   2.000000
+    2            -0.000007   0.091912   0.306508   0.182647   0.000000
+    3             0.000000   0.139623   0.338928   0.085503   0.000000
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99541     1.97775
+              2  O  1  S      0.90512     0.72030
+              3  O  1  X      1.15036     1.12995
+              4  O  1  Y      0.77804     0.72141
+              5  O  1  Z      0.91973     0.87658
+              6  O  1  S      0.94437     0.49626
+              7  O  1  X      0.84764     0.86805
+              8  O  1  Y      0.54414     0.60393
+              9  O  1  Z      0.69507     0.74248
+             10  O  1 XX      0.00124     0.17240
+             11  O  1 YY      0.03420     0.20335
+             12  O  1 ZZ      0.01670     0.18240
+             13  O  1 XY      0.00002     0.00002
+             14  O  1 XZ      0.00197     0.00197
+             15  O  1 YZ      0.02086     0.02581
+             16  H  2  S      0.42036     0.39697
+             17  H  2  S      0.16070     0.24358
+             18  H  3  S      0.46315     0.43002
+             19  H  3  S      0.10090     0.20675
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    8.3461599
+    2    0.2514483   0.3468565
+    3    0.2572773  -0.0172444   0.3240212
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.854885   -0.854885         8.722668   -0.722668
+    2 H             0.581060    0.418940         0.640557    0.359443
+    3 H             0.564054    0.435946         0.636775    0.363225
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  1.058  0.802        1   3  0.958  0.780
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.582       1.582      -0.000
+    2 H                 0.799       0.799       0.000
+    3 H                 0.778       0.778      -0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.008360    0.091152       -0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     0.000000    0.056776   -2.263094    2.263806
+ ...... END OF PROPERTY EVALUATION ......
+ ..... DONE WITH MP2 ENERGY .....
+ ---- SURFACE MAPPING GEOMETRY ----
+ COORD 1= 0.100 COORD 2= 0.000
+ HAS ENERGY VALUE       0.000000
+ O      0.00000   0.00000   0.11730
+ H      0.00000   0.83626  -0.53044
+ H      0.00000  -0.75720  -0.46920
+
+ ATOM      ATOMIC                      COORDINATES (BOHR)
+           CHARGE         X                   Y                   Z
+ O           8.0     0.0000000000        0.0000000000        0.2216648584
+ H           1.0     0.0000000000        1.7296971307       -1.1180965880
+ H           1.0     0.0000000000       -1.4309005179       -0.8866594334
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    1.1577756 *  0.9577756 *
+   2 H       1.1577756 *  0.0000000    1.6769944 *
+   3 H       0.9577756 *  1.6769944 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   90432 WORDS OF MEMORY.
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =   33
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =  159
+ II,JST,KST,LST =  5  1  1  1 NREC =         1 INTLOC =  438
+ II,JST,KST,LST =  6  1  1  1 NREC =         1 INTLOC = 1614
+ II,JST,KST,LST =  7  1  1  1 NREC =         1 INTLOC = 2815
+ II,JST,KST,LST =  8  1  1  1 NREC =         1 INTLOC = 4316
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7617
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =         8.3921130168
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-05
+     SOSCF WILL OPTIMIZE      70 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     33073 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -75.9773185157   -75.9773185157   0.019361438   0.016537400
+   2  1  0      -75.9793744450    -0.0020559293   0.012155983   0.008415266
+   3  2  0      -75.9796790456    -0.0003046006   0.002783975   0.001681407
+   4  3  0      -75.9797118397    -0.0000327941   0.001054860   0.000528210
+   5  4  0      -75.9797151096    -0.0000032698   0.000210454   0.000107318
+   6  5  0      -75.9797152821    -0.0000001726   0.000087609   0.000046477
+   7  6  0      -75.9797153027    -0.0000000205   0.000032135   0.000013436
+   8  7  0      -75.9797153046    -0.0000000020   0.000005214   0.000003090
+   9  8  0      -75.9797153047    -0.0000000001   0.000001857   0.000000687
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -75.9797153047 AFTER   9 ITERATIONS
+
+ Alpha HOMO=   -13.433989 eV, LUMO=    4.788272 eV, gap=   18.222261 eV
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.5781    -1.3045    -0.6611    -0.5485    -0.4937
+                     A          A          A          A          A
+    1  O  1  S    0.994733  -0.212442  -0.028510  -0.064727  -0.000000
+    2  O  1  S    0.020878   0.479889   0.055828   0.151253  -0.000000
+    3  O  1  X   -0.000000   0.000000   0.000000  -0.000000   0.643532
+    4  O  1  Y   -0.000125  -0.037482   0.482896  -0.092442  -0.000000
+    5  O  1  Z   -0.001289  -0.073177   0.131750   0.527551  -0.000000
+    6  O  1  S    0.003843   0.469366   0.136260   0.281154  -0.000000
+    7  O  1  X   -0.000000   0.000000   0.000000  -0.000000   0.507395
+    8  O  1  Y    0.000038  -0.009969   0.310601  -0.076831  -0.000000
+    9  O  1  Z    0.000474  -0.050596   0.071623   0.395820  -0.000000
+   10  O  1 XX   -0.003754  -0.002887   0.000552   0.011827  -0.000000
+   11  O  1 YY   -0.004091   0.023411  -0.006246  -0.003134  -0.000000
+   12  O  1 ZZ   -0.003964   0.017039  -0.008140  -0.041009  -0.000000
+   13  O  1 XY   -0.000000   0.000000   0.000000  -0.000000  -0.006609
+   14  O  1 XZ   -0.000000   0.000000   0.000000  -0.000000  -0.029244
+   15  O  1 YZ    0.000069   0.005504  -0.048424   0.007613  -0.000000
+   16  H  2  S    0.000344   0.083739   0.180016  -0.186854  -0.000000
+   17  H  2  S   -0.000192   0.010367   0.128711  -0.164726  -0.000000
+   18  H  3  S    0.000302   0.140550  -0.248653  -0.096364  -0.000000
+   19  H  3  S   -0.000141   0.000352  -0.131298  -0.064422  -0.000000
+
+                      6          7          8          9         10
+                    0.1760     0.2804     0.9516     1.0951     1.1462
+                     A          A          A          A          A
+    1  O  1  S    0.089622   0.034721   0.009262   0.023368  -0.040666
+    2  O  1  S   -0.071321  -0.007511  -0.218723  -0.595437  -0.780604
+    3  O  1  X    0.000000  -0.000000   0.000000   0.000000  -0.000000
+    4  O  1  Y   -0.136586   0.330107  -0.172194  -0.018250  -0.064500
+    5  O  1  Z    0.251287   0.047253   0.185807   0.068111  -0.786107
+    6  O  1  S   -1.084932  -0.605925   0.513544   0.956233   1.644262
+    7  O  1  X    0.000000  -0.000000   0.000000   0.000000  -0.000000
+    8  O  1  Y   -0.209808   0.749370  -0.135095   0.478964  -0.080550
+    9  O  1  Z    0.488315   0.161586  -0.125489   0.294283   0.624984
+   10  O  1 XX    0.054296   0.031081  -0.112727  -0.283099  -0.244962
+   11  O  1 YY    0.049018   0.015967   0.029735  -0.040840  -0.333017
+   12  O  1 ZZ    0.029651   0.023572  -0.046689  -0.176067  -0.302465
+   13  O  1 XY    0.000000  -0.000000   0.000000   0.000000  -0.000000
+   14  O  1 XZ    0.000000  -0.000000   0.000000   0.000000  -0.000000
+   15  O  1 YZ    0.000475  -0.018392  -0.162644   0.116883  -0.055257
+   16  H  2  S    0.126333  -0.072391   1.132828   0.259150  -0.039808
+   17  H  2  S    1.104127  -0.793909  -1.106280  -0.346968  -0.127392
+   18  H  3  S    0.041612   0.060662  -0.285247   1.123890  -0.330136
+   19  H  3  S    0.647009   1.584600   0.230264  -0.688258  -0.011526
+
+                     11         12         13         14         15
+                    1.1676     1.3670     1.4317     2.0414     2.0517
+                     A          A          A          A          A
+    1  O  1  S    0.000000  -0.000383  -0.076978   0.005281  -0.000000
+    2  O  1  S    0.000000   0.168511  -1.295516   0.069387  -0.000000
+    3  O  1  X   -0.960141   0.000000   0.000000   0.000000   0.005868
+    4  O  1  Y    0.000000  -1.010608  -0.006795   0.007376  -0.000000
+    5  O  1  Z    0.000000   0.000166   0.587978  -0.015550  -0.000000
+    6  O  1  S    0.000000  -0.416106   3.129770  -0.176824  -0.000000
+    7  O  1  X    1.038106   0.000000   0.000000   0.000000   0.011525
+    8  O  1  Y    0.000000   1.469133  -0.145034  -0.005666  -0.000000
+    9  O  1  Z    0.000000  -0.006957  -1.166580   0.111797  -0.000000
+   10  O  1 XX    0.000000   0.085083  -0.241864  -0.353736  -0.000000
+   11  O  1 YY    0.000000  -0.020182  -0.614910  -0.597100  -0.000000
+   12  O  1 ZZ    0.000000   0.035538  -0.383781   1.005076  -0.000000
+   13  O  1 XY    0.000552   0.000000   0.000000   0.000000   0.956544
+   14  O  1 XZ   -0.014986   0.000000   0.000000   0.000000   0.291186
+   15  O  1 YZ    0.000000   0.042050   0.030436   0.014081  -0.000000
+   16  H  2  S    0.000000  -0.104480  -0.379474   0.071884  -0.000000
+   17  H  2  S    0.000000  -0.534353  -0.406331   0.013612  -0.000000
+   18  H  3  S    0.000000  -0.135365  -0.298826   0.055861  -0.000000
+   19  H  3  S    0.000000   0.893271  -0.862638   0.034563  -0.000000
+
+                     16         17         18         19
+                    2.0852     2.4464     2.8456     3.9277
+                     A          A          A          A
+    1  O  1  S   -0.000000  -0.029308   0.036192  -0.457803
+    2  O  1  S   -0.000000  -0.406291   0.192264   0.368463
+    3  O  1  X    0.002848  -0.000000   0.000000  -0.000000
+    4  O  1  Y   -0.000000  -0.096826  -0.058608   0.024476
+    5  O  1  Z   -0.000000   0.113323   0.007808   0.105041
+    6  O  1  S   -0.000000   0.980215  -0.803957   3.428111
+    7  O  1  X    0.028281  -0.000000   0.000000  -0.000000
+    8  O  1  Y   -0.000000   0.151062   0.714210  -0.027559
+    9  O  1  Z   -0.000000  -0.495701   0.370516  -0.303918
+   10  O  1 XX   -0.000000  -0.976125   0.491449  -1.550671
+   11  O  1 YY   -0.000000   0.660957  -0.304764  -1.479420
+   12  O  1 ZZ   -0.000000   0.071577   0.011276  -1.510210
+   13  O  1 XY   -0.291514  -0.000000   0.000000  -0.000000
+   14  O  1 XZ    0.956102  -0.000000   0.000000  -0.000000
+   15  O  1 YZ   -0.000000  -0.396460  -1.126316  -0.050187
+   16  H  2  S   -0.000000  -0.757626  -0.353172   0.013991
+   17  H  2  S   -0.000000   0.036884   0.124127  -0.370457
+   18  H  3  S   -0.000000  -0.359614   1.212608   0.154417
+   19  H  3  S   -0.000000  -0.132843   0.037802  -0.578993
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -121.5719789256
+                TWO ELECTRON ENERGY =      37.2001506041
+           NUCLEAR REPULSION ENERGY =       8.3921130168
+                                      ------------------
+                       TOTAL ENERGY =     -75.9797153047
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.2001506041
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -197.1043804739
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       8.3921130168
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -151.5121168531
+               TOTAL KINETIC ENERGY =      75.5324015484
+                 VIRIAL RATIO (V/T) =       2.0059221440
+
+  ...... PI ENERGY ANALYSIS ......
+
+ ENERGY ANALYSIS:
+            FOCK ENERGY=    -47.1716755171
+          BARE H ENERGY=   -121.5719789256
+     ELECTRONIC ENERGY =    -84.3718272214
+         KINETIC ENERGY=     75.5324015484
+          N-N REPULSION=      8.3921130168
+           TOTAL ENERGY=    -75.9797142046
+        SIGMA PART(1+2)=    -76.8334583432
+               (K,V1,2)=     70.9433609660   -178.4259822347     30.6491629254
+           PI PART(1+2)=     -7.5383688782
+               (K,V1,2)=      4.5890405823    -18.6783982393      6.5509887788
+  SIGMA SKELETON, ERROR=    -68.4413453264     -0.0000000000
+             MIXED PART= 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+ ...... END OF PI ENERGY ANALYSIS ......
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.000009   1.787872   1.378779   1.665653   2.000000
+    2            -0.000012   0.066090   0.261813   0.278489   0.000000
+    3             0.000002   0.146038   0.359409   0.055858   0.000000
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99550     1.97786
+              2  O  1  S      0.90874     0.72650
+              3  O  1  X      1.15578     1.13466
+              4  O  1  Y      0.75657     0.70222
+              5  O  1  Z      0.89716     0.85478
+              6  O  1  S      0.96071     0.50734
+              7  O  1  X      0.84242     0.86355
+              8  O  1  Y      0.55487     0.61487
+              9  O  1  Z      0.69346     0.74006
+             10  O  1 XX     -0.00005     0.17543
+             11  O  1 YY      0.03112     0.20260
+             12  O  1 ZZ      0.01476     0.18392
+             13  O  1 XY      0.00009     0.00009
+             14  O  1 XZ      0.00171     0.00171
+             15  O  1 YZ      0.01948     0.02382
+             16  H  2  S      0.38272     0.36809
+             17  H  2  S      0.22366     0.28531
+             18  H  3  S      0.46313     0.42998
+             19  H  3  S      0.09817     0.20723
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    8.3408554
+    2    0.2414315   0.3806273
+    3    0.2500256  -0.0156783   0.3269598
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.832312   -0.832312         8.709397   -0.709397
+    2 H             0.606380    0.393620         0.653396    0.346604
+    3 H             0.561307    0.438693         0.637207    0.362793
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  1.158  0.826        1   3  0.958  0.774
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.601       1.601       0.000
+    2 H                 0.825       0.825       0.000
+    3 H                 0.773       0.773       0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.016720    0.084676        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     0.000000    0.091207   -2.287313    2.289131
+ ...... END OF PROPERTY EVALUATION ......
+
+
+ START OF SECOND JOB TYPE AT THIS GEOMETRY...
+
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =         8.3921130168
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-05
+     SOSCF WILL OPTIMIZE      70 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     33073 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -75.9797153047   -75.9797153047   0.000000611   0.000000345
+   2  1  0      -75.9797153047    -0.0000000000   0.000000494   0.000000146
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -75.9797153047 AFTER   2 ITERATIONS
+
+ Alpha HOMO=   -13.433991 eV, LUMO=    4.788272 eV, gap=   18.222263 eV
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.5781    -1.3045    -0.6611    -0.5485    -0.4937
+                     A          A          A          A          A
+    1  O  1  S    0.994733  -0.212442  -0.028510  -0.064727  -0.000000
+    2  O  1  S    0.020878   0.479889   0.055828   0.151253  -0.000000
+    3  O  1  X   -0.000000   0.000000   0.000000  -0.000000   0.643532
+    4  O  1  Y   -0.000125  -0.037482   0.482896  -0.092442  -0.000000
+    5  O  1  Z   -0.001289  -0.073177   0.131749   0.527552  -0.000000
+    6  O  1  S    0.003843   0.469366   0.136260   0.281154  -0.000000
+    7  O  1  X   -0.000000   0.000000   0.000000  -0.000000   0.507395
+    8  O  1  Y    0.000038  -0.009969   0.310601  -0.076831  -0.000000
+    9  O  1  Z    0.000474  -0.050595   0.071623   0.395820  -0.000000
+   10  O  1 XX   -0.003754  -0.002887   0.000552   0.011827  -0.000000
+   11  O  1 YY   -0.004091   0.023411  -0.006246  -0.003134  -0.000000
+   12  O  1 ZZ   -0.003964   0.017039  -0.008140  -0.041009  -0.000000
+   13  O  1 XY   -0.000000   0.000000   0.000000  -0.000000  -0.006608
+   14  O  1 XZ   -0.000000   0.000000   0.000000  -0.000000  -0.029244
+   15  O  1 YZ    0.000069   0.005504  -0.048424   0.007613  -0.000000
+   16  H  2  S    0.000344   0.083739   0.180016  -0.186854  -0.000000
+   17  H  2  S   -0.000192   0.010367   0.128711  -0.164726  -0.000000
+   18  H  3  S    0.000302   0.140550  -0.248653  -0.096365  -0.000000
+   19  H  3  S   -0.000141   0.000352  -0.131298  -0.064423  -0.000000
+
+                      6          7          8          9         10
+                    0.1760     0.2804     0.9516     1.0951     1.1462
+                     A          A          A          A          A
+    1  O  1  S    0.089621   0.034721   0.009262   0.023368  -0.040667
+    2  O  1  S   -0.071321  -0.007511  -0.218723  -0.595439  -0.780603
+    3  O  1  X    0.000000  -0.000000  -0.000000  -0.000000  -0.000000
+    4  O  1  Y   -0.136586   0.330107  -0.172194  -0.018250  -0.064499
+    5  O  1  Z    0.251287   0.047254   0.185807   0.068109  -0.786107
+    6  O  1  S   -1.084931  -0.605925   0.513544   0.956236   1.644261
+    7  O  1  X    0.000000  -0.000000  -0.000000  -0.000000  -0.000000
+    8  O  1  Y   -0.209808   0.749370  -0.135094   0.478964  -0.080552
+    9  O  1  Z    0.488315   0.161586  -0.125489   0.294284   0.624983
+   10  O  1 XX    0.054296   0.031081  -0.112727  -0.283099  -0.244961
+   11  O  1 YY    0.049018   0.015967   0.029735  -0.040841  -0.333017
+   12  O  1 ZZ    0.029651   0.023572  -0.046689  -0.176067  -0.302464
+   13  O  1 XY    0.000000  -0.000000  -0.000000  -0.000000  -0.000000
+   14  O  1 XZ    0.000000  -0.000000  -0.000000  -0.000000  -0.000000
+   15  O  1 YZ    0.000475  -0.018392  -0.162644   0.116883  -0.055257
+   16  H  2  S    0.126333  -0.072391   1.132828   0.259150  -0.039808
+   17  H  2  S    1.104127  -0.793908  -1.106280  -0.346969  -0.127391
+   18  H  3  S    0.041611   0.060662  -0.285247   1.123890  -0.330138
+   19  H  3  S    0.647008   1.584600   0.230264  -0.688258  -0.011526
+
+                     11         12         13         14         15
+                    1.1676     1.3670     1.4317     2.0414     2.0517
+                     A          A          A          A          A
+    1  O  1  S   -0.000000  -0.000383  -0.076978   0.005281   0.000000
+    2  O  1  S   -0.000000   0.168510  -1.295516   0.069387   0.000000
+    3  O  1  X   -0.960141   0.000000   0.000000   0.000000   0.005868
+    4  O  1  Y   -0.000000  -1.010608  -0.006794   0.007376   0.000000
+    5  O  1  Z   -0.000000   0.000166   0.587978  -0.015550   0.000000
+    6  O  1  S   -0.000000  -0.416103   3.129770  -0.176824   0.000000
+    7  O  1  X    1.038106   0.000000   0.000000   0.000000   0.011525
+    8  O  1  Y   -0.000000   1.469133  -0.145035  -0.005666   0.000000
+    9  O  1  Z   -0.000000  -0.006958  -1.166580   0.111797   0.000000
+   10  O  1 XX   -0.000000   0.085082  -0.241864  -0.353736   0.000000
+   11  O  1 YY   -0.000000  -0.020182  -0.614910  -0.597100   0.000000
+   12  O  1 ZZ   -0.000000   0.035538  -0.383781   1.005076   0.000000
+   13  O  1 XY    0.000552   0.000000   0.000000   0.000000   0.956544
+   14  O  1 XZ   -0.014986   0.000000   0.000000   0.000000   0.291186
+   15  O  1 YZ   -0.000000   0.042050   0.030436   0.014081   0.000000
+   16  H  2  S   -0.000000  -0.104480  -0.379474   0.071884   0.000000
+   17  H  2  S   -0.000000  -0.534353  -0.406330   0.013612   0.000000
+   18  H  3  S   -0.000000  -0.135366  -0.298825   0.055861   0.000000
+   19  H  3  S   -0.000000   0.893270  -0.862639   0.034563   0.000000
+
+                     16         17         18         19
+                    2.0852     2.4464     2.8456     3.9277
+                     A          A          A          A
+    1  O  1  S    0.000000  -0.029308   0.036192  -0.457803
+    2  O  1  S    0.000000  -0.406291   0.192264   0.368463
+    3  O  1  X    0.002848  -0.000000   0.000000  -0.000000
+    4  O  1  Y    0.000000  -0.096826  -0.058608   0.024476
+    5  O  1  Z    0.000000   0.113323   0.007808   0.105041
+    6  O  1  S    0.000000   0.980215  -0.803957   3.428111
+    7  O  1  X    0.028281  -0.000000   0.000000  -0.000000
+    8  O  1  Y    0.000000   0.151062   0.714210  -0.027559
+    9  O  1  Z    0.000000  -0.495701   0.370516  -0.303918
+   10  O  1 XX    0.000000  -0.976125   0.491449  -1.550671
+   11  O  1 YY    0.000000   0.660957  -0.304764  -1.479420
+   12  O  1 ZZ    0.000000   0.071577   0.011276  -1.510210
+   13  O  1 XY   -0.291514  -0.000000   0.000000  -0.000000
+   14  O  1 XZ    0.956102  -0.000000   0.000000  -0.000000
+   15  O  1 YZ    0.000000  -0.396460  -1.126316  -0.050187
+   16  H  2  S    0.000000  -0.757626  -0.353172   0.013991
+   17  H  2  S    0.000000   0.036884   0.124127  -0.370457
+   18  H  3  S    0.000000  -0.359614   1.212609   0.154417
+   19  H  3  S    0.000000  -0.132843   0.037802  -0.578993
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -121.5719792587
+                TWO ELECTRON ENERGY =      37.2001509372
+           NUCLEAR REPULSION ENERGY =       8.3921130168
+                                      ------------------
+                       TOTAL ENERGY =     -75.9797153047
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.2001509372
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -197.1043818416
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       8.3921130168
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -151.5121178876
+               TOTAL KINETIC ENERGY =      75.5324025829
+                 VIRIAL RATIO (V/T) =       2.0059221302
+
+  ...... PI ENERGY ANALYSIS ......
+
+ ENERGY ANALYSIS:
+            FOCK ENERGY=    -47.1716765326
+          BARE H ENERGY=   -121.5719792587
+     ELECTRONIC ENERGY =    -84.3718278957
+         KINETIC ENERGY=     75.5324025829
+          N-N REPULSION=      8.3921130168
+           TOTAL ENERGY=    -75.9797148789
+        SIGMA PART(1+2)=    -76.8334590853
+               (K,V1,2)=     70.9433622892   -178.4259841681     30.6491627936
+           PI PART(1+2)=     -7.5383688104
+               (K,V1,2)=      4.5890402937    -18.6783976735      6.5509885694
+  SIGMA SKELETON, ERROR=    -68.4413460685      0.0000000000
+             MIXED PART= 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+ ...... END OF PI ENERGY ANALYSIS ......
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.000009   1.787872   1.378779   1.665653   2.000000
+    2            -0.000012   0.066090   0.261813   0.278489   0.000000
+    3             0.000002   0.146038   0.359408   0.055859   0.000000
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99550     1.97786
+              2  O  1  S      0.90874     0.72650
+              3  O  1  X      1.15578     1.13466
+              4  O  1  Y      0.75657     0.70222
+              5  O  1  Z      0.89716     0.85478
+              6  O  1  S      0.96071     0.50734
+              7  O  1  X      0.84242     0.86355
+              8  O  1  Y      0.55487     0.61487
+              9  O  1  Z      0.69345     0.74005
+             10  O  1 XX     -0.00005     0.17543
+             11  O  1 YY      0.03112     0.20260
+             12  O  1 ZZ      0.01476     0.18392
+             13  O  1 XY      0.00009     0.00009
+             14  O  1 XZ      0.00171     0.00171
+             15  O  1 YZ      0.01948     0.02382
+             16  H  2  S      0.38272     0.36809
+             17  H  2  S      0.22366     0.28531
+             18  H  3  S      0.46313     0.42998
+             19  H  3  S      0.09818     0.20723
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    8.3408557
+    2    0.2414313   0.3806272
+    3    0.2500253  -0.0156782   0.3269603
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.832312   -0.832312         8.709397   -0.709397
+    2 H             0.606380    0.393620         0.653396    0.346604
+    3 H             0.561307    0.438693         0.637208    0.362792
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  1.158  0.826        1   3  0.958  0.774
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.601       1.601       0.000
+    2 H                 0.825       0.825      -0.000
+    3 H                 0.773       0.773      -0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.016720    0.084676        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     0.000000    0.091209   -2.287311    2.289129
+ ...... END OF PROPERTY EVALUATION ......
+ ..... DONE WITH MP2 ENERGY .....
+ ---- SURFACE MAPPING GEOMETRY ----
+ COORD 1= 0.200 COORD 2= 0.000
+ HAS ENERGY VALUE       0.000000
+ O      0.00000   0.00000   0.11730
+ H      0.00000   0.91532  -0.59167
+ H      0.00000  -0.75720  -0.46920
+ ... DONE WITH POTENTIAL SURFACE SCAN ...
+ EXECUTION OF GAMESS TERMINATED NORMALLY DATE
+

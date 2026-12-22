@@ -1,0 +1,2675 @@
+          *******************************************************
+          *                                                     *
+          *      GAMESS VERSION = 15 JUL 2024 (R2 Patch 1)          *
+          *                                                     *
+          *              doi.org/10.1063/5.0005188              *
+          *                                                     *
+          **************** 64 BIT LINUX VERSION *****************
+
+
+            ECHO OF THE FIRST FEW INPUT CARDS -
+ INPUT CARD> $CONTRL SCFTYP=UHF MULT=2 RUNTYP=OPTIMIZE DFTTYP=B3LYP TDDFT=EXCITE $END
+ INPUT CARD> $TDDFT NSTATE=3 IROOT=1 $END
+ INPUT CARD> $STATPT NSTEP=6 $END
+ INPUT CARD> $BASIS GBASIS=N31 NGAUSS=6 NDFUNC=1 $END
+ INPUT CARD> $SYSTEM MWORDS=50 MEMDDI=20 $END
+ INPUT CARD> $DATA
+ INPUT CARD>aud_cis_uhf_tddft_opt
+ INPUT CARD>C1
+ INPUT CARD>O 8.0 0.0 0.0 0.0
+ INPUT CARD>H 1.0 0.0 0.0 0.97
+ INPUT CARD> $END
+     50000000 WORDS OF MEMORY AVAILABLE
+
+     BASIS OPTIONS
+     -------------
+     GBASIS=N31          IGAUSS=       6      POLAR=POPN31
+     NDFUNC=       1     NFFUNC=       0     DIFFSP=       F
+     NPFUNC=       0      DIFFS=       F     BASNAM=
+
+
+     RUN TITLE
+     ---------
+ aud_cis_uhf_tddft_opt
+
+ THE POINT GROUP OF THE MOLECULE IS C1
+ THE ORDER OF THE PRINCIPAL AXIS IS     0
+
+ ATOM      ATOMIC                      COORDINATES (BOHR)
+           CHARGE         X                   Y                   Z
+ O           8.0     0.0000000000        0.0000000000        0.0000000000
+ H           1.0     0.0000000000        0.0000000000        1.8330342081
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H
+
+   1 O       0.0000000    0.9700000 *
+   2 H       0.9700000 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+
+     ATOMIC BASIS SET
+     ----------------
+ THE CONTRACTED PRIMITIVE FUNCTIONS HAVE BEEN UNNORMALIZED
+ THE CONTRACTED BASIS FUNCTIONS ARE NOW NORMALIZED TO UNITY
+
+  SHELL TYPE  PRIMITIVE        EXPONENT          CONTRACTION COEFFICIENT(S)
+
+ O
+
+      1   S       1          5484.6716600    0.001831074430
+      1   S       2           825.2349460    0.013950172200
+      1   S       3           188.0469580    0.068445078098
+      1   S       4            52.9645000    0.232714335992
+      1   S       5            16.8975704    0.470192897984
+      1   S       6             5.7996353    0.358520852987
+
+      2   L       7            15.5396162   -0.110777549525    0.070874268231
+      2   L       8             3.5999336   -0.148026262701    0.339752839147
+      2   L       9             1.0137618    1.130767015354    0.727158577316
+
+      3   L      10             0.2700058    1.000000000000    1.000000000000
+
+      4   D      11             0.8000000    1.000000000000
+
+ H
+
+      5   S      12            18.7311370    0.033494604338
+      5   S      13             2.8253944    0.234726953484
+      5   S      14             0.6401217    0.813757326146
+
+      6   S      15             0.1612778    1.000000000000
+
+ TOTAL NUMBER OF BASIS SET SHELLS             =    6
+ NUMBER OF CARTESIAN GAUSSIAN BASIS FUNCTIONS =   17
+ NUMBER OF ELECTRONS                          =    9
+ CHARGE OF MOLECULE                           =    0
+ SPIN MULTIPLICITY                            =    2
+ NUMBER OF OCCUPIED ORBITALS (ALPHA)          =    5
+ NUMBER OF OCCUPIED ORBITALS (BETA )          =    4
+ TOTAL NUMBER OF ATOMS                        =    2
+ THE NUCLEAR REPULSION ENERGY IS        4.3643484473
+
+ THIS MOLECULE IS RECOGNIZED AS BEING LINEAR,
+ ORBITAL LZ DEGENERACY TOLERANCE ETOLLZ= 1.00E-06
+
+ SELECTED MURRAY-HANDY-LAMING RADIAL GRID
+
+ LEGACY BECKE'S FUZZY CELL METHOD
+
+ SELECTED ORIGINAL BECKE'S PARTITION FUNCTION
+
+     LEBEDEV GRID-BASED DFT OPTIONS
+     DFTTYP=B3LYP
+     NRAD  =      96     NLEB  =     302
+     NRAD0 =      24     NLEB0 =     110
+     SWOFF =    5.00E-03 (PURE SCF -> DFT)
+     SWITCH=    3.00E-04 (COARSE -> TIGHT GRID)
+     THRESH=    0.00E+00 GTHRE=    1.00E+00
+
+ GRIMME'S EMPIRICAL DISPERSION CORRECTION= F
+
+     $CONTRL OPTIONS
+     ---------------
+ SCFTYP=UHF          RUNTYP=OPTIMIZE     EXETYP=RUN
+ MPLEVL=       0     CITYP =NONE         CCTYP =NONE         VBTYP =NONE
+ DFTTYP=B3LYP        TDDFT =EXCITE
+ MULT  =       2     ICHARG=       0     NZVAR =       0     COORD =UNIQUE
+ PP    =NONE         RELWFN=NONE         LOCAL =NONE         NUMGRD=       F
+ ISPHER=      -1     NOSYM =       0     MAXIT =      30     UNITS =ANGS
+ PLTORB=       F     MOLPLT=       F     AIMPAC=       F     FRIEND=
+ NPRINT=       7     IREST =       0     GEOM  =INPUT
+ NORMF =       0     NORMP =       0     ITOL  =      20     ICUT  =       9
+ INTTYP=BEST         GRDTYP=BEST         QMTTOL= 1.0E-06
+
+     $SYSTEM OPTIONS
+     ---------------
+  REPLICATED MEMORY=    50000000 WORDS (ON EVERY NODE).
+ DISTRIBUTED MEMDDI=          20 MILLION WORDS IN AGGREGATE,
+ MEMDDI DISTRIBUTED OVER   2 PROCESSORS IS    10000000 WORDS/PROCESSOR.
+ TOTAL MEMORY REQUESTED ON EACH PROCESSOR=    60000000 WORDS.
+ TIMLIM=      525600.00 MINUTES, OR     365.0 DAYS.
+ PARALL= T  BALTYP=  DLB     KDIAG=    0  COREFL= F
+ MXSEQ2=     300 MXSEQ3=     150  mem10=         0  mem22=         0
+
+          ----------------
+          PROPERTIES INPUT
+          ----------------
+
+     MOMENTS            FIELD           POTENTIAL          DENSITY
+ IEMOM =       1   IEFLD =       0   IEPOT =       0   IEDEN =       0
+ WHERE =COMASS     WHERE =NUCLEI     WHERE =NUCLEI     WHERE =NUCLEI
+ OUTPUT=BOTH       OUTPUT=BOTH       OUTPUT=BOTH       OUTPUT=BOTH
+ IEMINT=       0   IEFINT=       0                     IEDINT=       0
+                                                       MORB  =       0
+          EXTRAPOLATION IN EFFECT
+          DIIS IN EFFECT
+          DIIS or SOSCF will be reset if energy rises
+ ORBITAL PRINTING OPTION: NPREO=     1    17     2     1
+
+     TARGET OFFLOAD OPTIONS
+     RHF    =       F
+     CPHF    =       F
+     MAKEFP =       F
+
+     INTEGRAL TRANSFORMATION OPTIONS
+     NWORD  =            0
+     CUTTRF = 1.0E-09     MPTRAN =       0
+     DIRTRF =       F     AOINTS =DUP
+
+          INTEGRAL INPUT OPTIONS
+ NOPK  =       1 NORDER=       0 SCHWRZ=       F
+
+          TDDFT INPUT PARAMETERS
+ NSTATE=       3 IROOT =       1 MULT  =       2
+ MAXVEC=      50 NTRIAL=       5 CNVTOL=  1.00E-07
+ TDPRP =       F TRNSD =       F UNRLX =       F
+ ALTRN =       F FED   =       F
+ IFEDAT=       0       0       0       0
+ TAMMD =       F TPA   =       F
+ ALPHA =       F BETA  =       F
+ PFREQ =    0.00    0.00
+   NRAD=      48   NLEB=     110
+
+     THE POINT GROUP IS C1 , NAXIS= 0, ORDER= 1
+
+     DIMENSIONS OF THE SYMMETRY SUBSPACES ARE
+ A   =   17
+
+ ..... DONE SETTING UP THE RUN .....
+
+
+          STATIONARY POINT LOCATION RUN
+
+ OBTAINING INITIAL HESSIAN, HESS=GUESS
+ CARTESIAN COORDINATE OPTIMIZATION USING BADGER'S RULE FORCE CONSTANT GUESS
+
+          PARAMETERS CONTROLLING GEOMETRY SEARCH ARE
+          METHOD =QA                  UPHESS =BFGS
+          NNEG   =         0          NFRZ   =         0
+          NSTEP  =         6          IFOLOW =         1
+          HESS   =GUESS               RESTAR =         F
+          IHREP  =         0          HSSEND =         F
+          NPRT   =         0          NPUN   =         0
+          OPTTOL = 1.000E-04          RMIN   = 1.500E-03
+          RMAX   = 1.000E-01          RLIM   = 7.000E-02
+          DXMAX  = 3.000E-01          PURIFY =         F
+          MOVIE  =         F          TRUPD  =         T
+          TRMAX  = 5.000E-01          TRMIN  = 5.000E-02
+          ITBMAT =         5          STPT   =         F
+          STSTEP = 1.000E-02          PROJCT=          T
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   0 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000   0.0000000000   0.0000000000
+ H           1.0   0.0000000000   0.0000000000   0.9700000000
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          -------------
+          GUESS OPTIONS
+          -------------
+          GUESS =HUCKEL            NORB  =       0          NORDER=       0
+          MIX   =       F          PRTMO =       F          PUNMO =       F
+          TOLZ  = 1.0E-08          TOLE  = 1.0E-05
+          SYMDEN=       F          PURIFY=       F
+
+ INITIAL GUESS ORBITALS GENERATED BY HUCKEL   ROUTINE.
+ HUCKEL GUESS REQUIRES      3809 WORDS.
+
+ SYMMETRIES FOR INITIAL GUESS ORBITALS FOLLOW.  ALPHA SET(S).
+     5 ORBITALS ARE OCCUPIED (    1 CORE ORBITALS).
+     2=A        3=A        4=A        5=A        6=A        7=A        8=A
+     9=A       10=A       11=A       12=A       13=A       14=A       15=A
+
+ SYMMETRIES FOR INITIAL GUESS ORBITALS FOLLOW.   BETA SET(S).
+     4 ORBITALS ARE OCCUPIED (    1 CORE ORBITALS).
+     2=A        3=A        4=A        5=A        6=A        7=A        8=A
+     9=A       10=A       11=A       12=A       13=A       14=A
+ ...... END OF INITIAL ORBITAL SELECTION ......
+
+                    AO INTEGRAL TECHNOLOGY
+     S,P,L SHELL ROTATED AXIS INTEGRALS, REPROGRAMMED BY
+        KAZUYA ISHIMURA (IMS) AND JOSE SIERRA (SYNSTAR).
+     S,P,D,L SHELL ROTATED AXIS INTEGRALS PROGRAMMED BY
+        KAZUYA ISHIMURA (INSTITUTE FOR MOLECULAR SCIENCE).
+     S,P,D,F,G SHELL TO TOTAL QUARTET ANGULAR MOMENTUM SUM 5,
+        ERIC PROGRAM BY GRAHAM FLETCHER (ELORET AND NASA ADVANCED
+        SUPERCOMPUTING DIVISION, AMES RESEARCH CENTER).
+     S,P,D,F,G,L SHELL GENERAL RYS QUADRATURE PROGRAMMED BY
+        MICHEL DUPUIS (PACIFIC NORTHWEST NATIONAL LABORATORY).
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   90417 WORDS OF MEMORY.
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    2
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    3
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =  183
+ II,JST,KST,LST =  5  1  1  1 NREC =         1 INTLOC =  876
+ II,JST,KST,LST =  6  1  1  1 NREC =         1 INTLOC =  876
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                2712
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+
+     NUCLEAR ENERGY =         4.3643484473
+     MAXIT = 30     NPUNCH=  2     MULT=  2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=T  SOSCF=F
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  1.00E-06
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  3.00E-04 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+     MEMORY REQUIRED FOR UHF/ROHF ITERS=    137160 WORDS.
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+     EXCHANGE FUNCTIONAL   =B88&HFX
+     CORRELATION FUNCTIONAL=LYP88&VWN5
+     DFT THRESHOLD         =.690E-07
+     GRID CHANGE THRESHOLD =.300E-03
+ FOR AN EULER-MACLAURIN QUADRATURE USING  96 RADIAL POINTS:
+ SMALLEST GAUSSIAN PRIMITIVE EXPONENT=        0.1612777588 OF TYPE -S-
+ ON ATOM NUMBER   2 HAS RADIAL NORMALIZATION=  1.000000
+  LARGEST GAUSSIAN PRIMITIVE EXPONENT=     5484.6716600000 OF TYPE -S-
+ ON ATOM NUMBER   1 HAS RADIAL NORMALIZATION=  1.000000
+ DFT IS SWITCHED OFF, PERFORMING PURE SCF UNTIL SWOFF THRESHOLD IS REACHED.
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+   1  0      -75.1959469751   -75.1959469751   0.278387102   0.867183408
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   2  1      -75.3750789899    -0.1791320148   0.040888267   0.081933952
+   3  2      -75.3814843370    -0.0064053471   0.018527529   0.023900680
+   4  3      -75.3820754063    -0.0005910693   0.004201057   0.005307934
+ CONVERGED TO SWOFF, SO DFT CALCULATION IS NOW SWITCHED ON.
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   5  4      -75.6873322217    -0.3052568154   0.103808997   0.091491453
+   6  5      -75.6903173059    -0.0029850842   0.013255182   0.011344561
+   7  6      -75.6903252127    -0.0000079068   0.006626475   0.011979411
+   8  7      -75.6904239441    -0.0000987315   0.000813916   0.000958472
+   9  8      -75.6904247358    -0.0000007917   0.000211157   0.000237170
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+  10  9      -75.6899644881     0.0004602477   0.000455191   0.000437523
+  11 10      -75.6899647970    -0.0000003089   0.000043649   0.000048100
+  12 11      -75.6899648002    -0.0000000032   0.000009589   0.000010830
+  13 12      -75.6899648003    -0.0000000001   0.000004044   0.000004636
+  14 13      -75.6899648003    -0.0000000000   0.000001507   0.000002250
+  15 14      -75.6899648004    -0.0000000000   0.000001091   0.000000495
+
+          ----------------
+          ENERGY CONVERGED
+          ----------------
+     TIME TO FORM FOCK OPERATORS=       0.4 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -75.6899648004 AFTER  15 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.1587805181
+ TOTAL ELECTRON NUMBER             =         9.0000000437
+
+ Alpha HOMO=    -8.869325 eV, LUMO=    2.071717 eV, gap=   10.941042 eV
+
+  Beta HOMO=    -8.128355 eV, LUMO=   -4.086120 eV, gap=    4.042234 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.752
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     4 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     5 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    6) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     8 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     9 (    9) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (   10) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    11 (   11) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    12 (   12) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    13 (   13) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    14 (   14) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    15 (   15) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    16 (   16) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    17 (   17) HAS LZ(WEIGHT)= 0.00(100.0%)
+
+  ----- ALPHA SET -----
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -19.2091    -1.0073    -0.4654    -0.4012    -0.3259
+                     A          A          A          A          A
+    1  O  1  S    0.992764  -0.219596   0.081233   0.000000  -0.000000
+    2  O  1  S    0.026909   0.506834  -0.168058   0.000000  -0.000000
+    3  O  1  X   -0.000000  -0.000000  -0.000000   0.689767   0.001831
+    4  O  1  Y   -0.000000  -0.000000  -0.000000  -0.001886   0.669412
+    5  O  1  Z    0.000900   0.124510   0.549256   0.000000  -0.000000
+    6  O  1  S    0.009414   0.475275  -0.356497   0.000000  -0.000000
+    7  O  1  X   -0.000000  -0.000000  -0.000000   0.455947   0.001310
+    8  O  1  Y   -0.000000  -0.000000  -0.000000  -0.001247   0.478966
+    9  O  1  Z    0.000032   0.059936   0.300512   0.000000  -0.000000
+   10  O  1 XX   -0.007599   0.010761  -0.007047   0.000000  -0.000000
+   11  O  1 YY   -0.007854  -0.015342   0.004617   0.000000  -0.000000
+   12  O  1 ZZ   -0.007921   0.018681   0.051280   0.000000  -0.000000
+   13  O  1 XY   -0.000001  -0.000082   0.000037   0.000000  -0.000000
+   14  O  1 XZ   -0.000000  -0.000000  -0.000000   0.029535   0.000081
+   15  O  1 YZ   -0.000000  -0.000000  -0.000000  -0.000081   0.029521
+   16  H  2  S    0.000478   0.155700   0.266591   0.000000  -0.000000
+   17  H  2  S   -0.001221  -0.002184   0.174863   0.000000  -0.000000
+
+                      6          7          8          9         10
+                    0.0761     0.7812     0.8192     0.8422     0.8679
+                     A          A          A          A          A
+    1  O  1  S    0.074663   0.033125   0.000000  -0.005664  -0.000000
+    2  O  1  S   -0.117793   0.293065   0.000000  -1.034676  -0.000000
+    3  O  1  X   -0.000000   0.000000  -0.927488  -0.000000  -0.002577
+    4  O  1  Y   -0.000000   0.000000   0.002537  -0.000000  -0.942282
+    5  O  1  Z   -0.343485  -0.570321   0.000000   0.395985  -0.000000
+    6  O  1  S   -0.916623  -0.620026   0.000000   1.865033  -0.000000
+    7  O  1  X   -0.000000   0.000000   1.061685  -0.000000   0.002876
+    8  O  1  Y   -0.000000   0.000000  -0.002904  -0.000000   1.051532
+    9  O  1  Z   -0.572862   0.085191   0.000000  -0.614259  -0.000000
+   10  O  1 XX    0.030605   0.031968   0.000000  -0.375982  -0.000000
+   11  O  1 YY    0.037299   0.053484   0.000000  -0.358261  -0.000000
+   12  O  1 ZZ    0.008870   0.309979   0.000000  -0.231707  -0.000000
+   13  O  1 XY    0.000021   0.000068   0.000000   0.000056  -0.000000
+   14  O  1 XZ   -0.000000   0.000000   0.016681  -0.000000   0.000042
+   15  O  1 YZ   -0.000000   0.000000  -0.000046  -0.000000   0.015205
+   16  H  2  S    0.149606   1.052673   0.000000   0.589647  -0.000000
+   17  H  2  S    1.510781  -0.687029   0.000000  -0.659984  -0.000000
+
+                     11         12         13         14         15
+                    1.0860     1.6923     1.7410     1.7547     1.7548
+                     A          A          A          A          A
+    1  O  1  S   -0.049722  -0.000000   0.000000  -0.000001   0.010618
+    2  O  1  S   -1.119379  -0.000000   0.000000   0.000000   0.001761
+    3  O  1  X    0.000000  -0.004904  -0.000015  -0.000000   0.000000
+    4  O  1  Y    0.000000   0.000013  -0.005438  -0.000000   0.000000
+    5  O  1  Z   -0.694771  -0.000000   0.000000  -0.000000   0.008083
+    6  O  1  S    2.638779  -0.000000   0.000000   0.000005  -0.094282
+    7  O  1  X    0.000000  -0.031195  -0.000082  -0.000000   0.000000
+    8  O  1  Y    0.000000   0.000085  -0.030144  -0.000000   0.000000
+    9  O  1  Z    1.438586  -0.000000   0.000000   0.000003  -0.053213
+   10  O  1 XX   -0.253032  -0.000000   0.000000   0.004687   0.903008
+   11  O  1 YY   -0.270824  -0.000000   0.000000  -0.004692  -0.827262
+   12  O  1 ZZ   -0.435935  -0.000000   0.000000   0.000001  -0.019483
+   13  O  1 XY   -0.000056  -0.000000   0.000000   0.999985  -0.005409
+   14  O  1 XZ    0.000000   0.999421   0.002733  -0.000000   0.000000
+   15  O  1 YZ    0.000000  -0.002733   0.999445  -0.000000   0.000000
+   16  H  2  S   -0.242620  -0.000000   0.000000  -0.000004   0.063973
+   17  H  2  S   -1.235949  -0.000000   0.000000  -0.000001   0.013844
+
+                     16         17
+                    2.4143     3.3673
+                     A          A
+    1  O  1  S    0.043453  -0.437410
+    2  O  1  S    0.301023   0.453741
+    3  O  1  X   -0.000000   0.000000
+    4  O  1  Y   -0.000000   0.000000
+    5  O  1  Z    0.067627  -0.110164
+    6  O  1  S   -1.015725   3.025999
+    7  O  1  X   -0.000000   0.000000
+    8  O  1  Y   -0.000000   0.000000
+    9  O  1  Z   -0.819196   0.284605
+   10  O  1 XX    0.649816  -1.435849
+   11  O  1 YY    0.711841  -1.452436
+   12  O  1 ZZ   -1.101494  -1.454042
+   13  O  1 XY    0.000196  -0.000052
+   14  O  1 XZ   -0.000000   0.000000
+   15  O  1 YZ   -0.000000   0.000000
+   16  H  2  S    1.228455   0.178754
+   17  H  2  S    0.091546  -0.636239
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     4 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     5 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    6) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     8 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     9 (    9) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (   10) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    11 (   11) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    12 (   12) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    13 (   13) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    14 (   14) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    15 (   15) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    16 (   16) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    17 (   17) HAS LZ(WEIGHT)= 0.00(100.0%)
+
+  ----- BETA SET -----
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -19.1843    -0.9367    -0.4390    -0.2987    -0.1502
+                     A          A          A          A          A
+    1  O  1  S    0.993224  -0.213472   0.089562   0.000000   0.000000
+    2  O  1  S    0.025566   0.479256  -0.177380   0.000000   0.000000
+    3  O  1  X   -0.000000  -0.000000   0.000000   0.001798   0.610626
+    4  O  1  Y   -0.000000  -0.000000   0.000000   0.657652  -0.001669
+    5  O  1  Z    0.000880   0.132857   0.528992   0.000000   0.000000
+    6  O  1  S    0.008183   0.473490  -0.401008   0.000000   0.000000
+    7  O  1  X   -0.000000  -0.000000   0.000000   0.001345   0.542364
+    8  O  1  Y   -0.000000  -0.000000   0.000000   0.492029  -0.001483
+    9  O  1  Z    0.000002   0.061676   0.296344   0.000000   0.000000
+   10  O  1 XX   -0.007327  -0.014690   0.006352   0.000000   0.000000
+   11  O  1 YY   -0.006953  -0.003936   0.002213   0.000000   0.000000
+   12  O  1 ZZ   -0.006969   0.030709   0.044816   0.000000   0.000000
+   13  O  1 XY    0.000001   0.000034  -0.000013   0.000000   0.000000
+   14  O  1 XZ   -0.000000  -0.000000   0.000000   0.000079   0.027931
+   15  O  1 YZ   -0.000000  -0.000000   0.000000   0.028743  -0.000076
+   16  H  2  S    0.000321   0.177684   0.273318   0.000000   0.000000
+   17  H  2  S   -0.000976   0.014480   0.192609   0.000000   0.000000
+
+                      6          7          8          9         10
+                    0.0848     0.7913     0.8611     0.8840     0.9194
+                     A          A          A          A          A
+    1  O  1  S    0.077279   0.036109  -0.005156  -0.000000   0.000000
+    2  O  1  S   -0.108195   0.205284  -1.037451  -0.000000   0.000000
+    3  O  1  X   -0.000000   0.000000  -0.000000  -0.002602  -0.981409
+    4  O  1  Y   -0.000000   0.000000  -0.000000  -0.950530   0.002686
+    5  O  1  Z   -0.345105  -0.546090   0.454281  -0.000000   0.000000
+    6  O  1  S   -0.952108  -0.491923   1.848024  -0.000000   0.000000
+    7  O  1  X   -0.000000   0.000000  -0.000000   0.002861   1.020289
+    8  O  1  Y   -0.000000   0.000000  -0.000000   1.045496  -0.002792
+    9  O  1  Z   -0.591031   0.023074  -0.652728  -0.000000   0.000000
+   10  O  1 XX    0.040330   0.024235  -0.360875  -0.000000   0.000000
+   11  O  1 YY    0.036664   0.017054  -0.370438  -0.000000   0.000000
+   12  O  1 ZZ    0.005533   0.284119  -0.261457  -0.000000   0.000000
+   13  O  1 XY   -0.000011  -0.000023  -0.000030  -0.000000   0.000000
+   14  O  1 XZ   -0.000000   0.000000  -0.000000   0.000041   0.014358
+   15  O  1 YZ   -0.000000   0.000000  -0.000000   0.014869  -0.000039
+   16  H  2  S    0.135189   1.101342   0.520269  -0.000000   0.000000
+   17  H  2  S    1.529576  -0.723979  -0.571452  -0.000000   0.000000
+
+                     11         12         13         14         15
+                    1.1085     1.7508     1.7579     1.8185     1.8263
+                     A          A          A          A          A
+    1  O  1  S   -0.051638  -0.000000   0.000000   0.000000   0.000711
+    2  O  1  S   -1.138946  -0.000000   0.000000  -0.000000  -0.005894
+    3  O  1  X    0.000000  -0.000013  -0.002965   0.000000  -0.000000
+    4  O  1  Y    0.000000  -0.004772   0.000008   0.000000  -0.000000
+    5  O  1  Z   -0.692273  -0.000000   0.000000  -0.000000  -0.000831
+    6  O  1  S    2.684912  -0.000000   0.000000   0.000000   0.004784
+    7  O  1  X    0.000000  -0.000081  -0.029813   0.000000  -0.000000
+    8  O  1  Y    0.000000  -0.029703   0.000081   0.000000  -0.000000
+    9  O  1  Z    1.421088  -0.000000   0.000000  -0.000000  -0.009643
+   10  O  1 XX   -0.276284  -0.000000   0.000000   0.004739  -0.865210
+   11  O  1 YY   -0.279208  -0.000000   0.000000  -0.004738   0.866630
+   12  O  1 ZZ   -0.450883  -0.000000   0.000000  -0.000001  -0.016541
+   13  O  1 XY   -0.000010  -0.000000   0.000000   0.999985   0.005471
+   14  O  1 XZ    0.000000   0.002723   0.999503   0.000000  -0.000000
+   15  O  1 YZ    0.000000   0.999473  -0.002723   0.000000  -0.000000
+   16  H  2  S   -0.232662  -0.000000   0.000000   0.000001   0.019922
+   17  H  2  S   -1.236414  -0.000000   0.000000  -0.000001  -0.005429
+
+                     16         17
+                    2.4389     3.4109
+                     A          A
+    1  O  1  S    0.039773  -0.437343
+    2  O  1  S    0.314214   0.466641
+    3  O  1  X    0.000000   0.000000
+    4  O  1  Y    0.000000   0.000000
+    5  O  1  Z    0.066898  -0.108788
+    6  O  1  S   -1.009426   3.006657
+    7  O  1  X    0.000000   0.000000
+    8  O  1  Y    0.000000   0.000000
+    9  O  1  Z   -0.815033   0.282304
+   10  O  1 XX    0.687788  -1.440898
+   11  O  1 YY    0.669945  -1.445737
+   12  O  1 ZZ   -1.106921  -1.445643
+   13  O  1 XY   -0.000057  -0.000015
+   14  O  1 XZ    0.000000   0.000000
+   15  O  1 YZ    0.000000   0.000000
+   16  H  2  S    1.218339   0.174492
+   17  H  2  S    0.093872  -0.629602
+ ...... END OF UHF CALCULATION ......
+
+     PROPERTIES FOR THE B3LYP    DFT FUNCTIONAL (UHF  TYPE) DENSITY MATRIX
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -112.7046214549
+                TWO ELECTRON ENERGY =      32.6503082072
+           NUCLEAR REPULSION ENERGY =       4.3643484473
+                                      ------------------
+                       TOTAL ENERGY =     -75.6899648004
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      32.6503082072
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -187.8674024203
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       4.3643484473
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -150.8527457658
+               TOTAL KINETIC ENERGY =      75.1627809654
+                 VIRIAL RATIO (V/T) =       2.0070138948
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+        ALPHA ORBITALS
+
+                      1          2          3          4          5
+
+                  1.000000   1.000000   1.000000   1.000000   1.000000
+
+    1             1.000072   0.916123   0.800713   1.000000   1.000000
+    2            -0.000072   0.083877   0.199287   0.000000   0.000000
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+         BETA ORBITALS
+
+                      1          2          3          4
+
+                  1.000000   1.000000   1.000000   1.000000
+
+    1             1.000060   0.886945   0.797812   1.000000
+    2            -0.000060   0.113055   0.202188   0.000000
+
+     ATOMIC SPIN POPULATION (ALPHA MINUS BETA)
+       ATOM         MULL.POP.                    LOW.POP.
+    1 O             1.032092                     1.023137
+    2 H            -0.032092                    -0.023137
+
+
+          ********* ALL ELECTRONS ********
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99314     1.97763
+              2  O  1  S      0.95273     0.76543
+              3  O  1  X      0.63351     0.61545
+              4  O  1  Y      1.20371     1.17612
+              5  O  1  Z      0.90706     0.84166
+              6  O  1  S      1.02451     0.55590
+              7  O  1  X      0.36562     0.38368
+              8  O  1  Y      0.79459     0.82217
+              9  O  1  Z      0.51359     0.61702
+             10  O  1 XX     -0.00274     0.19031
+             11  O  1 YY     -0.01406     0.18163
+             12  O  1 ZZ      0.02748     0.21195
+             13  O  1 XY      0.00000     0.00000
+             14  O  1 XZ      0.00087     0.00087
+             15  O  1 YZ      0.00170     0.00170
+             16  H  2  S      0.48253     0.43912
+             17  H  2  S      0.11575     0.21935
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2
+
+    1    8.2065547
+    2    0.1951712   0.4031029
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.401726   -0.401726         8.341533   -0.341533
+    2 H             0.598274    0.401726         0.658467    0.341533
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.970  0.792
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.795       0.792       1.003
+    2 H                 0.793       0.792       0.001
+
+          ATOMIC SPIN DENSITY AT THE NUCLEUS (A.U.)
+                            SPIN DENS    ALPHA DENS     BETA DENS
+    1  O            8.0     0.0855724     145.37513     145.28955
+    2  H            1.0    -0.0151911       0.19213       0.20732
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.000000    0.108652       -0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     0.000000    0.000000    1.753747    1.753747
+ ...... END OF PROPERTY EVALUATION ......
+
+                    TDDFT CALCULATION FOR SCFTYP=UHF
+                          CODED BY SOOHAENG YOO
+
+ -TDDFT RUNTIME PARAMETERS-
+    TRIPLET  = F
+    NONEQ    = T
+    NSTATE   =                    3
+    IROOT    =                    1
+    NTRIAL   =                    5
+    MAXVEC   =                   50
+    ILENG    =                  200
+    MAXGRD   =                10387
+    NRAD     =                   48
+    NLEB     =                  110
+ GAS PHASE COMPUTATION
+
+ FOR AN EULER-MACLAURIN QUADRATURE USING  48 RADIAL POINTS:
+ SMALLEST GAUSSIAN PRIMITIVE EXPONENT=        0.1612777588 OF TYPE -S-
+ ON ATOM NUMBER   2 HAS RADIAL NORMALIZATION=  1.000000
+  LARGEST GAUSSIAN PRIMITIVE EXPONENT=     5484.6716600000 OF TYPE -S-
+ ON ATOM NUMBER   1 HAS RADIAL NORMALIZATION=  1.000000
+
+ MEMORY REQUIRED FOR TD-DFT/UHF -B3LYP   ITERATIONS IS    267222 WORDS.
+                SPIN  NOCC       NVIR   (HARTREE)    (EV)
+  TRIAL VEC. 1   (B)     4  --->    5    0.148549    4.0422
+  TRIAL VEC. 2   (B)     3  --->    5    0.288836    7.8596
+  TRIAL VEC. 3   (B)     4  --->    6    0.383522   10.4362
+  TRIAL VEC. 4   (A)     5  --->    6    0.402076   10.9410
+  TRIAL VEC. 5   (A)     4  --->    6    0.477366   12.9898
+ INITIAL VECTORS / MXVEC                     5 /                   60
+ ITERATION #                     1
+    CURRENT VECTORS    1 TO   5 (   5 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.308783 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.644768 EV  (B)
+    STATE NUMBER   3  ENERGY =    8.139353 EV  (B)
+    MAX ERROR =  2.758E-02 / 1.000E-07
+ ITERATION #                     2
+    CURRENT VECTORS    6 TO  11 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.044275 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.470248 EV  (B)
+    STATE NUMBER   3  ENERGY =    8.037304 EV  (B)
+    MAX ERROR =  9.344E-04 / 1.000E-07
+ ITERATION #                     3
+    CURRENT VECTORS   12 TO  17 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.041095 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.462790 EV  (B)
+    STATE NUMBER   3  ENERGY =    8.036186 EV  (B)
+    MAX ERROR =  4.802E-06 / 1.000E-07
+ ITERATION #                     4
+    CURRENT VECTORS   18 TO  23 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.041094 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.462738 EV  (B)
+    STATE NUMBER   3  ENERGY =    8.036176 EV  (B)
+    MAX ERROR =  2.180E-08 / 1.000E-07
+
+    TD-DFT/UHF -B3LYP    CALCULATION CONVERGED
+ NUMBER OF USED VECTORS / MAX =  23 /  60
+ NUMBER OF ITERATIONS   / MAX =   4 / 100
+ NUMBER OF SINGLE EXCITATIONS =    60
+ NUMBER OF ATOMIC ORBITALS    =  17
+ NUMBER OF ELECTRONS          =           9.0000860
+
+          RESULTS FOR EXCITED STATES WITH SPIN PROJECTION MS=  0
+
+ STATE #   1  ENERGY =    0.041094 EV
+ OSCILLATOR STRENGTH =    0.000000
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      5       8 (ALP)  -0.038086      -0.037988
+      4      10 (ALP)  -0.038082      -0.037997
+      2      14 (ALP)  -0.052695      -0.052662
+      4       5 (BET)   1.888753       1.602822
+      4      10 (BET)  -0.089690      -0.080091
+
+ STATE #   2  ENERGY =    4.462738 EV
+ OSCILLATOR STRENGTH =    0.002308
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      3       5 (BET)  -0.999008      -0.013587
+      3      10 (BET)   0.033840       0.004829
+
+ STATE #   3  ENERGY =    8.036176 EV
+ OSCILLATOR STRENGTH =    0.000809
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      5       6 (ALP)  -0.449960      -0.019943
+      4       6 (BET)  -0.891685      -0.013415
+      4       7 (BET)   0.035505       0.004869
+
+                  SUMMARY OF TDDFT RESULTS, STATES WITH MS=  0
+
+   STATE             ENERGY     EXCITATION      TRANSITION DIPOLE    OSCILLATOR
+                    HARTREE          EV         X       Y       Z     STRENGTH
+   0             -75.6899648004    0.000
+   1             -75.6884546229    0.041    -0.0000  0.0000  0.0000    0.000
+   2             -75.5259621734    4.463    -0.1453  0.0004  0.0000    0.002
+   3             -75.3946407452    8.036    -0.0002 -0.0641 -0.0000    0.001
+
+ SELECTING EXCITED STATE IROOT=   1 AT E=      -75.6884546229
+ AS THE STATE OF INTEREST.
+
+ ..... DONE WITH TD-DFT/UHF -B3LYP    EXCITATION ENERGIES .....
+       START Z-VECTOR LOOP
+ INITIAL ERROR =  1.357E+00, MUST CONVERGE TO 1.000E-10
+ ITER# 1 ERROR =  4.751E-03
+ ITER# 2 ERROR =  7.352E-04
+ ITER# 3 ERROR =  1.134E-05
+ ITER# 4 ERROR =  3.433E-06
+ ITER# 5 ERROR =  1.137E-04
+ ITER# 6 ERROR =  1.083E-03
+ ITER# 7 ERROR =  1.780E-04
+ ITER# 8 ERROR =  1.626E-05
+ ITER# 9 ERROR =  1.077E-07
+ ITER#10 ERROR =  9.715E-10
+ ITER#11 ERROR =  1.367E-10
+ ITER#12 ERROR =  9.152E-13
+        Z-VECTOR CONVERGED
+ MAXIMUM MEMORY DURING TDDFT RESPONSES=    246620 WORDS.
+ ..... DONE WITH TD-DFT EXCITED STATE RESPONSE AND DENSITY MATRIX .....
+
+     PROPERTIES FOR THE B3LYP    DFT FUNCTIONAL
+      USING THE RELAXED DENSITY OF EXCITED STATE    1
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -112.7025771916
+                TWO ELECTRON ENERGY =      32.6497741213
+           NUCLEAR REPULSION ENERGY =       4.3643484473
+                                      ------------------
+                       TOTAL ENERGY =     -75.6884546229
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      32.6497741213
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -187.8632554757
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       4.3643484473
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -150.8491329070
+               TOTAL KINETIC ENERGY =      75.1606782841
+                 VIRIAL RATIO (V/T) =       2.0070219741
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+        ALPHA ORBITALS
+
+                      1          2          3          4          5
+
+                  1.000000   1.000000   1.000000   1.000000   1.000000
+
+    1             1.000072   0.916123   0.800713   1.000000   1.000000
+    2            -0.000072   0.083877   0.199287   0.000000   0.000000
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+         BETA ORBITALS
+
+                      1          2          3          4
+
+                  1.000000   1.000000   1.000000   1.000000
+
+    1             1.000060   0.886945   0.797812   1.000000
+    2            -0.000060   0.113055   0.202188   0.000000
+
+     ATOMIC SPIN POPULATION (ALPHA MINUS BETA)
+       ATOM         MULL.POP.                    LOW.POP.
+    1 O             1.030286                     1.021586
+    2 H            -0.030286                    -0.021586
+
+
+          ********* ALL ELECTRONS ********
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99313     1.97764
+              2  O  1  S      0.95500     0.76692
+              3  O  1  X      4.14759     4.07099
+              4  O  1  Y     -2.31344    -2.28207
+              5  O  1  Z      0.90786     0.84237
+              6  O  1  S      1.02337     0.55547
+              7  O  1  X      3.01157     3.08816
+              8  O  1  Y     -1.84826    -1.87963
+              9  O  1  Z      0.51339     0.61688
+             10  O  1 XX     -0.07554     0.13354
+             11  O  1 YY      0.05103     0.23061
+             12  O  1 ZZ      0.02700     0.21152
+             13  O  1 XY      0.00775     0.00775
+             14  O  1 XZ      0.00595     0.00595
+             15  O  1 YZ     -0.00341    -0.00341
+             16  H  2  S      0.48192     0.43854
+             17  H  2  S      0.11508     0.21875
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2
+
+    1    8.2084854
+    2    0.1945063   0.4025019
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.402992   -0.402992         8.342709   -0.342709
+    2 H             0.597008    0.402992         0.657291    0.342709
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.970  0.789
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O               -75.487       0.789     -76.276
+    2 H                 0.792       0.789       0.003
+
+          ATOMIC SPIN DENSITY AT THE NUCLEUS (A.U.)
+                            SPIN DENS    ALPHA DENS     BETA DENS
+    1  O            8.0     0.0757001     145.37642     145.30072
+    2  H            1.0    -0.0141593       0.19235       0.20651
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.000000    0.108652        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+    -0.000000   -0.000000    1.758802    1.758802
+ ...... END OF PROPERTY EVALUATION ......
+
+ BEGINNING ONE ELECTRON GRADIENT...
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+          GRADIENT OF THE ENERGY
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE SF-DFT GRADIENT=   1115368 WORDS.
+
+ THE MINIMUM MEMORY REQUIRED FOR THIS RUN IS      72111 WORDS.
+ USING    1047631 WORDS FOR 2E- DERIVATIVE INTEGRAL CONTRIBUTIONS.
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED            0/           0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS       170
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  0     ENERGY=     -75.6884546
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000    -3.1733578
+    2  H            1.0     0.0000000     0.0000000     3.1733578
+
+          MAXIMUM GRADIENT = 3.1733578    RMS GRADIENT = 1.8321390
+
+ NSERCH:   0  E=      -75.6884546229  GRAD. MAX=  3.1733578  R.M.S.=  1.8321390
+
+          FORCE CONSTANT MATRIX NOT UPDATED --- TAKING FIRST STEP
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   6.353655
+          TRIM/QA LAMBDA FOR NON-TS MODES = -14.25301746
+          TRIM/QA STEP HAS LENGTH         =   0.300000
+          RADIUS OF STEP TAKEN=   0.30000  CURRENT TRUST RADIUS=   0.30000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   1 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000   0.0000000000   0.1122554464
+ H           1.0   0.0000000000   0.0000000000   0.8577445536
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H
+
+   1 O       0.0000000    0.7454891 *
+   2 H       0.7454891 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                2712
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  5.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  1.50E-02 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -75.5824494754   -75.5824494754   0.111180757   0.140996285
+   2  1      -75.5990276563    -0.0165781810   0.054634640   0.056768074
+   3  2      -75.6015442565    -0.0025166002   0.016031590   0.021763686
+   4  3      -75.6020068352    -0.0004625787   0.001793675   0.002474406
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   5  4      -75.6013324033     0.0006744319   0.000643970   0.000638968
+   6  5      -75.6013328450    -0.0000004417   0.000142200   0.000093928
+   7  6      -75.6013328473    -0.0000000023   0.000047629   0.000064305
+   8  7      -75.6013328514    -0.0000000041   0.000008424   0.000007233
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.3 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -75.6013328514 AFTER   8 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.2632363845
+ TOTAL ELECTRON NUMBER             =         8.9999999749
+
+ Alpha HOMO=    -9.217332 eV, LUMO=    3.448195 eV, gap=   12.665528 eV
+
+  Beta HOMO=    -8.477445 eV, LUMO=   -4.444368 eV, gap=    4.033077 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.751
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     4 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     5 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    6) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     8 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     9 (    9) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (   10) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    11 (   11) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    12 (   12) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    13 (   13) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    14 (   14) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    15 (   15) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    16 (   16) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    17 (   17) HAS LZ(WEIGHT)= 0.00(100.0%)
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     4 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     5 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    6) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     8 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     9 (    9) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (   10) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    11 (   11) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    12 (   12) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    13 (   13) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    14 (   14) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    15 (   15) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    16 (   16) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    17 (   17) HAS LZ(WEIGHT)= 0.00(100.0%)
+ ...... END OF UHF CALCULATION ......
+
+                    TDDFT CALCULATION FOR SCFTYP=UHF
+                          CODED BY SOOHAENG YOO
+
+ -TDDFT RUNTIME PARAMETERS-
+    TRIPLET  = F
+    NONEQ    = T
+    NSTATE   =                    3
+    IROOT    =                    1
+    NTRIAL   =                    5
+    MAXVEC   =                   50
+    ILENG    =                  200
+    MAXGRD   =                10365
+    NRAD     =                   48
+    NLEB     =                  110
+ GAS PHASE COMPUTATION
+
+ FOR AN EULER-MACLAURIN QUADRATURE USING  48 RADIAL POINTS:
+ SMALLEST GAUSSIAN PRIMITIVE EXPONENT=        0.1612777588 OF TYPE -S-
+ ON ATOM NUMBER   2 HAS RADIAL NORMALIZATION=  1.000000
+  LARGEST GAUSSIAN PRIMITIVE EXPONENT=     5484.6716600000 OF TYPE -S-
+ ON ATOM NUMBER   1 HAS RADIAL NORMALIZATION=  1.000000
+
+ MEMORY REQUIRED FOR TD-DFT/UHF -B3LYP   ITERATIONS IS    266914 WORDS.
+                SPIN  NOCC       NVIR   (HARTREE)    (EV)
+  TRIAL VEC. 1   (B)     4  --->    5    0.148213    4.0331
+  TRIAL VEC. 2   (B)     3  --->    5    0.300664    8.1815
+  TRIAL VEC. 3   (B)     4  --->    6    0.444662   12.0999
+  TRIAL VEC. 4   (A)     5  --->    6    0.465450   12.6655
+  TRIAL VEC. 5   (A)     4  --->    6    0.540792   14.7157
+ INITIAL VECTORS / MXVEC                     5 /                   60
+ ITERATION #                     1
+    CURRENT VECTORS    1 TO   5 (   5 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.300317 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.928915 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.084275 EV  (B)
+    MAX ERROR =  3.880E-02 / 1.000E-07
+ ITERATION #                     2
+    CURRENT VECTORS    6 TO  11 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.038730 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.687630 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.025735 EV  (B)
+    MAX ERROR =  1.183E-03 / 1.000E-07
+ ITERATION #                     3
+    CURRENT VECTORS   12 TO  17 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.035300 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.678395 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.024913 EV  (B)
+    MAX ERROR =  6.077E-06 / 1.000E-07
+ ITERATION #                     4
+    CURRENT VECTORS   18 TO  23 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.035299 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.678334 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.024905 EV  (B)
+    MAX ERROR =  2.481E-08 / 1.000E-07
+
+    TD-DFT/UHF -B3LYP    CALCULATION CONVERGED
+ NUMBER OF USED VECTORS / MAX =  23 /  60
+ NUMBER OF ITERATIONS   / MAX =   4 / 100
+ NUMBER OF SINGLE EXCITATIONS =    60
+ NUMBER OF ATOMIC ORBITALS    =  17
+ NUMBER OF ELECTRONS          =           8.9999527
+
+          RESULTS FOR EXCITED STATES WITH SPIN PROJECTION MS=  0
+
+ STATE #   1  ENERGY =    0.035299 EV
+ OSCILLATOR STRENGTH =    0.000000
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      5       7 (ALP)   0.040131       0.040042
+      4       9 (ALP)   0.040126       0.040049
+      2      14 (ALP)   0.051433       0.051405
+      3      14 (ALP)   0.032105       0.032079
+      4       5 (BET)   1.990187       1.721181
+      4       9 (BET)   0.093442       0.084448
+
+ STATE #   2  ENERGY =    4.678334 EV
+ OSCILLATOR STRENGTH =    0.005401
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      3       5 (BET)  -0.998797      -0.007870
+      3       9 (BET)  -0.037202      -0.005003
+
+ STATE #   3  ENERGY =   10.024905 EV
+ OSCILLATOR STRENGTH =    0.004635
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      5       6 (ALP)  -0.359116      -0.011930
+      4       6 (BET)  -0.932657      -0.006425
+
+                  SUMMARY OF TDDFT RESULTS, STATES WITH MS=  0
+
+   STATE             ENERGY     EXCITATION      TRANSITION DIPOLE    OSCILLATOR
+                    HARTREE          EV         X       Y       Z     STRENGTH
+   0             -75.6013328514    0.000
+   1             -75.6000356347    0.035     0.0000  0.0000  0.0000    0.000
+   2             -75.4294072469    4.678     0.2171 -0.0006  0.0000    0.005
+   3             -75.2329243435   10.025    -0.0004 -0.1374 -0.0000    0.005
+
+ SELECTING EXCITED STATE IROOT=   1 AT E=      -75.6000356347
+ AS THE STATE OF INTEREST.
+
+ ..... DONE WITH TD-DFT/UHF -B3LYP    EXCITATION ENERGIES .....
+       START Z-VECTOR LOOP
+ INITIAL ERROR =  1.690E+00, MUST CONVERGE TO 1.000E-10
+ ITER# 1 ERROR =  5.783E-03
+ ITER# 2 ERROR =  7.592E-04
+ ITER# 3 ERROR =  1.180E-05
+ ITER# 4 ERROR =  3.098E-06
+ ITER# 5 ERROR =  1.771E-04
+ ITER# 6 ERROR =  1.154E-03
+ ITER# 7 ERROR =  9.024E-05
+ ITER# 8 ERROR =  1.803E-06
+ ITER# 9 ERROR =  1.705E-08
+ ITER#10 ERROR =  1.107E-10
+ ITER#11 ERROR =  8.776E-13
+        Z-VECTOR CONVERGED
+ MAXIMUM MEMORY DURING TDDFT RESPONSES=    246290 WORDS.
+ ..... DONE WITH TD-DFT EXCITED STATE RESPONSE AND DENSITY MATRIX .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE SF-DFT GRADIENT=   1112744 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  1     ENERGY=     -75.6000356
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000    -5.8730944
+    2  H            1.0     0.0000000     0.0000000     5.8730944
+
+          MAXIMUM GRADIENT = 5.8730944    RMS GRADIENT = 3.3908326
+
+ NSERCH:   1  E=      -75.6000356347  GRAD. MAX=  5.8730944  R.M.S.=  3.3908326
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+          WARNING! HEREDITARY POSITIVE DEFINITENESS ENDANGERED
+ LOCAL CURVATURE   1 OF THE APPROXIMATE HESSIAN HAS EIGENVALUE=  -12.726680
+ *** THIS MODE HAS AN INCORRECT CURVATURE ***
+ THE COMPONENTS OF THIS MODE FOLLOWS:
+        0.000000       0.000000      -0.707107       0.000000       0.000000
+        0.707107
+             ACTUAL ENERGY CHANGE WAS   0.0884189883
+          PREDICTED ENERGY CHANGE WAS  -1.3145566245 RATIO= -0.067
+          TRIM/QA LAMBDA FOR NON-TS MODES = -68.09874527
+          TRIM/QA STEP HAS LENGTH         =   0.150000
+          RADIUS OF STEP TAKEN=   0.15000  CURRENT TRUST RADIUS=   0.15000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   2 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000   0.0000000000   0.1683831696
+ H           1.0   0.0000000000   0.0000000000   0.8016168304
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H
+
+   1 O       0.0000000    0.6332337 *
+   2 H       0.6332337 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                2712
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  5.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  1.50E-02 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -75.4121662318   -75.4121662318   0.066424209   0.082469937
+   2  1      -75.4180344441    -0.0058682123   0.036669017   0.043386449
+   3  2      -75.4192559317    -0.0012214877   0.008574277   0.013762500
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   4  3      -75.4194190396    -0.0001631079   0.001714701   0.001168319
+   5  4      -75.4194198665    -0.0000008269   0.000176149   0.000309912
+   6  5      -75.4194199142    -0.0000000477   0.000039806   0.000035615
+   7  6      -75.4194199146    -0.0000000004   0.000013049   0.000020568
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.2 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -75.4194199146 AFTER   7 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.3359175987
+ TOTAL ELECTRON NUMBER             =         9.0000000033
+
+ Alpha HOMO=    -9.475842 eV, LUMO=    3.783324 eV, gap=   13.259165 eV
+
+  Beta HOMO=    -8.730751 eV, LUMO=   -4.686019 eV, gap=    4.044733 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.751
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     4 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     5 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    6) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     8 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     9 (    9) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (   10) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    11 (   11) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    12 (   12) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    13 (   13) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    14 (   14) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    15 (   15) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    16 (   16) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    17 (   17) HAS LZ(WEIGHT)= 0.00(100.0%)
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     4 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     5 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    6) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     8 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     9 (    9) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (   10) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    11 (   11) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    12 (   12) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    13 (   13) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    14 (   14) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    15 (   15) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    16 (   16) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    17 (   17) HAS LZ(WEIGHT)= 0.00(100.0%)
+ ...... END OF UHF CALCULATION ......
+
+                    TDDFT CALCULATION FOR SCFTYP=UHF
+                          CODED BY SOOHAENG YOO
+
+ -TDDFT RUNTIME PARAMETERS-
+    TRIPLET  = F
+    NONEQ    = T
+    NSTATE   =                    3
+    IROOT    =                    1
+    NTRIAL   =                    5
+    MAXVEC   =                   50
+    ILENG    =                  200
+    MAXGRD   =                10351
+    NRAD     =                   48
+    NLEB     =                  110
+ GAS PHASE COMPUTATION
+
+ FOR AN EULER-MACLAURIN QUADRATURE USING  48 RADIAL POINTS:
+ SMALLEST GAUSSIAN PRIMITIVE EXPONENT=        0.1612777588 OF TYPE -S-
+ ON ATOM NUMBER   2 HAS RADIAL NORMALIZATION=  1.000000
+  LARGEST GAUSSIAN PRIMITIVE EXPONENT=     5484.6716600000 OF TYPE -S-
+ ON ATOM NUMBER   1 HAS RADIAL NORMALIZATION=  1.000000
+
+ MEMORY REQUIRED FOR TD-DFT/UHF -B3LYP   ITERATIONS IS    266718 WORDS.
+                SPIN  NOCC       NVIR   (HARTREE)    (EV)
+  TRIAL VEC. 1   (B)     4  --->    5    0.148641    4.0447
+  TRIAL VEC. 2   (B)     3  --->    5    0.303686    8.2637
+  TRIAL VEC. 3   (B)     4  --->    6    0.465791   12.6748
+  TRIAL VEC. 4   (A)     5  --->    6    0.487265   13.2592
+  TRIAL VEC. 5   (A)     4  --->    6    0.563085   15.3223
+ INITIAL VECTORS / MXVEC                     5 /                   60
+ ITERATION #                     1
+    CURRENT VECTORS    1 TO   5 (   5 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.296425 EV  (B)
+    STATE NUMBER   2  ENERGY =    5.014908 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.712753 EV  (B)
+    MAX ERROR =  4.460E-02 / 1.000E-07
+ ITERATION #                     2
+    CURRENT VECTORS    6 TO  11 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.036565 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.737848 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.667191 EV  (B)
+    MAX ERROR =  1.256E-03 / 1.000E-07
+ ITERATION #                     3
+    CURRENT VECTORS   12 TO  17 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.033082 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.728293 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.666578 EV  (B)
+    MAX ERROR =  6.247E-06 / 1.000E-07
+ ITERATION #                     4
+    CURRENT VECTORS   18 TO  23 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.033081 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.728230 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.666571 EV  (B)
+    MAX ERROR =  3.156E-08 / 1.000E-07
+
+    TD-DFT/UHF -B3LYP    CALCULATION CONVERGED
+ NUMBER OF USED VECTORS / MAX =  23 /  60
+ NUMBER OF ITERATIONS   / MAX =   4 / 100
+ NUMBER OF SINGLE EXCITATIONS =    60
+ NUMBER OF ATOMIC ORBITALS    =  17
+ NUMBER OF ELECTRONS          =           9.0000016
+
+          RESULTS FOR EXCITED STATES WITH SPIN PROJECTION MS=  0
+
+ STATE #   1  ENERGY =    0.033081 EV
+ OSCILLATOR STRENGTH =    0.000000
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      5       8 (ALP)  -0.041124      -0.041041
+      4       9 (ALP)   0.041119       0.041047
+      2      14 (ALP)   0.049956       0.049928
+      3      14 (ALP)  -0.036151      -0.036123
+      4       5 (BET)   2.029904       1.766948
+      4       9 (BET)   0.094747       0.086021
+
+ STATE #   2  ENERGY =    4.728230 EV
+ OSCILLATOR STRENGTH =    0.007348
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      3       5 (BET)   0.998582       0.005276
+      3       9 (BET)   0.038597       0.005200
+
+ STATE #   3  ENERGY =   10.666571 EV
+ OSCILLATOR STRENGTH =    0.007765
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      5       6 (ALP)  -0.333737      -0.010398
+      4       6 (BET)  -0.942209      -0.005145
+
+                  SUMMARY OF TDDFT RESULTS, STATES WITH MS=  0
+
+   STATE             ENERGY     EXCITATION      TRANSITION DIPOLE    OSCILLATOR
+                    HARTREE          EV         X       Y       Z     STRENGTH
+   0             -75.4194199146    0.000
+   1             -75.4182042116    0.033     0.0000  0.0000 -0.0000    0.000
+   2             -75.2456606343    4.728    -0.2519  0.0007  0.0000    0.007
+   3             -75.0274306425   10.667     0.0005  0.1724 -0.0000    0.008
+
+ SELECTING EXCITED STATE IROOT=   1 AT E=      -75.4182042116
+ AS THE STATE OF INTEREST.
+
+ ..... DONE WITH TD-DFT/UHF -B3LYP    EXCITATION ENERGIES .....
+       START Z-VECTOR LOOP
+ INITIAL ERROR =  1.840E+00, MUST CONVERGE TO 1.000E-10
+ ITER# 1 ERROR =  6.194E-03
+ ITER# 2 ERROR =  7.561E-04
+ ITER# 3 ERROR =  1.159E-05
+ ITER# 4 ERROR =  2.249E-06
+ ITER# 5 ERROR =  1.275E-04
+ ITER# 6 ERROR =  1.034E-03
+ ITER# 7 ERROR =  5.242E-05
+ ITER# 8 ERROR =  6.149E-07
+ ITER# 9 ERROR =  4.145E-09
+ ITER#10 ERROR =  3.137E-11
+        Z-VECTOR CONVERGED
+ MAXIMUM MEMORY DURING TDDFT RESPONSES=    246080 WORDS.
+ ..... DONE WITH TD-DFT EXCITED STATE RESPONSE AND DENSITY MATRIX .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE SF-DFT GRADIENT=   1111400 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  2     ENERGY=     -75.4182042
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000    -1.0140538
+    2  H            1.0     0.0000000     0.0000000     1.0140538
+
+          MAXIMUM GRADIENT = 1.0140538    RMS GRADIENT = 0.5854643
+
+ NSERCH:   2  E=      -75.4182042116  GRAD. MAX=  1.0140538  R.M.S.=  0.5854643
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS   0.1818314230
+          PREDICTED ENERGY CHANGE WAS  -1.3890466137 RATIO= -0.131
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.031304
+          RADIUS OF STEP TAKEN=   0.03130  CURRENT TRUST RADIUS=   0.07500
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   3 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000   0.0000000000   0.1800967029
+ H           1.0   0.0000000000   0.0000000000   0.7899032971
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H
+
+   1 O       0.0000000    0.6098066 *
+   2 H       0.6098066 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                2712
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  5.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  1.50E-02 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -75.3574202736   -75.3574202736   0.015034492   0.017432637
+   2  1      -75.3577040132    -0.0002837396   0.008323473   0.009213377
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   3  2      -75.3576010425     0.0001029707   0.004110915   0.003235931
+   4  3      -75.3576033192    -0.0000022767   0.001967777   0.002942357
+   5  4      -75.3576108466    -0.0000075273   0.000043940   0.000032305
+   6  5      -75.3576108470    -0.0000000005   0.000006393   0.000006784
+   7  6      -75.3576108471    -0.0000000000   0.000006199   0.000002758
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.2 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -75.3576108471 AFTER   7 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.3532865206
+ TOTAL ELECTRON NUMBER             =         8.9999999922
+
+ Alpha HOMO=    -9.536295 eV, LUMO=    3.830182 eV, gap=   13.366477 eV
+
+  Beta HOMO=    -8.789502 eV, LUMO=   -4.740196 eV, gap=    4.049306 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.751
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     4 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     5 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    6) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     8 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     9 (    9) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (   10) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    11 (   11) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    12 (   12) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    13 (   13) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    14 (   14) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    15 (   15) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    16 (   16) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    17 (   17) HAS LZ(WEIGHT)= 0.00(100.0%)
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     4 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     5 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    6) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     8 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     9 (    9) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (   10) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    11 (   11) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    12 (   12) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    13 (   13) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    14 (   14) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    15 (   15) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    16 (   16) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    17 (   17) HAS LZ(WEIGHT)= 0.00(100.0%)
+ ...... END OF UHF CALCULATION ......
+
+                    TDDFT CALCULATION FOR SCFTYP=UHF
+                          CODED BY SOOHAENG YOO
+
+ -TDDFT RUNTIME PARAMETERS-
+    TRIPLET  = F
+    NONEQ    = T
+    NSTATE   =                    3
+    IROOT    =                    1
+    NTRIAL   =                    5
+    MAXVEC   =                   50
+    ILENG    =                  200
+    MAXGRD   =                10341
+    NRAD     =                   48
+    NLEB     =                  110
+ GAS PHASE COMPUTATION
+
+ FOR AN EULER-MACLAURIN QUADRATURE USING  48 RADIAL POINTS:
+ SMALLEST GAUSSIAN PRIMITIVE EXPONENT=        0.1612777588 OF TYPE -S-
+ ON ATOM NUMBER   2 HAS RADIAL NORMALIZATION=  1.000000
+  LARGEST GAUSSIAN PRIMITIVE EXPONENT=     5484.6716600000 OF TYPE -S-
+ ON ATOM NUMBER   1 HAS RADIAL NORMALIZATION=  1.000000
+
+ MEMORY REQUIRED FOR TD-DFT/UHF -B3LYP   ITERATIONS IS    266578 WORDS.
+                SPIN  NOCC       NVIR   (HARTREE)    (EV)
+  TRIAL VEC. 1   (B)     4  --->    5    0.148809    4.0493
+  TRIAL VEC. 2   (B)     3  --->    5    0.304150    8.2763
+  TRIAL VEC. 3   (B)     4  --->    6    0.469640   12.7796
+  TRIAL VEC. 4   (A)     5  --->    6    0.491209   13.3665
+  TRIAL VEC. 5   (A)     4  --->    6    0.567186   15.4339
+ INITIAL VECTORS / MXVEC                     5 /                   60
+ ITERATION #                     1
+    CURRENT VECTORS    1 TO   5 (   5 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.295675 EV  (B)
+    STATE NUMBER   2  ENERGY =    5.029422 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.821812 EV  (B)
+    MAX ERROR =  4.578E-02 / 1.000E-07
+ ITERATION #                     2
+    CURRENT VECTORS    6 TO  11 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.035839 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.745028 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.777870 EV  (B)
+    MAX ERROR =  1.264E-03 / 1.000E-07
+ ITERATION #                     3
+    CURRENT VECTORS   12 TO  17 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.032316 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.735456 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.777291 EV  (B)
+    MAX ERROR =  6.233E-06 / 1.000E-07
+ ITERATION #                     4
+    CURRENT VECTORS   18 TO  23 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.032315 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.735394 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.777283 EV  (B)
+    MAX ERROR =  3.569E-08 / 1.000E-07
+
+    TD-DFT/UHF -B3LYP    CALCULATION CONVERGED
+ NUMBER OF USED VECTORS / MAX =  23 /  60
+ NUMBER OF ITERATIONS   / MAX =   4 / 100
+ NUMBER OF SINGLE EXCITATIONS =    60
+ NUMBER OF ATOMIC ORBITALS    =  17
+ NUMBER OF ELECTRONS          =           9.0000181
+
+          RESULTS FOR EXCITED STATES WITH SPIN PROJECTION MS=  0
+
+ STATE #   1  ENERGY =    0.032315 EV
+ OSCILLATOR STRENGTH =    0.000000
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      5       8 (ALP)   0.041557       0.041480
+      4       9 (ALP)  -0.041552      -0.041486
+      2      14 (ALP)   0.049860       0.049839
+      3      14 (ALP)   0.037137       0.037112
+      4       5 (BET)   2.046338       1.785803
+      4       9 (BET)   0.095444       0.086788
+
+ STATE #   2  ENERGY =    4.735394 EV
+ OSCILLATOR STRENGTH =    0.007771
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      2       5 (BET)  -0.030163      -0.012124
+      3       5 (BET)  -0.998538      -0.004736
+      3       9 (BET)  -0.038864      -0.005249
+
+ STATE #   3  ENERGY =   10.777283 EV
+ OSCILLATOR STRENGTH =    0.008391
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      5       6 (ALP)   0.331514       0.010235
+      4       6 (BET)   0.943011       0.005010
+
+                  SUMMARY OF TDDFT RESULTS, STATES WITH MS=  0
+
+   STATE             ENERGY     EXCITATION      TRANSITION DIPOLE    OSCILLATOR
+                    HARTREE          EV         X       Y       Z     STRENGTH
+   0             -75.3576108471    0.000
+   1             -75.3564233062    0.032     0.0000  0.0000  0.0000    0.000
+   2             -75.1835882954    4.735     0.2588 -0.0007 -0.0000    0.008
+   3             -74.9615529546   10.777    -0.0005 -0.1783  0.0000    0.008
+
+ SELECTING EXCITED STATE IROOT=   1 AT E=      -75.3564233062
+ AS THE STATE OF INTEREST.
+
+ ..... DONE WITH TD-DFT/UHF -B3LYP    EXCITATION ENERGIES .....
+       START Z-VECTOR LOOP
+ INITIAL ERROR =  1.909E+00, MUST CONVERGE TO 1.000E-10
+ ITER# 1 ERROR =  6.399E-03
+ ITER# 2 ERROR =  7.694E-04
+ ITER# 3 ERROR =  1.171E-05
+ ITER# 4 ERROR =  1.917E-06
+ ITER# 5 ERROR =  1.056E-04
+ ITER# 6 ERROR =  1.155E-03
+ ITER# 7 ERROR =  5.986E-05
+ ITER# 8 ERROR =  5.845E-07
+ ITER# 9 ERROR =  3.186E-09
+ ITER#10 ERROR =  1.993E-11
+        Z-VECTOR CONVERGED
+ MAXIMUM MEMORY DURING TDDFT RESPONSES=    245930 WORDS.
+ ..... DONE WITH TD-DFT EXCITED STATE RESPONSE AND DENSITY MATRIX .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE SF-DFT GRADIENT=   1110824 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  3     ENERGY=     -75.3564233
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000    -1.1102110
+    2  H            1.0     0.0000000     0.0000000     1.1102110
+
+          MAXIMUM GRADIENT = 1.1102110    RMS GRADIENT = 0.6409806
+
+ NSERCH:   3  E=      -75.3564233062  GRAD. MAX=  1.1102110  R.M.S.=  0.6409806
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+          WARNING! HEREDITARY POSITIVE DEFINITENESS ENDANGERED
+ LOCAL CURVATURE   1 OF THE APPROXIMATE HESSIAN HAS EIGENVALUE=   -4.344052
+ *** THIS MODE HAS AN INCORRECT CURVATURE ***
+ THE COMPONENTS OF THIS MODE FOLLOWS:
+        0.000000       0.000000      -0.707107       0.000000       0.000000
+        0.707107
+             ACTUAL ENERGY CHANGE WAS   0.0617809055
+          PREDICTED ENERGY CHANGE WAS  -0.0224464550 RATIO= -2.752
+          TRIM/QA LAMBDA FOR NON-TS MODES = -35.74556229
+          TRIM/QA STEP HAS LENGTH         =   0.050000
+          RADIUS OF STEP TAKEN=   0.05000  CURRENT TRUST RADIUS=   0.05000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   4 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000   0.0000000000   0.1988059439
+ H           1.0   0.0000000000   0.0000000000   0.7711940561
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H
+
+   1 O       0.0000000    0.5723881 *
+   2 H       0.5723881 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                2712
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  5.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  1.50E-02 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -75.2332525854   -75.2332525854   0.024049000   0.028969149
+   2  1      -75.2340116189    -0.0007590335   0.014165099   0.016714081
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   3  2      -75.2338248255     0.0001867934   0.006442783   0.005376647
+   4  3      -75.2338304746    -0.0000056491   0.002968791   0.004669612
+   5  4      -75.2338473687    -0.0000168941   0.000056020   0.000051605
+   6  5      -75.2338473701    -0.0000000014   0.000006255   0.000007992
+   7  6      -75.2338473701    -0.0000000000   0.000006462   0.000002737
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.3 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -75.2338473701 AFTER   7 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.3827288463
+ TOTAL ELECTRON NUMBER             =         8.9999999768
+
+ Alpha HOMO=    -9.637416 eV, LUMO=    3.892661 eV, gap=   13.530077 eV
+
+  Beta HOMO=    -8.887350 eV, LUMO=   -4.828843 eV, gap=    4.058507 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.751
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     4 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     5 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    6) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     8 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     9 (    9) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (   10) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    11 (   11) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    12 (   12) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    13 (   13) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    14 (   14) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    15 (   15) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    16 (   16) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    17 (   17) HAS LZ(WEIGHT)= 0.00(100.0%)
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     4 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     5 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    6) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     8 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     9 (    9) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (   10) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    11 (   11) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    12 (   12) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    13 (   13) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    14 (   14) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    15 (   15) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    16 (   16) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    17 (   17) HAS LZ(WEIGHT)= 0.00(100.0%)
+ ...... END OF UHF CALCULATION ......
+
+                    TDDFT CALCULATION FOR SCFTYP=UHF
+                          CODED BY SOOHAENG YOO
+
+ -TDDFT RUNTIME PARAMETERS-
+    TRIPLET  = F
+    NONEQ    = T
+    NSTATE   =                    3
+    IROOT    =                    1
+    NTRIAL   =                    5
+    MAXVEC   =                   50
+    ILENG    =                  200
+    MAXGRD   =                10345
+    NRAD     =                   48
+    NLEB     =                  110
+ GAS PHASE COMPUTATION
+
+ FOR AN EULER-MACLAURIN QUADRATURE USING  48 RADIAL POINTS:
+ SMALLEST GAUSSIAN PRIMITIVE EXPONENT=        0.1612777588 OF TYPE -S-
+ ON ATOM NUMBER   2 HAS RADIAL NORMALIZATION=  1.000000
+  LARGEST GAUSSIAN PRIMITIVE EXPONENT=     5484.6716600000 OF TYPE -S-
+ ON ATOM NUMBER   1 HAS RADIAL NORMALIZATION=  1.000000
+
+ MEMORY REQUIRED FOR TD-DFT/UHF -B3LYP   ITERATIONS IS    266634 WORDS.
+                SPIN  NOCC       NVIR   (HARTREE)    (EV)
+  TRIAL VEC. 1   (B)     4  --->    5    0.149147    4.0585
+  TRIAL VEC. 2   (B)     3  --->    5    0.304815    8.2944
+  TRIAL VEC. 3   (B)     4  --->    6    0.475528   12.9398
+  TRIAL VEC. 4   (A)     5  --->    6    0.497221   13.5301
+  TRIAL VEC. 5   (A)     4  --->    6    0.573500   15.6057
+ INITIAL VECTORS / MXVEC                     5 /                   60
+ ITERATION #                     1
+    CURRENT VECTORS    1 TO   5 (   5 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.294569 EV  (B)
+    STATE NUMBER   2  ENERGY =    5.050785 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.984853 EV  (B)
+    MAX ERROR =  4.762E-02 / 1.000E-07
+ ITERATION #                     2
+    CURRENT VECTORS    6 TO  11 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.034429 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.754872 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.942828 EV  (B)
+    MAX ERROR =  1.273E-03 / 1.000E-07
+ ITERATION #                     3
+    CURRENT VECTORS   12 TO  17 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.030808 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.745305 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.942296 EV  (B)
+    MAX ERROR =  6.177E-06 / 1.000E-07
+ ITERATION #                     4
+    CURRENT VECTORS   18 TO  23 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.030807 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.745245 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.942288 EV  (B)
+    MAX ERROR =  4.160E-08 / 1.000E-07
+
+    TD-DFT/UHF -B3LYP    CALCULATION CONVERGED
+ NUMBER OF USED VECTORS / MAX =  23 /  60
+ NUMBER OF ITERATIONS   / MAX =   4 / 100
+ NUMBER OF SINGLE EXCITATIONS =    60
+ NUMBER OF ATOMIC ORBITALS    =  17
+ NUMBER OF ELECTRONS          =           9.0000369
+
+          RESULTS FOR EXCITED STATES WITH SPIN PROJECTION MS=  0
+
+ STATE #   1  ENERGY =    0.030807 EV
+ OSCILLATOR STRENGTH =    0.000000
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      5       8 (ALP)  -0.042548      -0.042469
+      4       9 (ALP)   0.042542       0.042476
+      2      14 (ALP)   0.050009       0.049990
+      3      14 (ALP)   0.038932       0.038909
+      4       5 (BET)   2.083588       1.828370
+      4       9 (BET)   0.097122       0.088616
+
+ STATE #   2  ENERGY =    4.745245 EV
+ OSCILLATOR STRENGTH =    0.008448
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      2       5 (BET)   0.031137       0.012149
+      3       5 (BET)   0.998469       0.003873
+      3       9 (BET)   0.039280       0.005332
+
+ STATE #   3  ENERGY =   10.942288 EV
+ OSCILLATOR STRENGTH =    0.009317
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      5       6 (ALP)  -0.329924      -0.010062
+      4       6 (BET)   0.943587       0.004861
+
+                  SUMMARY OF TDDFT RESULTS, STATES WITH MS=  0
+
+   STATE             ENERGY     EXCITATION      TRANSITION DIPOLE    OSCILLATOR
+                    HARTREE          EV         X       Y       Z     STRENGTH
+   0             -75.2338473701    0.000
+   1             -75.2327152304    0.031     0.0000  0.0000 -0.0000    0.000
+   2             -75.0594628219    4.745     0.2696 -0.0007 -0.0000    0.008
+   3             -74.8317256729   10.942     0.0005  0.1864  0.0000    0.009
+
+ SELECTING EXCITED STATE IROOT=   1 AT E=      -75.2327152304
+ AS THE STATE OF INTEREST.
+
+ ..... DONE WITH TD-DFT/UHF -B3LYP    EXCITATION ENERGIES .....
+       START Z-VECTOR LOOP
+ INITIAL ERROR =  2.073E+00, MUST CONVERGE TO 1.000E-10
+ ITER# 1 ERROR =  6.903E-03
+ ITER# 2 ERROR =  8.102E-04
+ ITER# 3 ERROR =  1.223E-05
+ ITER# 4 ERROR =  1.531E-06
+ ITER# 5 ERROR =  7.983E-05
+ ITER# 6 ERROR =  1.360E-03
+ ITER# 7 ERROR =  7.330E-05
+ ITER# 8 ERROR =  6.126E-07
+ ITER# 9 ERROR =  2.442E-09
+ ITER#10 ERROR =  8.806E-12
+        Z-VECTOR CONVERGED
+ MAXIMUM MEMORY DURING TDDFT RESPONSES=    245990 WORDS.
+ ..... DONE WITH TD-DFT EXCITED STATE RESPONSE AND DENSITY MATRIX .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE SF-DFT GRADIENT=   1110584 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  4     ENERGY=     -75.2327152
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000     1.1590171
+    2  H            1.0     0.0000000     0.0000000    -1.1590171
+
+          MAXIMUM GRADIENT = 1.1590171    RMS GRADIENT = 0.6691588
+
+ NSERCH:   4  E=      -75.2327152304  GRAD. MAX=  1.1590171  R.M.S.=  0.6691588
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS   0.1237080757
+          PREDICTED ENERGY CHANGE WAS  -0.0839338403 RATIO= -1.474
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.025538
+          RADIUS OF STEP TAKEN=   0.02554  CURRENT TRUST RADIUS=   0.05000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   5 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000   0.0000000000   0.1892501261
+ H           1.0   0.0000000000   0.0000000000   0.7807498739
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H
+
+   1 O       0.0000000    0.5914997 *
+   2 H       0.5914997 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                2712
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  5.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  1.50E-02 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -75.3013282136   -75.3013282136   0.012599682   0.014316525
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   2  1      -75.3012344020     0.0000938116   0.010756719   0.008120671
+   3  2      -75.3012500076    -0.0000156056   0.004797523   0.006777907
+   4  3      -75.3012935434    -0.0000435358   0.000061320   0.000213207
+   5  4      -75.3012935652    -0.0000000218   0.000028033   0.000018278
+   6  5      -75.3012935655    -0.0000000002   0.000006316   0.000002722
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.2 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -75.3012935655 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.3674207540
+ TOTAL ELECTRON NUMBER             =         8.9999999842
+
+ Alpha HOMO=    -9.585062 eV, LUMO=    3.862443 eV, gap=   13.447505 eV
+
+  Beta HOMO=    -8.836754 eV, LUMO=   -4.783252 eV, gap=    4.053502 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.751
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     4 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     5 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    6) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     8 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     9 (    9) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (   10) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    11 (   11) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    12 (   12) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    13 (   13) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    14 (   14) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    15 (   15) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    16 (   16) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    17 (   17) HAS LZ(WEIGHT)= 0.00(100.0%)
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     4 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     5 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    6) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     8 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     9 (    9) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (   10) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    11 (   11) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    12 (   12) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    13 (   13) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    14 (   14) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    15 (   15) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    16 (   16) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    17 (   17) HAS LZ(WEIGHT)= 0.00(100.0%)
+ ...... END OF UHF CALCULATION ......
+
+                    TDDFT CALCULATION FOR SCFTYP=UHF
+                          CODED BY SOOHAENG YOO
+
+ -TDDFT RUNTIME PARAMETERS-
+    TRIPLET  = F
+    NONEQ    = T
+    NSTATE   =                    3
+    IROOT    =                    1
+    NTRIAL   =                    5
+    MAXVEC   =                   50
+    ILENG    =                  200
+    MAXGRD   =                10350
+    NRAD     =                   48
+    NLEB     =                  110
+ GAS PHASE COMPUTATION
+
+ FOR AN EULER-MACLAURIN QUADRATURE USING  48 RADIAL POINTS:
+ SMALLEST GAUSSIAN PRIMITIVE EXPONENT=        0.1612777588 OF TYPE -S-
+ ON ATOM NUMBER   2 HAS RADIAL NORMALIZATION=  1.000000
+  LARGEST GAUSSIAN PRIMITIVE EXPONENT=     5484.6716600000 OF TYPE -S-
+ ON ATOM NUMBER   1 HAS RADIAL NORMALIZATION=  1.000000
+
+ MEMORY REQUIRED FOR TD-DFT/UHF -B3LYP   ITERATIONS IS    266704 WORDS.
+                SPIN  NOCC       NVIR   (HARTREE)    (EV)
+  TRIAL VEC. 1   (B)     4  --->    5    0.148963    4.0535
+  TRIAL VEC. 2   (B)     3  --->    5    0.304485    8.2855
+  TRIAL VEC. 3   (B)     4  --->    6    0.472553   12.8588
+  TRIAL VEC. 4   (A)     5  --->    6    0.494187   13.4475
+  TRIAL VEC. 5   (A)     4  --->    6    0.570303   15.5187
+ INITIAL VECTORS / MXVEC                     5 /                   60
+ ITERATION #                     1
+    CURRENT VECTORS    1 TO   5 (   5 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.295120 EV  (B)
+    STATE NUMBER   2  ENERGY =    5.040123 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.903059 EV  (B)
+    MAX ERROR =  4.669E-02 / 1.000E-07
+ ITERATION #                     2
+    CURRENT VECTORS    6 TO  11 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.035210 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.750061 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.860154 EV  (B)
+    MAX ERROR =  1.269E-03 / 1.000E-07
+ ITERATION #                     3
+    CURRENT VECTORS   12 TO  17 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.031648 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.740486 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.859599 EV  (B)
+    MAX ERROR =  6.211E-06 / 1.000E-07
+ ITERATION #                     4
+    CURRENT VECTORS   18 TO  23 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.031647 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.740425 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.859592 EV  (B)
+    MAX ERROR =  3.880E-08 / 1.000E-07
+
+    TD-DFT/UHF -B3LYP    CALCULATION CONVERGED
+ NUMBER OF USED VECTORS / MAX =  23 /  60
+ NUMBER OF ITERATIONS   / MAX =   4 / 100
+ NUMBER OF SINGLE EXCITATIONS =    60
+ NUMBER OF ATOMIC ORBITALS    =  17
+ NUMBER OF ELECTRONS          =           9.0000294
+
+          RESULTS FOR EXCITED STATES WITH SPIN PROJECTION MS=  0
+
+ STATE #   1  ENERGY =    0.031647 EV
+ OSCILLATOR STRENGTH =    0.000000
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      5       8 (ALP)  -0.041984      -0.041904
+      4       9 (ALP)   0.041979       0.041911
+      2      14 (ALP)  -0.049872      -0.049852
+      3      14 (ALP)  -0.037970      -0.037945
+      4       5 (BET)   2.062314       1.804087
+      4       9 (BET)  -0.096139      -0.087572
+
+ STATE #   2  ENERGY =    4.740425 EV
+ OSCILLATOR STRENGTH =    0.008102
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      2       5 (BET)   0.030647       0.012134
+      3       5 (BET)   0.998504       0.004314
+      3       9 (BET)  -0.039069      -0.005289
+
+ STATE #   3  ENERGY =   10.859592 EV
+ OSCILLATOR STRENGTH =    0.008857
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      5       6 (ALP)  -0.330452      -0.010138
+      4       6 (BET)   0.943394       0.004927
+
+                  SUMMARY OF TDDFT RESULTS, STATES WITH MS=  0
+
+   STATE             ENERGY     EXCITATION      TRANSITION DIPOLE    OSCILLATOR
+                    HARTREE          EV         X       Y       Z     STRENGTH
+   0             -75.3012935655    0.000
+   1             -75.3001305697    0.032    -0.0000  0.0000 -0.0000    0.000
+   2             -75.1270861331    4.740     0.2641 -0.0006  0.0000    0.008
+   3             -74.9022109003   10.860     0.0004  0.1825 -0.0000    0.009
+
+ SELECTING EXCITED STATE IROOT=   1 AT E=      -75.3001305697
+ AS THE STATE OF INTEREST.
+
+ ..... DONE WITH TD-DFT/UHF -B3LYP    EXCITATION ENERGIES .....
+       START Z-VECTOR LOOP
+ INITIAL ERROR =  1.978E+00, MUST CONVERGE TO 1.000E-10
+ ITER# 1 ERROR =  6.609E-03
+ ITER# 2 ERROR =  7.854E-04
+ ITER# 3 ERROR =  1.186E-05
+ ITER# 4 ERROR =  1.544E-06
+ ITER# 5 ERROR =  8.059E-05
+ ITER# 6 ERROR =  1.216E-03
+ ITER# 7 ERROR =  6.549E-05
+ ITER# 8 ERROR =  5.832E-07
+ ITER# 9 ERROR =  2.692E-09
+ ITER#10 ERROR =  1.327E-11
+        Z-VECTOR CONVERGED
+ MAXIMUM MEMORY DURING TDDFT RESPONSES=    246065 WORDS.
+ ..... DONE WITH TD-DFT EXCITED STATE RESPONSE AND DENSITY MATRIX .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE SF-DFT GRADIENT=   1110888 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  5     ENERGY=     -75.3001306
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000    -0.1203817
+    2  H            1.0     0.0000000     0.0000000     0.1203817
+
+          MAXIMUM GRADIENT = 0.1203817    RMS GRADIENT = 0.0695024
+
+ NSERCH:   5  E=      -75.3001305697  GRAD. MAX=  0.1203817  R.M.S.=  0.0695024
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS  -0.0674153392
+          PREDICTED ENERGY CHANGE WAS  -0.0209293889 RATIO=  3.221
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.002403
+          RADIUS OF STEP TAKEN=   0.00240  CURRENT TRUST RADIUS=   0.05000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   6 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000   0.0000000000   0.1901492559
+ H           1.0   0.0000000000   0.0000000000   0.7798507441
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H
+
+   1 O       0.0000000    0.5897015 *
+   2 H       0.5897015 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                2712
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+              U-B3LYP SCF CALCULATION
+         DENSITY MATRIX CONVERGENCE THRESHOLD=  2.00E-05
+     COARSE -> FINE DFT GRID SWITCH THRESHOLD=  6.00E-03 (SWITCH IN $DFT)
+                   HF -> DFT SWITCH THRESHOLD=  5.00E-03 (SWOFF IN $DFT)
+
+ DFT CODE IS SWITCHING FROM THE FINE GRID NRAD= 96,  NLEB=  302
+                      TO THE COARSE GRID NRAD0= 24, NLEB0=  110
+
+ ITER EX      TOTAL ENERGY        E CHANGE  DENSITY CHANGE    DIIS ERROR
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   1  0      -75.2956333531   -75.2956333531   0.002229271   0.001422217
+ DFT CODE IS SWITCHING BACK TO THE FINE GRID
+          * * *   INITIATING DIIS PROCEDURE   * * *
+   2  1      -75.2953417183     0.0002916348   0.001298892   0.000665185
+   3  2      -75.2953419486    -0.0000002304   0.000294866   0.000401365
+   4  3      -75.2953420355    -0.0000000869   0.000068580   0.000114477
+   5  4      -75.2953420435    -0.0000000080   0.000005843   0.000006631
+   6  5      -75.2953420436    -0.0000000000   0.000006363   0.000002789
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.3 SECONDS (       0.1 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL U-B3LYP ENERGY IS      -75.2953420436 AFTER   6 ITERATIONS
+ DFT EXCHANGE + CORRELATION ENERGY =        -7.3688371474
+ TOTAL ELECTRON NUMBER             =         8.9999999835
+
+ Alpha HOMO=    -9.589924 eV, LUMO=    3.865439 eV, gap=   13.455363 eV
+
+  Beta HOMO=    -8.841459 eV, LUMO=   -4.787512 eV, gap=    4.053947 eV
+
+          SPIN SZ   =    0.500
+          S-SQUARED =    0.751
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     4 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     5 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    6) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     8 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     9 (    9) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (   10) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    11 (   11) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    12 (   12) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    13 (   13) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    14 (   14) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    15 (   15) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    16 (   16) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    17 (   17) HAS LZ(WEIGHT)= 0.00(100.0%)
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     4 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     5 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    6) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     8 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     9 (    9) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (   10) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    11 (   11) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    12 (   12) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    13 (   13) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    14 (   14) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    15 (   15) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    16 (   16) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    17 (   17) HAS LZ(WEIGHT)= 0.00(100.0%)
+ ...... END OF UHF CALCULATION ......
+
+                    TDDFT CALCULATION FOR SCFTYP=UHF
+                          CODED BY SOOHAENG YOO
+
+ -TDDFT RUNTIME PARAMETERS-
+    TRIPLET  = F
+    NONEQ    = T
+    NSTATE   =                    3
+    IROOT    =                    1
+    NTRIAL   =                    5
+    MAXVEC   =                   50
+    ILENG    =                  200
+    MAXGRD   =                10345
+    NRAD     =                   48
+    NLEB     =                  110
+ GAS PHASE COMPUTATION
+
+ FOR AN EULER-MACLAURIN QUADRATURE USING  48 RADIAL POINTS:
+ SMALLEST GAUSSIAN PRIMITIVE EXPONENT=        0.1612777588 OF TYPE -S-
+ ON ATOM NUMBER   2 HAS RADIAL NORMALIZATION=  1.000000
+  LARGEST GAUSSIAN PRIMITIVE EXPONENT=     5484.6716600000 OF TYPE -S-
+ ON ATOM NUMBER   1 HAS RADIAL NORMALIZATION=  1.000000
+
+ MEMORY REQUIRED FOR TD-DFT/UHF -B3LYP   ITERATIONS IS    266634 WORDS.
+                SPIN  NOCC       NVIR   (HARTREE)    (EV)
+  TRIAL VEC. 1   (B)     4  --->    5    0.148980    4.0539
+  TRIAL VEC. 2   (B)     3  --->    5    0.304517    8.2863
+  TRIAL VEC. 3   (B)     4  --->    6    0.472836   12.8665
+  TRIAL VEC. 4   (A)     5  --->    6    0.494476   13.4554
+  TRIAL VEC. 5   (A)     4  --->    6    0.570606   15.5270
+ INITIAL VECTORS / MXVEC                     5 /                   60
+ ITERATION #                     1
+    CURRENT VECTORS    1 TO   5 (   5 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.295068 EV  (B)
+    STATE NUMBER   2  ENERGY =    5.041149 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.910885 EV  (B)
+    MAX ERROR =  4.678E-02 / 1.000E-07
+ ITERATION #                     2
+    CURRENT VECTORS    6 TO  11 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.035151 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.750533 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.868071 EV  (B)
+    MAX ERROR =  1.270E-03 / 1.000E-07
+ ITERATION #                     3
+    CURRENT VECTORS   12 TO  17 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.031585 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.740959 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.867519 EV  (B)
+    MAX ERROR =  6.208E-06 / 1.000E-07
+ ITERATION #                     4
+    CURRENT VECTORS   18 TO  23 (   6 VECTORS)
+    STATE NUMBER   1  ENERGY =    0.031584 EV  (B)
+    STATE NUMBER   2  ENERGY =    4.740898 EV  (B)
+    STATE NUMBER   3  ENERGY =   10.867511 EV  (B)
+    MAX ERROR =  3.909E-08 / 1.000E-07
+
+    TD-DFT/UHF -B3LYP    CALCULATION CONVERGED
+ NUMBER OF USED VECTORS / MAX =  23 /  60
+ NUMBER OF ITERATIONS   / MAX =   4 / 100
+ NUMBER OF SINGLE EXCITATIONS =    60
+ NUMBER OF ATOMIC ORBITALS    =  17
+ NUMBER OF ELECTRONS          =           9.0000303
+
+          RESULTS FOR EXCITED STATES WITH SPIN PROJECTION MS=  0
+
+ STATE #   1  ENERGY =    0.031584 EV
+ OSCILLATOR STRENGTH =    0.000000
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      5       8 (ALP)   0.042030       0.041946
+      4       9 (ALP)  -0.042025      -0.041953
+      2      14 (ALP)  -0.049876      -0.049853
+      3      14 (ALP)  -0.038054      -0.038027
+      4       5 (BET)   2.063946       1.805953
+      4       9 (BET)  -0.096213      -0.087650
+
+ STATE #   2  ENERGY =    4.740898 EV
+ OSCILLATOR STRENGTH =    0.008135
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      2       5 (BET)  -0.030694      -0.012136
+      3       5 (BET)  -0.998501      -0.004272
+      3       9 (BET)   0.039089       0.005293
+
+ STATE #   3  ENERGY =   10.867511 EV
+ OSCILLATOR STRENGTH =    0.008901
+                      EXCITATION  DE-EXCITATION
+     OCC     VIR       AMPLITUDE      AMPLITUDE
+      I       A          X(I->A)        Y(A->I)
+     ---     ---        --------       --------
+      5       6 (ALP)  -0.330377      -0.010130
+      4       6 (BET)  -0.943421      -0.004920
+
+                  SUMMARY OF TDDFT RESULTS, STATES WITH MS=  0
+
+   STATE             ENERGY     EXCITATION      TRANSITION DIPOLE    OSCILLATOR
+                    HARTREE          EV         X       Y       Z     STRENGTH
+   0             -75.2953420436    0.000
+   1             -75.2941813672    0.032    -0.0000 -0.0000  0.0000    0.000
+   2             -75.1211172542    4.741    -0.2646  0.0006 -0.0000    0.008
+   3             -74.8959683468   10.868     0.0004  0.1828 -0.0000    0.009
+
+ SELECTING EXCITED STATE IROOT=   1 AT E=      -75.2941813672
+ AS THE STATE OF INTEREST.
+
+ ..... DONE WITH TD-DFT/UHF -B3LYP    EXCITATION ENERGIES .....
+       START Z-VECTOR LOOP
+ INITIAL ERROR =  1.985E+00, MUST CONVERGE TO 1.000E-10
+ ITER# 1 ERROR =  6.631E-03
+ ITER# 2 ERROR =  7.871E-04
+ ITER# 3 ERROR =  1.186E-05
+ ITER# 4 ERROR =  1.427E-06
+ ITER# 5 ERROR =  7.267E-05
+ ITER# 6 ERROR =  1.200E-03
+ ITER# 7 ERROR =  6.593E-05
+ ITER# 8 ERROR =  5.835E-07
+ ITER# 9 ERROR =  2.652E-09
+ ITER#10 ERROR =  1.276E-11
+        Z-VECTOR CONVERGED
+ MAXIMUM MEMORY DURING TDDFT RESPONSES=    245990 WORDS.
+ ..... DONE WITH TD-DFT EXCITED STATE RESPONSE AND DENSITY MATRIX .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+ MEMORY FOR GRID POINT CONTRIBUTIONS TO THE SF-DFT GRADIENT=   1110728 WORDS.
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  6     ENERGY=     -75.2941814
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000    -0.0716164
+    2  H            1.0     0.0000000     0.0000000     0.0716164
+
+          MAXIMUM GRADIENT = 0.0716164    RMS GRADIENT = 0.0413477
+
+ NSERCH:   6  E=      -75.2941813672  GRAD. MAX=  0.0716164  R.M.S.=  0.0413477
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS   0.0059492024
+          PREDICTED ENERGY CHANGE WAS  -0.0002045416 RATIO=-29.086
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.003529
+          RADIUS OF STEP TAKEN=   0.00353  CURRENT TRUST RADIUS=   0.05000
+
+      ***** FAILURE TO LOCATE STATIONARY POINT, TOO MANY STEPS TAKEN *****
+     UPDATED HESSIAN, GEOMETRY, AND VECTORS WILL BE PUNCHED FOR RESTART
+ **** THE GEOMETRY SEARCH IS NOT CONVERGED! ****
+
+ THE NEXT PREDICTED SET OF COORDINATES FOLLOWS.  THEIR
+ ENERGY AND GRADIENT IS UNKNOWN.  YOU MAY PREFER TO RESTART
+ WITH SOME OTHER COORDINATES THAN THESE.
+
+ YOU SHOULD RESTART "OPTIMIZE" RUNS WITH THE COORDINATES
+ WHOSE ENERGY IS LOWEST.  RESTART "SADPOINT" RUNS WITH THE
+ COORDINATES WHOSE RMS GRADIENT IS SMALLEST.  THESE ARE NOT
+ ALWAYS THE LAST POINT COMPUTED!
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000   0.0000000000   0.1914697120
+ H           1.0   0.0000000000   0.0000000000   0.7785302880
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H
+
+   1 O       0.0000000    0.5870606 *
+   2 H       0.5870606 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+
+          NUCLEAR ENERGY    =        7.2112115283
+          ELECTRONIC ENERGY =        0.0000000000
+          TOTAL ENERGY      =        0.0000000000
+
+          SPIN SZ   =   0.500
+          S-SQUARED =   0.751
+
+          ------------------
+          MOLECULAR ORBITALS
+          ------------------
+
+          **** ALPHA SET ****
+
+                      1          2          3          4          5
+                  -19.1885    -1.1846    -0.5158    -0.4286    -0.3524
+                     A          A          A          A          A
+    1  O  1  S   -0.992364   0.214941   0.102650   0.000000   0.000000
+    2  O  1  S   -0.027898  -0.471378  -0.230166   0.000000   0.000000
+    3  O  1  X    0.000000   0.000000   0.000000  -0.697850   0.001630
+    4  O  1  Y    0.000000   0.000000   0.000000   0.001679   0.677740
+    5  O  1  Z   -0.002954  -0.251784   0.577642   0.000000   0.000000
+    6  O  1  S   -0.014295  -0.281389  -0.489883   0.000000   0.000000
+    7  O  1  X    0.000000   0.000000   0.000000  -0.445704   0.001128
+    8  O  1  Y    0.000000   0.000000   0.000000   0.001072   0.468720
+    9  O  1  Z   -0.001684  -0.000132   0.246438   0.000000   0.000000
+   10  O  1 XX    0.008897  -0.003165  -0.020246   0.000000   0.000000
+   11  O  1 YY    0.009157   0.019129  -0.003241   0.000000   0.000000
+   12  O  1 ZZ    0.007014  -0.009329   0.047897   0.000000   0.000000
+   13  O  1 XY    0.000001   0.000062   0.000047   0.000000   0.000000
+   14  O  1 XZ    0.000000   0.000000   0.000000  -0.048657   0.000116
+   15  O  1 YZ    0.000000   0.000000   0.000000   0.000117   0.048250
+   16  H  2  S    0.002834  -0.306500   0.240359   0.000000   0.000000
+   17  H  2  S    0.003316  -0.021762   0.079746   0.000000   0.000000
+
+                      6          7          8          9         10
+                    0.1421     0.7885     0.8121     0.8603     1.1435
+                     A          A          A          A          A
+    1  O  1  S   -0.096806  -0.000496   0.000000   0.000000  -0.071852
+    2  O  1  S    0.078596   0.558545   0.000000   0.000000  -1.298501
+    3  O  1  X    0.000000   0.000000  -0.920722  -0.002249   0.000000
+    4  O  1  Y    0.000000   0.000000   0.002213  -0.935580   0.000000
+    5  O  1  Z    0.153720  -0.634744   0.000000   0.000000   0.074670
+    6  O  1  S    1.766015  -0.264583   0.000000   0.000000   4.235498
+    7  O  1  X    0.000000   0.000000   1.066312   0.002539   0.000000
+    8  O  1  Y    0.000000   0.000000  -0.002563   1.056427   0.000000
+    9  O  1  Z    0.474493   1.338096   0.000000   0.000000   1.254628
+   10  O  1 XX   -0.079854   0.190180   0.000000   0.000000  -0.237762
+   11  O  1 YY   -0.083579   0.175442   0.000000   0.000000  -0.285837
+   12  O  1 ZZ   -0.039864   0.263229   0.000000   0.000000  -0.603533
+   13  O  1 XY   -0.000010  -0.000041   0.000000   0.000000  -0.000133
+   14  O  1 XZ    0.000000   0.000000  -0.002453  -0.000012   0.000000
+   15  O  1 YZ    0.000000   0.000000   0.000006  -0.004967   0.000000
+   16  H  2  S   -0.001406  -0.551354   0.000000   0.000000  -0.726166
+   17  H  2  S   -2.255771  -0.417816   0.000000   0.000000  -2.066878
+
+                     11         12         13         14         15
+                    1.4277     1.6477     1.6964     1.7356     1.7379
+                     A          A          A          A          A
+    1  O  1  S    0.020761   0.000000   0.000000   0.000000   0.008892
+    2  O  1  S    1.135057   0.000000   0.000000  -0.000004  -0.055341
+    3  O  1  X    0.000000  -0.036258  -0.000090   0.000000   0.000000
+    4  O  1  Y    0.000000   0.000087  -0.037393   0.000000   0.000000
+    5  O  1  Z    0.624358   0.000000   0.000000  -0.000002  -0.039966
+    6  O  1  S   -2.223052   0.000000   0.000000   0.000004  -0.037466
+    7  O  1  X    0.000000  -0.019093  -0.000042   0.000000   0.000000
+    8  O  1  Y    0.000000   0.000046  -0.017389   0.000000   0.000000
+    9  O  1  Z   -0.564944   0.000000   0.000000   0.000001  -0.023704
+   10  O  1 XX    0.545511   0.000000   0.000000  -0.004150   0.856768
+   11  O  1 YY    0.432773   0.000000   0.000000   0.004150  -0.870511
+   12  O  1 ZZ   -0.336617   0.000000   0.000000   0.000000   0.040066
+   13  O  1 XY   -0.000314   0.000000   0.000000  -0.999989  -0.004779
+   14  O  1 XZ    0.000000   0.998810   0.002402   0.000000   0.000000
+   15  O  1 YZ    0.000000  -0.002402   0.998820   0.000000   0.000000
+   16  H  2  S   -0.626800   0.000000   0.000000   0.000003   0.085032
+   17  H  2  S    1.451508   0.000000   0.000000  -0.000004  -0.009945
+
+          **** BETA SET ****
+
+                      1          2          3          4          5
+                  -19.1636    -1.1214    -0.4805    -0.3249    -0.1759
+                     A          A          A          A          A
+    1  O  1  S   -0.992855   0.209154  -0.108109   0.000000   0.000000
+    2  O  1  S   -0.026667  -0.445863   0.233432   0.000000   0.000000
+    3  O  1  X    0.000000   0.000000   0.000000  -0.001597  -0.620806
+    4  O  1  Y    0.000000   0.000000   0.000000  -0.666319   0.001487
+    5  O  1  Z   -0.002952  -0.263059  -0.560846   0.000000   0.000000
+    6  O  1  S   -0.012437  -0.262771   0.512604   0.000000   0.000000
+    7  O  1  X    0.000000   0.000000   0.000000  -0.001154  -0.530896
+    8  O  1  Y    0.000000   0.000000   0.000000  -0.481569   0.001274
+    9  O  1  Z   -0.001474   0.002092  -0.254734   0.000000   0.000000
+   10  O  1 XX    0.008522   0.017735   0.002482   0.000000   0.000000
+   11  O  1 YY    0.008147   0.008691   0.008173   0.000000   0.000000
+   12  O  1 ZZ    0.006025  -0.019030  -0.037735   0.000000   0.000000
+   13  O  1 XY   -0.000001  -0.000025   0.000015   0.000000   0.000000
+   14  O  1 XZ    0.000000   0.000000   0.000000  -0.000114  -0.046452
+   15  O  1 YZ    0.000000   0.000000   0.000000  -0.047432   0.000112
+   16  H  2  S    0.002850  -0.329362  -0.235922   0.000000   0.000000
+   17  H  2  S    0.002753  -0.037544  -0.075943   0.000000   0.000000
+
+                      6          7          8          9         10
+                    0.1479     0.8029     0.8762     0.9103     1.1663
+                     A          A          A          A          A
+    1  O  1  S   -0.099088   0.003228   0.000000   0.000000   0.075699
+    2  O  1  S    0.064158  -0.548005   0.000000   0.000000   1.301665
+    3  O  1  X    0.000000   0.000000   0.002254   0.974228   0.000000
+    4  O  1  Y    0.000000   0.000000   0.943731  -0.002328   0.000000
+    5  O  1  Z    0.152238   0.640722   0.000000   0.000000  -0.077779
+    6  O  1  S    1.809618   0.203745   0.000000   0.000000  -4.268519
+    7  O  1  X    0.000000   0.000000  -0.002511  -1.026641   0.000000
+    8  O  1  Y    0.000000   0.000000  -1.050654   0.002453   0.000000
+    9  O  1  Z    0.479669  -1.353537   0.000000   0.000000  -1.251360
+   10  O  1 XX   -0.086954  -0.174270   0.000000   0.000000   0.278684
+   11  O  1 YY   -0.084608  -0.180875   0.000000   0.000000   0.273917
+   12  O  1 ZZ   -0.039582  -0.269004   0.000000   0.000000   0.612472
+   13  O  1 XY    0.000005  -0.000017   0.000000   0.000000  -0.000008
+   14  O  1 XZ    0.000000   0.000000   0.000015   0.010342   0.000000
+   15  O  1 YZ    0.000000   0.000000   0.006537  -0.000025   0.000000
+   16  H  2  S    0.004589   0.562009   0.000000   0.000000   0.726109
+   17  H  2  S   -2.276778   0.453243   0.000000   0.000000   2.065187
+
+                     11         12         13         14         15
+                    1.4603     1.7053     1.7101     1.7992     1.8068
+                     A          A          A          A          A
+    1  O  1  S   -0.017048   0.000000   0.000000   0.000000  -0.000052
+    2  O  1  S   -1.148424   0.000000   0.000000   0.000007   0.032200
+    3  O  1  X    0.000000  -0.000081   0.038957   0.000000   0.000000
+    4  O  1  Y    0.000000  -0.037817  -0.000085   0.000000   0.000000
+    5  O  1  Z   -0.625144   0.000000   0.000000   0.000003   0.015496
+    6  O  1  S    2.194722   0.000000   0.000000  -0.000015  -0.048556
+    7  O  1  X    0.000000  -0.000035   0.014060   0.000000   0.000000
+    8  O  1  Y    0.000000  -0.015992  -0.000030   0.000000   0.000000
+    9  O  1  Z    0.544347   0.000000   0.000000  -0.000005  -0.005504
+   10  O  1 XX   -0.469013   0.000000   0.000000  -0.004244   0.881256
+   11  O  1 YY   -0.514464   0.000000   0.000000   0.004239  -0.850119
+   12  O  1 ZZ    0.328995   0.000000   0.000000   0.000006  -0.004109
+   13  O  1 XY   -0.000129   0.000000   0.000000  -0.999988  -0.004896
+   14  O  1 XZ    0.000000   0.002161  -0.998865   0.000000   0.000000
+   15  O  1 YZ    0.000000   0.998851   0.002161   0.000000   0.000000
+   16  H  2  S    0.641749   0.000000   0.000000  -0.000005  -0.023993
+   17  H  2  S   -1.424265   0.000000   0.000000   0.000012   0.029124
+
+     PROPERTIES FOR THE B3LYP    DFT FUNCTIONAL
+      USING THE RELAXED DENSITY OF EXCITED STATE    1
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -116.9048936525
+                TWO ELECTRON ENERGY =      34.4317953609
+           NUCLEAR REPULSION ENERGY =       7.1789169243
+                                      ------------------
+                       TOTAL ENERGY =     -75.2941813672
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      34.4317953609
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -193.4840273280
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       7.1789169243
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -151.8733150428
+               TOTAL KINETIC ENERGY =      76.5791336756
+                 VIRIAL RATIO (V/T) =       1.9832205949
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+        ALPHA ORBITALS
+
+                      1          2          3          4          5
+
+                  1.000000   1.000000   1.000000   1.000000   1.000000
+
+    1             1.000732   0.718593   0.937486   1.000000   1.000000
+    2            -0.000732   0.281407   0.062514   0.000000   0.000000
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+         BETA ORBITALS
+
+                      1          2          3          4
+
+                  1.000000   1.000000   1.000000   1.000000
+
+    1             1.000674   0.682667   0.947098   1.000000
+    2            -0.000674   0.317333   0.052902   0.000000
+
+     ATOMIC SPIN POPULATION (ALPHA MINUS BETA)
+       ATOM         MULL.POP.                    LOW.POP.
+    1 O             1.021775                     1.009891
+    2 H            -0.021775                    -0.009891
+
+
+          ********* ALL ELECTRONS ********
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99288     1.97732
+              2  O  1  S      0.94391     0.72675
+              3  O  1  X      5.02796     4.92538
+              4  O  1  Y     -3.16322    -3.11029
+              5  O  1  Z      1.14619     1.08248
+              6  O  1  S      0.87674     0.46511
+              7  O  1  X      3.50660     3.60918
+              8  O  1  Y     -2.37822    -2.43115
+              9  O  1  Z      0.34595     0.49698
+             10  O  1 XX     -0.09106     0.10198
+             11  O  1 YY      0.06805     0.21963
+             12  O  1 ZZ     -0.00026     0.18872
+             13  O  1 XY      0.00903     0.00903
+             14  O  1 XZ      0.01905     0.01905
+             15  O  1 YZ     -0.01216    -0.01216
+             16  H  2  S      0.68751     0.58192
+             17  H  2  S      0.02108     0.15008
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2
+
+    1    7.9835941
+    2    0.3078201   0.4007658
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.291414   -0.291414         8.267997   -0.267997
+    2 H             0.708586    0.291414         0.732003    0.267997
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.587  0.877
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O              -117.736       0.877    -118.613
+    2 H                 0.872       0.877      -0.005
+
+          ATOMIC SPIN DENSITY AT THE NUCLEUS (A.U.)
+                            SPIN DENS    ALPHA DENS     BETA DENS
+    1  O            8.0     0.0772096     145.47882     145.40161
+    2  H            1.0    -0.0116221       0.48188       0.49350
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.000000    0.427583        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+    -0.000000   -0.000000    1.499367    1.499367
+ ...... END OF PROPERTY EVALUATION ......
+  $VIB
+          IVIB=   0 IATOM=   0 ICOORD=   0 E=      -75.2941813672
+  0.000000000E+00 0.000000000E+00-7.161639757E-02 0.000000000E+00 0.000000000E+00
+  7.161639757E-02
+ -3.934249893E-09-4.969447001E-10 1.499367268E+00
+ ......END OF GEOMETRY SEARCH......
+ EXECUTION OF GAMESS TERMINATED NORMALLY DATE
+Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+
+Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG IEEE_DENORMAL

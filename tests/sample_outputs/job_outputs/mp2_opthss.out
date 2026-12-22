@@ -1,0 +1,3895 @@
+          *******************************************************
+          *                                                     *
+          *      GAMESS VERSION = 15 JUL 2024 (R2 Patch 1)          *
+          *                                                     *
+          *              doi.org/10.1063/5.0005188              *
+          *                                                     *
+          **************** 64 BIT LINUX VERSION *****************
+
+
+            ECHO OF THE FIRST FEW INPUT CARDS -
+ INPUT CARD> $CONTRL SCFTYP=RHF RUNTYP=OPTIMIZE MPLEVL=2 $END
+ INPUT CARD> $STATPT HSSEND=.T. OPTTOL=0.0001 $END
+ INPUT CARD> $BASIS GBASIS=N31 NGAUSS=6 NDFUNC=1 $END
+ INPUT CARD> $SYSTEM MWORDS=100 $END
+ INPUT CARD> $DATA
+ INPUT CARD>aud_mp2_opthss
+ INPUT CARD>C1
+ INPUT CARD>O 8.0 0.0 0.0 0.1173
+ INPUT CARD>H 1.0 0.0 0.7572 -0.4692
+ INPUT CARD>H 1.0 0.0 -0.7572 -0.4692
+ INPUT CARD> $END
+    100000000 WORDS OF MEMORY AVAILABLE
+
+     BASIS OPTIONS
+     -------------
+     GBASIS=N31          IGAUSS=       6      POLAR=POPN31
+     NDFUNC=       1     NFFUNC=       0     DIFFSP=       F
+     NPFUNC=       0      DIFFS=       F     BASNAM=
+
+
+     RUN TITLE
+     ---------
+ aud_mp2_opthss
+
+ THE POINT GROUP OF THE MOLECULE IS C1
+ THE ORDER OF THE PRINCIPAL AXIS IS     0
+
+ ATOM      ATOMIC                      COORDINATES (BOHR)
+           CHARGE         X                   Y                   Z
+ O           8.0     0.0000000000        0.0000000000        0.2216648584
+ H           1.0     0.0000000000        1.4309005179       -0.8866594334
+ H           1.0     0.0000000000       -1.4309005179       -0.8866594334
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9577756 *  0.9577756 *
+   2 H       0.9577756 *  0.0000000    1.5144000 *
+   3 H       0.9577756 *  1.5144000 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+
+     ATOMIC BASIS SET
+     ----------------
+ THE CONTRACTED PRIMITIVE FUNCTIONS HAVE BEEN UNNORMALIZED
+ THE CONTRACTED BASIS FUNCTIONS ARE NOW NORMALIZED TO UNITY
+
+  SHELL TYPE  PRIMITIVE        EXPONENT          CONTRACTION COEFFICIENT(S)
+
+ O
+
+      1   S       1          5484.6716600    0.001831074430
+      1   S       2           825.2349460    0.013950172200
+      1   S       3           188.0469580    0.068445078098
+      1   S       4            52.9645000    0.232714335992
+      1   S       5            16.8975704    0.470192897984
+      1   S       6             5.7996353    0.358520852987
+
+      2   L       7            15.5396162   -0.110777549525    0.070874268231
+      2   L       8             3.5999336   -0.148026262701    0.339752839147
+      2   L       9             1.0137618    1.130767015354    0.727158577316
+
+      3   L      10             0.2700058    1.000000000000    1.000000000000
+
+      4   D      11             0.8000000    1.000000000000
+
+ H
+
+      5   S      12            18.7311370    0.033494604338
+      5   S      13             2.8253944    0.234726953484
+      5   S      14             0.6401217    0.813757326146
+
+      6   S      15             0.1612778    1.000000000000
+
+ H
+
+      7   S      16            18.7311370    0.033494604338
+      7   S      17             2.8253944    0.234726953484
+      7   S      18             0.6401217    0.813757326146
+
+      8   S      19             0.1612778    1.000000000000
+
+ TOTAL NUMBER OF BASIS SET SHELLS             =    8
+ NUMBER OF CARTESIAN GAUSSIAN BASIS FUNCTIONS =   19
+ NUMBER OF ELECTRONS                          =   10
+ CHARGE OF MOLECULE                           =    0
+ SPIN MULTIPLICITY                            =    1
+ NUMBER OF OCCUPIED ORBITALS (ALPHA)          =    5
+ NUMBER OF OCCUPIED ORBITALS (BETA )          =    5
+ TOTAL NUMBER OF ATOMS                        =    3
+ THE NUCLEAR REPULSION ENERGY IS        9.1895344284
+
+     $CONTRL OPTIONS
+     ---------------
+ SCFTYP=RHF          RUNTYP=OPTIMIZE     EXETYP=RUN
+ MPLEVL=       2     CITYP =NONE         CCTYP =NONE         VBTYP =NONE
+ DFTTYP=NONE         TDDFT =NONE
+ MULT  =       1     ICHARG=       0     NZVAR =       0     COORD =UNIQUE
+ PP    =NONE         RELWFN=NONE         LOCAL =NONE         NUMGRD=       F
+ ISPHER=      -1     NOSYM =       0     MAXIT =      30     UNITS =ANGS
+ PLTORB=       F     MOLPLT=       F     AIMPAC=       F     FRIEND=
+ NPRINT=       7     IREST =       0     GEOM  =INPUT
+ NORMF =       0     NORMP =       0     ITOL  =      20     ICUT  =       9
+ INTTYP=BEST         GRDTYP=BEST         QMTTOL= 1.0E-06
+
+     $SYSTEM OPTIONS
+     ---------------
+  REPLICATED MEMORY=   100000000 WORDS (ON EVERY NODE).
+ DISTRIBUTED MEMDDI=           0 MILLION WORDS IN AGGREGATE,
+ MEMDDI DISTRIBUTED OVER   2 PROCESSORS IS           0 WORDS/PROCESSOR.
+ TOTAL MEMORY REQUESTED ON EACH PROCESSOR=   100000000 WORDS.
+ TIMLIM=      525600.00 MINUTES, OR     365.0 DAYS.
+ PARALL= T  BALTYP=  DLB     KDIAG=    0  COREFL= F
+ MXSEQ2=     300 MXSEQ3=     150  mem10=         0  mem22=         0
+
+          ----------------
+          PROPERTIES INPUT
+          ----------------
+
+     MOMENTS            FIELD           POTENTIAL          DENSITY
+ IEMOM =       1   IEFLD =       0   IEPOT =       0   IEDEN =       0
+ WHERE =COMASS     WHERE =NUCLEI     WHERE =NUCLEI     WHERE =NUCLEI
+ OUTPUT=BOTH       OUTPUT=BOTH       OUTPUT=BOTH       OUTPUT=BOTH
+ IEMINT=       0   IEFINT=       0                     IEDINT=       0
+                                                       MORB  =       0
+          EXTRAPOLATION IN EFFECT
+          SOSCF IN EFFECT
+ ORBITAL PRINTING OPTION: NPREO=     1    19     2     1
+
+     TARGET OFFLOAD OPTIONS
+     RHF    =       F
+     CPHF    =       F
+     MAKEFP =       F
+
+     INTEGRAL TRANSFORMATION OPTIONS
+     NWORD  =            0
+     CUTTRF = 1.0E-09     MPTRAN =       0
+     DIRTRF =       F     AOINTS =DUP
+
+          INTEGRAL INPUT OPTIONS
+ NOPK  =       1 NORDER=       0 SCHWRZ=       F
+
+          MP2 CONTROL INFORMATION
+          NACORE =        1  NBCORE =        1
+          LMOMP2 =        F  AOINTS = DUP
+          METHOD =        2  NWORD  =               0
+          MP2PRP =        F  OSPT   = NONE
+          CUTOFF = 1.00E-09  CPHFBS = BASISAO
+          CODE   = DDI       SCSPT  = NONE
+
+          NUMBER OF CORE -A-  ORBITALS =     1
+          NUMBER OF CORE -B-  ORBITALS =     1
+          NUMBER OF OCC. -A-  ORBITALS =     5
+          NUMBER OF OCC. -B-  ORBITALS =     5
+          NUMBER OF MOLECULAR ORBITALS =    19
+          NUMBER OF   BASIS  FUNCTIONS =    19
+
+
+     THE POINT GROUP IS C1 , NAXIS= 0, ORDER= 1
+
+     DIMENSIONS OF THE SYMMETRY SUBSPACES ARE
+ A   =   19
+
+ ..... DONE SETTING UP THE RUN .....
+
+
+          STATIONARY POINT LOCATION RUN
+
+ OBTAINING INITIAL HESSIAN, HESS=GUESS
+ CARTESIAN COORDINATE OPTIMIZATION USING BADGER'S RULE FORCE CONSTANT GUESS
+
+          PARAMETERS CONTROLLING GEOMETRY SEARCH ARE
+          METHOD =QA                  UPHESS =BFGS
+          NNEG   =         0          NFRZ   =         0
+          NSTEP  =        50          IFOLOW =         1
+          HESS   =GUESS               RESTAR =         F
+          IHREP  =         0          HSSEND =         T
+          NPRT   =         0          NPUN   =         0
+          OPTTOL = 1.000E-04          RMIN   = 1.500E-03
+          RMAX   = 1.000E-01          RLIM   = 7.000E-02
+          DXMAX  = 3.000E-01          PURIFY =         F
+          MOVIE  =         F          TRUPD  =         T
+          TRMAX  = 5.000E-01          TRMIN  = 5.000E-02
+          ITBMAT =         5          STPT   =         F
+          STSTEP = 1.000E-02          PROJCT=          T
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   0 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000   0.0000000000   0.1173000000
+ H           1.0   0.0000000000   0.7572000000  -0.4692000000
+ H           1.0   0.0000000000  -0.7572000000  -0.4692000000
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          -------------
+          GUESS OPTIONS
+          -------------
+          GUESS =HUCKEL            NORB  =       0          NORDER=       0
+          MIX   =       F          PRTMO =       F          PUNMO =       F
+          TOLZ  = 1.0E-08          TOLE  = 1.0E-05
+          SYMDEN=       F          PURIFY=       F
+
+ INITIAL GUESS ORBITALS GENERATED BY HUCKEL   ROUTINE.
+ HUCKEL GUESS REQUIRES      5056 WORDS.
+
+ SYMMETRIES FOR INITIAL GUESS ORBITALS FOLLOW.   BOTH SET(S).
+     5 ORBITALS ARE OCCUPIED (    1 CORE ORBITALS).
+     2=A        3=A        4=A        5=A        6=A        7=A        8=A
+     9=A       10=A       11=A       12=A       13=A       14=A       15=A
+ ...... END OF INITIAL ORBITAL SELECTION ......
+
+                    AO INTEGRAL TECHNOLOGY
+     S,P,L SHELL ROTATED AXIS INTEGRALS, REPROGRAMMED BY
+        KAZUYA ISHIMURA (IMS) AND JOSE SIERRA (SYNSTAR).
+     S,P,D,L SHELL ROTATED AXIS INTEGRALS PROGRAMMED BY
+        KAZUYA ISHIMURA (INSTITUTE FOR MOLECULAR SCIENCE).
+     S,P,D,F,G SHELL TO TOTAL QUARTET ANGULAR MOMENTUM SUM 5,
+        ERIC PROGRAM BY GRAHAM FLETCHER (ELORET AND NASA ADVANCED
+        SUPERCOMPUTING DIVISION, AMES RESEARCH CENTER).
+     S,P,D,F,G,L SHELL GENERAL RYS QUADRATURE PROGRAMMED BY
+        MICHEL DUPUIS (PACIFIC NORTHWEST NATIONAL LABORATORY).
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   90432 WORDS OF MEMORY.
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    2
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =   34
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =   87
+ II,JST,KST,LST =  5  1  1  1 NREC =         1 INTLOC =  783
+ II,JST,KST,LST =  6  1  1  1 NREC =         1 INTLOC =  947
+ II,JST,KST,LST =  7  1  1  1 NREC =         1 INTLOC = 1950
+ II,JST,KST,LST =  8  1  1  1 NREC =         1 INTLOC = 2629
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7563
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =         9.1895344284
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-06
+     SOSCF WILL OPTIMIZE      70 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     33073 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -75.7620993217   -75.7620993217   0.250238093   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -75.9979527523    -0.2358534306   0.079847910   0.048801769
+   3  2  0      -76.0094123706    -0.0114596183   0.030372271   0.012451034
+   4  3  0      -76.0104800269    -0.0010676563   0.003096740   0.001661928
+   5  4  0      -76.0105007621    -0.0000207353   0.002077622   0.000750280
+   6  5  0      -76.0105047542    -0.0000039921   0.000394270   0.000300326
+   7  6  0      -76.0105049915    -0.0000002373   0.000061596   0.000054950
+   8  7  0      -76.0105049977    -0.0000000062   0.000022355   0.000012200
+   9  8  0      -76.0105049982    -0.0000000005   0.000004787   0.000001652
+  10  9  0      -76.0105049982    -0.0000000000   0.000000388   0.000000304
+  11 10  0      -76.0105049982    -0.0000000000   0.000000113   0.000000061
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0105049982 AFTER  11 ITERATIONS
+
+ Alpha HOMO=   -13.548064 eV, LUMO=    5.731361 eV, gap=   19.279425 eV
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.5605    -1.3415    -0.7066    -0.5710    -0.4979
+                     A          A          A          A          A
+    1  O  1  S    0.994638  -0.209695   0.000000  -0.073350   0.000000
+    2  O  1  S    0.021139   0.475881   0.000000   0.164592   0.000000
+    3  O  1  X   -0.000000  -0.000000   0.000000  -0.000000   0.639639
+    4  O  1  Y   -0.000000  -0.000000   0.507524  -0.000000   0.000000
+    5  O  1  Z   -0.001336  -0.093070   0.000000   0.555311   0.000000
+    6  O  1  S    0.004084   0.439545   0.000000   0.325432   0.000000
+    7  O  1  X   -0.000000  -0.000000   0.000000  -0.000000   0.511446
+    8  O  1  Y   -0.000000  -0.000000   0.306665  -0.000000   0.000000
+    9  O  1  Z    0.000472  -0.050781   0.000000   0.403131   0.000000
+   10  O  1 XX   -0.003912  -0.001234   0.000000   0.011842   0.000000
+   11  O  1 YY   -0.004195   0.026324   0.000000   0.000201   0.000000
+   12  O  1 ZZ   -0.004071   0.021412   0.000000  -0.046350   0.000000
+   13  O  1 XY   -0.000000  -0.000000   0.000000  -0.000000   0.000000
+   14  O  1 XZ   -0.000000  -0.000000   0.000000  -0.000000  -0.033902
+   15  O  1 YZ   -0.000000  -0.000000  -0.051159  -0.000000   0.000000
+   16  H  2  S    0.000332   0.130908   0.230878  -0.141434   0.000000
+   17  H  2  S   -0.000195   0.002005   0.111029  -0.085721   0.000000
+   18  H  3  S    0.000332   0.130908  -0.230878  -0.141434   0.000000
+   19  H  3  S   -0.000195   0.002005  -0.111029  -0.085721   0.000000
+
+                      6          7          8          9         10
+                    0.2106     0.3040     1.0222     1.1316     1.1678
+                     A          A          A          A          A
+    1  O  1  S   -0.100651  -0.000000   0.000000   0.003815  -0.000000
+    2  O  1  S    0.056974  -0.000000   0.000000  -0.922405  -0.000000
+    3  O  1  X    0.000000  -0.000000   0.000000  -0.000000  -0.962730
+    4  O  1  Y    0.000000   0.329546   0.096311  -0.000000  -0.000000
+    5  O  1  Z   -0.217421  -0.000000   0.000000  -0.411743  -0.000000
+    6  O  1  S    1.413650  -0.000000   0.000000   1.636810  -0.000000
+    7  O  1  X    0.000000  -0.000000   0.000000  -0.000000   1.036060
+    8  O  1  Y    0.000000   0.833349   0.659091  -0.000000  -0.000000
+    9  O  1  Z   -0.508478  -0.000000   0.000000   0.703478  -0.000000
+   10  O  1 XX   -0.071579  -0.000000   0.000000  -0.388290  -0.000000
+   11  O  1 YY   -0.056039  -0.000000   0.000000  -0.182546  -0.000000
+   12  O  1 ZZ   -0.043221  -0.000000   0.000000  -0.317514  -0.000000
+   13  O  1 XY    0.000000  -0.000000   0.000000  -0.000000  -0.000000
+   14  O  1 XZ    0.000000  -0.000000   0.000000  -0.000000  -0.014494
+   15  O  1 YZ    0.000000  -0.022479   0.198158  -0.000000  -0.000000
+   16  H  2  S   -0.055335  -0.050196  -0.838924   0.554318  -0.000000
+   17  H  2  S   -1.040664  -1.393375   0.462029  -0.478440  -0.000000
+   18  H  3  S   -0.055335   0.050196   0.838924   0.554318  -0.000000
+   19  H  3  S   -1.040664   1.393375  -0.462029  -0.478440  -0.000000
+
+                     11         12         13         14         15
+                    1.1712     1.3806     1.4341     2.0202     2.0339
+                     A          A          A          A          A
+    1  O  1  S    0.049666   0.000000  -0.085858   0.007219   0.000000
+    2  O  1  S    0.106144   0.000000  -1.416891   0.077508   0.000000
+    3  O  1  X    0.000000   0.000000  -0.000000  -0.000000   0.000000
+    4  O  1  Y    0.000000  -1.037156  -0.000000  -0.000000   0.000000
+    5  O  1  Z    0.764678   0.000000   0.506995  -0.004873   0.000000
+    6  O  1  S   -0.476705   0.000000   3.569739  -0.226834   0.000000
+    7  O  1  X    0.000000   0.000000  -0.000000  -0.000000   0.000000
+    8  O  1  Y    0.000000   1.537021  -0.000000  -0.000000   0.000000
+    9  O  1  Z   -0.377345   0.000000  -1.175216   0.129411   0.000000
+   10  O  1 XX   -0.054286   0.000000  -0.276227  -0.366152   0.000000
+   11  O  1 YY    0.250614   0.000000  -0.644392  -0.581192   0.000000
+   12  O  1 ZZ    0.088063   0.000000  -0.402196   1.008723   0.000000
+   13  O  1 XY    0.000000   0.000000  -0.000000  -0.000000   1.000000
+   14  O  1 XZ    0.000000   0.000000  -0.000000  -0.000000   0.000000
+   15  O  1 YZ    0.000000  -0.018242  -0.000000  -0.000000   0.000000
+   16  H  2  S    0.656101   0.097724  -0.323988   0.077100   0.000000
+   17  H  2  S   -0.353737  -0.913384  -0.783135   0.036317   0.000000
+   18  H  3  S    0.656101  -0.097724  -0.323988   0.077100   0.000000
+   19  H  3  S   -0.353737   0.913384  -0.783135   0.036317   0.000000
+
+                     16         17         18         19
+                    2.0678     2.6216     2.9463     3.9702
+                     A          A          A          A
+    1  O  1  S    0.000000  -0.057449   0.000000  -0.465764
+    2  O  1  S    0.000000  -0.489014   0.000000   0.326948
+    3  O  1  X    0.007736  -0.000000   0.000000   0.000000
+    4  O  1  Y    0.000000  -0.000000   0.018311   0.000000
+    5  O  1  Z    0.000000   0.047801   0.000000   0.116157
+    6  O  1  S    0.000000   1.567765   0.000000   3.621965
+    7  O  1  X    0.032378  -0.000000   0.000000   0.000000
+    8  O  1  Y    0.000000  -0.000000  -0.864399   0.000000
+    9  O  1  Z    0.000000  -0.739663   0.000000  -0.317983
+   10  O  1 XX    0.000000  -1.134456   0.000000  -1.561078
+   11  O  1 YY    0.000000   0.751514   0.000000  -1.526174
+   12  O  1 ZZ    0.000000   0.039842   0.000000  -1.543139
+   13  O  1 XY    0.000000  -0.000000   0.000000   0.000000
+   14  O  1 XZ    0.999320  -0.000000   0.000000   0.000000
+   15  O  1 YZ    0.000000  -0.000000   1.283800   0.000000
+   16  H  2  S    0.000000  -0.840696   0.952011   0.128397
+   17  H  2  S    0.000000  -0.141709  -0.038538  -0.545258
+   18  H  3  S    0.000000  -0.840696  -0.952011   0.128397
+   19  H  3  S    0.000000  -0.141709   0.038538  -0.545258
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -123.0451318678
+                TWO ELECTRON ENERGY =      37.8450924412
+           NUCLEAR REPULSION ENERGY =       9.1895344284
+                                      ------------------
+                       TOTAL ENERGY =     -76.0105049982
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.8450924412
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -198.8644486371
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       9.1895344284
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -151.8298217675
+               TOTAL KINETIC ENERGY =      75.8193167693
+                 VIRIAL RATIO (V/T) =       2.0025216295
+
+  ...... PI ENERGY ANALYSIS ......
+
+ ENERGY ANALYSIS:
+            FOCK ENERGY=    -47.3549468029
+          BARE H ENERGY=   -123.0451318678
+     ELECTRONIC ENERGY =    -85.2000393354
+         KINETIC ENERGY=     75.8193167693
+          N-N REPULSION=      9.1895344284
+           TOTAL ENERGY=    -76.0105049070
+        SIGMA PART(1+2)=    -77.6055823577
+               (K,V1,2)=     71.2644317435   -180.1164140867     31.2463999855
+           PI PART(1+2)=     -7.5944569777
+               (K,V1,2)=      4.5548850258    -18.7480345504      6.5986925469
+  SIGMA SKELETON, ERROR=    -68.4160479293     -0.0000000000
+             MIXED PART= 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+ ...... END OF PI ENERGY ANALYSIS ......
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.000007   1.738236   1.352888   1.775097   2.000000
+    2            -0.000003   0.130882   0.323556   0.112452   0.000000
+    3            -0.000003   0.130882   0.323556   0.112452   0.000000
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99532     1.97770
+              2  O  1  S      0.90352     0.71418
+              3  O  1  X      1.14641     1.12651
+              4  O  1  Y      0.80418     0.74509
+              5  O  1  Z      0.94456     0.90049
+              6  O  1  S      0.92087     0.48248
+              7  O  1  X      0.85129     0.87119
+              8  O  1  Y      0.52671     0.58790
+              9  O  1  Z      0.69135     0.74057
+             10  O  1 XX      0.00278     0.16870
+             11  O  1 YY      0.03670     0.20348
+             12  O  1 ZZ      0.01824     0.18008
+             13  O  1 XY      0.00000     0.00000
+             14  O  1 XZ      0.00230     0.00230
+             15  O  1 YZ      0.02200     0.02772
+             16  H  2  S      0.46329     0.42988
+             17  H  2  S      0.10360     0.20592
+             18  H  3  S      0.46329     0.42988
+             19  H  3  S      0.10360     0.20592
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    8.3357440
+    2    0.2652419   0.3203638
+    3    0.2652419  -0.0187196   0.3203638
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.866228   -0.866228         8.728402   -0.728402
+    2 H             0.566886    0.433114         0.635799    0.364201
+    3 H             0.566886    0.433114         0.635799    0.364201
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.958  0.786        1   3  0.958  0.786
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.573       1.573      -0.000
+    2 H                 0.782       0.782      -0.000
+    3 H                 0.782       0.782      -0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.000000    0.097627       -0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     0.000000   -0.000000   -2.226043    2.226043
+ ...... END OF PROPERTY EVALUATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0105049982
+                       E(2)=        -0.1861195313
+                     E(MP2)=       -76.1966245295
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1384888748
+                      E(2T)=        -0.0476306565
+                     E(2ST)=        -0.1820635353 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1925685335
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000214729634877
+         2        0.0002648390
+                                 0.000088243184404
+         3        0.0001238097
+                                 0.000012602050847
+         4        0.0000204105
+                                 0.000001847151323
+         5        0.0000039018
+                                 0.000000356054179
+         6        0.0000009452
+                                 0.000000038353428
+         7        0.0000001307
+                                 0.000000002282849
+         8        0.0000000099
+                                 0.000000000158311
+         9        0.0000000009
+                                 0.000000000010381
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+
+ MP2 NATURAL ORBITAL OCCUPATION NUMBERS ARE
+  2.0000 1.9877 1.9740 1.9711 1.9703 0.0232 0.0213 0.0174 0.0101 0.0052
+  0.0049 0.0045 0.0042 0.0041 0.0008 0.0007 0.0003 0.0002 0.0001
+ THERE ARE     9.9030 ELECTRONS IN PRINCIPAL MP2 NATURAL ORBITALS.
+ THERE ARE     0.0970 ELECTRONS IN SECONDARY MP2 NATURAL ORBITALS.
+ THE MP2 NATURAL ORBITALS HAVE BEEN PUNCHED.
+ ..... DONE WITH MP2 ENERGY .....
+
+     MP2 PROPERTIES...FOR THE FIRST ORDER WAVEFUNCTION
+          USING THE RESPONSE (OR RELAXED) DENSITY
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -122.8506550987
+                TWO ELECTRON ENERGY =      37.4644961408
+           NUCLEAR REPULSION ENERGY =       9.1895344284
+                                      ------------------
+                       TOTAL ENERGY =     -76.1966245295
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.4644961408
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -198.8194153180
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       9.1895344284
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -152.1653847488
+               TOTAL KINETIC ENERGY =      75.9687602193
+                 VIRIAL RATIO (V/T) =       2.0029994475
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99528     1.97768
+              2  O  1  S      0.90452     0.71788
+              3  O  1  X      1.12171     1.10455
+              4  O  1  Y      0.82108     0.75864
+              5  O  1  Z      0.94010     0.89495
+              6  O  1  S      0.93586     0.48478
+              7  O  1  X      0.86717     0.88433
+              8  O  1  Y      0.49193     0.56889
+              9  O  1  Z      0.67262     0.73123
+             10  O  1 XX     -0.00131     0.16926
+             11  O  1 YY      0.03382     0.20447
+             12  O  1 ZZ      0.01460     0.18019
+             13  O  1 XY      0.00445     0.00445
+             14  O  1 XZ      0.00669     0.00669
+             15  O  1 YZ      0.02318     0.03030
+             16  H  2  S      0.46351     0.42776
+             17  H  2  S      0.12063     0.21309
+             18  H  3  S      0.46351     0.42776
+             19  H  3  S      0.12063     0.21309
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    8.3348379
+    2    0.2484363   0.3569028
+    3    0.2484363  -0.0211944   0.3569028
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.831711   -0.831711         8.718311   -0.718311
+    2 H             0.584145    0.415855         0.640845    0.359155
+    3 H             0.584145    0.415855         0.640845    0.359155
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.958  0.765        1   3  0.958  0.765
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.843       1.530       0.313
+    2 H                 0.795       0.760       0.035
+    3 H                 0.795       0.760       0.035
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.000000    0.097627       -0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     0.000000   -0.000000   -2.184973    2.184973
+ ...... END OF PROPERTY EVALUATION ......
+
+ BEGINNING ONE ELECTRON GRADIENT...
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+          NSERCH=  0     ENERGY=     -76.1966245
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000    -0.0135845
+    2  H            1.0     0.0000000    -0.0085110     0.0067922
+    3  H            1.0     0.0000000     0.0085110     0.0067922
+
+          MAXIMUM GRADIENT = 0.0135845    RMS GRADIENT = 0.0068450
+
+ NSERCH:   0  E=      -76.1966245295  GRAD. MAX=  0.0135845  R.M.S.=  0.0068450
+
+          FORCE CONSTANT MATRIX NOT UPDATED --- TAKING FIRST STEP
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.043233
+          RADIUS OF STEP TAKEN=   0.04323  CURRENT TRUST RADIUS=   0.30000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   1 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000  -0.0000000000   0.1359348835
+ H           1.0   0.0000000000   0.7560778774  -0.4785174418
+ H           1.0  -0.0000000000  -0.7560778774  -0.4785174418
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9742717 *  0.9742717 *
+   2 H       0.9742717 *  0.0000000    1.5121558 *
+   3 H       0.9742717 *  1.5121558 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7563
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  5.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0087476467   -76.0087476467   0.013217537   0.006027155
+   2  1  0      -76.0090058557    -0.0002582090   0.004906744   0.003785234
+   3  2  0      -76.0090475185    -0.0000416628   0.000712546   0.000490439
+   4  3  0      -76.0090494410    -0.0000019225   0.000376344   0.000166969
+   5  4  0      -76.0090496580    -0.0000002170   0.000088544   0.000023456
+   6  5  0      -76.0090496632    -0.0000000052   0.000038353   0.000009136
+   7  6  0      -76.0090496639    -0.0000000007   0.000002680   0.000001673
+   8  7  0      -76.0090496639    -0.0000000000   0.000001159   0.000000555
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0090496639 AFTER   8 ITERATIONS
+
+ Alpha HOMO=   -13.548852 eV, LUMO=    5.622367 eV, gap=   19.171219 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0090496639
+                       E(2)=        -0.1876345253
+                     E(MP2)=       -76.1966841892
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1397073979
+                      E(2T)=        -0.0479271274
+                     E(2ST)=        -0.1836245866 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1926742505
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000211823219013
+         2        0.0002786929
+                                 0.000086426773004
+         3        0.0001235794
+                                 0.000013667563292
+         4        0.0000227946
+                                 0.000001984586779
+         5        0.0000043799
+                                 0.000000373133023
+         6        0.0000010055
+                                 0.000000043967366
+         7        0.0000001526
+                                 0.000000002600909
+         8        0.0000000113
+                                 0.000000000172515
+         9        0.0000000010
+                                 0.000000000011459
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+          NSERCH=  1     ENERGY=     -76.1966842
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000     0.0105649
+    2  H            1.0     0.0000000     0.0010328    -0.0052825
+    3  H            1.0     0.0000000    -0.0010328    -0.0052825
+
+          MAXIMUM GRADIENT = 0.0105649    RMS GRADIENT = 0.0043405
+
+ NSERCH:   1  E=      -76.1966841892  GRAD. MAX=  0.0105649  R.M.S.=  0.0043405
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS  -0.0000596597
+          PREDICTED ENERGY CHANGE WAS  -0.0003407342 RATIO=  0.175
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.050731
+          TRIM/QA LAMBDA FOR NON-TS MODES =  -0.00157450
+          TRIM/QA STEP HAS LENGTH         =   0.050000
+          RADIUS OF STEP TAKEN=   0.05000  CURRENT TRUST RADIUS=   0.05000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   2 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000  -0.0000000000   0.1208337478
+ H           1.0   0.0000000000   0.7694570581  -0.4709668739
+ H           1.0  -0.0000000000  -0.7694570581  -0.4709668739
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9707173 *  0.9707173 *
+   2 H       0.9707173 *  0.0000000    1.5389141 *
+   3 H       0.9707173 *  1.5389141 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7563
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0095259907   -76.0095259907   0.006878539   0.003884544
+   2  1  0      -76.0096292987    -0.0001033080   0.002311251   0.001507155
+   3  2  0      -76.0096376257    -0.0000083270   0.000685656   0.000400896
+   4  3  0      -76.0096387071    -0.0000010814   0.000118066   0.000093257
+   5  4  0      -76.0096387758    -0.0000000687   0.000068228   0.000034219
+   6  5  0      -76.0096387834    -0.0000000077   0.000011038   0.000004055
+   7  6  0      -76.0096387836    -0.0000000001   0.000003483   0.000001361
+   8  7  0      -76.0096387836    -0.0000000000   0.000000430   0.000000270
+   9  8  0      -76.0096387836    -0.0000000000   0.000000136   0.000000064
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0096387836 AFTER   9 ITERATIONS
+
+ Alpha HOMO=   -13.519956 eV, LUMO=    5.655651 eV, gap=   19.175606 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0096387836
+                       E(2)=        -0.1871754155
+                     E(MP2)=       -76.1968141991
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1393380354
+                      E(2T)=        -0.0478373801
+                     E(2ST)=        -0.1831514359 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1927902194
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213606228226
+         2        0.0002750734
+                                 0.000087901676022
+         3        0.0001250961
+                                 0.000013210650781
+         4        0.0000219173
+                                 0.000001924899889
+         5        0.0000042528
+                                 0.000000363407848
+         6        0.0000009792
+                                 0.000000041561988
+         7        0.0000001435
+                                 0.000000002492960
+         8        0.0000000109
+                                 0.000000000169309
+         9        0.0000000010
+                                 0.000000000011097
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+          NSERCH=  2     ENERGY=     -76.1968142
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000     0.0003362
+    2  H            1.0     0.0000000     0.0029731    -0.0001681
+    3  H            1.0     0.0000000    -0.0029731    -0.0001681
+
+          MAXIMUM GRADIENT = 0.0029731    RMS GRADIENT = 0.0014082
+
+ NSERCH:   2  E=      -76.1968141991  GRAD. MAX=  0.0029731  R.M.S.=  0.0014082
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS  -0.0001300099
+          PREDICTED ENERGY CHANGE WAS  -0.0002019757 RATIO=  0.644
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.020512
+          RADIUS OF STEP TAKEN=   0.02051  CURRENT TRUST RADIUS=   0.05000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   3 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000  -0.0000000000   0.1236844544
+ H           1.0   0.0000000000   0.7621897371  -0.4723922272
+ H           1.0  -0.0000000000  -0.7621897371  -0.4723922272
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9675953 *  0.9675953 *
+   2 H       0.9675953 *  0.0000000    1.5243795 *
+   3 H       0.9675953 *  1.5243795 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7563
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0098718506   -76.0098718506   0.001804534   0.001645845
+   2  1  0      -76.0098840460    -0.0000121954   0.000672311   0.000503436
+   3  2  0      -76.0098847297    -0.0000006837   0.000133712   0.000124292
+   4  3  0      -76.0098848159    -0.0000000862   0.000018927   0.000013738
+   5  4  0      -76.0098848169    -0.0000000010   0.000011475   0.000005669
+   6  5  0      -76.0098848170    -0.0000000001   0.000001064   0.000000720
+   7  6  0      -76.0098848170    -0.0000000000   0.000000122   0.000000214
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0098848170 AFTER   7 ITERATIONS
+
+ Alpha HOMO=   -13.536131 eV, LUMO=    5.671214 eV, gap=   19.207345 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0098848170
+                       E(2)=        -0.1869605884
+                     E(MP2)=       -76.1968454054
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1391655728
+                      E(2T)=        -0.0477950155
+                     E(2ST)=        -0.1829303593 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928151763
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213383845165
+         2        0.0002725196
+                                 0.000087774613585
+         3        0.0001245301
+                                 0.000013129439584
+         4        0.0000216465
+                                 0.000001916678927
+         5        0.0000041729
+                                 0.000000364435571
+         6        0.0000009773
+                                 0.000000041146667
+         7        0.0000001417
+                                 0.000000002455362
+         8        0.0000000107
+                                 0.000000000166743
+         9        0.0000000010
+                                 0.000000000010963
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+          NSERCH=  3     ENERGY=     -76.1968454
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000    -0.0011815
+    2  H            1.0     0.0000000    -0.0009519     0.0005907
+    3  H            1.0     0.0000000     0.0009519     0.0005907
+
+          MAXIMUM GRADIENT = 0.0011815    RMS GRADIENT = 0.0006588
+
+ NSERCH:   3  E=      -76.1968454054  GRAD. MAX=  0.0011815  R.M.S.=  0.0006588
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS  -0.0000312063
+          PREDICTED ENERGY CHANGE WAS  -0.0000394725 RATIO=  0.791
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.002839
+          RADIUS OF STEP TAKEN=   0.00284  CURRENT TRUST RADIUS=   0.05000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   4 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000   0.0000000000   0.1241333166
+ H           1.0   0.0000000000   0.7631785400  -0.4726166583
+ H           1.0  -0.0000000000  -0.7631785400  -0.4726166583
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9687889 *  0.9687889 *
+   2 H       0.9687889 *  0.0000000    1.5263571 *
+   3 H       0.9687889 *  1.5263571 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7563
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0097872946   -76.0097872946   0.000602447   0.000423822
+   2  1  0      -76.0097881429    -0.0000008483   0.000285152   0.000242494
+   3  2  0      -76.0097882783    -0.0000001354   0.000032570   0.000034744
+   4  3  0      -76.0097882855    -0.0000000072   0.000018343   0.000009436
+   5  4  0      -76.0097882861    -0.0000000006   0.000004110   0.000001773
+   6  5  0      -76.0097882861    -0.0000000000   0.000001685   0.000000556
+   7  6  0      -76.0097882861    -0.0000000000   0.000000257   0.000000107
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0097882861 AFTER   7 ITERATIONS
+
+ Alpha HOMO=   -13.533907 eV, LUMO=    5.664133 eV, gap=   19.198041 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0097882861
+                       E(2)=        -0.1870594915
+                     E(MP2)=       -76.1968477776
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1392451983
+                      E(2T)=        -0.0478142931
+                     E(2ST)=        -0.1830323357 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928206218
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213284929550
+         2        0.0002735403
+                                 0.000087701950445
+         3        0.0001245913
+                                 0.000013189912900
+         4        0.0000217944
+                                 0.000001924156561
+         5        0.0000042061
+                                 0.000000365045368
+         6        0.0000009802
+                                 0.000000041461938
+         7        0.0000001430
+                                 0.000000002475227
+         8        0.0000000108
+                                 0.000000000167754
+         9        0.0000000010
+                                 0.000000000011031
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+          NSERCH=  4     ENERGY=     -76.1968478
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000     0.0001259
+    2  H            1.0     0.0000000     0.0000389    -0.0000630
+    3  H            1.0     0.0000000    -0.0000389    -0.0000630
+
+          MAXIMUM GRADIENT = 0.0001259    RMS GRADIENT = 0.0000546
+
+ NSERCH:   4  E=      -76.1968477776  GRAD. MAX=  0.0001259  R.M.S.=  0.0000546
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS  -0.0000023722
+          PREDICTED ENERGY CHANGE WAS  -0.0000025304 RATIO=  0.937
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.000289
+          RADIUS OF STEP TAKEN=   0.00029  CURRENT TRUST RADIUS=   0.05000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   5 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000   0.0000000000   0.1240151845
+ H           1.0   0.0000000000   0.7632138062  -0.4725575923
+ H           1.0  -0.0000000000  -0.7632138062  -0.4725575923
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9687076 *  0.9687076 *
+   2 H       0.9687076 *  0.0000000    1.5264276 *
+   3 H       0.9687076 *  1.5264276 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7563
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0097960168   -76.0097960168   0.000074061   0.000030014
+   2  1  0      -76.0097960251    -0.0000000083   0.000026890   0.000019452
+   3  2  0      -76.0097960263    -0.0000000012   0.000004305   0.000003351
+   4  3  0      -76.0097960264    -0.0000000001   0.000002039   0.000000950
+   5  4  0      -76.0097960264    -0.0000000000   0.000000505   0.000000175
+   6  5  0      -76.0097960264    -0.0000000000   0.000000200   0.000000058
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0097960264 AFTER   6 ITERATIONS
+
+ Alpha HOMO=   -13.533831 eV, LUMO=    5.664691 eV, gap=   19.198523 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0097960264
+                       E(2)=        -0.1870517729
+                     E(MP2)=       -76.1968477993
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1392389764
+                      E(2T)=        -0.0478127965
+                     E(2ST)=        -0.1830243706 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928203969
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213301331617
+         2        0.0002734668
+                                 0.000087713951019
+         3        0.0001245962
+                                 0.000013184024970
+         4        0.0000217816
+                                 0.000001923385058
+         5        0.0000042036
+                                 0.000000364951693
+         6        0.0000009799
+                                 0.000000041431490
+         7        0.0000001428
+                                 0.000000002473549
+         8        0.0000000108
+                                 0.000000000167683
+         9        0.0000000010
+                                 0.000000000011025
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+          NSERCH=  5     ENERGY=     -76.1968478
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  O            8.0     0.0000000     0.0000000    -0.0000033
+    2  H            1.0     0.0000000     0.0000015     0.0000016
+    3  H            1.0     0.0000000    -0.0000015     0.0000016
+
+          MAXIMUM GRADIENT = 0.0000033    RMS GRADIENT = 0.0000015
+
+ NSERCH:   5  E=      -76.1968477993  GRAD. MAX=  0.0000033  R.M.S.=  0.0000015
+
+
+      ***** EQUILIBRIUM GEOMETRY LOCATED *****
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ O           8.0   0.0000000000   0.0000000000   0.1240151845
+ H           1.0   0.0000000000   0.7632138062  -0.4725575923
+ H           1.0  -0.0000000000  -0.7632138062  -0.4725575923
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 O          2 H          3 H
+
+   1 O       0.0000000    0.9687076 *  0.9687076 *
+   2 H       0.9687076 *  0.0000000    1.5264276 *
+   3 H       0.9687076 *  1.5264276 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+
+          NUCLEAR ENERGY    =        9.0870193152
+          ELECTRONIC ENERGY =      -85.0968153416
+          TOTAL ENERGY      =      -76.1968477993
+
+          ------------------
+          MOLECULAR ORBITALS
+          ------------------
+
+                      1          2          3          4          5
+                  -20.5629    -1.3364    -0.6997    -0.5700    -0.4974
+                     A          A          A          A          A
+    1  O  1  S   -0.994653   0.209951   0.000000   0.073231   0.000000
+    2  O  1  S   -0.021105  -0.476150   0.000000  -0.164698   0.000000
+    3  O  1  X    0.000000   0.000000   0.000000   0.000000  -0.639983
+    4  O  1  Y    0.000000   0.000000  -0.505869   0.000000   0.000000
+    5  O  1  Z    0.001332   0.090734   0.000000  -0.553387   0.000000
+    6  O  1  S   -0.004032  -0.444120   0.000000  -0.324113   0.000000
+    7  O  1  X    0.000000   0.000000   0.000000   0.000000  -0.511094
+    8  O  1  Y    0.000000   0.000000  -0.309064   0.000000   0.000000
+    9  O  1  Z   -0.000482   0.051474   0.000000  -0.402372   0.000000
+   10  O  1 XX    0.003884   0.001441   0.000000  -0.011784   0.000000
+   11  O  1 YY    0.004181  -0.025908   0.000000   0.000453   0.000000
+   12  O  1 ZZ    0.004054  -0.021226   0.000000   0.046148   0.000000
+   13  O  1 XY    0.000000   0.000000   0.000000   0.000000   0.000000
+   14  O  1 XZ    0.000000   0.000000   0.000000   0.000000   0.033461
+   15  O  1 YZ    0.000000   0.000000   0.051227   0.000000   0.000000
+   16  H  2  S   -0.000339  -0.128567  -0.229483   0.142411   0.000000
+   17  H  2  S    0.000188  -0.002333  -0.114399   0.088686   0.000000
+   18  H  3  S   -0.000339  -0.128567   0.229483   0.142411   0.000000
+   19  H  3  S    0.000188  -0.002333   0.114399   0.088686   0.000000
+
+                      6          7          8          9         10
+                    0.2082     0.3010     1.0152     1.1282     1.1628
+                     A          A          A          A          A
+    1  O  1  S    0.100009   0.000000   0.000000  -0.008984   0.048304
+    2  O  1  S   -0.058608   0.000000   0.000000   0.918069   0.237486
+    3  O  1  X    0.000000   0.000000   0.000000   0.000000   0.000000
+    4  O  1  Y    0.000000   0.333261   0.106410   0.000000   0.000000
+    5  O  1  Z    0.222497   0.000000   0.000000   0.296640   0.811014
+    6  O  1  S   -1.387853   0.000000   0.000000  -1.618790  -0.689301
+    7  O  1  X    0.000000   0.000000   0.000000   0.000000   0.000000
+    8  O  1  Y    0.000000   0.826922   0.611933   0.000000   0.000000
+    9  O  1  Z    0.512223  -0.000000   0.000000  -0.620292  -0.472713
+   10  O  1 XX    0.070258   0.000000   0.000000   0.395617   0.004129
+   11  O  1 YY    0.055316   0.000000   0.000000   0.157296   0.268777
+   12  O  1 ZZ    0.041892   0.000000   0.000000   0.305483   0.135137
+   13  O  1 XY    0.000000   0.000000   0.000000   0.000000   0.000000
+   14  O  1 XZ    0.000000   0.000000   0.000000   0.000000   0.000000
+   15  O  1 YZ    0.000000  -0.021805   0.198360   0.000000   0.000000
+   16  H  2  S    0.057474  -0.053436  -0.838899  -0.631240   0.574758
+   17  H  2  S    1.029950  -1.371493   0.499298   0.538513  -0.293353
+   18  H  3  S    0.057474   0.053436   0.838899  -0.631240   0.574758
+   19  H  3  S    1.029950   1.371493  -0.499298   0.538513  -0.293353
+
+                     11         12         13         14         15
+                    1.1677     1.3767     1.4355     2.0215     2.0369
+                     A          A          A          A          A
+    1  O  1  S    0.000000   0.000000   0.085510   0.006974   0.000000
+    2  O  1  S    0.000000  -0.000000   1.395417   0.076414   0.000000
+    3  O  1  X    0.962506   0.000000   0.000000   0.000000   0.000000
+    4  O  1  Y    0.000000   1.034111   0.000000   0.000000   0.000000
+    5  O  1  Z    0.000000   0.000000  -0.515251  -0.006718   0.000000
+    6  O  1  S    0.000000   0.000000  -3.505549  -0.219751   0.000000
+    7  O  1  X   -1.036230   0.000000   0.000000   0.000000   0.000000
+    8  O  1  Y    0.000000  -1.534914  -0.000000   0.000000   0.000000
+    9  O  1  Z    0.000000  -0.000000   1.183642   0.127661   0.000000
+   10  O  1 XX    0.000000  -0.000000   0.265207  -0.356131   0.000000
+   11  O  1 YY    0.000000  -0.000000   0.643289  -0.590352   0.000000
+   12  O  1 ZZ    0.000000  -0.000000   0.400657   1.007142   0.000000
+   13  O  1 XY    0.000000   0.000000   0.000000   0.000000   1.000000
+   14  O  1 XZ    0.014842   0.000000   0.000000   0.000000   0.000000
+   15  O  1 YZ    0.000000   0.008863   0.000000   0.000000   0.000000
+   16  H  2  S    0.000000  -0.085473   0.336355   0.074231   0.000000
+   17  H  2  S    0.000000   0.890325   0.758453   0.035044   0.000000
+   18  H  3  S    0.000000   0.085473   0.336355   0.074231   0.000000
+   19  H  3  S    0.000000  -0.890325   0.758453   0.035044   0.000000
+
+     MP2 PROPERTIES...FOR THE FIRST ORDER WAVEFUNCTION
+          USING THE RESPONSE (OR RELAXED) DENSITY
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -122.6680092506
+                TWO ELECTRON ENERGY =      37.3841421360
+           NUCLEAR REPULSION ENERGY =       9.0870193152
+                                      ------------------
+                       TOTAL ENERGY =     -76.1968477993
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.3841421360
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -198.5993584869
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       9.0870193152
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -152.1281970356
+               TOTAL KINETIC ENERGY =      75.9313492363
+                 VIRIAL RATIO (V/T) =       2.0034965606
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99531     1.97770
+              2  O  1  S      0.90498     0.71966
+              3  O  1  X      1.12203     1.10483
+              4  O  1  Y      0.81624     0.75434
+              5  O  1  Z      0.93351     0.88821
+              6  O  1  S      0.94266     0.48848
+              7  O  1  X      0.86691     0.88411
+              8  O  1  Y      0.49586     0.57256
+              9  O  1  Z      0.67102     0.72988
+             10  O  1 XX     -0.00170     0.17033
+             11  O  1 YY      0.03304     0.20427
+             12  O  1 ZZ      0.01459     0.18113
+             13  O  1 XY      0.00444     0.00444
+             14  O  1 XZ      0.00663     0.00663
+             15  O  1 YZ      0.02305     0.03002
+             16  H  2  S      0.45903     0.42451
+             17  H  2  S      0.12668     0.21720
+             18  H  3  S      0.45903     0.42451
+             19  H  3  S      0.12668     0.21720
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    8.3382474
+    2    0.2451638   0.3614731
+    3    0.2451638  -0.0209245   0.3614731
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.828575   -0.828575         8.716582   -0.716582
+    2 H             0.585712    0.414288         0.641709    0.358291
+    3 H             0.585712    0.414288         0.641709    0.358291
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.969  0.765        1   3  0.969  0.765
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.846       1.530       0.316
+    2 H                 0.797       0.760       0.036
+    3 H                 0.797       0.760       0.036
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                -0.000000    0.000000    0.108186       -0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+    -0.000000   -0.000000   -2.199378    2.199378
+ ...... END OF PROPERTY EVALUATION ......
+  $VIB
+          IVIB=   0 IATOM=   0 ICOORD=   0 E=      -76.1968477993
+  0.000000000E+00 0.000000000E+00-3.286854559E-06 0.000000000E+00 1.501128322E-06
+  1.643425934E-06 0.000000000E+00-1.501125744E-06 1.643428326E-06
+ -1.740076031E-17-1.300174709E-11-2.199378159E+00
+ ......END OF GEOMETRY SEARCH......
+
+
+     *********************************************************
+     THE HESSIAN WILL NOW BE COMPUTED AT THE STATIONARY POINT.
+     *********************************************************
+
+     HESSIAN MATRIX CONTROL PARAMETERS
+     METHOD=SEMINUM    NVIB  =       2   VIBSIZ= 0.01000
+     RDHESS=       F   PURIFY=       F   PRTIFC=       F
+     VIBANL=       F   DECOMP=       F   PROJCT=       F
+     SCLFAC= 1.00000   PRTSCN=       F   NPRT  =       0
+     PULCOR=       F   NPUN  =       0   REDOVB=       T
+     HSSTYP=GENERAL
+
+ THE VIB 0 GEOMETRY GRADIENT IS
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.000000000      -0.000003287
+    2 H                0.000000000       0.000001501       0.000001643
+    3 H                0.000000000      -0.000001501       0.000001643
+  $VIB
+          IVIB=   0 IATOM=   0 ICOORD=   0 E=      -76.1968477993
+  0.000000000E+00 0.000000000E+00-3.286854559E-06 0.000000000E+00 1.501128322E-06
+  1.643425934E-06 0.000000000E+00-1.501125744E-06 1.643428326E-06
+ -1.740076031E-17-1.300174709E-11-2.199378159E+00
+1   ATOM  1
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.010000       0.000000       0.234355
+                 2  H                0.000000       1.442265      -0.893004
+                 3  H               -0.000000      -1.442265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               11985
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0097874732   -76.0097874732   0.001377164   0.001190828
+   2  1  0      -76.0097937823    -0.0000063091   0.000874130   0.000364540
+   3  2  0      -76.0097946443    -0.0000008620   0.000196001   0.000095975
+   4  3  0      -76.0097947038    -0.0000000595   0.000104713   0.000031876
+   5  4  0      -76.0097947139    -0.0000000101   0.000004811   0.000004894
+   6  5  0      -76.0097947140    -0.0000000001   0.000002134   0.000002031
+   7  6  0      -76.0097947141    -0.0000000000   0.000000399   0.000000323
+   8  7  0      -76.0097947141    -0.0000000000   0.000000080   0.000000062
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0097947141 AFTER   8 ITERATIONS
+
+ Alpha HOMO=   -13.533831 eV, LUMO=    5.664597 eV, gap=   19.198428 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0097947141
+                       E(2)=        -0.1870530841
+                     E(MP2)=       -76.1968477982
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1392400331
+                      E(2T)=        -0.0478130510
+                     E(2ST)=        -0.1830257234 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928204375
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213299035339
+         2        0.0002734797
+                                 0.000087712244958
+         3        0.0001245959
+                                 0.000013184965505
+         4        0.0000217837
+                                 0.000001923506566
+         5        0.0000042041
+                                 0.000000364965103
+         6        0.0000009800
+                                 0.000000041436351
+         7        0.0000001429
+                                 0.000000002473827
+         8        0.0000000108
+                                 0.000000000167695
+         9        0.0000000010
+                                 0.000000000011026
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000158       0.000000000       0.000017205
+    2 H               -0.000000079       0.000009977      -0.000008602
+    3 H               -0.000000079      -0.000009977      -0.000008602
+  $VIB
+          IVIB=   1 IATOM=   1 ICOORD=   1 E=      -76.1968477982
+  1.584198401E-07 0.000000000E+00 1.720494932E-05-7.920986468E-08 9.977249631E-06
+ -8.602476012E-06-7.920998869E-08-9.977246982E-06-8.602473607E-06
+ -1.950867457E-02-1.466611971E-11-2.199335163E+00
+1   ATOM  1
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.010000       0.234355
+                 2  H                0.000000       1.442265      -0.893004
+                 3  H               -0.000000      -1.442265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7617
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0097489080   -76.0097489080   0.001299802   0.001683379
+   2  1  0      -76.0097609959    -0.0000120879   0.000585033   0.000453336
+   3  2  0      -76.0097623111    -0.0000013152   0.000143091   0.000071133
+   4  3  0      -76.0097623383    -0.0000000272   0.000045173   0.000020877
+   5  4  0      -76.0097623401    -0.0000000018   0.000003027   0.000002145
+   6  5  0      -76.0097623401    -0.0000000000   0.000001889   0.000000830
+   7  6  0      -76.0097623401    -0.0000000000   0.000000518   0.000000233
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0097623401 AFTER   7 ITERATIONS
+
+ Alpha HOMO=   -13.533902 eV, LUMO=    5.664187 eV, gap=   19.198089 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0097623401
+                       E(2)=        -0.1870517803
+                     E(MP2)=       -76.1968141204
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1392392053
+                      E(2T)=        -0.0478125749
+                     E(2ST)=        -0.1830245714 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1927869115
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213361881378
+         2        0.0002735734
+                                 0.000087724493737
+         3        0.0001246137
+                                 0.000013187581286
+         4        0.0000217844
+                                 0.000001924396641
+         5        0.0000042042
+                                 0.000000365353167
+         6        0.0000009810
+                                 0.000000041468740
+         7        0.0000001430
+                                 0.000000002507336
+         8        0.0000000109
+                                 0.000000000189551
+         9        0.0000000010
+                                 0.000000000030369
+        10        0.0000000002
+                                 0.000000000004053
+        11        0.0000000000
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.006735385      -0.000092807
+    2 H                0.000000000      -0.003402773       0.002679104
+    3 H                0.000000000      -0.003332612      -0.002586297
+  $VIB
+          IVIB=   1 IATOM=   1 ICOORD=   2 E=      -76.1968141204
+  0.000000000E+00 6.735385035E-03-9.280701087E-05 0.000000000E+00-3.402773322E-03
+  2.679104448E-03 0.000000000E+00-3.332611713E-03-2.586297437E-03
+ -1.738121524E-17-1.232013148E-02-2.199375239E+00
+1   ATOM  1
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.000000       0.244355
+                 2  H                0.000000       1.442265      -0.893004
+                 3  H               -0.000000      -1.442265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7563
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0094643830   -76.0094643830   0.002510329   0.001181527
+   2  1  0      -76.0094739870    -0.0000096040   0.000953888   0.000739926
+   3  2  0      -76.0094755383    -0.0000015514   0.000126921   0.000104873
+   4  3  0      -76.0094756115    -0.0000000732   0.000072667   0.000032185
+   5  4  0      -76.0094756197    -0.0000000081   0.000017348   0.000004734
+   6  5  0      -76.0094756199    -0.0000000002   0.000007209   0.000001772
+   7  6  0      -76.0094756199    -0.0000000000   0.000000511   0.000000316
+   8  7  0      -76.0094756199    -0.0000000000   0.000000210   0.000000102
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0094756199 AFTER   8 ITERATIONS
+
+ Alpha HOMO=   -13.533721 eV, LUMO=    5.643294 eV, gap=   19.177015 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0094756199
+                       E(2)=        -0.1873491892
+                     E(MP2)=       -76.1968248091
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1394785925
+                      E(2T)=        -0.0478705968
+                     E(2ST)=        -0.1833311766 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928067965
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000212799070536
+         2        0.0002764413
+                                 0.000087283779199
+         3        0.0001244542
+                                 0.000013398142023
+         4        0.0000222647
+                                 0.000001950462172
+         5        0.0000043006
+                                 0.000000367788963
+         6        0.0000009905
+                                 0.000000042540147
+         7        0.0000001472
+                                 0.000000002536368
+         8        0.0000000111
+                                 0.000000000170499
+         9        0.0000000010
+                                 0.000000000011241
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.000000000       0.004593062
+    2 H                0.000000000       0.001883967      -0.002296531
+    3 H                0.000000000      -0.001883967      -0.002296531
+  $VIB
+          IVIB=   1 IATOM=   1 ICOORD=   3 E=      -76.1968248091
+  0.000000000E+00 0.000000000E+00 4.593062196E-03 0.000000000E+00 1.883967248E-03
+ -2.296531105E-03 0.000000000E+00-1.883967238E-03-2.296531091E-03
+ -1.736885208E-17-8.350025958E-11-2.209128886E+00
+1   ATOM  2
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.000000       0.234355
+                 2  H                0.010000       1.442265      -0.893004
+                 3  H               -0.000000      -1.442265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               10117
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0097917351   -76.0097917351   0.001424014   0.000765706
+   2  1  0      -76.0097949134    -0.0000031783   0.000626446   0.000242140
+   3  2  0      -76.0097953829    -0.0000004695   0.000193871   0.000045335
+   4  3  0      -76.0097954093    -0.0000000264   0.000105639   0.000018809
+   5  4  0      -76.0097954139    -0.0000000047   0.000003541   0.000002945
+   6  5  0      -76.0097954140    -0.0000000000   0.000001220   0.000001107
+   7  6  0      -76.0097954140    -0.0000000000   0.000000348   0.000000204
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0097954140 AFTER   7 ITERATIONS
+
+ Alpha HOMO=   -13.533816 eV, LUMO=    5.664648 eV, gap=   19.198465 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0097954140
+                       E(2)=        -0.1870523864
+                     E(MP2)=       -76.1968478003
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1392394709
+                      E(2T)=        -0.0478129155
+                     E(2ST)=        -0.1830250035 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928204175
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213300426039
+         2        0.0002734731
+                                 0.000087713306533
+         3        0.0001245963
+                                 0.000013184420841
+         4        0.0000217826
+                                 0.000001923435237
+         5        0.0000042038
+                                 0.000000364956151
+         6        0.0000009799
+                                 0.000000041433532
+         7        0.0000001428
+                                 0.000000002473675
+         8        0.0000000108
+                                 0.000000000167689
+         9        0.0000000010
+                                 0.000000000011026
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O               -0.000000122      -0.000011673       0.000005143
+    2 H                0.000000098       0.000012911      -0.000007133
+    3 H                0.000000023      -0.000001239       0.000001990
+  $VIB
+          IVIB=   1 IATOM=   2 ICOORD=   1 E=      -76.1968478003
+ -1.217076292E-07-1.167258750E-05 5.143026859E-06 9.844513170E-08 1.291119443E-05
+ -7.133205897E-06 2.326249750E-08-1.238606893E-06 1.990178729E-06
+  9.754535036E-03-1.248576606E-05-2.199363443E+00
+1   ATOM  2
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.000000       0.234355
+                 2  H                0.000000       1.452265      -0.893004
+                 3  H               -0.000000      -1.442265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7617
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0096072541   -76.0096072541   0.001057072   0.000840445
+   2  1  0      -76.0096129619    -0.0000057078   0.000548684   0.000396577
+   3  2  0      -76.0096136000    -0.0000006381   0.000099192   0.000093330
+   4  3  0      -76.0096136619    -0.0000000619   0.000036770   0.000015500
+   5  4  0      -76.0096136645    -0.0000000027   0.000005987   0.000003595
+   6  5  0      -76.0096136647    -0.0000000001   0.000001995   0.000000681
+   7  6  0      -76.0096136647    -0.0000000000   0.000000685   0.000000249
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0096136647 AFTER   7 ITERATIONS
+
+ Alpha HOMO=   -13.527969 eV, LUMO=    5.652765 eV, gap=   19.180733 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0096136647
+                       E(2)=        -0.1872158687
+                     E(MP2)=       -76.1968295333
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1393711279
+                      E(2T)=        -0.0478447407
+                     E(2ST)=        -0.1831936004 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928072651
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213248137954
+         2        0.0002752992
+                                 0.000087636689458
+         3        0.0001247664
+                                 0.000013276846415
+         4        0.0000220212
+                                 0.000001934604624
+         5        0.0000042611
+                                 0.000000365521783
+         6        0.0000009840
+                                 0.000000041914080
+         7        0.0000001448
+                                 0.000000002514423
+         8        0.0000000109
+                                 0.000000000175437
+         9        0.0000000010
+                                 0.000000000018850
+        10        0.0000000001
+                                 0.000000000002518
+        11        0.0000000000
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000      -0.003331041       0.001866282
+    2 H                0.000000000       0.003637754      -0.002227340
+    3 H                0.000000000      -0.000306713       0.000361058
+  $VIB
+          IVIB=   1 IATOM=   2 ICOORD=   2 E=      -76.1968295333
+  0.000000000E+00-3.331041237E-03 1.866282098E-03 0.000000000E+00 3.637754426E-03
+ -2.227339902E-03 0.000000000E+00-3.067131885E-04 3.610578030E-04
+ -1.741409824E-17 6.145849329E-03-2.197309327E+00
+1   ATOM  2
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.000000       0.234355
+                 2  H                0.000000       1.442265      -0.883004
+                 3  H               -0.000000      -1.442265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7590
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0099269160   -76.0099269160   0.001260048   0.000698583
+   2  1  0      -76.0099317937    -0.0000048777   0.000540915   0.000369355
+   3  2  0      -76.0099324190    -0.0000006254   0.000116862   0.000072784
+   4  3  0      -76.0099324782    -0.0000000592   0.000046857   0.000015002
+   5  4  0      -76.0099324821    -0.0000000039   0.000011173   0.000004235
+   6  5  0      -76.0099324823    -0.0000000002   0.000002672   0.000000926
+   7  6  0      -76.0099324823    -0.0000000000   0.000000652   0.000000232
+   8  7  0      -76.0099324823    -0.0000000000   0.000000076   0.000000046
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0099324823 AFTER   8 ITERATIONS
+
+ Alpha HOMO=   -13.533911 eV, LUMO=    5.675244 eV, gap=   19.209156 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0099324823
+                       E(2)=        -0.1869043524
+                     E(MP2)=       -76.1968368346
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1391202194
+                      E(2T)=        -0.0477841329
+                     E(2ST)=        -0.1828723076 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928047899
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213579675199
+         2        0.0002720608
+                                 0.000087898590303
+         3        0.0001246218
+                                 0.000013079324318
+         4        0.0000215459
+                                 0.000001909839188
+         5        0.0000041557
+                                 0.000000363462745
+         6        0.0000009745
+                                 0.000000040891897
+         7        0.0000001407
+                                 0.000000002447283
+         8        0.0000000106
+                                 0.000000000169768
+         9        0.0000000010
+                                 0.000000000015877
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.002663727      -0.002322565
+    2 H                0.000000000      -0.002300483       0.002194367
+    3 H                0.000000000      -0.000363244       0.000128198
+  $VIB
+          IVIB=   1 IATOM=   2 ICOORD=   3 E=      -76.1968368346
+  0.000000000E+00 2.663726875E-03-2.322564979E-03 0.000000000E+00-2.300483024E-03
+  2.194366576E-03 0.000000000E+00-3.632438516E-04 1.281984027E-04
+ -1.740964318E-17 2.788189115E-03-2.194440083E+00
+1   ATOM  3
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.000000       0.234355
+                 2  H                0.000000       1.442265      -0.893004
+                 3  H                0.010000      -1.442265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               10117
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0097917351   -76.0097917351   0.001420746   0.000765706
+   2  1  0      -76.0097949104    -0.0000031753   0.000629700   0.000244042
+   3  2  0      -76.0097953827    -0.0000004723   0.000193648   0.000045432
+   4  3  0      -76.0097954092    -0.0000000265   0.000106243   0.000018911
+   5  4  0      -76.0097954139    -0.0000000047   0.000003554   0.000003004
+   6  5  0      -76.0097954140    -0.0000000000   0.000001214   0.000001093
+   7  6  0      -76.0097954140    -0.0000000000   0.000000349   0.000000209
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0097954140 AFTER   7 ITERATIONS
+
+ Alpha HOMO=   -13.533816 eV, LUMO=    5.664648 eV, gap=   19.198464 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0097954140
+                       E(2)=        -0.1870523864
+                     E(MP2)=       -76.1968478004
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1392394709
+                      E(2T)=        -0.0478129155
+                     E(2ST)=        -0.1830250036 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928204176
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213300419919
+         2        0.0002734731
+                                 0.000087713303661
+         3        0.0001245963
+                                 0.000013184420913
+         4        0.0000217826
+                                 0.000001923435259
+         5        0.0000042038
+                                 0.000000364956155
+         6        0.0000009799
+                                 0.000000041433533
+         7        0.0000001428
+                                 0.000000002473675
+         8        0.0000000108
+                                 0.000000000167689
+         9        0.0000000010
+                                 0.000000000011026
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O               -0.000000121       0.000011673       0.000005143
+    2 H                0.000000023       0.000001239       0.000001990
+    3 H                0.000000099      -0.000012911      -0.000007133
+  $VIB
+          IVIB=   1 IATOM=   3 ICOORD=   1 E=      -76.1968478004
+ -1.212014538E-07 1.167256796E-05 5.142655081E-06 2.268386053E-08 1.238706590E-06
+  1.990367216E-06 9.851759358E-08-1.291127451E-05-7.133022593E-06
+  9.754530559E-03 1.248611193E-05-2.199363432E+00
+1   ATOM  3
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.000000       0.234355
+                 2  H                0.000000       1.442265      -0.893004
+                 3  H               -0.000000      -1.432265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7617
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0099348863   -76.0099348863   0.001068513   0.000842933
+   2  1  0      -76.0099406503    -0.0000057640   0.000550039   0.000398146
+   3  2  0      -76.0099412881    -0.0000006378   0.000100796   0.000095604
+   4  3  0      -76.0099413502    -0.0000000621   0.000036332   0.000015277
+   5  4  0      -76.0099413529    -0.0000000026   0.000005961   0.000003495
+   6  5  0      -76.0099413530    -0.0000000001   0.000002024   0.000000663
+   7  6  0      -76.0099413530    -0.0000000000   0.000000658   0.000000239
+   8  7  0      -76.0099413530    -0.0000000000   0.000000098   0.000000040
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0099413530 AFTER   8 ITERATIONS
+
+ Alpha HOMO=   -13.539750 eV, LUMO=    5.676206 eV, gap=   19.215956 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0099413530
+                       E(2)=        -0.1868879545
+                     E(MP2)=       -76.1968293075
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1391072116
+                      E(2T)=        -0.0477807428
+                     E(2ST)=        -0.1828555683 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1927969212
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213404838111
+         2        0.0002717533
+                                 0.000087779257048
+         3        0.0001244110
+                                 0.000013095665598
+         4        0.0000215498
+                                 0.000001913009751
+         5        0.0000041480
+                                 0.000000364414278
+         6        0.0000009759
+                                 0.000000040970333
+         7        0.0000001410
+                                 0.000000002450064
+         8        0.0000000106
+                                 0.000000000171467
+         9        0.0000000010
+                                 0.000000000018063
+        10        0.0000000001
+                                 0.000000000002393
+        11        0.0000000000
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000      -0.003404255      -0.001957614
+    2 H                0.000000000      -0.000308674      -0.000359711
+    3 H                0.000000000       0.003712930       0.002317325
+  $VIB
+          IVIB=   1 IATOM=   3 ICOORD=   2 E=      -76.1968293075
+  0.000000000E+00-3.404255237E-03-1.957614113E-03 0.000000000E+00-3.086743997E-04
+ -3.597108266E-04 0.000000000E+00 3.712929637E-03 2.317324939E-03
+ -1.792248862E-17 6.173643743E-03-2.201436458E+00
+1   ATOM  3
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  1
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.000000       0.234355
+                 2  H                0.000000       1.442265      -0.893004
+                 3  H               -0.000000      -1.442265      -0.883004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7590
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0099269160   -76.0099269160   0.001256736   0.000698583
+   2  1  0      -76.0099317920    -0.0000048760   0.000540299   0.000368361
+   3  2  0      -76.0099324192    -0.0000006272   0.000117867   0.000072201
+   4  3  0      -76.0099324782    -0.0000000590   0.000047498   0.000015037
+   5  4  0      -76.0099324821    -0.0000000039   0.000011256   0.000004271
+   6  5  0      -76.0099324823    -0.0000000002   0.000002724   0.000000935
+   7  6  0      -76.0099324823    -0.0000000000   0.000000665   0.000000237
+   8  7  0      -76.0099324823    -0.0000000000   0.000000077   0.000000047
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0099324823 AFTER   8 ITERATIONS
+
+ Alpha HOMO=   -13.533911 eV, LUMO=    5.675244 eV, gap=   19.209156 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0099324823
+                       E(2)=        -0.1869043524
+                     E(MP2)=       -76.1968368347
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1391202194
+                      E(2T)=        -0.0477841329
+                     E(2ST)=        -0.1828723076 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928047899
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213579675135
+         2        0.0002720608
+                                 0.000087898590365
+         3        0.0001246218
+                                 0.000013079324294
+         4        0.0000215459
+                                 0.000001909839179
+         5        0.0000041557
+                                 0.000000363462744
+         6        0.0000009745
+                                 0.000000040891897
+         7        0.0000001407
+                                 0.000000002447283
+         8        0.0000000106
+                                 0.000000000169768
+         9        0.0000000010
+                                 0.000000000015877
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000      -0.002663727      -0.002322565
+    2 H                0.000000000       0.000363244       0.000128199
+    3 H                0.000000000       0.002300483       0.002194367
+  $VIB
+          IVIB=   1 IATOM=   3 ICOORD=   3 E=      -76.1968368347
+  0.000000000E+00-2.663726689E-03-2.322565096E-03 0.000000000E+00 3.632437761E-04
+  1.281985900E-04 0.000000000E+00 2.300482913E-03 2.194366506E-03
+ -1.793991746E-17-2.788191833E-03-2.194440084E+00
+1   ATOM  1
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O               -0.010000       0.000000       0.234355
+                 2  H                0.000000       1.442265      -0.893004
+                 3  H               -0.000000      -1.442265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               11985
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0097874732   -76.0097874732   0.001376047   0.001190828
+   2  1  0      -76.0097937814    -0.0000063081   0.000874770   0.000364807
+   3  2  0      -76.0097946442    -0.0000008628   0.000196069   0.000096071
+   4  3  0      -76.0097947038    -0.0000000596   0.000104926   0.000031944
+   5  4  0      -76.0097947139    -0.0000000102   0.000004794   0.000004903
+   6  5  0      -76.0097947140    -0.0000000001   0.000002128   0.000002022
+   7  6  0      -76.0097947141    -0.0000000000   0.000000400   0.000000322
+   8  7  0      -76.0097947141    -0.0000000000   0.000000080   0.000000062
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0097947141 AFTER   8 ITERATIONS
+
+ Alpha HOMO=   -13.533831 eV, LUMO=    5.664597 eV, gap=   19.198428 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0097947141
+                       E(2)=        -0.1870530841
+                     E(MP2)=       -76.1968477982
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1392400331
+                      E(2T)=        -0.0478130510
+                     E(2ST)=        -0.1830257234 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928204375
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213299035375
+         2        0.0002734797
+                                 0.000087712244975
+         3        0.0001245959
+                                 0.000013184965504
+         4        0.0000217837
+                                 0.000001923506566
+         5        0.0000042041
+                                 0.000000364965103
+         6        0.0000009800
+                                 0.000000041436351
+         7        0.0000001429
+                                 0.000000002473827
+         8        0.0000000108
+                                 0.000000000167695
+         9        0.0000000010
+                                 0.000000000011026
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O               -0.000000158       0.000000000       0.000017205
+    2 H                0.000000079       0.000009977      -0.000008602
+    3 H                0.000000079      -0.000009977      -0.000008602
+  $VIB
+          IVIB=   2 IATOM=   1 ICOORD=   1 E=      -76.1968477982
+ -1.584317776E-07 0.000000000E+00 1.720494732E-05 7.921583352E-08 9.977248396E-06
+ -8.602475015E-06 7.921595744E-08-9.977245742E-06-8.602472604E-06
+  1.950867483E-02-1.463620729E-11-2.199335163E+00
+1   ATOM  1
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000      -0.010000       0.234355
+                 2  H                0.000000       1.442265      -0.893004
+                 3  H               -0.000000      -1.442265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7617
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0097489080   -76.0097489080   0.001299802   0.001683379
+   2  1  0      -76.0097609959    -0.0000120879   0.000585033   0.000453336
+   3  2  0      -76.0097623111    -0.0000013152   0.000143091   0.000071133
+   4  3  0      -76.0097623383    -0.0000000272   0.000045173   0.000020877
+   5  4  0      -76.0097623401    -0.0000000018   0.000003027   0.000002145
+   6  5  0      -76.0097623401    -0.0000000000   0.000001889   0.000000830
+   7  6  0      -76.0097623401    -0.0000000000   0.000000518   0.000000233
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0097623401 AFTER   7 ITERATIONS
+
+ Alpha HOMO=   -13.533902 eV, LUMO=    5.664187 eV, gap=   19.198089 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0097623401
+                       E(2)=        -0.1870517803
+                     E(MP2)=       -76.1968141204
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1392392053
+                      E(2T)=        -0.0478125749
+                     E(2ST)=        -0.1830245714 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1927869115
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213361881378
+         2        0.0002735734
+                                 0.000087724493737
+         3        0.0001246137
+                                 0.000013187581286
+         4        0.0000217844
+                                 0.000001924396641
+         5        0.0000042042
+                                 0.000000365353167
+         6        0.0000009810
+                                 0.000000041468740
+         7        0.0000001430
+                                 0.000000002507336
+         8        0.0000000109
+                                 0.000000000189551
+         9        0.0000000010
+                                 0.000000000030369
+        10        0.0000000002
+                                 0.000000000004053
+        11        0.0000000000
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000      -0.006735385      -0.000092807
+    2 H                0.000000000       0.003332612      -0.002586297
+    3 H                0.000000000       0.003402773       0.002679104
+  $VIB
+          IVIB=   2 IATOM=   1 ICOORD=   2 E=      -76.1968141204
+  0.000000000E+00-6.735385035E-03-9.280701086E-05 0.000000000E+00 3.332611713E-03
+ -2.586297437E-03 0.000000000E+00 3.402773322E-03 2.679104448E-03
+ -1.793635244E-17 1.232013148E-02-2.199375239E+00
+1   ATOM  1
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.000000       0.224355
+                 2  H                0.000000       1.442265      -0.893004
+                 3  H               -0.000000      -1.442265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7563
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0100557906   -76.0100557906   0.002516381   0.001176784
+   2  1  0      -76.0100654207    -0.0000096302   0.000951048   0.000737191
+   3  2  0      -76.0100669557    -0.0000015349   0.000125740   0.000109061
+   4  3  0      -76.0100670289    -0.0000000733   0.000070973   0.000031884
+   5  4  0      -76.0100670369    -0.0000000080   0.000017211   0.000004883
+   6  5  0      -76.0100670371    -0.0000000002   0.000006947   0.000001744
+   7  6  0      -76.0100670371    -0.0000000000   0.000000495   0.000000307
+   8  7  0      -76.0100670371    -0.0000000000   0.000000198   0.000000098
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0100670371 AFTER   8 ITERATIONS
+
+ Alpha HOMO=   -13.534006 eV, LUMO=    5.685919 eV, gap=   19.219925 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0100670371
+                       E(2)=        -0.1867575621
+                     E(MP2)=       -76.1968245992
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1390018899
+                      E(2T)=        -0.0477556721
+                     E(2ST)=        -0.1827208253 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1927878624
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213850814369
+         2        0.0002706624
+                                 0.000088058494714
+         3        0.0001246097
+                                 0.000012974710993
+         4        0.0000213126
+                                 0.000001895889638
+         5        0.0000041079
+                                 0.000000361778863
+         6        0.0000009686
+                                 0.000000040347331
+         7        0.0000001386
+                                 0.000000002410726
+         8        0.0000000105
+                                 0.000000000164839
+         9        0.0000000009
+                                 0.000000000010812
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.000000000      -0.004644212
+    2 H                0.000000000      -0.001939365       0.002322106
+    3 H                0.000000000       0.001939365       0.002322106
+  $VIB
+          IVIB=   2 IATOM=   1 ICOORD=   3 E=      -76.1968245992
+  0.000000000E+00 0.000000000E+00-4.644211648E-03 0.000000000E+00-1.939365471E-03
+  2.322105824E-03 0.000000000E+00 1.939365471E-03 2.322105824E-03
+ -1.794889632E-17-1.241083555E-12-2.189479539E+00
+1   ATOM  2
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.000000       0.234355
+                 2  H               -0.010000       1.442265      -0.893004
+                 3  H               -0.000000      -1.442265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               10117
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0097917351   -76.0097917351   0.001419648   0.000765706
+   2  1  0      -76.0097949094    -0.0000031743   0.000630791   0.000244692
+   3  2  0      -76.0097953827    -0.0000004733   0.000193568   0.000045462
+   4  3  0      -76.0097954092    -0.0000000265   0.000106439   0.000018945
+   5  4  0      -76.0097954139    -0.0000000047   0.000003558   0.000003024
+   6  5  0      -76.0097954140    -0.0000000000   0.000001212   0.000001088
+   7  6  0      -76.0097954140    -0.0000000000   0.000000350   0.000000211
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0097954140 AFTER   7 ITERATIONS
+
+ Alpha HOMO=   -13.533816 eV, LUMO=    5.664648 eV, gap=   19.198464 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0097954140
+                       E(2)=        -0.1870523864
+                     E(MP2)=       -76.1968478004
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1392394709
+                      E(2T)=        -0.0478129155
+                     E(2ST)=        -0.1830250036 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928204176
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213300417892
+         2        0.0002734731
+                                 0.000087713302709
+         3        0.0001245963
+                                 0.000013184420937
+         4        0.0000217826
+                                 0.000001923435266
+         5        0.0000042038
+                                 0.000000364956156
+         6        0.0000009799
+                                 0.000000041433533
+         7        0.0000001428
+                                 0.000000002473675
+         8        0.0000000108
+                                 0.000000000167689
+         9        0.0000000010
+                                 0.000000000011026
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000121      -0.000011673       0.000005143
+    2 H               -0.000000099       0.000012911      -0.000007133
+    3 H               -0.000000023      -0.000001239       0.000001990
+  $VIB
+          IVIB=   2 IATOM=   2 ICOORD=   1 E=      -76.1968478004
+  1.210496381E-07-1.167256085E-05 5.142532005E-06-9.854257456E-08 1.291130076E-05
+ -7.132961895E-06-2.250706356E-08-1.238739873E-06 1.990429597E-06
+ -9.754529154E-03-1.248622602E-05-2.199363429E+00
+1   ATOM  2
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.000000       0.234355
+                 2  H                0.000000       1.432265      -0.893004
+                 3  H               -0.000000      -1.442265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7617
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0099348863   -76.0099348863   0.001068513   0.000842933
+   2  1  0      -76.0099406503    -0.0000057640   0.000550039   0.000398146
+   3  2  0      -76.0099412881    -0.0000006378   0.000100796   0.000095604
+   4  3  0      -76.0099413502    -0.0000000621   0.000036332   0.000015277
+   5  4  0      -76.0099413529    -0.0000000026   0.000005961   0.000003495
+   6  5  0      -76.0099413530    -0.0000000001   0.000002024   0.000000663
+   7  6  0      -76.0099413530    -0.0000000000   0.000000658   0.000000239
+   8  7  0      -76.0099413530    -0.0000000000   0.000000098   0.000000040
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0099413530 AFTER   8 ITERATIONS
+
+ Alpha HOMO=   -13.539750 eV, LUMO=    5.676206 eV, gap=   19.215956 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0099413530
+                       E(2)=        -0.1868879545
+                     E(MP2)=       -76.1968293075
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1391072116
+                      E(2T)=        -0.0477807428
+                     E(2ST)=        -0.1828555683 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1927969212
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213404838111
+         2        0.0002717533
+                                 0.000087779257048
+         3        0.0001244110
+                                 0.000013095665598
+         4        0.0000215498
+                                 0.000001913009751
+         5        0.0000041480
+                                 0.000000364414278
+         6        0.0000009759
+                                 0.000000040970333
+         7        0.0000001410
+                                 0.000000002450064
+         8        0.0000000106
+                                 0.000000000171467
+         9        0.0000000010
+                                 0.000000000018063
+        10        0.0000000001
+                                 0.000000000002393
+        11        0.0000000000
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.003404255      -0.001957614
+    2 H                0.000000000      -0.003712930       0.002317325
+    3 H                0.000000000       0.000308674      -0.000359711
+  $VIB
+          IVIB=   2 IATOM=   2 ICOORD=   2 E=      -76.1968293075
+  0.000000000E+00 3.404255237E-03-1.957614113E-03 0.000000000E+00-3.712929637E-03
+  2.317324939E-03 0.000000000E+00 3.086743996E-04-3.597108267E-04
+ -1.790318778E-17-6.173643744E-03-2.201436458E+00
+1   ATOM  2
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.000000       0.234355
+                 2  H                0.000000       1.442265      -0.903004
+                 3  H               -0.000000      -1.442265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7590
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0096312134   -76.0096312134   0.001253305   0.000700850
+   2  1  0      -76.0096360659    -0.0000048524   0.000541417   0.000369196
+   3  2  0      -76.0096366997    -0.0000006338   0.000119008   0.000072065
+   4  3  0      -76.0096367591    -0.0000000593   0.000047594   0.000015354
+   5  4  0      -76.0096367631    -0.0000000040   0.000010963   0.000004375
+   6  5  0      -76.0096367633    -0.0000000002   0.000002826   0.000000966
+   7  6  0      -76.0096367633    -0.0000000000   0.000000694   0.000000240
+   8  7  0      -76.0096367633    -0.0000000000   0.000000083   0.000000050
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0096367633 AFTER   8 ITERATIONS
+
+ Alpha HOMO=   -13.533768 eV, LUMO=    5.653930 eV, gap=   19.187699 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0096367633
+                       E(2)=        -0.1872001639
+                     E(MP2)=       -76.1968369272
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1393585699
+                      E(2T)=        -0.0478415940
+                     E(2ST)=        -0.1831774819 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928142451
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213053756585
+         2        0.0002749503
+                                 0.000087511401417
+         3        0.0001245446
+                                 0.000013291042860
+         4        0.0000220219
+                                 0.000001937136816
+         5        0.0000042521
+                                 0.000000366477725
+         6        0.0000009855
+                                 0.000000041988756
+         7        0.0000001450
+                                 0.000000002510247
+         8        0.0000000109
+                                 0.000000000172678
+         9        0.0000000010
+                                 0.000000000016194
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000      -0.002601077       0.002296130
+    2 H                0.000000000       0.002243564      -0.002172417
+    3 H                0.000000000       0.000357513      -0.000123713
+  $VIB
+          IVIB=   2 IATOM=   2 ICOORD=   3 E=      -76.1968369272
+  0.000000000E+00-2.601077193E-03 2.296129514E-03 0.000000000E+00 2.243564018E-03
+ -2.172416645E-03 0.000000000E+00 3.575131747E-04-1.237128698E-04
+ -1.790818149E-17-2.831191863E-03-2.204264791E+00
+1   ATOM  3
+                                        -------------------
+   COORD  1                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.000000       0.234355
+                 2  H                0.000000       1.442265      -0.893004
+                 3  H               -0.010000      -1.442265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =               10117
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0097917351   -76.0097917351   0.001422929   0.000765706
+   2  1  0      -76.0097949124    -0.0000031773   0.000627527   0.000242767
+   3  2  0      -76.0097953828    -0.0000004704   0.000193799   0.000045369
+   4  3  0      -76.0097954093    -0.0000000264   0.000105843   0.000018843
+   5  4  0      -76.0097954139    -0.0000000047   0.000003545   0.000002964
+   6  5  0      -76.0097954140    -0.0000000000   0.000001218   0.000001102
+   7  6  0      -76.0097954140    -0.0000000000   0.000000348   0.000000206
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0097954140 AFTER   7 ITERATIONS
+
+ Alpha HOMO=   -13.533816 eV, LUMO=    5.664648 eV, gap=   19.198465 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0097954140
+                       E(2)=        -0.1870523864
+                     E(MP2)=       -76.1968478004
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1392394709
+                      E(2T)=        -0.0478129155
+                     E(2ST)=        -0.1830250036 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928204175
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213300423992
+         2        0.0002734731
+                                 0.000087713305573
+         3        0.0001245963
+                                 0.000013184420865
+         4        0.0000217826
+                                 0.000001923435245
+         5        0.0000042038
+                                 0.000000364956153
+         6        0.0000009799
+                                 0.000000041433533
+         7        0.0000001428
+                                 0.000000002473675
+         8        0.0000000108
+                                 0.000000000167689
+         9        0.0000000010
+                                 0.000000000011026
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000122       0.000011673       0.000005143
+    2 H               -0.000000023       0.000001239       0.000001990
+    3 H               -0.000000098      -0.000012911      -0.000007133
+  $VIB
+          IVIB=   2 IATOM=   3 ICOORD=   1 E=      -76.1968478004
+  1.215301352E-07 1.167258129E-05 5.142902476E-06-2.306117958E-08 1.238640105E-06
+  1.990241809E-06-9.846895581E-08-1.291122136E-05-7.133144571E-06
+ -9.754533496E-03 1.248588186E-05-2.199363440E+00
+1   ATOM  3
+                                        -------------------
+   COORD  2                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.000000       0.234355
+                 2  H                0.000000       1.442265      -0.893004
+                 3  H               -0.000000      -1.452265      -0.893004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7617
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0096072541   -76.0096072541   0.001057072   0.000840445
+   2  1  0      -76.0096129619    -0.0000057078   0.000548684   0.000396577
+   3  2  0      -76.0096136000    -0.0000006381   0.000099192   0.000093330
+   4  3  0      -76.0096136619    -0.0000000619   0.000036770   0.000015500
+   5  4  0      -76.0096136645    -0.0000000027   0.000005987   0.000003595
+   6  5  0      -76.0096136647    -0.0000000001   0.000001995   0.000000681
+   7  6  0      -76.0096136647    -0.0000000000   0.000000685   0.000000249
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0096136647 AFTER   7 ITERATIONS
+
+ Alpha HOMO=   -13.527969 eV, LUMO=    5.652765 eV, gap=   19.180733 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0096136647
+                       E(2)=        -0.1872158687
+                     E(MP2)=       -76.1968295333
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1393711279
+                      E(2T)=        -0.0478447407
+                     E(2ST)=        -0.1831936004 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928072651
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213248137954
+         2        0.0002752992
+                                 0.000087636689458
+         3        0.0001247664
+                                 0.000013276846415
+         4        0.0000220212
+                                 0.000001934604624
+         5        0.0000042611
+                                 0.000000365521783
+         6        0.0000009840
+                                 0.000000041914080
+         7        0.0000001448
+                                 0.000000002514423
+         8        0.0000000109
+                                 0.000000000175437
+         9        0.0000000010
+                                 0.000000000018850
+        10        0.0000000001
+                                 0.000000000002518
+        11        0.0000000000
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.003331041       0.001866282
+    2 H                0.000000000       0.000306713       0.000361058
+    3 H                0.000000000      -0.003637754      -0.002227340
+  $VIB
+          IVIB=   2 IATOM=   3 ICOORD=   2 E=      -76.1968295333
+  0.000000000E+00 3.331041238E-03 1.866282098E-03 0.000000000E+00 3.067131884E-04
+  3.610578031E-04 0.000000000E+00-3.637754426E-03-2.227339902E-03
+ -1.791061418E-17-6.145849329E-03-2.197309327E+00
+1   ATOM  3
+                                        -------------------
+   COORD  3                             NUCLEAR COORDINATES
+                                        -------------------
+     VIB  2
+
+                       ATOM             X              Y              Z
+
+                 1  O                0.000000       0.000000       0.234355
+                 2  H                0.000000       1.442265      -0.893004
+                 3  H               -0.000000      -1.442265      -0.903004
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                7590
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-06
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -76.0096312134   -76.0096312134   0.001256610   0.000700850
+   2  1  0      -76.0096360675    -0.0000048541   0.000542038   0.000370192
+   3  2  0      -76.0096366995    -0.0000006320   0.000118005   0.000072651
+   4  3  0      -76.0096367591    -0.0000000596   0.000046950   0.000015318
+   5  4  0      -76.0096367631    -0.0000000040   0.000010884   0.000004340
+   6  5  0      -76.0096367633    -0.0000000002   0.000002773   0.000000957
+   7  6  0      -76.0096367633    -0.0000000000   0.000000681   0.000000235
+   8  7  0      -76.0096367633    -0.0000000000   0.000000081   0.000000049
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0096367633 AFTER   8 ITERATIONS
+
+ Alpha HOMO=   -13.533768 eV, LUMO=    5.653930 eV, gap=   19.187699 eV
+ ...... END OF RHF CALCULATION ......
+
+
+
+ -----------------------------     ------------------------------
+ DISTRIBUTED DATA MP2 GRADIENT     PROGRAM WRITTEN BY G. FLETCHER
+ -----------------------------     ------------------------------
+
+    THIS CALCULATION IS RUNNING WITH MWORDS=  100, MEMDDI=       0, AND P=    2
+ MEMORY USAGE PER CPU IS 8*(MWORDS + MEMDDI/P)/1024 =    0.8 GBYTES.
+
+ MINIMAL REQUIREMENT FOR THIS RUN IS MWORDS=    1, MEMDDI=       1.
+ FOR P=    2, THE MEMORY USAGE PER CPU(CORE) WOULD BE    0.0 GBYTES.
+
+
+      DIRECT 4-INDEX TRANSFORMATION
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+
+ RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION ARE
+                     E(SCF)=       -76.0096367633
+                       E(2)=        -0.1872001639
+                     E(MP2)=       -76.1968369272
+ SPIN-COMPONENT-SCALED MP2 RESULTS ARE
+                      E(2S)=        -0.1393585699
+                      E(2T)=        -0.0478415940
+                     E(2ST)=        -0.1831774819 = 6/5 * E(2S) + 1/3 * E(2T)
+                    SCS-MP2=       -76.1928142451
+
+      COMPUTING CONTRIBUTIONS TO THE 1-PARTICLE DENSITY MATRICES
+
+      COMPUTING THREE-VIRTUAL CONTRIBUTIONS TO THE LAGRANGIAN
+      FORMING BACK-TRANSFORMED AMPLITUDES
+      COMPUTING (VV|VO) INTEGRAL CLASS
+      SCHWARZ INEQUALITY TEST SKIPPED          0 INTEGRAL BLOCKS
+      RESTORING (VO|VO) INTEGRAL CLASS
+
+      SOLVING FOR Z-VECTOR
+
+      ITERATION         TESTER  EXPANSION VECTOR NORM
+
+                                 0.000213053756500
+         2        0.0002749503
+                                 0.000087511401500
+         3        0.0001245446
+                                 0.000013291042836
+         4        0.0000220219
+                                 0.000001937136807
+         5        0.0000042521
+                                 0.000000366477724
+         6        0.0000009855
+                                 0.000000041988756
+         7        0.0000001450
+                                 0.000000002510247
+         8        0.0000000109
+                                 0.000000000172678
+         9        0.0000000010
+                                 0.000000000016194
+        10        0.0000000001
+
+      CONVERGED - WAVEFUNCTIONS STATIONARY
+
+
+      COMPUTING LAST CONTRIBUTIONS TO THE 1-PARTICLE DENSITY
+ ..... DONE WITH MP2 ENERGY .....
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+      COMPUTING 2-PARTICLE GRADIENT
+      FORMING BACK-TRANSFORMED AMPLITUDES
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS      2120
+ ..... DONE WITH MP2 GRADIENT .....
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.002601077       0.002296129
+    2 H                0.000000000      -0.000357513      -0.000123713
+    3 H                0.000000000      -0.002243564      -0.002172417
+  $VIB
+          IVIB=   2 IATOM=   3 ICOORD=   3 E=      -76.1968369272
+  0.000000000E+00 2.601077393E-03 2.296129387E-03 0.000000000E+00-3.575132600E-04
+ -1.237126732E-04 0.000000000E+00-2.243564133E-03-2.172416714E-03
+ -1.789319009E-17 2.831188887E-03-2.204264791E+00
+ ...... END OF NUMERICAL HESSIAN CALCULATION ......
+
+          ---------------
+          ENERGY GRADIENT
+          ---------------
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 O                0.000000000       0.000000000      -0.000003287
+    2 H                0.000000000       0.000001501       0.000001643
+    3 H                0.000000000      -0.000001501       0.000001643
+
+          CARTESIAN FORCE CONSTANT MATRIX
+
+                                   1                          2
+                               O                          H
+                          X        Y        Z        X        Y        Z
+  1   O            X 0.000016 0.000000 0.000000-0.000010 0.000000-0.000000
+                   Y 0.000000 0.673539-0.000000-0.000000-0.336767 0.263255
+                   Z 0.000000-0.000000 0.461864 0.000000 0.191181-0.230933
+  2   H            X-0.000010-0.000000 0.000000 0.000010-0.000000-0.000000
+                   Y 0.000000-0.336767 0.191181-0.000000 0.367534-0.227218
+                   Z-0.000000 0.263255-0.230933-0.000000-0.227218 0.218339
+  3   H            X-0.000010-0.000000-0.000000 0.000002 0.000000 0.000000
+                   Y-0.000000-0.336767-0.191181 0.000000-0.030769-0.036038
+                   Z-0.000000-0.263255-0.230933-0.000000 0.036038 0.012596
+
+                                   3
+                               H
+                          X        Y        Z
+  3   H            X 0.000010-0.000000 0.000000
+                   Y-0.000000 0.367534 0.227218
+                   Z 0.000000 0.227218 0.218339
+
+          ------------------------          ----------------
+          DIPOLE DERIVATIVE TENSOR          (DEBYE/ANGSTROM)
+          ------------------------          ----------------
+
+        ATOM                 MU-X           MU-Y           MU-Z
+     O          D/DX    -3.686604957    0.000000000    0.000000002
+                D/DY     0.000000000   -2.328167264    0.000000000
+                D/DZ     0.000000000   -0.000000008   -1.856594115
+     H          D/DX     1.843339280    0.000000043   -0.000001371
+                D/DY     0.000000000    1.164023311    0.389957342
+                D/DZ     0.000000000    0.530954513    0.928300287
+     H          D/DX     1.843339267    0.000000022    0.000000685
+                D/DY    -0.000000000    1.164023311   -0.389957342
+                D/DZ    -0.000000000   -0.530954489    0.928300287
+
+          NORMAL COORDINATE ANALYSIS IN THE HARMONIC APPROXIMATION
+
+          ATOMIC WEIGHTS (AMU)
+
+    1     O                15.99491
+    2     H                 1.00782
+    3     H                 1.00782
+
+ MODES    1 TO    6 ARE TAKEN AS ROTATIONS AND TRANSLATIONS.
+
+ ANALYZING SYMMETRY OF NORMAL MODES...
+
+     FREQUENCIES IN CM**-1, IR INTENSITIES IN DEBYE**2/AMU-ANGSTROM**2,
+     REDUCED MASSES IN AMU.
+
+                            1           2           3           4           5
+       FREQUENCY:        28.72        1.06        0.01        0.62       14.08
+        SYMMETRY:         A           A           A           A           A
+    REDUCED MASS:      1.03867     7.36878     6.00361     6.27205     1.00783
+    IR INTENSITY:      2.66937     0.02440     0.00000     0.00125     0.00000
+
+  1   O            X -0.00000027  0.23999644 -0.00000015 -0.00001066  0.00000242
+                   Y -0.04451453  0.00001030 -0.00021550  0.23664847  0.00000025
+                   Z  0.00000010  0.00000015  0.23563342  0.00021459  0.00000001
+  2   H            X -0.00000933  0.19763180 -0.00000012 -0.00000801 -0.70434660
+                   Y  0.39866391  0.00001153 -0.00020919  0.22708524 -0.00000137
+                   Z  0.56697514  0.00000173  0.23564103 -0.01202098 -0.00000208
+  3   H            X -0.00000430  0.19761324 -0.00000011 -0.00000858  0.70436611
+                   Y  0.39866391  0.00001153 -0.00020475  0.22708525 -0.00000130
+                   Z -0.56697495 -0.00000142  0.23561921  0.01245016  0.00000198
+
+ TRANS. SAYVETZ    X -0.00001799  4.23705926 -0.00000258 -0.00018720  0.00005838
+                   Y  0.09156107  0.00018795 -0.00386402  4.24289543  0.00000139
+                   Z  0.00000176  0.00000276  4.24388325  0.00386488 -0.00000002
+               TOTAL  0.09156107  4.23705927  4.24388501  4.24289719  0.00005839
+
+   ROT. SAYVETZ    X  2.54261029  0.00000707  0.00004892 -0.05486912 -0.00000910
+                   Y  0.00001322  0.08551270 -0.00000006 -0.00000477 -0.00001481
+                   Z  0.00000731 -0.00002698  0.00000001 -0.00000083  2.04763533
+               TOTAL  2.54261029  0.08551270  0.00004892  0.05486912  2.04763533
+
+                            6           7           8           9
+       FREQUENCY:        18.59     1735.27     3774.93     3916.35
+        SYMMETRY:         A           A           A           A
+    REDUCED MASS:      1.08808     1.08292     1.04494     1.08133
+    IR INTENSITY:      7.56835     2.09713     0.13024     0.91657
+
+  1   O            X -0.07015411 -0.00000000  0.00000000 -0.00000000
+                   Y -0.00000056 -0.00000000 -0.00000000 -0.06734834
+                   Z -0.00000000 -0.06802027  0.04868239  0.00000000
+  2   H            X  0.67607196 -0.00000009  0.00000000  0.00000000
+                   Y  0.00000345  0.40993152  0.57277747  0.53443167
+                   Z  0.00000512  0.53977684 -0.38631237 -0.41774091
+  3   H            X  0.67605705  0.00000004 -0.00000000  0.00000000
+                   Y  0.00000342 -0.40993152 -0.57277747  0.53443167
+                   Z -0.00000509  0.53977684 -0.38631237  0.41774091
+
+ TRANS. SAYVETZ    X  0.24060081 -0.00000004  0.00000000  0.00000000
+                   Y -0.00000195 -0.00000000  0.00000000 -0.00000345
+                   Z -0.00000003  0.00002303 -0.00000005  0.00000000
+               TOTAL  0.24060081  0.00002303  0.00000005  0.00000345
+
+   ROT. SAYVETZ    X  0.00002290  0.00000000 -0.00000000  0.00000713
+                   Y -1.50590665  0.00000004 -0.00000000 -0.00000000
+                   Z -0.00002166  0.00000019 -0.00000001 -0.00000000
+               TOTAL  1.50590665  0.00000019  0.00000001  0.00000713
+
+ REFERENCE ON SAYVETZ CONDITIONS - A. SAYVETZ, J.CHEM.PHYS., 7, 383-389(1939).
+
+ NOTE - THE MODES J,K ARE ORTHONORMALIZED ACCORDING TO
+ SUM ON I   M(I) * (X(I,J)*X(I,K) + Y(I,J)*Y(I,K) + Z(I,J)*Z(I,K)) = DELTA(J,K)
+
+  MODE FREQ(CM**-1)  SYMMETRY  RED. MASS  IR INTENS.
+     1      28.719    A        1.038671    2.669372
+     2       1.056    A        7.368783    0.024399
+     3       0.010    A        6.003614    0.000000
+     4       0.620    A        6.272051    0.001245
+     5      14.080    A        1.007825    0.000000
+     6      18.588    A        1.088082    7.568348
+     7    1735.275    A        1.082916    2.097132
+     8    3774.934    A        1.044940    0.130244
+     9    3916.353    A        1.081332    0.916571
+
+     THERMOCHEMISTRY AT T=  298.15 K
+
+ USING IDEAL GAS, RIGID ROTOR, HARMONIC NORMAL MODE APPROXIMATIONS.
+ P=  1.01325E+05 PASCAL.
+ V=  4.06261E-26 M**3.
+ ALL FREQUENCIES ARE SCALED BY   1.00000
+ THE MOMENTS OF INERTIA ARE (IN AMU*BOHR**2)
+              2.27507             4.19281             6.46788
+ THE ROTATIONAL SYMMETRY NUMBER IS  1.0
+ THE ROTATIONAL CONSTANTS ARE (IN GHZ)
+    792.54283   430.04287   278.77587
+      7 -      9 VIBRATIONAL MODES ARE USED IN THERMOCHEMISTRY.
+ THE HARMONIC ZERO POINT ENERGY IS (SCALED BY   1.000)
+        0.021475 HARTREE/MOLECULE     4713.280929 CM**-1/MOLECULE
+       13.475960 KCAL/MOL               56.383416 KJ/MOL
+
+               Q               LN Q
+ ELEC.     1.00000E+00       0.000000
+ TRANS.    3.00431E+06      14.915558
+ ROT.      8.89144E+01       4.487674
+ VIB.      1.00023E+00       0.000231
+ TOT.      2.67188E+08      19.403463
+
+              E         H         G         CV        CP        S
+           KJ/MOL    KJ/MOL    KJ/MOL   J/MOL-K   J/MOL-K   J/MOL-K
+ ELEC.      0.000     0.000     0.000     0.000     0.000     0.000
+ TRANS.     3.718     6.197   -36.975    12.472    20.786   144.800
+ ROT.       3.718     3.718   -11.125    12.472    12.472    49.784
+ VIB.      56.388    56.388    56.383     0.135     0.135     0.018
+ TOTAL     63.825    66.304     8.283    25.078    33.392   194.602
+ VIB. THERMAL CORRECTION E(T)-E(0) = H(T)-H(0) =         4.793 J/MOL
+
+              E         H         G         CV        CP        S
+         KCAL/MOL  KCAL/MOL  KCAL/MOL CAL/MOL-K CAL/MOL-K CAL/MOL-K
+ ELEC.      0.000     0.000     0.000     0.000     0.000     0.000
+ TRANS.     0.889     1.481    -8.837     2.981     4.968    34.608
+ ROT.       0.889     0.889    -2.659     2.981     2.981    11.899
+ VIB.      13.477    13.477    13.476     0.032     0.032     0.004
+ TOTAL     15.255    15.847     1.980     5.994     7.981    46.511
+ VIB. THERMAL CORRECTION E(T)-E(0) = H(T)-H(0) =         1.146 CAL/MOL
+ ......END OF NORMAL COORDINATE ANALYSIS......
+ EXECUTION OF GAMESS TERMINATED NORMALLY DATE
+

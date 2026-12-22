@@ -17,7 +17,7 @@ _DROPPED_LINE = re.compile(
     r"|Initiating |PARALLEL VERSION RUNNING|USING DDI|EXECUTION OF GAMESS BEGUN)"
 )
 _DATE = re.compile(r"\b\d\d:\d\d:\d\d \d\d-[A-Z]{3}-\d{4}\b")
-_PATH = re.compile(r"/(?:home|Users|scratch|work|tmp)/[^\s\"]*")
+_PATH = re.compile(r"/(?:home|Users|mnt|scratch|work|tmp)/[^\s\"]*")
 _HOST_NOTE = re.compile(r"(NODE|ON HOST|HOST)\s+\S+")
 _THANKS_START = "GAMESS HAS BEEN MADE POSSIBLE"
 _THANKS_END = re.compile(r"^\s*(?:EXECUTION OF|ECHO OF THE FIRST|\$CONTRL OPTIONS)")

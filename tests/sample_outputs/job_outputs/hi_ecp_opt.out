@@ -1,0 +1,945 @@
+          *******************************************************
+          *                                                     *
+          *      GAMESS VERSION = 15 JUL 2024 (R2 Patch 1)          *
+          *                                                     *
+          *              doi.org/10.1063/5.0005188              *
+          *                                                     *
+          **************** 64 BIT LINUX VERSION *****************
+
+
+            ECHO OF THE FIRST FEW INPUT CARDS -
+ INPUT CARD> $CONTRL SCFTYP=RHF RUNTYP=OPTIMIZE PP=SBKJC $END
+ INPUT CARD> $STATPT HSSEND=.T. $END
+ INPUT CARD> $BASIS GBASIS=SBKJC $END
+ INPUT CARD> $SYSTEM MWORDS=100 $END
+ INPUT CARD> $DATA
+ INPUT CARD>aud_hi_ecp_opt
+ INPUT CARD>C1
+ INPUT CARD>I 53.0 0.0 0.0 0.0
+ INPUT CARD>H 1.0 0.0 0.0 1.62
+ INPUT CARD> $END
+    100000000 WORDS OF MEMORY AVAILABLE
+
+     BASIS OPTIONS
+     -------------
+     GBASIS=SBKJC        IGAUSS=       0      POLAR=NONE
+     NDFUNC=       0     NFFUNC=       0     DIFFSP=       F
+     NPFUNC=       0      DIFFS=       F     BASNAM=
+
+
+     RUN TITLE
+     ---------
+ aud_hi_ecp_opt
+
+ THE POINT GROUP OF THE MOLECULE IS C1
+ THE ORDER OF THE PRINCIPAL AXIS IS     0
+
+ ATOM      ATOMIC                      COORDINATES (BOHR)
+           CHARGE         X                   Y                   Z
+ I          53.0     0.0000000000        0.0000000000        0.0000000000
+ H           1.0     0.0000000000        0.0000000000        3.0613561001
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 I          2 H
+
+   1 I       0.0000000    1.6200000 *
+   2 H       1.6200000 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+
+     ATOMIC BASIS SET
+     ----------------
+ THE CONTRACTED PRIMITIVE FUNCTIONS HAVE BEEN UNNORMALIZED
+ THE CONTRACTED BASIS FUNCTIONS ARE NOW NORMALIZED TO UNITY
+
+  SHELL TYPE  PRIMITIVE        EXPONENT          CONTRACTION COEFFICIENT(S)
+
+ I
+
+      1   L       1             2.6250000    0.073659961641   -0.008880001403
+      1   L       2             1.0140000   -0.836869564198   -0.257351040669
+      1   L       3             0.5009000    0.656246658258    0.455368071961
+      1   L       4             0.2023000    0.900743530935    0.760107120118
+
+      2   L       5             0.0780000    1.000000000000    1.000000000000
+
+ H
+
+      3   S       6            13.0077340    0.033494604338
+      3   S       7             1.9620794    0.234726953484
+      3   S       8             0.4445290    0.813757326146
+
+      4   S       9             0.1219492    1.000000000000
+
+ TOTAL NUMBER OF BASIS SET SHELLS             =    4
+ NUMBER OF CARTESIAN GAUSSIAN BASIS FUNCTIONS =   10
+ NUMBER OF ELECTRONS                          =   54
+ CHARGE OF MOLECULE                           =    0
+ SPIN MULTIPLICITY                            =    1
+ NUMBER OF OCCUPIED ORBITALS (ALPHA)          =   27
+ NUMBER OF OCCUPIED ORBITALS (BETA )          =   27
+ TOTAL NUMBER OF ATOMS                        =    2
+ THE NUCLEAR REPULSION ENERGY IS       17.3125890183
+ NOTE THIS RUN IS USING CORE POTENTIALS, AND THE NUMBER OF ELECTRONS,
+ OCCUPIED ORBITALS, AND NUCLEAR REPULSION ENERGY WILL BE ADJUSTED BELOW
+ AFTER REMOVAL OF THE CORE CHARGES.
+
+ THIS MOLECULE IS RECOGNIZED AS BEING LINEAR,
+ ORBITAL LZ DEGENERACY TOLERANCE ETOLLZ= 1.00E-06
+
+     $CONTRL OPTIONS
+     ---------------
+ SCFTYP=RHF          RUNTYP=OPTIMIZE     EXETYP=RUN
+ MPLEVL=       0     CITYP =NONE         CCTYP =NONE         VBTYP =NONE
+ DFTTYP=NONE         TDDFT =NONE
+ MULT  =       1     ICHARG=       0     NZVAR =       0     COORD =UNIQUE
+ PP    =SBKJC        RELWFN=NONE         LOCAL =NONE         NUMGRD=       F
+ ISPHER=      -1     NOSYM =       0     MAXIT =      30     UNITS =ANGS
+ PLTORB=       F     MOLPLT=       F     AIMPAC=       F     FRIEND=
+ NPRINT=       7     IREST =       0     GEOM  =INPUT
+ NORMF =       0     NORMP =       0     ITOL  =      20     ICUT  =       9
+ INTTYP=BEST         GRDTYP=BEST         QMTTOL= 1.0E-06
+
+     $SYSTEM OPTIONS
+     ---------------
+  REPLICATED MEMORY=   100000000 WORDS (ON EVERY NODE).
+ DISTRIBUTED MEMDDI=           0 MILLION WORDS IN AGGREGATE,
+ MEMDDI DISTRIBUTED OVER   2 PROCESSORS IS           0 WORDS/PROCESSOR.
+ TOTAL MEMORY REQUESTED ON EACH PROCESSOR=   100000000 WORDS.
+ TIMLIM=      525600.00 MINUTES, OR     365.0 DAYS.
+ PARALL= T  BALTYP=  DLB     KDIAG=    0  COREFL= F
+ MXSEQ2=     300 MXSEQ3=     150  mem10=         0  mem22=         0
+
+          --------------
+          ECP POTENTIALS
+          --------------
+
+ PARAMETERS FOR "SBKJC-53" ON ATOM    1 WITH ZCORE  46 AND LMAX  3 ARE
+ FOR L= 3      COEFF    N           ZETA
+    1       -3.69639    1        0.97628
+    2      -14.00305    1        4.33343
+ FOR L= 0      COEFF    N           ZETA
+    1       12.11123    0        4.13071
+    2      -41.09206    2        1.33375
+    3       70.73761    2        1.49121
+ FOR L= 1      COEFF    N           ZETA
+    1       10.59271    0        3.04692
+    2      -46.02273    2        1.06339
+    3       65.05047    2        1.14405
+ FOR L= 2      COEFF    N           ZETA
+    1        9.73089    0        3.93063
+    2       13.98880    2        1.06920
+
+ THE ECP RUN REMOVES   46 CORE ELECTRONS, AND THE SAME NUMBER OF PROTONS.
+ NUMBER OF ELECTRONS KEPT IN THE CALCULATION IS =    8
+ NUMBER OF OCCUPIED ORBITALS (ALPHA) KEPT IS    =    4
+ NUMBER OF OCCUPIED ORBITALS (BETA ) KEPT IS    =    4
+ THE ADJUSTED NUCLEAR REPULSION ENERGY=        2.2865683609
+          ECP ANGULAR INTS.........     0.00 SECONDS
+
+          ----------------
+          PROPERTIES INPUT
+          ----------------
+
+     MOMENTS            FIELD           POTENTIAL          DENSITY
+ IEMOM =       1   IEFLD =       0   IEPOT =       0   IEDEN =       0
+ WHERE =COMASS     WHERE =NUCLEI     WHERE =NUCLEI     WHERE =NUCLEI
+ OUTPUT=BOTH       OUTPUT=BOTH       OUTPUT=BOTH       OUTPUT=BOTH
+ IEMINT=       0   IEFINT=       0                     IEDINT=       0
+                                                       MORB  =       0
+          EXTRAPOLATION IN EFFECT
+          SOSCF IN EFFECT
+ ORBITAL PRINTING OPTION: NPREO=     1    10     2     1
+
+     TARGET OFFLOAD OPTIONS
+     RHF    =       F
+     CPHF    =       F
+     MAKEFP =       F
+
+     INTEGRAL TRANSFORMATION OPTIONS
+     NWORD  =            0
+     CUTTRF = 1.0E-09     MPTRAN =       0
+     DIRTRF =       F     AOINTS =DUP
+
+          INTEGRAL INPUT OPTIONS
+ NOPK  =       1 NORDER=       0 SCHWRZ=       F
+
+     THE POINT GROUP IS C1 , NAXIS= 0, ORDER= 1
+
+     DIMENSIONS OF THE SYMMETRY SUBSPACES ARE
+ A   =   10
+
+ ..... DONE SETTING UP THE RUN .....
+
+
+          STATIONARY POINT LOCATION RUN
+
+ OBTAINING INITIAL HESSIAN, HESS=GUESS
+ CARTESIAN COORDINATE OPTIMIZATION USING BADGER'S RULE FORCE CONSTANT GUESS
+
+          PARAMETERS CONTROLLING GEOMETRY SEARCH ARE
+          METHOD =QA                  UPHESS =BFGS
+          NNEG   =         0          NFRZ   =         0
+          NSTEP  =        50          IFOLOW =         1
+          HESS   =GUESS               RESTAR =         F
+          IHREP  =         0          HSSEND =         T
+          NPRT   =         0          NPUN   =         0
+          OPTTOL = 1.000E-04          RMIN   = 1.500E-03
+          RMAX   = 1.000E-01          RLIM   = 7.000E-02
+          DXMAX  = 3.000E-01          PURIFY =         F
+          MOVIE  =         F          TRUPD  =         T
+          TRMAX  = 5.000E-01          TRMIN  = 5.000E-02
+          ITBMAT =         5          STPT   =         F
+          STSTEP = 1.000E-02          PROJCT=          T
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   0 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ I          53.0   0.0000000000   0.0000000000   0.0000000000
+ H           1.0   0.0000000000   0.0000000000   1.6200000000
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+ TIME TO DO ORDINARY INTEGRALS=      0.00
+ TIME TO DO      ECP INTEGRALS=      0.00
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          -------------
+          GUESS OPTIONS
+          -------------
+          GUESS =HUCKEL            NORB  =       0          NORDER=       0
+          MIX   =       F          PRTMO =       F          PUNMO =       F
+          TOLZ  = 1.0E-08          TOLE  = 1.0E-05
+          SYMDEN=       F          PURIFY=       F
+
+ INITIAL GUESS ORBITALS GENERATED BY HUCKEL   ROUTINE.
+ HUCKEL GUESS REQUIRES      2291 WORDS.
+
+ SYMMETRIES FOR INITIAL GUESS ORBITALS FOLLOW.   BOTH SET(S).
+     4 ORBITALS ARE OCCUPIED (    0 CORE ORBITALS).
+     1=A        2=A        3=A        4=A        5=A        6=A        7=A
+     8=A        9=A       10=A
+ ...... END OF INITIAL ORBITAL SELECTION ......
+
+                    AO INTEGRAL TECHNOLOGY
+     S,P,L SHELL ROTATED AXIS INTEGRALS, REPROGRAMMED BY
+        KAZUYA ISHIMURA (IMS) AND JOSE SIERRA (SYNSTAR).
+     S,P,D,L SHELL ROTATED AXIS INTEGRALS PROGRAMMED BY
+        KAZUYA ISHIMURA (INSTITUTE FOR MOLECULAR SCIENCE).
+     S,P,D,F,G SHELL TO TOTAL QUARTET ANGULAR MOMENTUM SUM 5,
+        ERIC PROGRAM BY GRAHAM FLETCHER (ELORET AND NASA ADVANCED
+        SUPERCOMPUTING DIVISION, AMES RESEARCH CENTER).
+     S,P,D,F,G,L SHELL GENERAL RYS QUADRATURE PROGRAMMED BY
+        MICHEL DUPUIS (PACIFIC NORTHWEST NATIONAL LABORATORY).
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   89366 WORDS OF MEMORY.
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =   17
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =  139
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =  258
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                 464
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =         2.2865683609
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-05
+     SOSCF WILL OPTIMIZE      24 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     30936 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -11.7377529422   -11.7377529422   0.197610830   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -11.7797028712    -0.0419499290   0.033302503   0.018146252
+   3  2  0      -11.7811339500    -0.0014310788   0.010408183   0.004267274
+   4  3  0      -11.7812083982    -0.0000744482   0.000827905   0.000208843
+   5  4  0      -11.7812088267    -0.0000004285   0.000344935   0.000070344
+   6  5  0      -11.7812088632    -0.0000000365   0.000015473   0.000007068
+   7  6  0      -11.7812088634    -0.0000000002   0.000004030   0.000001408
+   8  7  0      -11.7812088634    -0.0000000000   0.000000207   0.000000059
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -11.7812088634 AFTER   8 ITERATIONS
+
+ Alpha HOMO=   -10.579340 eV, LUMO=    2.443539 eV, gap=   13.022878 eV
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)=-1.00( 50.0%)  1.00( 50.0%)
+ MO     4 (    3) HAS LZ(WEIGHT)=-1.00( 50.0%)  1.00( 50.0%)
+ MO     5 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    6) HAS LZ(WEIGHT)=-1.00( 50.0%)  1.00( 50.0%)
+ MO     8 (    6) HAS LZ(WEIGHT)=-1.00( 50.0%)  1.00( 50.0%)
+ MO     9 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                   -0.9245    -0.5305    -0.3888    -0.3888     0.0898
+                     A          A          A          A          A
+    1  I  1  S    0.794041  -0.284414  -0.000000  -0.000000  -0.240143
+    2  I  1  X   -0.000000   0.000000   0.509812   0.576213   0.000000
+    3  I  1  Y   -0.000000   0.000000   0.576213  -0.509812   0.000000
+    4  I  1  Z    0.091398   0.552669  -0.000000  -0.000000  -0.472545
+    5  I  1  S    0.134610  -0.197812  -0.000000  -0.000000  -0.740811
+    6  I  1  X   -0.000000   0.000000   0.196062   0.221598   0.000000
+    7  I  1  Y   -0.000000   0.000000   0.221598  -0.196062   0.000000
+    8  I  1  Z   -0.008407   0.036097  -0.000000  -0.000000  -1.066647
+    9  H  2  S    0.181268   0.380249  -0.000000  -0.000000   0.293486
+   10  H  2  S    0.032909   0.270547  -0.000000  -0.000000   1.537697
+
+                      6          7          8          9         10
+                    0.3095     0.3367     0.3367     0.6908     2.9339
+                     A          A          A          A          A
+    1  I  1  S    0.026150  -0.000000   0.000000   0.029206  -1.678693
+    2  I  1  X    0.000000  -0.711841  -0.940222  -0.000000   0.000000
+    3  I  1  Y    0.000000  -0.940222   0.711841  -0.000000   0.000000
+    4  I  1  Z   -1.132254  -0.000000   0.000000   0.491962  -0.031965
+    5  I  1  S    0.036099  -0.000000   0.000000  -0.826733   2.390756
+    6  I  1  X    0.000000   0.830958   1.097555  -0.000000   0.000000
+    7  I  1  Y    0.000000   1.097555  -0.830958  -0.000000   0.000000
+    8  I  1  Z    1.427756  -0.000000   0.000000  -1.039414   0.576815
+    9  H  2  S   -0.157102  -0.000000   0.000000  -1.379119   0.129353
+   10  H  2  S   -0.020630  -0.000000   0.000000   2.164239  -0.955407
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =     -23.6704428819
+                TWO ELECTRON ENERGY =       9.6026656576
+           NUCLEAR REPULSION ENERGY =       2.2865683609
+                                      ------------------
+                       TOTAL ENERGY =     -11.7812088634
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =       9.6026656576
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =     -27.3720321576
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       2.2865683609
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =     -15.4827981391
+               TOTAL KINETIC ENERGY =       3.7015892757
+                 VIRIAL RATIO (V/T) =       4.1827434072
+
+  ...... PI ENERGY ANALYSIS ......
+
+ ENERGY ANALYSIS:
+            FOCK ENERGY=     -4.4651114449
+          BARE H ENERGY=    -23.6704428819
+     ELECTRONIC ENERGY =    -14.0677771634
+         KINETIC ENERGY=      3.7015892757
+          N-N REPULSION=      2.2865683609
+           TOTAL ENERGY=    -11.7812088025
+        SIGMA PART(1+2)=     -7.7528387438
+               (K,V1,2)=      1.8022556511    -14.3979560614      4.8428616665
+           PI PART(1+2)=     -6.3149384195
+               (K,V1,2)=      1.8993336246    -12.9740760962      4.7598040520
+  SIGMA SKELETON, ERROR=     -5.4662703829     -0.0000000000
+             MIXED PART= 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+ ...... END OF PI ENERGY ANALYSIS ......
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4
+
+                  2.000000   2.000000   2.000000   2.000000
+
+    1             1.793327   1.190643   2.000000   2.000000
+    2             0.206673   0.809357   0.000000   0.000000
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  I  1  S      1.66544     1.32332
+              2  I  1  X      1.50438     1.35821
+              3  I  1  Y      1.50438     1.35821
+              4  I  1  Z      0.96783     0.80742
+              5  I  1  S      0.29825     0.56527
+              6  I  1  X      0.49562     0.64179
+              7  I  1  Y      0.49562     0.64179
+              8  I  1  Z      0.05245     0.31563
+              9  H  2  S      0.67783     0.61166
+             10  H  2  S      0.33820     0.37670
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2
+
+    1    6.7695298
+    2    0.2144407   0.8015889
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 I             6.983970    0.016030         7.011639   -0.011639
+    2 H             1.016030   -0.016030         0.988361    0.011639
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  1.620  0.945
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 I                 0.945       0.945      -0.000
+    2 H                 0.945       0.945       0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.000000    0.024121       -0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     0.000000    0.000000    0.963252    0.963252
+ ...... END OF PROPERTY EVALUATION ......
+
+ BEGINNING ONE ELECTRON GRADIENT...
+ TIME TO DO ORDINARY GRADIENT INTEGRALS=      0.00
+ TIME TO DO      ECP GRADIENT INTEGRALS=      0.00
+ ..... END OF 1-ELECTRON GRADIENT ......
+
+          GRADIENT OF THE ENERGY
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED            0/           0 BLOCKS.
+ THE NUMBER OF GRADIENT INTEGRAL BLOCKS COMPUTED WAS        43
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  0     ENERGY=     -11.7812089
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  I           53.0     0.0000000     0.0000000    -0.0041132
+    2  H            1.0     0.0000000     0.0000000     0.0041132
+
+          MAXIMUM GRADIENT = 0.0041132    RMS GRADIENT = 0.0023747
+
+ NSERCH:   0  E=      -11.7812088634  GRAD. MAX=  0.0041132  R.M.S.=  0.0023747
+
+          FORCE CONSTANT MATRIX NOT UPDATED --- TAKING FIRST STEP
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.007921
+          RADIUS OF STEP TAKEN=   0.00792  CURRENT TRUST RADIUS=   0.30000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   1 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ I          53.0   0.0000000000   0.0000000000   0.0029640162
+ H           1.0   0.0000000000   0.0000000000   1.6170359838
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 I          2 H
+
+   1 I       0.0000000    1.6140720 *
+   2 H       1.6140720 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                 464
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-05
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -11.7812351383   -11.7812351383   0.002264921   0.002114237
+   2  1  0      -11.7812415915    -0.0000064532   0.000439451   0.000161189
+   3  2  0      -11.7812417287    -0.0000001372   0.000071468   0.000020188
+   4  3  0      -11.7812417318    -0.0000000031   0.000019696   0.000005801
+   5  4  0      -11.7812417319    -0.0000000001   0.000001642   0.000000601
+   6  5  0      -11.7812417319    -0.0000000000   0.000000241   0.000000135
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -11.7812417319 AFTER   6 ITERATIONS
+
+ Alpha HOMO=   -10.579494 eV, LUMO=    2.481328 eV, gap=   13.060822 eV
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)=-1.00( 50.0%)  1.00( 50.0%)
+ MO     4 (    3) HAS LZ(WEIGHT)=-1.00( 50.0%)  1.00( 50.0%)
+ MO     5 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    6) HAS LZ(WEIGHT)=-1.00( 50.0%)  1.00( 50.0%)
+ MO     8 (    6) HAS LZ(WEIGHT)=-1.00( 50.0%)  1.00( 50.0%)
+ MO     9 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ ...... END OF RHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  1     ENERGY=     -11.7812417
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  I           53.0     0.0000000     0.0000000    -0.0017443
+    2  H            1.0     0.0000000     0.0000000     0.0017443
+
+          MAXIMUM GRADIENT = 0.0017443    RMS GRADIENT = 0.0010071
+
+ NSERCH:   1  E=      -11.7812417319  GRAD. MAX=  0.0017443  R.M.S.=  0.0010071
+
+          HESSIAN UPDATED USING THE BFGS FORMULA
+             ACTUAL ENERGY CHANGE WAS  -0.0000328686
+          PREDICTED ENERGY CHANGE WAS  -0.0000230385 RATIO=  1.427
+          MIN SEARCH, CORRECT HESSIAN, TRYING PURE NR STEP
+               NR STEP HAS LENGTH         =   0.005833
+          RADIUS OF STEP TAKEN=   0.00583  CURRENT TRUST RADIUS=   0.05000
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   2 ...
+
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ I          53.0   0.0000000000   0.0000000000   0.0051465735
+ H           1.0   0.0000000000   0.0000000000   1.6148534265
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 I          2 H
+
+   1 I       0.0000000    1.6097069 *
+   2 H       1.6097069 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                 464
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+     DENSITY MATRIX CONV=  1.00E-05
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+          ---------------START SECOND ORDER SCF---------------
+   1  0  0      -11.7812451594   -11.7812451594   0.001680062   0.001568042
+   2  1  0      -11.7812487028    -0.0000035434   0.000321653   0.000119491
+   3  2  0      -11.7812487780    -0.0000000752   0.000052765   0.000014787
+   4  3  0      -11.7812487797    -0.0000000017   0.000014532   0.000004261
+   5  4  0      -11.7812487797    -0.0000000001   0.000001213   0.000000442
+   6  5  0      -11.7812487797    -0.0000000000   0.000000187   0.000000100
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -11.7812487797 AFTER   6 ITERATIONS
+
+ Alpha HOMO=   -10.579616 eV, LUMO=    2.509140 eV, gap=   13.088756 eV
+
+ LZ VALUE ANALYSIS FOR THE MOS
+ MO     1 (    1) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     2 (    2) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     3 (    3) HAS LZ(WEIGHT)=-1.00( 50.0%)  1.00( 50.0%)
+ MO     4 (    3) HAS LZ(WEIGHT)=-1.00( 50.0%)  1.00( 50.0%)
+ MO     5 (    4) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     6 (    5) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO     7 (    6) HAS LZ(WEIGHT)=-1.00( 50.0%)  1.00( 50.0%)
+ MO     8 (    6) HAS LZ(WEIGHT)=-1.00( 50.0%)  1.00( 50.0%)
+ MO     9 (    7) HAS LZ(WEIGHT)= 0.00(100.0%)
+ MO    10 (    8) HAS LZ(WEIGHT)= 0.00(100.0%)
+ ...... END OF RHF CALCULATION ......
+ ..... END OF 1-ELECTRON GRADIENT ......
+ ...... END OF 2-ELECTRON GRADIENT ......
+
+          NSERCH=  2     ENERGY=     -11.7812488
+
+                                 GRADIENT (HARTREE/BOHR)
+        ATOM     ZNUC       DE/DX         DE/DY         DE/DZ
+    1  I           53.0     0.0000000     0.0000000     0.0000414
+    2  H            1.0     0.0000000     0.0000000    -0.0000414
+
+          MAXIMUM GRADIENT = 0.0000414    RMS GRADIENT = 0.0000239
+
+ NSERCH:   2  E=      -11.7812487797  GRAD. MAX=  0.0000414  R.M.S.=  0.0000239
+
+
+      ***** EQUILIBRIUM GEOMETRY LOCATED *****
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ I          53.0   0.0000000000   0.0000000000   0.0051465735
+ H           1.0   0.0000000000   0.0000000000   1.6148534265
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+
+                1 I          2 H
+
+   1 I       0.0000000    1.6097069 *
+   2 H       1.6097069 *  0.0000000
+
+  * ... LESS THAN  3.000
+
+
+          NUCLEAR ENERGY    =        2.3011896468
+          ELECTRONIC ENERGY =      -14.0824384265
+          TOTAL ENERGY      =      -11.7812487797
+
+          ------------------
+          MOLECULAR ORBITALS
+          ------------------
+
+                      1          2          3          4          5
+                   -0.9258    -0.5319    -0.3888    -0.3888     0.0922
+                     A          A          A          A          A
+    1  I  1  S   -0.792575  -0.287691   0.000000   0.000000  -0.240418
+    2  I  1  X    0.000000   0.000000  -0.524320   0.563095   0.000000
+    3  I  1  Y    0.000000   0.000000   0.563095   0.524320   0.000000
+    4  I  1  Z   -0.093121   0.552531   0.000000   0.000000  -0.469053
+    5  I  1  S   -0.133620  -0.200676   0.000000   0.000000  -0.761321
+    6  I  1  X    0.000000   0.000000  -0.201602   0.216511   0.000000
+    7  I  1  Y    0.000000   0.000000   0.216511   0.201602   0.000000
+    8  I  1  Z    0.008643   0.034636   0.000000   0.000000  -1.084606
+    9  H  2  S   -0.184338   0.381091   0.000000   0.000000   0.293342
+   10  H  2  S   -0.032570   0.269226   0.000000   0.000000   1.559073
+
+                      6          7          8          9         10
+                    0.3090     0.3367     0.3367     0.6927     2.9257
+                     A          A          A          A          A
+    1  I  1  S   -0.024404   0.000000   0.000000   0.033126  -1.677848
+    2  I  1  X    0.000000  -1.124825  -0.354183   0.000000   0.000000
+    3  I  1  Y    0.000000  -0.354183   1.124825   0.000000   0.000000
+    4  I  1  Z    1.130793   0.000000   0.000000   0.502730  -0.030078
+    5  I  1  S   -0.028236   0.000000   0.000000  -0.842279   2.393840
+    6  I  1  X    0.000000   1.313085   0.413462   0.000000   0.000000
+    7  I  1  Y    0.000000   0.413462  -1.313085   0.000000   0.000000
+    8  I  1  Z   -1.415552   0.000000   0.000000  -1.053952   0.574700
+    9  H  2  S    0.158199   0.000000   0.000000  -1.381325   0.131174
+   10  H  2  S    0.000914   0.000000   0.000000   2.178620  -0.956554
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =     -23.6943755102
+                TWO ELECTRON ENERGY =       9.6119370837
+           NUCLEAR REPULSION ENERGY =       2.3011896468
+                                      ------------------
+                       TOTAL ENERGY =     -11.7812487797
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =       9.6119370837
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =     -27.4016960206
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       2.3011896468
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =     -15.4885692902
+               TOTAL KINETIC ENERGY =       3.7073205104
+                 VIRIAL RATIO (V/T) =       4.1778338956
+
+  ...... PI ENERGY ANALYSIS ......
+
+ ENERGY ANALYSIS:
+            FOCK ENERGY=     -4.4705013675
+          BARE H ENERGY=    -23.6943755102
+     ELECTRONIC ENERGY =    -14.0824384388
+         KINETIC ENERGY=      3.7073205104
+          N-N REPULSION=      2.3011896468
+           TOTAL ENERGY=    -11.7812487921
+        SIGMA PART(1+2)=     -7.7649728793
+               (K,V1,2)=      1.8079017319    -14.4225211515      4.8496465403
+           PI PART(1+2)=     -6.3174655596
+               (K,V1,2)=      1.8994187785    -12.9791748691      4.7622905310
+  SIGMA SKELETON, ERROR=     -5.4637832325     -0.0000000000
+             MIXED PART= 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+ ...... END OF PI ENERGY ANALYSIS ......
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4
+
+                  2.000000   2.000000   2.000000   2.000000
+
+    1             1.788204   1.195179   2.000000   2.000000
+    2             0.211796   0.804821   0.000000   0.000000
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  I  1  S      1.66475     1.32191
+              2  I  1  X      1.50447     1.35827
+              3  I  1  Y      1.50447     1.35827
+              4  I  1  Z      0.96975     0.80961
+              5  I  1  S      0.29891     0.56429
+              6  I  1  X      0.49553     0.64173
+              7  I  1  Y      0.49553     0.64173
+              8  I  1  Z      0.04998     0.31369
+              9  H  2  S      0.68331     0.61645
+             10  H  2  S      0.33330     0.37405
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2
+
+    1    6.7697650
+    2    0.2136189   0.8029973
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 I             6.983384    0.016616         7.009504   -0.009504
+    2 H             1.016616   -0.016616         0.990496    0.009504
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  1.610  0.943
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 I                 0.943       0.943      -0.000
+    2 H                 0.943       0.943       0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.000000    0.033693       -0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     0.000000    0.000000    0.970851    0.970851
+ ...... END OF PROPERTY EVALUATION ......
+  $VIB
+          IVIB=   0 IATOM=   0 ICOORD=   0 E=      -11.7812487797
+  0.000000000E+00 0.000000000E+00 4.144488454E-05 0.000000000E+00 0.000000000E+00
+ -4.144488453E-05
+  0.000000000E+00 0.000000000E+00 9.708512878E-01
+ ......END OF GEOMETRY SEARCH......
+
+
+     *********************************************************
+     THE HESSIAN WILL NOW BE COMPUTED AT THE STATIONARY POINT.
+     *********************************************************
+
+     HESSIAN MATRIX CONTROL PARAMETERS
+     METHOD=ANALYTIC   NVIB  =       2   VIBSIZ= 0.01000
+     RDHESS=       F   PURIFY=       F   PRTIFC=       F
+     VIBANL=       F   DECOMP=       F   PROJCT=       F
+     SCLFAC= 1.00000   PRTSCN=       F   NPRT  =       0
+     PULCOR=       F   NPUN  =       0   REDOVB=       T
+     HSSTYP=GENERAL
+ Old integral subroutine is used
+
+     CPHF RESPONSE SOLUTION OPTIONS
+     POLAR  =       F     NWORD  =       0
+     CPHF   =AO
+
+     1ST AND 2ND INTEGRAL DERIVATIVE CONTRIBUTIONS
+ ...... END OF 1-ELECTRON GRAD+HESS+FOCKDER ......
+
+     TWO ELECTRON INTEGRAL DERIVATIVE CONTRIBUTIONS
+
+       8173 WORDS REQUIRED,  99999999 WORDS AVAILABLE
+ THE COARSE/FINE SCHWARZ SCREENINGS SKIPPED          0/         0 BLOCKS.
+ THE NUMBER OF DERIVATIVE INTEGRAL BLOCKS COMPUTED WAS        43
+ ...... END OF 2-ELECTRON GRAD+HESS+FOCKDER ......
+
+     COUPLED-PERTURBED CLOSED SHELL HARTREE-FOCK
+ THE CPHF HAS      24 INDEPENDENT ORBITAL ROTATIONS.
+ SOLVING FOR    6 NUCLEAR RESPONSES AND 0 ELECTRIC FIELD RESPONSES
+           -FA- WILL USE       520 WORDS,
+           -TA- WILL USE      1361 WORDS,
+          -FCK- WILL USE     31367 WORDS,
+ -WXY- AND -YA- WILL USE     31820 WORDS,
+               THERE ARE  99999999 WORDS OF REPLICATED MEMORY AVAILABLE.
+        TIME FOR -FA-   =        0.000
+        TIME FOR -TA-   =        0.000
+        TIME FOR -FCK-  =        0.000
+ PRECONDITIONED CONJUGATE GRADIENT SOLVER     CONV. TOLERANCE=5.00E-05
+ ITER    RESPONSE ERROR        IMPROVED
+   1       3.45611E-01             6
+   2       7.12942E-02             6
+   3       4.59932E-03             6
+   4       2.95760E-04             6
+   5       3.61893E-05             6
+ THE CPHF HAS CONVERGED AFTER  5 ITERATIONS.
+ IT REQUIRED    30 FOCK-LIKE BUILDS TO FIND THE   6 SYMMETRY UNIQUE RESPONSES.
+        TIME FOR -YA-   =        0.001
+ ...... DONE WITH CPHF CONTRIBUTIONS ......
+
+          ---------------
+          ENERGY GRADIENT
+          ---------------
+
+ UNITS ARE HARTREE/BOHR    E'X               E'Y               E'Z
+    1 I                0.000000000       0.000000000       0.000041445
+    2 H                0.000000000       0.000000000      -0.000041445
+
+          CARTESIAN FORCE CONSTANT MATRIX
+
+                                   1                          2
+                               I                          H
+                          X        Y        Z        X        Y        Z
+  1   I            X-0.000014-0.000000 0.000000 0.000014 0.000000 0.000000
+                   Y-0.000000-0.000014 0.000000 0.000000 0.000014 0.000000
+                   Z 0.000000 0.000000 0.218645 0.000000 0.000000-0.218645
+  2   H            X 0.000014 0.000000 0.000000-0.000014-0.000000 0.000000
+                   Y 0.000000 0.000014 0.000000-0.000000-0.000014 0.000000
+                   Z 0.000000 0.000000-0.218645 0.000000 0.000000 0.218645
+
+          ------------------------          ----------------
+          DIPOLE DERIVATIVE TENSOR          (DEBYE/ANGSTROM)
+          ------------------------          ----------------
+
+        ATOM                 MU-X           MU-Y           MU-Z
+     I          D/DX    -0.603111094    0.000000003    0.000000000
+                D/DY    -0.000000003   -0.603111094    0.000000000
+                D/DZ     0.000000000    0.000000000    0.744896138
+     H          D/DX     0.603111094   -0.000000003    0.000000000
+                D/DY     0.000000003    0.603111094    0.000000000
+                D/DZ     0.000000000    0.000000000   -0.744896138
+
+          NORMAL COORDINATE ANALYSIS IN THE HARMONIC APPROXIMATION
+
+          ATOMIC WEIGHTS (AMU)
+
+    1     I               126.90440
+    2     H                 1.00782
+
+ MODES    1 TO    5 ARE TAKEN AS ROTATIONS AND TRANSLATIONS.
+
+ ANALYZING SYMMETRY OF NORMAL MODES...
+
+     FREQUENCIES IN CM**-1, IR INTENSITIES IN DEBYE**2/AMU-ANGSTROM**2,
+     REDUCED MASSES IN AMU.
+
+                            1           2           3           4           5
+       FREQUENCY:        18.97       18.97        0.00        0.00        0.00
+        SYMMETRY:         A           A           A           A           A
+    REDUCED MASS:      1.01576     1.01576    63.95611    63.95611    63.95611
+    IR INTENSITY:      0.36379     0.36379     0.00000     0.00000     0.00000
+
+  1   I            X -0.00777499  0.00127902 -0.00007894  0.08841863  0.00000000
+                   Y -0.00127902 -0.00777499  0.08841863  0.00007894  0.00000000
+                   Z  0.00000000  0.00000000  0.00000000  0.00000000  0.08841867
+  2   H            X  0.97901973 -0.16105361 -0.00007894  0.08841863  0.00000000
+                   Y  0.16105361  0.97901973  0.08841863  0.00007894  0.00000000
+                   Z  0.00000000  0.00000000  0.00000000  0.00000000  0.08841867
+
+ TRANS. SAYVETZ    X  0.00000000 -0.00000000 -0.01009802 11.30982418  0.00000000
+                   Y  0.00000000  0.00000000 11.30982418  0.01009802  0.00000000
+                   Z  0.00000000  0.00000000  0.00000000  0.00000000 11.30982869
+               TOTAL  0.00000000  0.00000000 11.30982869 11.30982869 11.30982869
+
+   ROT. SAYVETZ    X -0.49374329 -3.00138840  0.00000000 -0.00000000  0.00000000
+                   Y  3.00138840 -0.49374329  0.00000000 -0.00000000  0.00000000
+                   Z  0.00000000  0.00000000  0.00000000  0.00000000  0.00000000
+               TOTAL  3.04172891  3.04172891  0.00000000  0.00000000  0.00000000
+
+                            6
+       FREQUENCY:      2403.80
+        SYMMETRY:         A
+    REDUCED MASS:      1.01576
+    IR INTENSITY:      0.55493
+
+  1   I            X  0.00000000
+                   Y  0.00000000
+                   Z -0.00787949
+  2   H            X  0.00000000
+                   Y  0.00000000
+                   Z  0.99217836
+
+ TRANS. SAYVETZ    X  0.00000000
+                   Y  0.00000000
+                   Z -0.00000000
+               TOTAL  0.00000000
+
+   ROT. SAYVETZ    X  0.00000000
+                   Y  0.00000000
+                   Z  0.00000000
+               TOTAL  0.00000000
+
+ REFERENCE ON SAYVETZ CONDITIONS - A. SAYVETZ, J.CHEM.PHYS., 7, 383-389(1939).
+
+ NOTE - THE MODES J,K ARE ORTHONORMALIZED ACCORDING TO
+ SUM ON I   M(I) * (X(I,J)*X(I,K) + Y(I,J)*Y(I,K) + Z(I,J)*Z(I,K)) = DELTA(J,K)
+
+  MODE FREQ(CM**-1)  SYMMETRY  RED. MASS  IR INTENS.
+     1      18.974    A        1.015765    0.363785
+     2      18.974    A        1.015765    0.363785
+     3       0.000    A       63.956113    0.000000
+     4       0.000    A       63.956113    0.000000
+     5       0.000    A       63.956112    0.000000
+     6    2403.803    A        1.015765    0.554934
+
+     THERMOCHEMISTRY AT T=  298.15 K
+
+ USING IDEAL GAS, RIGID ROTOR, HARMONIC NORMAL MODE APPROXIMATIONS.
+ P=  1.01325E+05 PASCAL.
+ V=  4.06261E-26 M**3.
+ ALL FREQUENCIES ARE SCALED BY   1.00000
+ THE MOMENTS OF INERTIA ARE (IN AMU*BOHR**2)
+              0.00000             9.25211             9.25211
+ THE ROTATIONAL SYMMETRY NUMBER IS  1.0
+ THE ROTATIONAL CONSTANTS ARE (IN GHZ)
+      0.00000   194.88390   194.88390
+      6 -      6 VIBRATIONAL MODES ARE USED IN THERMOCHEMISTRY.
+ THE HARMONIC ZERO POINT ENERGY IS (SCALED BY   1.000)
+        0.005476 HARTREE/MOLECULE     1201.901672 CM**-1/MOLECULE
+        3.436413 KCAL/MOL               14.377951 KJ/MOL
+
+               Q               LN Q
+ ELEC.     1.00000E+00       0.000000
+ TRANS.    5.68620E+07      17.856137
+ ROT.      3.18482E+01       3.460982
+ VIB.      1.00001E+00       0.000009
+ TOT.      1.81097E+09      21.317128
+
+              E         H         G         CV        CP        S
+           KJ/MOL    KJ/MOL    KJ/MOL   J/MOL-K   J/MOL-K   J/MOL-K
+ ELEC.      0.000     0.000     0.000     0.000     0.000     0.000
+ TRANS.     3.718     6.197   -44.264    12.472    20.786   169.249
+ ROT.       2.479     2.479    -8.580     8.314     8.314    37.090
+ VIB.      14.378    14.378    14.378     0.010     0.010     0.001
+ TOTAL     20.576    23.055   -38.466    20.796    29.111   206.341
+ VIB. THERMAL CORRECTION E(T)-E(0) = H(T)-H(0) =         0.264 J/MOL
+
+              E         H         G         CV        CP        S
+         KCAL/MOL  KCAL/MOL  KCAL/MOL CAL/MOL-K CAL/MOL-K CAL/MOL-K
+ ELEC.      0.000     0.000     0.000     0.000     0.000     0.000
+ TRANS.     0.889     1.481   -10.579     2.981     4.968    40.452
+ ROT.       0.592     0.592    -2.051     1.987     1.987     8.865
+ VIB.       3.436     3.436     3.436     0.002     0.002     0.000
+ TOTAL      4.918     5.510    -9.194     4.970     6.958    49.317
+ VIB. THERMAL CORRECTION E(T)-E(0) = H(T)-H(0) =         0.063 CAL/MOL
+ ......END OF NORMAL COORDINATE ANALYSIS......
+ EXECUTION OF GAMESS TERMINATED NORMALLY DATE
+

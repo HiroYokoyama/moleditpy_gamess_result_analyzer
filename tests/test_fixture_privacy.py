@@ -8,7 +8,7 @@ SAMPLES = os.path.join(os.path.dirname(__file__), "sample_outputs")
 
 _FORBIDDEN = {
     "Windows path": re.compile(r"[A-Za-z]:\\[A-Za-z0-9_.]"),
-    "Unix path": re.compile(r"/(?:home|Users|scratch|work|tmp|opt|usr)/"),
+    "Unix path": re.compile(r"/(?:home|Users|mnt|scratch|work|tmp|opt|usr)/"),
     "run script": re.compile(
         r"GAMESS execution script|ddikick|rungms|This job is running on host"
     ),
@@ -41,6 +41,12 @@ def _samples():
     return sorted(f for f in os.listdir(SAMPLES) if f.endswith((".log", ".out")))
 
 
+def _job_outputs(extension):
+    """The outputs in job_outputs, as paths below SAMPLES."""
+    names = sorted(os.listdir(os.path.join(SAMPLES, "job_outputs")))
+    return [f"job_outputs/{name}" for name in names if name.endswith(extension)]
+
+
 def _read(name):
     with open(os.path.join(SAMPLES, name), encoding="utf-8") as handle:
         return handle.read()
@@ -51,7 +57,7 @@ class TestFixturePrivacy(unittest.TestCase):
         self.assertGreater(len(_samples()), 10)
 
     def test_no_identifying_text(self):
-        for name in _samples():
+        for name in _samples() + _job_outputs(".out"):
             text = _read(name)
             for label, pattern in _FORBIDDEN.items():
                 with self.subTest(fixture=name, kind=label):

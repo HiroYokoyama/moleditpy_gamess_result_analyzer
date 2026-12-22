@@ -1,0 +1,2804 @@
+          *******************************************************
+          *                                                     *
+          *      GAMESS VERSION = 15 JUL 2024 (R2 Patch 1)          *
+          *                                                     *
+          *              doi.org/10.1063/5.0005188              *
+          *                                                     *
+          **************** 64 BIT LINUX VERSION *****************
+
+
+            ECHO OF THE FIRST FEW INPUT CARDS -
+ INPUT CARD> $CONTRL SCFTYP=RHF RUNTYP=ENERGY $END
+ INPUT CARD> $SYSTEM MWORDS=100 $END
+ INPUT CARD> $BASIS GBASIS=STO NGAUSS=3 $END
+ INPUT CARD> $FMO NFRAG=2 ICHARG(1)=1,0 FRGNAM(1)=FRAG01,FRAG02 INDAT(1)=1,1,1,1,2,2,2 $END
+ INPUT CARD> $FMOPRP NPRINT=0 $END
+ INPUT CARD> $FMOXYZ
+ INPUT CARD>O  O        0.000000     0.000000     0.000000
+ INPUT CARD>H  H        0.000000     0.940000     0.250000
+ INPUT CARD>H  H       -0.814000    -0.470000     0.250000
+ INPUT CARD>H  H        0.970000     0.000000     0.100000
+ INPUT CARD>O  O        2.600000     0.000000     0.000000
+ INPUT CARD>H  H        3.150000     0.760000     0.250000
+ INPUT CARD>H  H        3.150000    -0.760000     0.250000
+ INPUT CARD> $END
+ INPUT CARD> $DATA
+ INPUT CARD>aud_fmo_cation
+ INPUT CARD>C1
+ INPUT CARD>h-1 1
+ INPUT CARD>o-1 8
+ INPUT CARD> $END
+    100000000 WORDS OF MEMORY AVAILABLE
+
+     BASIS OPTIONS
+     -------------
+     GBASIS=STO          IGAUSS=       3      POLAR=NONE
+     NDFUNC=       0     NFFUNC=       0     DIFFSP=       F
+     NPFUNC=       0      DIFFS=       F     BASNAM=
+
+
+     RUN TITLE
+     ---------
+ aud_fmo_cation
+
+ THE POINT GROUP OF THE MOLECULE IS C1
+ THE ORDER OF THE PRINCIPAL AXIS IS     0
+
+ ATOM   ATOMIC CHARGE
+ H-1         1.0
+ O-1         8.0
+
+     ATOMIC BASIS SET LIBRARY
+     ----------------
+ THE CONTRACTED PRIMITIVE FUNCTIONS HAVE BEEN UNNORMALIZED
+ THE CONTRACTED BASIS FUNCTIONS ARE NOW NORMALIZED TO UNITY
+
+  SHELL TYPE  PRIMITIVE        EXPONENT          CONTRACTION COEFFICIENT(S)
+
+ H-1
+
+      1   S       1             3.4252509    0.154328967295
+      1   S       2             0.6239137    0.535328142282
+      1   S       3             0.1688554    0.444634542185
+
+ O-1
+
+      2   S       4           130.7093214    0.154328967295
+      2   S       5            23.8088661    0.535328142282
+      2   S       6             6.4436083    0.444634542185
+
+      3   L       7             5.0331513   -0.099967229187    0.155916274999
+      3   L       8             1.1695961    0.399512826089    0.607683718598
+      3   L       9             0.3803890    0.700115468880    0.391957393099
+
+ TOTAL NUMBER OF BASIS SET SHELLS             =    3
+ NUMBER OF CARTESIAN GAUSSIAN BASIS FUNCTIONS =    6
+
+ SELECTED MURRAY-HANDY-LAMING RADIAL GRID
+
+ LEGACY BECKE'S FUZZY CELL METHOD
+
+ SELECTED ORIGINAL BECKE'S PARTITION FUNCTION
+
+     $CONTRL OPTIONS
+     ---------------
+ SCFTYP=RHF          RUNTYP=ENERGY       EXETYP=RUN
+ MPLEVL=       0     CITYP =NONE         CCTYP =NONE         VBTYP =NONE
+ DFTTYP=NONE         TDDFT =NONE
+ MULT  =       1     ICHARG=       0     NZVAR =       0     COORD =UNIQUE
+ PP    =NONE         RELWFN=NONE         LOCAL =NONE         NUMGRD=       F
+ ISPHER=      -1     NOSYM =       0     MAXIT =      30     UNITS =ANGS
+ PLTORB=       F     MOLPLT=       F     AIMPAC=       F     FRIEND=
+ NPRINT=       7     IREST =       0     GEOM  =INPUT
+ NORMF =       0     NORMP =       0     ITOL  =      24     ICUT  =      12
+ INTTYP=BEST         GRDTYP=BEST         QMTTOL= 1.0E-06
+
+     $SYSTEM OPTIONS
+     ---------------
+  REPLICATED MEMORY=   100000000 WORDS (ON EVERY NODE).
+ DISTRIBUTED MEMDDI=           0 MILLION WORDS IN AGGREGATE,
+ MEMDDI DISTRIBUTED OVER   2 PROCESSORS IS           0 WORDS/PROCESSOR.
+ TOTAL MEMORY REQUESTED ON EACH PROCESSOR=   100000000 WORDS.
+ TIMLIM=      525600.00 MINUTES, OR     365.0 DAYS.
+ PARALL= T  BALTYP=  DLB     KDIAG=    0  COREFL= F
+ MXSEQ2=     300 MXSEQ3=     150  mem10=         0  mem22=         0
+
+     High-tech $SYSTEM options in MODIO:       1
+        (       1) file flushing:        no
+        (       2) recycle dictionary:   no
+        (       4) skip timing summary:  no
+        (       8) save DFT grid file:   yes
+        (      16) reduce output:        no
+        (      32) slaves open F15:      yes
+        (      64) in-memory F15:        no
+        (     128) parallelize EVVRSP:   yes
+        (     256) reduce timing output: no
+        (     512) use XYZ file:         no
+        (    1024) supershort output:    no
+        (    2048) superfast calculation:no
+
+          ----------------
+          PROPERTIES INPUT
+          ----------------
+
+     MOMENTS            FIELD           POTENTIAL          DENSITY
+ IEMOM =       1   IEFLD =       0   IEPOT =       0   IEDEN =       0
+ WHERE =COMASS     WHERE =NUCLEI     WHERE =NUCLEI     WHERE =NUCLEI
+ OUTPUT=BOTH       OUTPUT=BOTH       OUTPUT=NONE       OUTPUT=BOTH
+ IEMINT=       0   IEFINT=       0                     IEDINT=       0
+                                                       MORB  =       0
+          EXTRAPOLATION IN EFFECT
+          SOSCF IN EFFECT
+ ORBITAL PRINTING OPTION: NPREO=     1 32767     2     1
+
+     TARGET OFFLOAD OPTIONS
+     RHF    =       F
+     CPHF    =       F
+     MAKEFP =       F
+
+     INTEGRAL TRANSFORMATION OPTIONS
+     NWORD  =            0
+     CUTTRF = 1.0E-10     MPTRAN =       0
+     DIRTRF =       F     AOINTS =DUP
+
+          INTEGRAL INPUT OPTIONS
+ NOPK  =       1 NORDER=       0 SCHWRZ=       T
+
+ ..... DONE SETTING UP THE RUN .....
+
+                    AO INTEGRAL TECHNOLOGY
+     S,P,L SHELL ROTATED AXIS INTEGRALS, REPROGRAMMED BY
+        KAZUYA ISHIMURA (IMS) AND JOSE SIERRA (SYNSTAR).
+     S,P,D,L SHELL ROTATED AXIS INTEGRALS PROGRAMMED BY
+        KAZUYA ISHIMURA (INSTITUTE FOR MOLECULAR SCIENCE).
+     S,P,D,F,G SHELL TO TOTAL QUARTET ANGULAR MOMENTUM SUM 5,
+        ERIC PROGRAM BY GRAHAM FLETCHER (ELORET AND NASA ADVANCED
+        SUPERCOMPUTING DIVISION, AMES RESEARCH CENTER).
+     S,P,D,F,G,L SHELL GENERAL RYS QUADRATURE PROGRAMMED BY
+        MICHEL DUPUIS (PACIFIC NORTHWEST NATIONAL LABORATORY).
+ Initialising fragments
+ OPENING FILE SOCCDAT WITH       9 LOGICAL RECORDS OF      36 WORDS
+ WITH A MAXIMUM OF           9 PHYSICAL RECORDS OF    2048 WORDS
+
+                  The Fragment Molecular Orbital (FMO) method.
+                         Version 5.5
+ Contributors: N. Asada, K. R. Brorsen, M. Chiba, C. Choi, D. G. Fedorov,
+ D. S. Kaliakin, N. Minezawa, V. Mironov, T. Nagata, H. Nakata, Y. Nishimoto,
+               S. R. Pruitt, C. Steinmann, and F. Zahariev.
+       All publications using the FMO method in GAMESS should cite:
+          D. G. Fedorov, K. Kitaura, J. Chem. Phys. 120, 6832 (2004).
+
+ Used memory (words):         6613
+ Number of fragments:      2
+ Number of layers:         1
+ N-body FMO method:        2
+ Number of atoms:          7
+ Total charge:             1
+ Total spin multiplicity:  1
+ Number of basis sets:     1
+ Number of LMO types:      0
+ Number of boundaries:     0
+ MonomerSCF convergence:   0.1000E-06
+ Max monomerSCF iter:     30
+ MonomerSCF criterion:     internal
+ Max AOs per n-mer:        8       15
+ Layer electron correlation information
+     nbody=  2
+    SCFTYP=RHF
+    MPLEVL=  0
+    DFTTYP=NONE
+     CITYP=NONE
+     CCTYP=NONE
+     TDDFT=NONE
+ FMO method: FMO2-RHF
+
+ FMO approximations.
+    Using point charge approximation for the 2e ESP with the VdW factor   2.00
+    Using ES-dimer approximation with the VdW factor   2.00
+    The uniform distances will be used in ESPs.
+    Van der Waals radii in Angstrom are:
+       R(O  )=  1.4000
+       R(H  )=  1.2000
+
+ FMO initial guess options.
+    Using monomer density to form n-mer guess.
+    Use 1-mer Aufbau for initial n-mer orbitals.
+
+ FMO extensions.
+
+ FMO automation options.
+
+ FMO SCF converger options.
+    SCF convergers:
+     65     65     65     65     65     65     65     65     65     65
+    Fragment densities will be exchanged.
+
+ FMO parallelisation options.
+    Smart parallel load balancing: large jobs first.
+    ESPs will be shell parallelised.
+    Broadcast all fragments at once.
+    Do the fragment initialisation in the reverse order.
+
+ FMO properties and print-out level.
+    Interfragment CT method:    4
+    Voluminous print-out level.
+
+ Array dimensions maxbnd,maxknd,maxcbs,maxcao,maxbbd,maxnat are:
+                       5     10      5      5      5      4
+
+
+
+
+
+ Starting layer 1 nbody=2
+ SCFTYP=RHF     MPLEVL=0 DFTTYP=NONE     CITYP=NONE    CCTYP=NONE    TDDFT=NONE
+
+
+
+ Running initial guess for monomer       2
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          -------------
+          GUESS OPTIONS
+          -------------
+          GUESS =HUCKEL            NORB  =       0          NORDER=       0
+          MIX   =       F          PRTMO =       F          PUNMO =       F
+          TOLZ  = 1.0E-08          TOLE  = 1.0E-05
+          SYMDEN=       F          PURIFY=       F
+
+ INITIAL GUESS ORBITALS GENERATED BY HUCKEL   ROUTINE.
+ HUCKEL GUESS REQUIRES      2620 WORDS.
+
+ SYMMETRIES FOR INITIAL GUESS ORBITALS FOLLOW.   BOTH SET(S).
+     5 ORBITALS ARE OCCUPIED (    1 CORE ORBITALS).
+     2=A        3=A        4=A        5=A        6=A        7=A
+ ...... END OF INITIAL ORBITAL SELECTION ......
+
+ Running initial guess for monomer       1
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          -------------
+          GUESS OPTIONS
+          -------------
+          GUESS =HUCKEL            NORB  =       0          NORDER=       0
+          MIX   =       F          PRTMO =       F          PUNMO =       F
+          TOLZ  = 1.0E-08          TOLE  = 1.0E-05
+          SYMDEN=       F          PURIFY=       F
+
+ INITIAL GUESS ORBITALS GENERATED BY HUCKEL   ROUTINE.
+ HUCKEL GUESS REQUIRES      3444 WORDS.
+
+ SYMMETRIES FOR INITIAL GUESS ORBITALS FOLLOW.   BOTH SET(S).
+     5 ORBITALS ARE OCCUPIED (    1 CORE ORBITALS).
+     2=A        3=A        4=A        5=A        6=A        7=A        8=A
+ ...... END OF INITIAL ORBITAL SELECTION ......
+
+ There are           0 separated and       1 SCF (       0 correlated) dimers.
+ Estimate of max dimer size:   15 AOs,   10 occ. MOs
+
+ Fragment statistics
+
+      I  NAME     Q NAT0 NGA   NA  NAO  NMO L  MUL SCFTYP      NOP   MOL    CONV
+      1 FRAG01    1    4   0    5    8    8 1  1 G RHF           0    -1      -1
+      2 FRAG02    0    3   0    5    7    7 1  1 G RHF           0    -1      -1
+ locfmo:
+ nactfmo:                    0
+ nmdfrg1:                    1                    1
+ nmdfrg2:                    0                    0
+
+ Close fragment pairs, distance relative to vdW radii
+
+
+ RHF      monomer      1 corr= NONE       , L1=     8, L0=     8 ID=      1
+
+
+ Resetting LABSIZ= 1 2
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ SCHWARZ INEQUALITY OVERHEAD:        64 INTEGRALS, T=        0.00
+ ESP lfg=    2: NZ         830 skipped         0 blocks.
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   89371 WORDS OF MEMORY.
+ SCHWARZ INEQUALITY OVERHEAD:        36 INTEGRALS, T=        0.00
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =   29
+ II,JST,KST,LST =  5  1  1  1 NREC =         1 INTLOC =   80
+ SCHWARZ INEQUALITY TEST SKIPPED           0 INTEGRAL BLOCKS.
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                 507
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =        14.0465510991
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-07
+     SOSCF WILL OPTIMIZE      15 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     30620 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -74.6676779782   -74.6676779782   0.799618390   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -74.9527824745    -0.2851044963   0.124556952   0.067561403
+   3  2  0      -74.9654546082    -0.0126721337   0.053652785   0.020514346
+   4  3  0      -74.9663133339    -0.0008587257   0.011764704   0.003357054
+   5  4  0      -74.9663707841    -0.0000574502   0.003220397   0.001193661
+   6  5  0      -74.9663765329    -0.0000057487   0.001023172   0.000430355
+   7  6  0      -74.9663771222    -0.0000005893   0.000111085   0.000049802
+   8  7  0      -74.9663771354    -0.0000000132   0.000029488   0.000010802
+   9  8  0      -74.9663771364    -0.0000000010   0.000008577   0.000003974
+  10  9  0      -74.9663771365    -0.0000000001   0.000002415   0.000000970
+  11 10  0      -74.9663771365    -0.0000000000   0.000000689   0.000000245
+  12 11  0      -74.9663771365    -0.0000000000   0.000000248   0.000000098
+  13 12  0      -74.9663771365    -0.0000000000   0.000000042   0.000000016
+  14 13  0      -74.9663771365     0.0000000000   0.000000000   0.000000002
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -74.9663771365 AFTER  14 ITERATIONS
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.8025    -1.7465    -1.1220    -1.0080    -0.8689
+                     A          A          A          A          A
+    1  O  1  S    0.993969  -0.238548   0.014699   0.024484   0.041514
+    2  O  1  S    0.027795   0.862853  -0.064091  -0.115267  -0.205058
+    3  O  1  X    0.000259   0.016033   0.602200  -0.353567   0.098302
+    4  O  1  Y    0.001195   0.053184   0.318249   0.638726  -0.084737
+    5  O  1  Z    0.001955   0.081757  -0.035317   0.082380   0.966423
+    6  H  2  S   -0.004992   0.108098   0.139277   0.417847   0.038982
+    7  H  3  S   -0.005148   0.099839  -0.366909  -0.060641   0.076018
+    8  H  4  S   -0.004847   0.095034   0.256832  -0.275617   0.064274
+
+                      6          7          8
+                    0.0976     0.2669     0.3982
+                     A          A          A
+    1  O  1  S   -0.159762   0.034372  -0.007966
+    2  O  1  S    1.047014  -0.239192   0.058292
+    3  O  1  X    0.025180   0.228302   0.943437
+    4  O  1  Y   -0.072069  -0.814908   0.337772
+    5  O  1  Z    0.248275  -0.124290  -0.062269
+    6  H  2  S   -0.349522   1.129951  -0.153042
+    7  H  3  S   -0.813457  -0.184809   0.870745
+    8  H  4  S   -0.726372  -0.476876  -0.844868
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -126.9300415723
+                TWO ELECTRON ENERGY =      37.9171133367
+           NUCLEAR REPULSION ENERGY =      14.0465510991
+                                      ------------------
+                       TOTAL ENERGY =     -74.9663771365
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.9171133367
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -200.8576573046
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =      14.0465510991
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -148.8939928688
+               TOTAL KINETIC ENERGY =      73.9276157323
+                 VIRIAL RATIO (V/T) =       2.0140510605
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.001724   1.669160   1.277012   1.375884   1.974818
+    2            -0.000576   0.124478   0.063586   0.429647   0.003646
+    3            -0.000593   0.103599   0.430098   0.007568   0.012357
+    4            -0.000555   0.102763   0.229304   0.186901   0.009178
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99664     1.99378
+              2  O  1  S      1.71696     1.47158
+              3  O  1  X      1.31906     1.29517
+              4  O  1  Y      1.33250     1.32940
+              5  O  1  Z      1.93345     1.93151
+              6  H  2  S      0.62078     0.70312
+              7  H  3  S      0.55303     0.65061
+              8  H  4  S      0.52759     0.62483
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3           4
+
+    1    7.4550152
+    2    0.2747069   0.4144472
+    3    0.2907105  -0.0266990   0.3081458
+    4    0.2781660  -0.0416746  -0.0191271   0.3102265
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.298599   -0.298599         8.021430   -0.021430
+    2 H             0.620780    0.379220         0.703123    0.296877
+    3 H             0.553030    0.446970         0.650614    0.349386
+    4 H             0.527591    0.472409         0.624834    0.375166
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.973  0.844        1   3  0.973  0.763        1   4  0.975  0.748
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 2.355       2.355      -0.000
+    2 H                 0.856       0.856      -0.000
+    3 H                 0.800       0.800      -0.000
+    4 H                 0.777       0.777      -0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 2.454381    0.024174    0.056576        1.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+    -5.769248    0.720426    1.424101    5.985925
+ ...... END OF PROPERTY EVALUATION ......
+
+ Iter=  1 iFrag=      1 EFMO=   -75.289886065, DD= 0.918271526, DE=************
+
+ RHF      monomer      2 corr= NONE       , L1=     7, L0=     7 ID=      2
+
+
+ Resetting LABSIZ= 1 2
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ SCHWARZ INEQUALITY OVERHEAD:        64 INTEGRALS, T=        0.00
+ ESP lfg=    1: NZ         830 skipped         0 blocks.
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   89366 WORDS OF MEMORY.
+ SCHWARZ INEQUALITY OVERHEAD:        28 INTEGRALS, T=        0.00
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =   38
+ SCHWARZ INEQUALITY TEST SKIPPED           0 INTEGRAL BLOCKS.
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                 315
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =         9.0689650704
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-07
+     SOSCF WILL OPTIMIZE      10 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     30481 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -76.9750592145   -76.9750592145   0.580966565   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -77.1239276055    -0.1488683910   0.164396908   0.056068691
+   3  2  0      -77.1344352644    -0.0105076589   0.073246639   0.016049120
+   4  3  0      -77.1354731719    -0.0010379075   0.004372118   0.002534018
+   5  4  0      -77.1354960396    -0.0000228677   0.002508915   0.000911319
+   6  5  0      -77.1354996903    -0.0000036507   0.000023158   0.000015285
+   7  6  0      -77.1354996911    -0.0000000007   0.000020611   0.000007067
+   8  7  0      -77.1354996913    -0.0000000002   0.000000184   0.000000646
+   9  8  0      -77.1354996913    -0.0000000000   0.000000030   0.000000035
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -77.1354996913 AFTER   9 ITERATIONS
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.4206    -1.4542    -0.7968    -0.6727    -0.5876
+                     A          A          A          A          A
+    1  O  1  S    0.994128  -0.236064   0.000303   0.091840   0.015117
+    2  O  1  S    0.026404   0.852277  -0.000968  -0.483366  -0.072576
+    3  O  1  X    0.003715   0.084604  -0.005237   0.764794  -0.326247
+    4  O  1  Y    0.000009   0.001639   0.626226   0.001325  -0.000590
+    5  O  1  Z    0.001781   0.058678  -0.000788   0.217333   0.942220
+    6  H  2  S   -0.005812   0.151160   0.430801   0.271384   0.027933
+    7  H  3  S   -0.005807   0.149491  -0.431712   0.264132   0.028693
+
+                      6          7
+                    0.4206     0.5396
+                     A          A
+    1  O  1  S   -0.132674   0.001098
+    2  O  1  S    0.872381  -0.006900
+    3  O  1  X    0.664595  -0.003103
+    4  O  1  Y    0.007427   0.967071
+    5  O  1  Z    0.300857  -0.001623
+    6  H  2  S   -0.797491  -0.829911
+    7  H  3  S   -0.787552   0.841465
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -124.5449988537
+                TWO ELECTRON ENERGY =      38.3405340920
+           NUCLEAR REPULSION ENERGY =       9.0689650704
+                                      ------------------
+                       TOTAL ENERGY =     -77.1354996913
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      38.3405340920
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -199.2022941619
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       9.0689650704
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -151.7927949995
+               TOTAL KINETIC ENERGY =      74.6572953082
+                 VIRIAL RATIO (V/T) =       2.0331944035
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.001347   1.640987   1.113035   1.674021   1.997188
+    2            -0.000674   0.180842   0.441086   0.166870   0.001361
+    3            -0.000673   0.178171   0.445879   0.159110   0.001451
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99761     1.99589
+              2  O  1  S      1.82107     1.67302
+              3  O  1  X      1.58049     1.58754
+              4  O  1  Y      1.11299     1.13590
+              5  O  1  Z      1.91442     1.91579
+              6  H  2  S      0.78948     0.84830
+              7  H  3  S      0.78394     0.84356
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    7.8869573
+    2    0.2690261   0.5658052
+    3    0.2705940  -0.0453464   0.5586901
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.426577   -0.426577         8.308135   -0.308135
+    2 H             0.789485    0.210515         0.848300    0.151700
+    3 H             0.783938    0.216062         0.843565    0.156435
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.971  0.946        1   3  0.971  0.943
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.889       1.889      -0.000
+    2 H                 0.956       0.956       0.000
+    3 H                 0.953       0.953      -0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 2.454381    0.024174    0.056576       -0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     1.790489   -0.024082    0.812884    1.966522
+ ...... END OF PROPERTY EVALUATION ......
+
+ Iter=  1 iFrag=      2 EFMO=   -74.962668369, DD= 0.819630380, DE=************
+
+  Monomer SCF synchronisation on iteration   1.1 took     0.0 s.
+
+
+ FMO iter  1.1,      0 fragment(s) converged, maxD 0.918271526 maxE75.289886065
+
+ RHF      monomer      1 corr= NONE       , L1=     8, L0=     8 ID=      1
+
+
+ Resetting LABSIZ= 1 2
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ SCHWARZ INEQUALITY OVERHEAD:        64 INTEGRALS, T=        0.00
+ ESP lfg=    2: NZ         830 skipped         0 blocks.
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   89371 WORDS OF MEMORY.
+ SCHWARZ INEQUALITY OVERHEAD:        36 INTEGRALS, T=        0.00
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =   48
+ II,JST,KST,LST =  5  1  1  1 NREC =         1 INTLOC =  172
+ SCHWARZ INEQUALITY TEST SKIPPED           0 INTEGRAL BLOCKS.
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                 507
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =        14.0465510991
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-07
+     SOSCF WILL OPTIMIZE      15 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     30620 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -75.0069696313   -75.0069696313   0.003253659   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -75.0069812957    -0.0000116643   0.000693364   0.000355173
+   3  2  0      -75.0069821637    -0.0000008680   0.000338211   0.000099111
+   4  3  0      -75.0069822438    -0.0000000801   0.000017013   0.000008441
+   5  4  0      -75.0069822442    -0.0000000004   0.000004414   0.000002243
+   6  5  0      -75.0069822442    -0.0000000000   0.000001254   0.000000543
+   7  6  0      -75.0069822442    -0.0000000000   0.000000366   0.000000143
+   8  7  0      -75.0069822442    -0.0000000000   0.000000077   0.000000026
+   9  8  0      -75.0069822442     0.0000000000   0.000000000   0.000000007
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -75.0069822442 AFTER   9 ITERATIONS
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.8072    -1.7508    -1.1265    -1.0125    -0.8731
+                     A          A          A          A          A
+    1  O  1  S    0.993970  -0.238541   0.015091   0.024180   0.041432
+    2  O  1  S    0.027793   0.862799  -0.066061  -0.113609  -0.204792
+    3  O  1  X    0.000269   0.016636   0.603067  -0.349920   0.098367
+    4  O  1  Y    0.001193   0.053233   0.316220   0.640343  -0.085008
+    5  O  1  Z    0.001953   0.081304  -0.036446   0.083266   0.966398
+    6  H  2  S   -0.004990   0.107703   0.136902   0.417920   0.038627
+    7  H  3  S   -0.005145   0.099354  -0.365598  -0.062257   0.075727
+    8  H  4  S   -0.004850   0.096073   0.259813  -0.276129   0.065180
+
+                      6          7          8
+                    0.0925     0.2629     0.3929
+                     A          A          A
+    1  O  1  S   -0.159636   0.035284  -0.007219
+    2  O  1  S    1.046024  -0.245304   0.053238
+    3  O  1  X    0.034357   0.234982   0.942295
+    4  O  1  Y   -0.075260  -0.811857   0.343148
+    5  O  1  Z    0.247047  -0.126064  -0.062738
+    6  H  2  S   -0.343683   1.131287  -0.158606
+    7  H  3  S   -0.809290  -0.174135   0.877322
+    8  H  4  S   -0.734164  -0.477592  -0.836420
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -126.9670874515
+                TWO ELECTRON ENERGY =      37.9135541081
+           NUCLEAR REPULSION ENERGY =      14.0465510991
+                                      ------------------
+                       TOTAL ENERGY =     -75.0069822442
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.9135541081
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -200.8918790399
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =      14.0465510991
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -148.9317738326
+               TOTAL KINETIC ENERGY =      73.9247915884
+                 VIRIAL RATIO (V/T) =       2.0146390762
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.001724   1.668982   1.277077   1.374924   1.974675
+    2            -0.000576   0.123975   0.061699   0.430573   0.003604
+    3            -0.000592   0.102960   0.428305   0.008059   0.012298
+    4            -0.000556   0.104083   0.232919   0.186444   0.009424
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99663     1.99378
+              2  O  1  S      1.71662     1.47130
+              3  O  1  X      1.31659     1.29308
+              4  O  1  Y      1.33393     1.33060
+              5  O  1  Z      1.93361     1.93165
+              6  H  2  S      0.61927     0.70190
+              7  H  3  S      0.55103     0.64892
+              8  H  4  S      0.53231     0.62877
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3           4
+
+    1    7.4533023
+    2    0.2747322   0.4130327
+    3    0.2904642  -0.0265963   0.3063397
+    4    0.2788823  -0.0418936  -0.0191782   0.3145042
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.297381   -0.297381         8.020409   -0.020409
+    2 H             0.619275    0.380725         0.701902    0.298098
+    3 H             0.551029    0.448971         0.648923    0.351077
+    4 H             0.532315    0.467685         0.628765    0.371235
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.973  0.843        1   3  0.973  0.761        1   4  0.975  0.753
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 2.357       2.357      -0.000
+    2 H                 0.855       0.855       0.000
+    3 H                 0.798       0.798       0.000
+    4 H                 0.781       0.781       0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 2.454381    0.024174    0.056576        1.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+    -5.794934    0.721953    1.426006    6.011320
+ ...... END OF PROPERTY EVALUATION ......
+
+ Iter=  2 iFrag=      1 EFMO=   -75.290037321, DD= 0.004277715, DE=-0.000151255
+
+ RHF      monomer      2 corr= NONE       , L1=     7, L0=     7 ID=      2
+
+
+ Resetting LABSIZ= 1 2
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ SCHWARZ INEQUALITY OVERHEAD:        64 INTEGRALS, T=        0.00
+ ESP lfg=    1: NZ         830 skipped         0 blocks.
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   89366 WORDS OF MEMORY.
+ SCHWARZ INEQUALITY OVERHEAD:        28 INTEGRALS, T=        0.00
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =   37
+ SCHWARZ INEQUALITY TEST SKIPPED           0 INTEGRAL BLOCKS.
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                 315
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =         9.0689650704
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-07
+     SOSCF WILL OPTIMIZE      10 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     30481 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -77.2758116282   -77.2758116282   0.007778776   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -77.2758552721    -0.0000436439   0.001574583   0.000749209
+   3  2  0      -77.2758563917    -0.0000011196   0.000693473   0.000165695
+   4  3  0      -77.2758565183    -0.0000001267   0.000052438   0.000025348
+   5  4  0      -77.2758565222    -0.0000000039   0.000019160   0.000010639
+   6  5  0      -77.2758565226    -0.0000000004   0.000002384   0.000000739
+   7  6  0      -77.2758565226    -0.0000000000   0.000000902   0.000000268
+   8  7  0      -77.2758565226    -0.0000000000   0.000000201   0.000000066
+   9  8  0      -77.2758565226    -0.0000000000   0.000000035   0.000000012
+  10  9  0      -77.2758565226     0.0000000000   0.000000000   0.000000003
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -77.2758565226 AFTER  10 ITERATIONS
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.4291    -1.4645    -0.8062    -0.6874    -0.5981
+                     A          A          A          A          A
+    1  O  1  S    0.994123  -0.236496   0.000404   0.089842   0.017562
+    2  O  1  S    0.026423   0.854481  -0.001270  -0.474347  -0.084174
+    3  O  1  X    0.003685   0.079456  -0.007162   0.773851  -0.310432
+    4  O  1  Y    0.000012   0.002214   0.628867   0.001968  -0.000811
+    5  O  1  Z    0.001787   0.060482  -0.001011   0.199596   0.946488
+    6  H  2  S   -0.005812   0.150203   0.428297   0.270186   0.032120
+    7  H  3  S   -0.005805   0.147974  -0.429615   0.260401   0.033018
+
+                      6          7
+                    0.4131     0.5307
+                     A          A
+    1  O  1  S   -0.133004   0.001496
+    2  O  1  S    0.874108  -0.009419
+    3  O  1  X    0.662293  -0.004312
+    4  O  1  Y    0.010140   0.965328
+    5  O  1  Z    0.299384  -0.002237
+    6  H  2  S   -0.800273  -0.828942
+    7  H  3  S   -0.786530   0.844759
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -124.7190649714
+                TWO ELECTRON ENERGY =      38.3742433783
+           NUCLEAR REPULSION ENERGY =       9.0689650704
+                                      ------------------
+                       TOTAL ENERGY =     -77.2758565226
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      38.3742433783
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -199.3918782342
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       9.0689650704
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -151.9486697854
+               TOTAL KINETIC ENERGY =      74.6728132628
+                 VIRIAL RATIO (V/T) =       2.0348593169
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.001347   1.644829   1.119344   1.675670   1.996251
+    2            -0.000674   0.179363   0.437015   0.167421   0.001811
+    3            -0.000673   0.175808   0.443641   0.156909   0.001939
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99760     1.99586
+              2  O  1  S      1.81925     1.67099
+              3  O  1  X      1.58550     1.59207
+              4  O  1  Y      1.11926     1.14132
+              5  O  1  Z      1.91582     1.91707
+              6  H  2  S      0.78494     0.84446
+              7  H  3  S      0.77762     0.83822
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    7.8956573
+    2    0.2698815   0.5601304
+    3    0.2719023  -0.0450758   0.5507962
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.437441   -0.437441         8.317313   -0.317313
+    2 H             0.784936    0.215064         0.844463    0.155537
+    3 H             0.777623    0.222377         0.838224    0.161776
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.971  0.944        1   3  0.971  0.941
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.885       1.885       0.000
+    2 H                 0.954       0.954       0.000
+    3 H                 0.951       0.951       0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 2.454381    0.024174    0.056576        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     1.821979   -0.031655    0.826851    2.001073
+ ...... END OF PROPERTY EVALUATION ......
+
+ Iter=  2 iFrag=      2 EFMO=   -74.962011901, DD= 0.007893943, DE= 0.000656468
+
+  Monomer SCF synchronisation on iteration   2.1 took     0.0 s.
+
+
+ FMO iter  2.1,      0 fragment(s) converged, maxD 0.007893943 maxE 0.000656468
+
+ RHF      monomer      1 corr= NONE       , L1=     8, L0=     8 ID=      1
+
+
+ Resetting LABSIZ= 1 2
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ SCHWARZ INEQUALITY OVERHEAD:        64 INTEGRALS, T=        0.00
+ ESP lfg=    2: NZ         830 skipped         0 blocks.
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   89371 WORDS OF MEMORY.
+ SCHWARZ INEQUALITY OVERHEAD:        36 INTEGRALS, T=        0.00
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =   49
+ II,JST,KST,LST =  5  1  1  1 NREC =         1 INTLOC =  175
+ SCHWARZ INEQUALITY TEST SKIPPED           0 INTEGRAL BLOCKS.
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                 507
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =        14.0465510991
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-07
+     SOSCF WILL OPTIMIZE      15 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     30620 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -75.0020179092   -75.0020179092   0.000407200   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -75.0020180805    -0.0000001714   0.000083088   0.000043736
+   3  2  0      -75.0020180929    -0.0000000124   0.000040749   0.000011328
+   4  3  0      -75.0020180940    -0.0000000011   0.000002213   0.000001173
+   5  4  0      -75.0020180940    -0.0000000000   0.000000660   0.000000286
+   6  5  0      -75.0020180940    -0.0000000000   0.000000200   0.000000074
+   7  6  0      -75.0020180940     0.0000000000   0.000000042   0.000000017
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -75.0020180940 AFTER   7 ITERATIONS
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.8066    -1.7502    -1.1259    -1.0119    -0.8725
+                     A          A          A          A          A
+    1  O  1  S    0.993970  -0.238543   0.015041   0.024213   0.041432
+    2  O  1  S    0.027793   0.862813  -0.065804  -0.113792  -0.204786
+    3  O  1  X    0.000268   0.016576   0.602991  -0.350308   0.098411
+    4  O  1  Y    0.001193   0.053217   0.316425   0.640182  -0.085001
+    5  O  1  Z    0.001953   0.081321  -0.036352   0.083225   0.966398
+    6  H  2  S   -0.004990   0.107739   0.137141   0.417907   0.038650
+    7  H  3  S   -0.005145   0.099414  -0.365753  -0.062087   0.075758
+    8  H  4  S   -0.004850   0.095953   0.259468  -0.276039   0.065095
+
+                      6          7          8
+                    0.0932     0.2634     0.3936
+                     A          A          A
+    1  O  1  S   -0.159651   0.035181  -0.007318
+    2  O  1  S    1.046136  -0.244616   0.053904
+    3  O  1  X    0.033198   0.234154   0.942443
+    4  O  1  Y   -0.074942  -0.812219   0.342473
+    5  O  1  Z    0.247191  -0.125859  -0.062674
+    6  H  2  S   -0.344327   1.131157  -0.157928
+    7  H  3  S   -0.809860  -0.175413   0.876479
+    8  H  4  S   -0.733195  -0.477460  -0.837503
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -126.9626892948
+                TWO ELECTRON ENERGY =      37.9141201016
+           NUCLEAR REPULSION ENERGY =      14.0465510991
+                                      ------------------
+                       TOTAL ENERGY =     -75.0020180940
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.9141201016
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -200.8878928649
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =      14.0465510991
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -148.9272216642
+               TOTAL KINETIC ENERGY =      73.9252035701
+                 VIRIAL RATIO (V/T) =       2.0145662707
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.001724   1.669012   1.277087   1.375064   1.974685
+    2            -0.000576   0.124018   0.061889   0.430480   0.003606
+    3            -0.000593   0.103038   0.428519   0.008006   0.012304
+    4            -0.000556   0.103932   0.232505   0.186450   0.009405
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99663     1.99378
+              2  O  1  S      1.71665     1.47133
+              3  O  1  X      1.31690     1.29334
+              4  O  1  Y      1.33380     1.33048
+              5  O  1  Z      1.93359     1.93164
+              6  H  2  S      0.61942     0.70202
+              7  H  3  S      0.55127     0.64913
+              8  H  4  S      0.53174     0.62828
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3           4
+
+    1    7.4535525
+    2    0.2747290   0.4131611
+    3    0.2904950  -0.0266065   0.3065575
+    4    0.2787947  -0.0418654  -0.0191713   0.3139780
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.297571   -0.297571         8.020569   -0.020569
+    2 H             0.619418    0.380582         0.702017    0.297983
+    3 H             0.551275    0.448725         0.649130    0.350870
+    4 H             0.531736    0.468264         0.628284    0.371716
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.973  0.843        1   3  0.973  0.761        1   4  0.975  0.752
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 2.356       2.356       0.000
+    2 H                 0.855       0.855       0.000
+    3 H                 0.799       0.799      -0.000
+    4 H                 0.781       0.781      -0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 2.454381    0.024174    0.056576        1.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+    -5.791794    0.721941    1.425826    6.008249
+ ...... END OF PROPERTY EVALUATION ......
+
+ Iter=  3 iFrag=      1 EFMO=   -75.290020395, DD= 0.000526229, DE= 0.000016925
+
+ RHF      monomer      2 corr= NONE       , L1=     7, L0=     7 ID=      2
+
+
+ Resetting LABSIZ= 1 2
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ SCHWARZ INEQUALITY OVERHEAD:        64 INTEGRALS, T=        0.00
+ ESP lfg=    1: NZ         830 skipped         0 blocks.
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   89366 WORDS OF MEMORY.
+ SCHWARZ INEQUALITY OVERHEAD:        28 INTEGRALS, T=        0.00
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =   38
+ SCHWARZ INEQUALITY TEST SKIPPED           0 INTEGRAL BLOCKS.
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                 315
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =         9.0689650704
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-07
+     SOSCF WILL OPTIMIZE      10 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     30481 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -77.2702002335   -77.2702002335   0.000253885   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -77.2702002853    -0.0000000518   0.000055705   0.000026414
+   3  2  0      -77.2702002866    -0.0000000013   0.000024284   0.000005876
+   4  3  0      -77.2702002868    -0.0000000001   0.000001856   0.000000906
+   5  4  0      -77.2702002868    -0.0000000000   0.000000665   0.000000378
+   6  5  0      -77.2702002868    -0.0000000000   0.000000087   0.000000024
+   7  6  0      -77.2702002868    -0.0000000000   0.000000000   0.000000008
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -77.2702002868 AFTER   7 ITERATIONS
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.4287    -1.4641    -0.8058    -0.6868    -0.5976
+                     A          A          A          A          A
+    1  O  1  S    0.994124  -0.236481   0.000405   0.089906   0.017513
+    2  O  1  S    0.026422   0.854407  -0.001276  -0.474635  -0.083947
+    3  O  1  X    0.003686   0.079619  -0.007168   0.773634  -0.310757
+    4  O  1  Y    0.000012   0.002218   0.628775   0.001963  -0.000813
+    5  O  1  Z    0.001787   0.060455  -0.001011   0.199934   0.946403
+    6  H  2  S   -0.005812   0.150247   0.428378   0.270272   0.032040
+    7  H  3  S   -0.005805   0.148013  -0.429694   0.260473   0.032944
+
+                      6          7
+                    0.4135     0.5310
+                     A          A
+    1  O  1  S   -0.132992   0.001498
+    2  O  1  S    0.874045  -0.009432
+    3  O  1  X    0.662375  -0.004317
+    4  O  1  Y    0.010155   0.965388
+    5  O  1  Z    0.299432  -0.002240
+    6  H  2  S   -0.800249  -0.828890
+    7  H  3  S   -0.786492   0.844729
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -124.7122398431
+                TWO ELECTRON ENERGY =      38.3730744859
+           NUCLEAR REPULSION ENERGY =       9.0689650704
+                                      ------------------
+                       TOTAL ENERGY =     -77.2702002868
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      38.3730744859
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -199.3845190031
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       9.0689650704
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -151.9424794467
+               TOTAL KINETIC ENERGY =      74.6722791599
+                 VIRIAL RATIO (V/T) =       2.0347909714
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.001347   1.644701   1.119126   1.675623   1.996269
+    2            -0.000674   0.179431   0.437123   0.167451   0.001802
+    3            -0.000673   0.175868   0.443751   0.156927   0.001930
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99760     1.99586
+              2  O  1  S      1.81931     1.67106
+              3  O  1  X      1.58532     1.59191
+              4  O  1  Y      1.11905     1.14113
+              5  O  1  Z      1.91578     1.91703
+              6  H  2  S      0.78513     0.84463
+              7  H  3  S      0.77780     0.83838
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    7.8953572
+    2    0.2698405   0.5603777
+    3    0.2718674  -0.0450855   0.5510202
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.437065   -0.437065         8.316995   -0.316995
+    2 H             0.785133    0.214867         0.844630    0.155370
+    3 H             0.777802    0.222198         0.838375    0.161625
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.971  0.944        1   3  0.971  0.941
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.885       1.885      -0.000
+    2 H                 0.954       0.954       0.000
+    3 H                 0.951       0.951      -0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 2.454381    0.024174    0.056576        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     1.820884   -0.031731    0.826363    1.999875
+ ...... END OF PROPERTY EVALUATION ......
+
+ Iter=  3 iFrag=      2 EFMO=   -74.962035881, DD= 0.000247268, DE=-0.000023980
+
+  Monomer SCF synchronisation on iteration   3.1 took     0.0 s.
+
+
+ FMO iter  3.1,      0 fragment(s) converged, maxD 0.000526229 maxE 0.000023980
+
+ RHF      monomer      1 corr= NONE       , L1=     8, L0=     8 ID=      1
+
+
+ Resetting LABSIZ= 1 2
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ SCHWARZ INEQUALITY OVERHEAD:        64 INTEGRALS, T=        0.00
+ ESP lfg=    2: NZ         830 skipped         0 blocks.
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   89371 WORDS OF MEMORY.
+ SCHWARZ INEQUALITY OVERHEAD:        36 INTEGRALS, T=        0.00
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =   29
+ II,JST,KST,LST =  5  1  1  1 NREC =         1 INTLOC =   80
+ SCHWARZ INEQUALITY TEST SKIPPED           0 INTEGRAL BLOCKS.
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                 507
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =        14.0465510991
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-07
+     SOSCF WILL OPTIMIZE      15 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     30620 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -75.0021903011   -75.0021903011   0.000014135   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -75.0021903013    -0.0000000002   0.000002892   0.000001481
+   3  2  0      -75.0021903014    -0.0000000000   0.000001451   0.000000413
+   4  3  0      -75.0021903014    -0.0000000000   0.000000075   0.000000039
+   5  4  0      -75.0021903014     0.0000000000   0.000000000   0.000000010
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -75.0021903014 AFTER   5 ITERATIONS
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.8066    -1.7502    -1.1260    -1.0119    -0.8725
+                     A          A          A          A          A
+    1  O  1  S    0.993970  -0.238543   0.015042   0.024211   0.041432
+    2  O  1  S    0.027793   0.862813  -0.065812  -0.113785  -0.204786
+    3  O  1  X    0.000268   0.016578   0.602994  -0.350294   0.098409
+    4  O  1  Y    0.001193   0.053217   0.316417   0.640188  -0.085001
+    5  O  1  Z    0.001953   0.081321  -0.036355   0.083226   0.966398
+    6  H  2  S   -0.004990   0.107737   0.137132   0.417907   0.038649
+    7  H  3  S   -0.005145   0.099412  -0.365747  -0.062093   0.075757
+    8  H  4  S   -0.004850   0.095957   0.259480  -0.276042   0.065098
+
+                      6          7          8
+                    0.0932     0.2634     0.3936
+                     A          A          A
+    1  O  1  S   -0.159650   0.035185  -0.007315
+    2  O  1  S    1.046132  -0.244642   0.053882
+    3  O  1  X    0.033238   0.234184   0.942438
+    4  O  1  Y   -0.074955  -0.812206   0.342498
+    5  O  1  Z    0.247186  -0.125867  -0.062677
+    6  H  2  S   -0.344303   1.131163  -0.157953
+    7  H  3  S   -0.809841  -0.175366   0.876508
+    8  H  4  S   -0.733229  -0.477464  -0.837465
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -126.9628433052
+                TWO ELECTRON ENERGY =      37.9141019047
+           NUCLEAR REPULSION ENERGY =      14.0465510991
+                                      ------------------
+                       TOTAL ENERGY =     -75.0021903014
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.9141019047
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -200.8880333735
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =      14.0465510991
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -148.9273803696
+               TOTAL KINETIC ENERGY =      73.9251900682
+                 VIRIAL RATIO (V/T) =       2.0145687854
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.001724   1.669011   1.277086   1.375060   1.974684
+    2            -0.000576   0.124017   0.061882   0.430483   0.003606
+    3            -0.000593   0.103035   0.428512   0.008008   0.012304
+    4            -0.000556   0.103937   0.232519   0.186450   0.009405
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99663     1.99378
+              2  O  1  S      1.71665     1.47133
+              3  O  1  X      1.31689     1.29333
+              4  O  1  Y      1.33380     1.33049
+              5  O  1  Z      1.93360     1.93164
+              6  H  2  S      0.61941     0.70201
+              7  H  3  S      0.55127     0.64912
+              8  H  4  S      0.53176     0.62830
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3           4
+
+    1    7.4535443
+    2    0.2747291   0.4131556
+    3    0.2904940  -0.0266061   0.3065502
+    4    0.2787978  -0.0418664  -0.0191716   0.3139964
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.297565   -0.297565         8.020564   -0.020564
+    2 H             0.619412    0.380588         0.702012    0.297988
+    3 H             0.551267    0.448733         0.649123    0.350877
+    4 H             0.531756    0.468244         0.628301    0.371699
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.973  0.843        1   3  0.973  0.761        1   4  0.975  0.752
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 2.356       2.356      -0.000
+    2 H                 0.855       0.855      -0.000
+    3 H                 0.799       0.799      -0.000
+    4 H                 0.781       0.781       0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 2.454381    0.024174    0.056576        1.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+    -5.791902    0.721946    1.425833    6.008356
+ ...... END OF PROPERTY EVALUATION ......
+
+ Iter=  4 iFrag=      1 EFMO=   -75.290020993, DD= 0.000018418, DE=-0.000000598
+
+ RHF      monomer      2 corr= NONE       , L1=     7, L0=     7 ID=      2
+
+
+ Resetting LABSIZ= 1 2
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ SCHWARZ INEQUALITY OVERHEAD:        64 INTEGRALS, T=        0.00
+ ESP lfg=    1: NZ         830 skipped         0 blocks.
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   89366 WORDS OF MEMORY.
+ SCHWARZ INEQUALITY OVERHEAD:        28 INTEGRALS, T=        0.00
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =   38
+ SCHWARZ INEQUALITY TEST SKIPPED           0 INTEGRAL BLOCKS.
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                 315
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =         9.0689650704
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-07
+     SOSCF WILL OPTIMIZE      10 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     30481 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -77.2708879364   -77.2708879364   0.000030788   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -77.2708879372    -0.0000000008   0.000006749   0.000003202
+   3  2  0      -77.2708879372    -0.0000000000   0.000002943   0.000000712
+   4  3  0      -77.2708879372    -0.0000000000   0.000000225   0.000000110
+   5  4  0      -77.2708879372    -0.0000000000   0.000000080   0.000000046
+   6  5  0      -77.2708879372    -0.0000000000   0.000000000   0.000000003
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -77.2708879372 AFTER   6 ITERATIONS
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.4288    -1.4641    -0.8058    -0.6869    -0.5977
+                     A          A          A          A          A
+    1  O  1  S    0.994124  -0.236483   0.000405   0.089898   0.017519
+    2  O  1  S    0.026422   0.854416  -0.001275  -0.474600  -0.083975
+    3  O  1  X    0.003686   0.079599  -0.007168   0.773661  -0.310717
+    4  O  1  Y    0.000012   0.002217   0.628786   0.001964  -0.000813
+    5  O  1  Z    0.001787   0.060458  -0.001011   0.199892   0.946414
+    6  H  2  S   -0.005812   0.150241   0.428368   0.270262   0.032050
+    7  H  3  S   -0.005805   0.148008  -0.429684   0.260464   0.032953
+
+                      6          7
+                    0.4134     0.5310
+                     A          A
+    1  O  1  S   -0.132993   0.001498
+    2  O  1  S    0.874053  -0.009431
+    3  O  1  X    0.662365  -0.004317
+    4  O  1  Y    0.010155   0.965381
+    5  O  1  Z    0.299426  -0.002240
+    6  H  2  S   -0.800253  -0.828896
+    7  H  3  S   -0.786496   0.844734
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -124.7130692452
+                TWO ELECTRON ENERGY =      38.3732162376
+           NUCLEAR REPULSION ENERGY =       9.0689650704
+                                      ------------------
+                       TOTAL ENERGY =     -77.2708879372
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      38.3732162376
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -199.3854131930
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       9.0689650704
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -151.9432318849
+               TOTAL KINETIC ENERGY =      74.6723439478
+                 VIRIAL RATIO (V/T) =       2.0347992825
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.001347   1.644716   1.119152   1.675628   1.996267
+    2            -0.000674   0.179423   0.437110   0.167447   0.001803
+    3            -0.000673   0.175860   0.443738   0.156924   0.001931
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99760     1.99586
+              2  O  1  S      1.81931     1.67105
+              3  O  1  X      1.58535     1.59193
+              4  O  1  Y      1.11907     1.14115
+              5  O  1  Z      1.91578     1.91704
+              6  H  2  S      0.78511     0.84461
+              7  H  3  S      0.77778     0.83836
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    7.8953936
+    2    0.2698454   0.5603482
+    3    0.2718718  -0.0450843   0.5509925
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.437111   -0.437111         8.317034   -0.317034
+    2 H             0.785109    0.214891         0.844610    0.155390
+    3 H             0.777780    0.222220         0.838356    0.161644
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.971  0.944        1   3  0.971  0.941
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.885       1.885       0.000
+    2 H                 0.954       0.954       0.000
+    3 H                 0.951       0.951       0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 2.454381    0.024174    0.056576        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     1.821017   -0.031725    0.826422    2.000021
+ ...... END OF PROPERTY EVALUATION ......
+
+ Iter=  4 iFrag=      2 EFMO=   -74.962032975, DD= 0.000029464, DE= 0.000002906
+
+  Monomer SCF synchronisation on iteration   4.1 took     0.0 s.
+
+
+ FMO iter  4.1,      0 fragment(s) converged, maxD 0.000029464 maxE 0.000002906
+
+ RHF      monomer      1 corr= NONE       , L1=     8, L0=     8 ID=      1
+
+
+ Resetting LABSIZ= 1 2
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ SCHWARZ INEQUALITY OVERHEAD:        64 INTEGRALS, T=        0.00
+ ESP lfg=    2: NZ         830 skipped         0 blocks.
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   89371 WORDS OF MEMORY.
+ SCHWARZ INEQUALITY OVERHEAD:        36 INTEGRALS, T=        0.00
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =   48
+ II,JST,KST,LST =  5  1  1  1 NREC =         1 INTLOC =  172
+ SCHWARZ INEQUALITY TEST SKIPPED           0 INTEGRAL BLOCKS.
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                 507
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =        14.0465510991
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-07
+     SOSCF WILL OPTIMIZE      15 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     30620 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -75.0021694162   -75.0021694162   0.000001715   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -75.0021694162    -0.0000000000   0.000000351   0.000000181
+   3  2  0      -75.0021694162    -0.0000000000   0.000000175   0.000000050
+   4  3  0      -75.0021694162    -0.0000000000   0.000000000   0.000000005
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -75.0021694162 AFTER   4 ITERATIONS
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.8066    -1.7502    -1.1260    -1.0119    -0.8725
+                     A          A          A          A          A
+    1  O  1  S    0.993970  -0.238543   0.015042   0.024212   0.041432
+    2  O  1  S    0.027793   0.862813  -0.065811  -0.113786  -0.204786
+    3  O  1  X    0.000268   0.016578   0.602994  -0.350296   0.098410
+    4  O  1  Y    0.001193   0.053217   0.316418   0.640188  -0.085001
+    5  O  1  Z    0.001953   0.081321  -0.036354   0.083226   0.966398
+    6  H  2  S   -0.004990   0.107737   0.137133   0.417907   0.038650
+    7  H  3  S   -0.005145   0.099412  -0.365748  -0.062093   0.075757
+    8  H  4  S   -0.004850   0.095957   0.259479  -0.276041   0.065098
+
+                      6          7          8
+                    0.0932     0.2634     0.3936
+                     A          A          A
+    1  O  1  S   -0.159650   0.035185  -0.007315
+    2  O  1  S    1.046132  -0.244639   0.053885
+    3  O  1  X    0.033233   0.234180   0.942439
+    4  O  1  Y   -0.074954  -0.812208   0.342495
+    5  O  1  Z    0.247186  -0.125866  -0.062676
+    6  H  2  S   -0.344306   1.131162  -0.157950
+    7  H  3  S   -0.809843  -0.175372   0.876504
+    8  H  4  S   -0.733225  -0.477464  -0.837469
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -126.9628246382
+                TWO ELECTRON ENERGY =      37.9141041229
+           NUCLEAR REPULSION ENERGY =      14.0465510991
+                                      ------------------
+                       TOTAL ENERGY =     -75.0021694162
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.9141041229
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -200.8880163505
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =      14.0465510991
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -148.9273611285
+               TOTAL KINETIC ENERGY =      73.9251917123
+                 VIRIAL RATIO (V/T) =       2.0145684804
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.001724   1.669011   1.277086   1.375060   1.974684
+    2            -0.000576   0.124017   0.061883   0.430482   0.003606
+    3            -0.000593   0.103035   0.428513   0.008008   0.012304
+    4            -0.000556   0.103937   0.232518   0.186450   0.009405
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99663     1.99378
+              2  O  1  S      1.71665     1.47133
+              3  O  1  X      1.31689     1.29334
+              4  O  1  Y      1.33380     1.33049
+              5  O  1  Z      1.93360     1.93164
+              6  H  2  S      0.61941     0.70201
+              7  H  3  S      0.55127     0.64912
+              8  H  4  S      0.53175     0.62830
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3           4
+
+    1    7.4535452
+    2    0.2747291   0.4131562
+    3    0.2904941  -0.0266061   0.3065511
+    4    0.2787974  -0.0418663  -0.0191716   0.3139941
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.297566   -0.297566         8.020565   -0.020565
+    2 H             0.619413    0.380587         0.702013    0.297987
+    3 H             0.551268    0.448732         0.649124    0.350876
+    4 H             0.531754    0.468246         0.628299    0.371701
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.973  0.843        1   3  0.973  0.761        1   4  0.975  0.752
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 2.356       2.356      -0.000
+    2 H                 0.855       0.855       0.000
+    3 H                 0.799       0.799      -0.000
+    4 H                 0.781       0.781      -0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 2.454381    0.024174    0.056576        1.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+    -5.791889    0.721946    1.425832    6.008343
+ ...... END OF PROPERTY EVALUATION ......
+
+ Iter=  5 iFrag=      1 EFMOu=   -75.290020921
+
+ RHF      monomer      2 corr= NONE       , L1=     7, L0=     7 ID=      2
+
+
+ Resetting LABSIZ= 1 2
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ SCHWARZ INEQUALITY OVERHEAD:        64 INTEGRALS, T=        0.00
+ ESP lfg=    1: NZ         830 skipped         0 blocks.
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   89366 WORDS OF MEMORY.
+ SCHWARZ INEQUALITY OVERHEAD:        28 INTEGRALS, T=        0.00
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =   38
+ SCHWARZ INEQUALITY TEST SKIPPED           0 INTEGRAL BLOCKS.
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                 315
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =         9.0689650704
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-07
+     SOSCF WILL OPTIMIZE      10 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     30481 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -77.2708639640   -77.2708639640   0.000001077   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -77.2708639640    -0.0000000000   0.000000237   0.000000112
+   3  2  0      -77.2708639640    -0.0000000000   0.000000103   0.000000025
+   4  3  0      -77.2708639640    -0.0000000000   0.000000000   0.000000004
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -77.2708639640 AFTER   4 ITERATIONS
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.4288    -1.4641    -0.8058    -0.6869    -0.5977
+                     A          A          A          A          A
+    1  O  1  S    0.994124  -0.236483   0.000405   0.089899   0.017519
+    2  O  1  S    0.026422   0.854415  -0.001275  -0.474602  -0.083974
+    3  O  1  X    0.003686   0.079600  -0.007168   0.773660  -0.310719
+    4  O  1  Y    0.000012   0.002217   0.628786   0.001964  -0.000813
+    5  O  1  Z    0.001787   0.060458  -0.001011   0.199893   0.946413
+    6  H  2  S   -0.005812   0.150242   0.428368   0.270262   0.032050
+    7  H  3  S   -0.005805   0.148008  -0.429685   0.260464   0.032953
+
+                      6          7
+                    0.4134     0.5310
+                     A          A
+    1  O  1  S   -0.132993   0.001498
+    2  O  1  S    0.874053  -0.009431
+    3  O  1  X    0.662365  -0.004317
+    4  O  1  Y    0.010155   0.965381
+    5  O  1  Z    0.299426  -0.002240
+    6  H  2  S   -0.800253  -0.828895
+    7  H  3  S   -0.786496   0.844733
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -124.7130403151
+                TWO ELECTRON ENERGY =      38.3732112807
+           NUCLEAR REPULSION ENERGY =       9.0689650704
+                                      ------------------
+                       TOTAL ENERGY =     -77.2708639640
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      38.3732112807
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -199.3853819992
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       9.0689650704
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -151.9432056481
+               TOTAL KINETIC ENERGY =      74.6723416841
+                 VIRIAL RATIO (V/T) =       2.0347989928
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.001347   1.644716   1.119151   1.675628   1.996267
+    2            -0.000674   0.179424   0.437110   0.167448   0.001803
+    3            -0.000673   0.175861   0.443738   0.156924   0.001931
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99760     1.99586
+              2  O  1  S      1.81931     1.67105
+              3  O  1  X      1.58535     1.59193
+              4  O  1  Y      1.11907     1.14115
+              5  O  1  Z      1.91578     1.91704
+              6  H  2  S      0.78511     0.84461
+              7  H  3  S      0.77778     0.83836
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    7.8953924
+    2    0.2698452   0.5603492
+    3    0.2718716  -0.0450843   0.5509935
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.437109   -0.437109         8.317032   -0.317032
+    2 H             0.785110    0.214890         0.844610    0.155390
+    3 H             0.777781    0.222219         0.838357    0.161643
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.971  0.944        1   3  0.971  0.941
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.885       1.885      -0.000
+    2 H                 0.954       0.954       0.000
+    3 H                 0.951       0.951       0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 2.454381    0.024174    0.056576        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     1.821012   -0.031726    0.826420    2.000015
+ ...... END OF PROPERTY EVALUATION ......
+
+ Iter=  5 iFrag=      2 EFMO=   -74.962033077, DD= 0.000001046, DE=-0.000000102
+
+  Monomer SCF synchronisation on iteration   5.1 took     0.0 s.
+
+
+ FMO iter  5.1,      1 fragment(s) converged, maxD 0.000002231 maxE 0.000000102
+
+ RHF      monomer      1 corr= NONE       , L1=     8, L0=     8 ID=      1
+
+
+ Resetting LABSIZ= 1 2
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ SCHWARZ INEQUALITY OVERHEAD:        64 INTEGRALS, T=        0.00
+ ESP lfg=    2: NZ         830 skipped         0 blocks.
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   89371 WORDS OF MEMORY.
+ SCHWARZ INEQUALITY OVERHEAD:        36 INTEGRALS, T=        0.00
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =   29
+ II,JST,KST,LST =  5  1  1  1 NREC =         1 INTLOC =   80
+ SCHWARZ INEQUALITY TEST SKIPPED           0 INTEGRAL BLOCKS.
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                 507
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =        14.0465510991
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-07
+     SOSCF WILL OPTIMIZE      15 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     30620 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -75.0021701467   -75.0021701467   0.000000059   0.000000000
+   2  1  0      -75.0021701467    -0.0000000000   0.000000000   0.000000007
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -75.0021701467 AFTER   2 ITERATIONS
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.8066    -1.7502    -1.1260    -1.0119    -0.8725
+                     A          A          A          A          A
+    1  O  1  S    0.993970  -0.238543   0.015042   0.024212   0.041432
+    2  O  1  S    0.027793   0.862813  -0.065811  -0.113786  -0.204786
+    3  O  1  X    0.000268   0.016578   0.602994  -0.350296   0.098410
+    4  O  1  Y    0.001193   0.053217   0.316418   0.640188  -0.085001
+    5  O  1  Z    0.001953   0.081321  -0.036354   0.083226   0.966398
+    6  H  2  S   -0.004990   0.107737   0.137133   0.417907   0.038650
+    7  H  3  S   -0.005145   0.099412  -0.365748  -0.062093   0.075757
+    8  H  4  S   -0.004850   0.095957   0.259479  -0.276041   0.065098
+
+                      6          7          8
+                    0.0932     0.2634     0.3936
+                     A          A          A
+    1  O  1  S   -0.159650   0.035185  -0.007315
+    2  O  1  S    1.046132  -0.244639   0.053885
+    3  O  1  X    0.033234   0.234180   0.942438
+    4  O  1  Y   -0.074954  -0.812208   0.342495
+    5  O  1  Z    0.247186  -0.125866  -0.062676
+    6  H  2  S   -0.344306   1.131162  -0.157950
+    7  H  3  S   -0.809843  -0.175371   0.876504
+    8  H  4  S   -0.733225  -0.477464  -0.837469
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -126.9628253019
+                TWO ELECTRON ENERGY =      37.9141040561
+           NUCLEAR REPULSION ENERGY =      14.0465510991
+                                      ------------------
+                       TOTAL ENERGY =     -75.0021701467
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.9141040561
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -200.8880169650
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =      14.0465510991
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -148.9273618098
+               TOTAL KINETIC ENERGY =      73.9251916631
+                 VIRIAL RATIO (V/T) =       2.0145684909
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.001724   1.669011   1.277086   1.375060   1.974684
+    2            -0.000576   0.124017   0.061883   0.430482   0.003606
+    3            -0.000593   0.103035   0.428513   0.008008   0.012304
+    4            -0.000556   0.103937   0.232518   0.186450   0.009405
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99663     1.99378
+              2  O  1  S      1.71665     1.47133
+              3  O  1  X      1.31689     1.29334
+              4  O  1  Y      1.33380     1.33049
+              5  O  1  Z      1.93360     1.93164
+              6  H  2  S      0.61941     0.70201
+              7  H  3  S      0.55127     0.64912
+              8  H  4  S      0.53175     0.62830
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3           4
+
+    1    7.4535452
+    2    0.2747291   0.4131562
+    3    0.2904941  -0.0266061   0.3065511
+    4    0.2787974  -0.0418663  -0.0191716   0.3139942
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.297566   -0.297566         8.020565   -0.020565
+    2 H             0.619413    0.380587         0.702013    0.297987
+    3 H             0.551267    0.448733         0.649124    0.350876
+    4 H             0.531754    0.468246         0.628299    0.371701
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.973  0.843        1   3  0.973  0.761        1   4  0.975  0.752
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 2.356       2.356      -0.000
+    2 H                 0.855       0.855      -0.000
+    3 H                 0.799       0.799      -0.000
+    4 H                 0.781       0.781       0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 2.454381    0.024174    0.056576        1.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+    -5.791890    0.721946    1.425832    6.008343
+ ...... END OF PROPERTY EVALUATION ......
+
+ Iter=  6 iFrag=      1 EFMOu=   -75.290020923
+
+ RHF      monomer      2 corr= NONE       , L1=     7, L0=     7 ID=      2
+
+
+ Resetting LABSIZ= 1 2
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ SCHWARZ INEQUALITY OVERHEAD:        64 INTEGRALS, T=        0.00
+ ESP lfg=    1: NZ         830 skipped         0 blocks.
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   89366 WORDS OF MEMORY.
+ SCHWARZ INEQUALITY OVERHEAD:        28 INTEGRALS, T=        0.00
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =   38
+ SCHWARZ INEQUALITY TEST SKIPPED           0 INTEGRAL BLOCKS.
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                 315
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =         9.0689650704
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-07
+     SOSCF WILL OPTIMIZE      10 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     30481 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0      -77.2708668726   -77.2708668726   0.000000133   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -77.2708668726     0.0000000000   0.000000028   0.000000014
+   3  2  0      -77.2708668726     0.0000000000   0.000000000   0.000000003
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -77.2708668726 AFTER   3 ITERATIONS
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.4288    -1.4641    -0.8058    -0.6869    -0.5977
+                     A          A          A          A          A
+    1  O  1  S    0.994124  -0.236483   0.000405   0.089898   0.017519
+    2  O  1  S    0.026422   0.854415  -0.001275  -0.474601  -0.083974
+    3  O  1  X    0.003686   0.079600  -0.007168   0.773660  -0.310718
+    4  O  1  Y    0.000012   0.002217   0.628786   0.001964  -0.000813
+    5  O  1  Z    0.001787   0.060458  -0.001011   0.199893   0.946413
+    6  H  2  S   -0.005812   0.150242   0.428368   0.270262   0.032050
+    7  H  3  S   -0.005805   0.148008  -0.429685   0.260464   0.032953
+
+                      6          7
+                    0.4134     0.5310
+                     A          A
+    1  O  1  S   -0.132993   0.001498
+    2  O  1  S    0.874053  -0.009431
+    3  O  1  X    0.662365  -0.004317
+    4  O  1  Y    0.010155   0.965381
+    5  O  1  Z    0.299426  -0.002240
+    6  H  2  S   -0.800253  -0.828895
+    7  H  3  S   -0.786496   0.844733
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -124.7130438242
+                TWO ELECTRON ENERGY =      38.3732118811
+           NUCLEAR REPULSION ENERGY =       9.0689650704
+                                      ------------------
+                       TOTAL ENERGY =     -77.2708668726
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      38.3732118811
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -199.3853857865
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       9.0689650704
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -151.9432088350
+               TOTAL KINETIC ENERGY =      74.6723419624
+                 VIRIAL RATIO (V/T) =       2.0347990279
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             2.001347   1.644716   1.119151   1.675628   1.996267
+    2            -0.000674   0.179423   0.437110   0.167448   0.001803
+    3            -0.000673   0.175861   0.443738   0.156924   0.001931
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99760     1.99586
+              2  O  1  S      1.81931     1.67105
+              3  O  1  X      1.58535     1.59193
+              4  O  1  Y      1.11907     1.14115
+              5  O  1  Z      1.91578     1.91704
+              6  H  2  S      0.78511     0.84461
+              7  H  3  S      0.77778     0.83836
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    7.8953925
+    2    0.2698452   0.5603491
+    3    0.2718716  -0.0450843   0.5509934
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.437109   -0.437109         8.317033   -0.317033
+    2 H             0.785110    0.214890         0.844610    0.155390
+    3 H             0.777781    0.222219         0.838357    0.161643
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.971  0.944        1   3  0.971  0.941
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 1.885       1.885       0.000
+    2 H                 0.954       0.954       0.000
+    3 H                 0.951       0.951      -0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 2.454381    0.024174    0.056576        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     1.821013   -0.031726    0.826420    2.000016
+ ...... END OF PROPERTY EVALUATION ......
+
+ Iter=  6 iFrag=      2 EFMOu=   -74.962033064
+
+  Monomer SCF synchronisation on iteration   6.1 took     0.0 s.
+
+
+ FMO iter  6.1,      2 fragment(s) converged, maxD 0.000000126 maxE 0.000000012
+
+ ------------Monomer SCF for layer 1 converged in  6 iterations!------------
+
+ RHF      dimer      2      1 corr= NONE       , LL1=    15 ID=             1
+
+ Resetting LABSIZ= 1 2
+
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+
+          2 ELECTRON INTEGRALS
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+
+          2 ELECTRON INTEGRALS
+
+ THE -PK- OPTION IS OFF, THE INTEGRALS ARE NOT IN SUPERMATRIX FORM.
+ STORING   15000 INTEGRALS/RECORD ON DISK, USING 12 BYTES/INTEGRAL.
+ TWO ELECTRON INTEGRAL EVALUATION REQUIRES   89401 WORDS OF MEMORY.
+ SCHWARZ INEQUALITY OVERHEAD:       119 INTEGRALS, T=        0.00
+ II,JST,KST,LST =  1  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  2  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  3  1  1  1 NREC =         1 INTLOC =    1
+ II,JST,KST,LST =  4  1  1  1 NREC =         1 INTLOC =   75
+ II,JST,KST,LST =  5  1  1  1 NREC =         1 INTLOC =  123
+ II,JST,KST,LST =  6  1  1  1 NREC =         1 INTLOC =  232
+ II,JST,KST,LST =  7  1  1  1 NREC =         1 INTLOC = 1358
+ II,JST,KST,LST =  8  1  1  1 NREC =         1 INTLOC = 1517
+ II,JST,KST,LST =  9  1  1  1 NREC =         1 INTLOC = 1971
+ SCHWARZ INEQUALITY TEST SKIPPED          45 INTEGRAL BLOCKS.
+ TOTAL NUMBER OF NONZERO TWO-ELECTRON INTEGRALS =                5835
+          2 INTEGRAL RECORDS WERE STORED ON DISK FILE  8.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+
+                 RHF SCF CALCULATION
+
+     NUCLEAR ENERGY =        45.1227808255
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  1.00E-07
+     SOSCF WILL OPTIMIZE      50 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     31985 WORDS.
+
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD
+   1  0  0     -150.3120884873  -150.3120884873   0.194112826   0.000000000
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0     -150.3181603349    -0.0060718476   0.052472739   0.016058911
+   3  2  0     -150.3208913283    -0.0027309934   0.024154194   0.005168168
+   4  3  0     -150.3211717578    -0.0002804295   0.001135151   0.000524640
+   5  4  0     -150.3211741397    -0.0000023819   0.000353532   0.000112266
+   6  5  0     -150.3211743117    -0.0000001720   0.000074567   0.000023988
+   7  6  0     -150.3211743207    -0.0000000090   0.000018202   0.000006225
+   8  7  0     -150.3211743213    -0.0000000005   0.000005277   0.000001589
+   9  8  0     -150.3211743213    -0.0000000000   0.000000588   0.000000340
+  10  9  0     -150.3211743213    -0.0000000000   0.000000161   0.000000070
+  11 10  0     -150.3211743213     0.0000000000   0.000000043   0.000000011
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.0 SECONDS (       0.0 SEC/ITER)
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS     -150.3211743213 AFTER  11 ITERATIONS
+
+ a n-mer:      2      1      0 HOMO=  -17.314405 LUMO=   3.934576 gap=  21.248981
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.7584   -20.4973    -1.7200    -1.5017    -1.1005
+                     A          A          A          A          A
+    1  O  1  S    0.000366   0.994113  -0.008889  -0.235805   0.008672
+    2  O  1  S    0.000612   0.026512   0.028652   0.853006  -0.032786
+    3  O  1  X   -0.000710   0.003162  -0.002659   0.086488  -0.079992
+    4  O  1  Y    0.000014   0.000012   0.000156   0.002175   0.003349
+    5  O  1  Z    0.000022   0.001794   0.002459   0.062469  -0.003637
+    6  H  2  S    0.000178  -0.005670   0.001505   0.144507  -0.031352
+    7  H  3  S    0.000145  -0.005661   0.001681   0.142343  -0.034402
+    8  O  4  S    0.993936  -0.000565  -0.237682   0.013909   0.015247
+    9  O  4  S    0.028006   0.000806   0.857649  -0.057065  -0.066316
+   10  O  4  X    0.000278   0.000723   0.018498   0.017694   0.603936
+   11  O  4  Y    0.001225  -0.000035   0.052311  -0.003008   0.284166
+   12  O  4  Z    0.001957   0.000055   0.079411  -0.005336  -0.032692
+   13  H  5  S   -0.005001   0.000167   0.110565  -0.009805   0.123623
+   14  H  6  S   -0.005163   0.000123   0.101053  -0.013510  -0.366894
+   15  H  7  S   -0.005175  -0.002157   0.098692   0.035162   0.274036
+
+                      6          7          8          9         10
+                   -0.9864    -0.8417    -0.8407    -0.7157    -0.6363
+                     A          A          A          A          A
+    1  O  1  S   -0.001606   0.000257  -0.001722   0.085224   0.015388
+    2  O  1  S    0.003689  -0.000531   0.009758  -0.445077  -0.073231
+    3  O  1  X    0.089693  -0.010121  -0.044311   0.723838  -0.327101
+    4  O  1  Y    0.012057   0.640496  -0.011101   0.003417  -0.001080
+    5  O  1  Z    0.004765  -0.001286   0.009808   0.248330   0.935436
+    6  H  2  S    0.039721   0.416758  -0.020957   0.257894   0.020362
+    7  H  3  S    0.025375  -0.420170  -0.006153   0.246839   0.021770
+    8  O  4  S    0.023301   0.000815   0.042963  -0.024587   0.009658
+    9  O  4  S   -0.109666  -0.004662  -0.213720   0.142188  -0.057297
+   10  O  4  X   -0.309090   0.002760   0.080135   0.222641  -0.078632
+   11  O  4  Y    0.644590  -0.018413  -0.075560  -0.075886   0.022890
+   12  O  4  Z    0.068626   0.014195   0.964795   0.062534  -0.033406
+   13  H  5  S    0.429721  -0.006997   0.048022  -0.039245   0.010820
+   14  H  6  S   -0.084729   0.007008   0.083094  -0.067481   0.025016
+   15  H  7  S   -0.268417   0.006543   0.062011  -0.099652   0.051467
+
+                     11         12         13         14         15
+                    0.1446     0.2957     0.3676     0.4953     0.5081
+                     A          A          A          A          A
+    1  O  1  S   -0.050929  -0.041880  -0.120314   0.000923  -0.026021
+    2  O  1  S    0.297426   0.260143   0.784969  -0.004904   0.213373
+    3  O  1  X   -0.076681   0.041159   0.502912   0.005969   0.521658
+    4  O  1  Y    0.003459  -0.001749   0.009414   0.957390  -0.015151
+    5  O  1  Z    0.074311   0.070495   0.255804   0.000053   0.110941
+    6  H  2  S   -0.147541  -0.176529  -0.681837  -0.841302  -0.346542
+    7  H  3  S   -0.150477  -0.165401  -0.670745   0.842629  -0.374409
+    8  O  4  S   -0.157809   0.026222   0.009980   0.000434   0.029289
+    9  O  4  S    1.036830  -0.184092  -0.065818  -0.003106  -0.206183
+   10  O  4  X   -0.099974   0.153653   0.440244  -0.017202  -0.839798
+   11  O  4  Y   -0.017910  -0.825013   0.288763  -0.003461  -0.164198
+   12  O  4  Z    0.259450  -0.106748  -0.043308   0.000917   0.031695
+   13  H  5  S   -0.429508   1.092091  -0.190957   0.000189   0.018296
+   14  H  6  S   -0.849626  -0.279884   0.549667  -0.012837  -0.584580
+   15  H  7  S   -0.598468  -0.446132  -0.238082   0.019041   0.982744
+ ...... END OF RHF CALCULATION ......
+
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -291.6905509196
+                TWO ELECTRON ENERGY =      96.2465957727
+           NUCLEAR REPULSION ENERGY =      45.1227808255
+                                      ------------------
+                       TOTAL ENERGY =    -150.3211743213
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      96.2465957727
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -440.1688939415
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =      45.1227808255
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -298.7995173432
+               TOTAL KINETIC ENERGY =     148.4783430219
+                 VIRIAL RATIO (V/T) =       2.0124114484
+
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+
+     ATOMIC MULLIKEN POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             0.000001   2.001368   0.003043   1.642023   0.024672
+    2             0.000000  -0.000657   0.000079   0.171453   0.003019
+    3             0.000000  -0.000656   0.000085   0.168068   0.003746
+    4             2.001764   0.000000   1.656162   0.006643   1.238124
+    5            -0.000577   0.000000   0.127624   0.000328   0.050631
+    6            -0.000595   0.000000   0.104682   0.001076   0.426816
+    7            -0.000593  -0.000055   0.108325   0.010409   0.252992
+
+                      6          7          8          9         10
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             0.026794   1.146788   0.006023   1.555041   1.977347
+    2             0.004545   0.420545   0.001056   0.152648   0.000688
+    3             0.001721   0.431243   0.000092   0.141211   0.000805
+    4             1.325763   0.001180   1.963897   0.112952   0.013824
+    5             0.451899   0.000053   0.005419   0.004296   0.000380
+    6             0.016509   0.000110   0.014979   0.010840   0.001404
+    7             0.172769   0.000081   0.008533   0.023012   0.005553
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      1.99742     1.99538
+              2  O  1  S      1.80115     1.64057
+              3  O  1  X      1.51847     1.52593
+              4  O  1  Y      1.14747     1.16566
+              5  O  1  Z      1.91859     1.91932
+              6  H  2  S      0.75338     0.81830
+              7  H  3  S      0.74632     0.81226
+              8  O  4  S      1.99666     1.99389
+              9  O  4  S      1.72209     1.48447
+             10  O  4  X      1.35060     1.33067
+             11  O  4  Y      1.31871     1.31803
+             12  O  4  Z      1.93224     1.93065
+             13  H  5  S      0.64005     0.71866
+             14  H  6  S      0.57582     0.66917
+             15  H  7  S      0.58103     0.67703
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3           4           5
+
+    1    7.7800734
+    2    0.2731116   0.5290555
+    3    0.2749046  -0.0440091   0.5202157
+    4   -0.0088935   0.0004782   0.0005076   7.5281900
+    5    0.0004693  -0.0000493  -0.0000136   0.2738579   0.4326018
+    6    0.0003871  -0.0000225  -0.0000410   0.2905837  -0.0270891
+    7    0.0630491  -0.0051887  -0.0052483   0.2355841  -0.0397240
+
+             6           7
+
+    6    0.3286880
+    7   -0.0166857   0.3492386
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.383102   -0.383102         8.246861   -0.246861
+    2 H             0.753376    0.246624         0.818302    0.181698
+    3 H             0.746316    0.253684         0.812263    0.187737
+    4 O             8.320308   -0.320308         8.057713   -0.057713
+    5 H             0.640053    0.359947         0.718656    0.281344
+    6 H             0.575821    0.424179         0.669173    0.330827
+    7 H             0.581025    0.418975         0.677033    0.322967
+
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.971  0.922        1   3  0.971  0.918        1   7  1.633  0.156
+    4   5  0.973  0.859        4   6  0.973  0.782        4   7  0.975  0.638
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 2.048       2.048      -0.000
+    2 H                 0.939       0.939       0.000
+    3 H                 0.936       0.936       0.000
+    4 O                 2.328       2.328      -0.000
+    5 H                 0.870       0.870      -0.000
+    6 H                 0.820       0.820      -0.000
+    7 H                 0.824       0.824       0.000
+
+          ELECTROSTATIC MOMENTS
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 2.454381    0.024174    0.056576        1.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+    -2.783066    0.669998    2.256251    3.644862
+ ...... END OF PROPERTY EVALUATION ......
+ Redoing 1e ESP:                    -1
+
+  iFrag=      2 jFrag=      1 EFMOu=  -150.321174321 Tr= 0.000000000
+
+ Dimer synchronisation for layer 1 took     0.0 s.
+ Tim2:  IJ     0.01 lump  0.00 DFTBg  0.00 PCM 0.00 SCZV   0.00 total      0.01
+
+
+         FMO properties
+         ###############
+
+
+ Layer 1 converged in  6 iterations (max 30, conv .10E-06).
+
+
+ Nuclear repulsion energy:             45.122780826
+ Total number of atoms:                     7
+ Total number of electrons:                20
+ Total charge:                              1
+ Total spin multiplicity:                   1
+ Total number of basis functions:          15
+ Total number of molecular orbitals:       15
+
+ Energy values (E) are given with external ESP subtracted.
+
+ D(dipole), Q(quadrupole) and O(octopole) moments are printed in the order:
+ X,Y,Z; XX,YY,ZZ,XY,XZ,YZ; XXX,XXY,XXZ,XYY,YYY,YYZ,XZZ,YZZ,ZZZ,XYZ,
+ computed at the point (A):    1.29880244   0.01279209   0.02993894
+
+ One-body FMO properties.
+
+                            E"          DX        DY        DZ
+    1(FRAG01  ,L1)    -75.290020923  -5.79189   0.72195   1.42583
+    2(FRAG02  ,L1)    -74.962033064   1.82101  -0.03173   0.82642
+
+ Frontier molecular orbital (FMO!) properties based on Koopmans' theorem.
+ Electronegativity = - chemical potential. All values are in eV.
+
+  Frag  Ionization    Electron    Chemical    Global       Global  Electrophili-
+         potential    affinity    potential  hardness     softness  city index
+ EA and related properties are often very inaccurate.
+     1   23.743023    2.534825  -13.138924   21.208198    0.047152      4.069920
+     2   16.264095   11.250198  -13.757146    5.013896    0.199446     18.873453
+
+ Stability measures, global=   18.7989 averaged=   26.8961 eV
+
+ Total energy of the molecule: Euncorr(1)=     -150.252053988
+ Dipole moment D(xyz),DA(1)=   -3.9708770    0.6902199    2.2522522    4.6170237
+
+ Two-body FMO properties.
+
+ DL: D=C dynamically correlated (MP2,CI), D=N not dynamically correlated
+ (RHF,DFT). D=S separated dimer: semiclassical interaction (ES), D=M MCSCF.
+ L stands for layer, Z is the monomer charge product, R is the interfragment
+ distance relative to van-der-Waals radii (-1.00 is printed if distances are
+ not computed). dDIJ*VIJ is the explicit embedded charge transfer energy.
+ Q(I->J) is the charge transfer amount, printed as zero if not available.
+ Positive values correspond to I in IJ having extra negative charge.
+
+    I    J DL  Z    R   Q(I->J)        E"        E"IJ-E"I-E"J   dDIJ*VIJ      Gsol     tot
+    2    1 N1  0   0.63  0.0000   -150.321174321  -0.06912033  0.00000000    0.000  -43.374
+
+ Total energy of the molecule: Euncorr(2)=     -150.321174321
+ Dipole moment D(xyz),DA(2)=   -2.7830658    0.6699978    2.2562512    3.6448624
+
+                ONE ELECTRON ENERGY =         -291.6905509196
+                TWO ELECTRON ENERGY =           96.2465957727
+           NUCLEAR REPULSION ENERGY =           45.1227808255
+                       TOTAL ENERGY =         -150.3211743213
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =           96.2465957727
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =         -440.1688939415
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =           45.1227808255
+             TOTAL POTENTIAL ENERGY =         -298.7995173432
+               TOTAL KINETIC ENERGY =          148.4783430219
+                 VIRIAL RATIO (V/T) =            2.0124114484
+
+ The best FMO energy is            -150.321174321
+
+ Done with FMO properties.
+ Tim: ini  0.01 mon    0.07 dim    0.01 trim    0.00 prp    0.00 total     0.08
+
+ Total timing statistics in pairs (CPU,wall) for each rank, sec
+
+    Rank   total     SCF    corr     DFT    CPHF     EFP    solv     ESP    geom
+       1       0.1      0.0      0.0      0.0    0.0   0.0    0.0     0.0    0.0
+       1       0.1      0.0      0.0      0.0    0.0   0.0    0.0     0.0    0.0
+       2       0.0      0.0      0.0      0.0    0.0   0.0    0.0     0.0    0.0
+       2       0.1      0.0      0.0      0.0    0.0   0.0    0.0     0.0    0.0
+averaged       0.1      0.0      0.0      0.0    0.0   0.0    0.0     0.0    0.0
+averaged       0.1      0.0      0.0      0.0    0.0   0.0    0.0     0.0    0.0
+
+  FMO  timing statistics in pairs (CPU,wall) for each rank, sec
+
+    Rank  FMOini FMOscf1  FMOdm1 FMOsyn1 FMOscf2  FMOes2 FMOsyn2 FMOscf3 FMOsyn3
+       1   0.0       0.1   0.0    0.0       0.0      0.0    0.0       0.0    0.0
+       1   0.0       0.1   0.0    0.0       0.0      0.0    0.0       0.0    0.0
+       2   0.0       0.0   0.0    0.0       0.0      0.0    0.0       0.0    0.0
+       2   0.0       0.1   0.0    0.0       0.0      0.0    0.0       0.0    0.0
+averaged   0.0       0.0   0.0    0.0       0.0      0.0    0.0       0.0    0.0
+averaged   0.0       0.1   0.0    0.0       0.0      0.0    0.0       0.0    0.0
+ EXECUTION OF GAMESS TERMINATED NORMALLY DATE
+
+Note: The following floating-point exceptions are signalling: IEEE_DENORMAL
