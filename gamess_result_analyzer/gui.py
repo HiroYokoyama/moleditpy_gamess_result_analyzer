@@ -1240,8 +1240,14 @@ class GAMESSResultAnalyzerDialog(QDialog):
         if getattr(self, "freq_dlg", None) is not None and self.freq_dlg is not None:
             self.freq_dlg.close()
 
+        freq_sets = self.parser.data.get("frequency_sets", [])
         self.freq_dlg = FrequencyDialog(
-            self.mw, freqs, atoms, coords, context=self.context
+            self.mw,
+            freqs,
+            atoms,
+            coords,
+            context=self.context,
+            frequency_sets=freq_sets,
         )
         self.freq_dlg.show()
 

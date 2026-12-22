@@ -1,0 +1,131 @@
+"""Tests for multiple FREQUENCIES IN CM**-1 blocks within a single GAMESS job."""
+
+import unittest
+
+from gamess_result_analyzer.parser import GAMESSParser
+
+
+_MULTI_FREQ_LOG = """\
+          ******************************************************
+          *         GAMESS VERSION = 30 JUN 2020 (R1)          *
+          ******************************************************
+ CHARGE OF MOLECULE   = 0
+ SPIN MULTIPLICITY    = 1
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   0
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ ------------------------------------------------------------
+ O           8.0   0.0000000000   0.0000000000   0.0000000000
+ H           1.0   0.0000000000   0.7500000000   0.6000000000
+
+ MODES  2 TO  2 ARE TAKEN AS ROTATIONS AND TRANSLATIONS.
+     FREQUENCIES IN CM**-1, IR INTENSITIES IN DEBYE**2/AMU-ANGSTROM**2
+
+                          1           2           3
+       FREQUENCY:       250.00 I       0.00      1500.00
+    REDUCED MASS:       1.00000     1.00000     1.00000
+    IR INTENSITY:       0.10000     0.00000     0.20000
+
+  1 O          X        0.10000     0.00000     0.30000
+               Y        0.00000     0.00000     0.00000
+               Z        0.00000     0.00000     0.00000
+  2 H          X       -0.10000     0.00000    -0.30000
+               Y        0.00000     0.00000     0.00000
+               Z        0.00000     0.00000     0.00000
+ REFERENCE ON SAYVETZ CONDITIONS
+
+ BEGINNING GEOMETRY SEARCH POINT NSERCH=   1
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ ------------------------------------------------------------
+ O           8.0   0.0000000000   0.0000000000   0.1000000000
+ H           1.0   0.0000000000   0.8000000000   0.6500000000
+
+ MODES  1 TO  1 ARE TAKEN AS ROTATIONS AND TRANSLATIONS.
+     FREQUENCIES IN CM**-1, IR INTENSITIES IN DEBYE**2/AMU-ANGSTROM**2
+
+                          1           2           3
+       FREQUENCY:         0.00       510.00      3650.00
+    REDUCED MASS:       1.00000     1.00000     1.00000
+    IR INTENSITY:       0.00000     0.50000     1.00000
+
+  1 O          X        0.00000     0.70000     0.80000
+               Y        0.00000     0.00000     0.00000
+               Z        0.00000     0.00000     0.00000
+  2 H          X        0.00000    -0.70000    -0.80000
+               Y        0.00000     0.00000     0.00000
+               Z        0.00000     0.00000     0.00000
+ REFERENCE ON SAYVETZ CONDITIONS
+
+     ***** EQUILIBRIUM GEOMETRY LOCATED *****
+ COORDINATES OF ALL ATOMS ARE (ANGS)
+   ATOM   CHARGE       X              Y              Z
+ ------------------------------------------------------------
+ O           8.0   0.0000000000   0.0000000000   0.2000000000
+ H           1.0   0.0000000000   0.9500000000   0.7000000000
+
+ MODES  1 TO  1 ARE TAKEN AS ROTATIONS AND TRANSLATIONS.
+     FREQUENCIES IN CM**-1, IR INTENSITIES IN DEBYE**2/AMU-ANGSTROM**2
+
+                          1           2           3
+       FREQUENCY:         0.00       525.00      3700.00
+    REDUCED MASS:       1.00000     1.00000     1.00000
+    IR INTENSITY:       0.00000     0.60000     1.20000
+
+  1 O          X        0.00000     0.90000     0.95000
+               Y        0.00000     0.00000     0.00000
+               Z        0.00000     0.00000     0.00000
+  2 H          X        0.00000    -0.90000    -0.95000
+               Y        0.00000     0.00000     0.00000
+               Z        0.00000     0.00000     0.00000
+ REFERENCE ON SAYVETZ CONDITIONS
+
+ EXECUTION OF GAMESS TERMINATED NORMALLY
+"""
+
+
+class TestMultiFrequencyBlocks(unittest.TestCase):
+    def test_parses_all_blocks_with_matching_geometries(self):
+        parser = GAMESSParser()
+        parser.load_from_memory(_MULTI_FREQ_LOG)
+
+        sets = parser.data["frequency_sets"]
+        self.assertEqual(len(sets), 3)
+
+        self.assertEqual(sets[0]["label"], "#1: Opt Step 0 (1 imag)")
+        self.assertEqual(sets[1]["label"], "#2: Opt Step 1 (0 imag)")
+        self.assertEqual(sets[2]["label"], "#3: Final Freq (0 imag)")
+
+        self.assertAlmostEqual(sets[0]["coords"][0][2], 0.0)
+        self.assertAlmostEqual(sets[0]["coords"][1][1], 0.75)
+        self.assertAlmostEqual(sets[1]["coords"][0][2], 0.1)
+        self.assertAlmostEqual(sets[1]["coords"][1][1], 0.80)
+        self.assertAlmostEqual(sets[2]["coords"][0][2], 0.2)
+        self.assertAlmostEqual(sets[2]["coords"][1][1], 0.95)
+
+        # Each block applies its own skipped translation/rotation range
+        self.assertEqual(len(sets[0]["frequencies"]), 2)
+        self.assertAlmostEqual(sets[0]["frequencies"][0]["freq"], -250.0)
+        self.assertAlmostEqual(sets[0]["frequencies"][0]["vector"][0][0], 0.1)
+
+        self.assertEqual(len(sets[1]["frequencies"]), 2)
+        self.assertAlmostEqual(sets[1]["frequencies"][0]["freq"], 510.0)
+        self.assertAlmostEqual(sets[1]["frequencies"][0]["vector"][0][0], 0.7)
+
+        self.assertEqual(len(sets[2]["frequencies"]), 2)
+        self.assertAlmostEqual(sets[2]["frequencies"][0]["freq"], 525.0)
+        self.assertAlmostEqual(sets[2]["frequencies"][0]["vector"][0][0], 0.9)
+
+        # Default top-level frequencies points to the last block
+        self.assertIs(parser.data["frequencies"], sets[-1]["frequencies"])
+
+    def test_empty_output_has_no_frequency_sets(self):
+        parser = GAMESSParser()
+        parser.load_from_memory(" EXECUTION OF GAMESS TERMINATED NORMALLY\n")
+        self.assertEqual(parser.data["frequency_sets"], [])
+        self.assertEqual(parser.data["frequencies"], [])
+
+
+if __name__ == "__main__":
+    unittest.main()

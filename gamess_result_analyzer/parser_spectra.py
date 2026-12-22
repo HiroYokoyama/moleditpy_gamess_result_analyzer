@@ -2,6 +2,8 @@
 
 import re
 
+from .parser_structure import BOHR_TO_ANGSTROM, _SEARCH_POINT
+
 #: Imaginary vibrations smaller than this (cm^-1) are counted but marked "soft":
 #: often numerical noise (methyl rotors, grid, loose convergence), but not always.
 IMAGINARY_FREQ_THRESHOLD = 10.0
@@ -63,24 +65,26 @@ def _floats(text):
 class _SpectraParsingMixin:
     """Parsing of spectra and thermochemistry."""
 
-    def parse_frequencies(self):
-        """Normal modes of the last analysis, without translations and rotations."""
-        self.data["frequencies"] = []
-        start = None
-        skipped = range(0)
-        for i, line in enumerate(self.lines):
-            match = _SKIPPED_MODES.search(line)
-            if match:
-                # Imaginary modes come first, so the range need not start at 1.
-                skipped = range(int(match.group(1)) - 1, int(match.group(2)))
-            if "FREQUENCIES IN CM**-1" in line:
-                start = i
-        if start is None:
-            return
+    @staticmethod
+    def _format_frequency_set_label(index, total, opt_step, is_final, modes):
+        """Human-readable label for a frequency block in a multi-block job."""
+        if is_final and index == total - 1:
+            kind = "Final Freq"
+        elif opt_step is not None:
+            kind = f"Opt Step {opt_step}"
+        else:
+            kind = f"Freq {index + 1}"
+        imaginary, _soft = classify_imaginary([m.get("freq", 0.0) for m in modes])
+        return f"#{index + 1}: {kind} ({len(imaginary)} imag)"
+
+    def _parse_frequency_block(self, start, block_end, skipped):
+        """Parse one FREQUENCIES IN CM**-1 block within [start, block_end)."""
         modes = []
         current = []
         vector_row = None
-        for line in self.lines[start:]:
+        has_ir = False
+        has_raman = False
+        for line in self.lines[start:block_end]:
             stripped = line.strip()
             if stripped.startswith("FREQUENCY:"):
                 current = self._new_modes(stripped)
@@ -105,6 +109,10 @@ class _SpectraParsingMixin:
                 None,
             )
             if column:
+                if column[0] == "ir":
+                    has_ir = True
+                elif column[0] == "raman":
+                    has_raman = True
                 for mode, value in zip(
                     current, _floats(stripped.split(":", 1)[1]) or []
                 ):
@@ -132,9 +140,107 @@ class _SpectraParsingMixin:
                     vector_row = None
         for k, mode in enumerate(modes):
             mode["number"] = k + 1  # GAMESS's own numbering, rotations included
-        self.data["frequencies"] = [
-            mode for k, mode in enumerate(modes) if k not in skipped
-        ]
+        filtered = [mode for k, mode in enumerate(modes) if k not in skipped]
+        return filtered, has_ir, has_raman
+
+    def parse_frequencies(self):
+        """Normal modes of all vibrational analyses with their geometries."""
+        self.data["frequencies"] = []
+        self.data["frequency_sets"] = []
+
+        starts = []
+        skipped_entries = []
+        coord_headers = []
+        opt_steps = []
+        converged_line = None
+        predicted = False
+
+        for i, line in enumerate(self.lines):
+            if "THE NEXT PREDICTED SET OF COORDINATES FOLLOWS" in line:
+                predicted = True
+                continue
+            if "COORDINATES OF ALL ATOMS ARE (ANGS)" in line:
+                if not predicted:
+                    coord_headers.append((i, 1.0))
+                predicted = False
+                continue
+            if "COORDINATES (BOHR)" in line:
+                coord_headers.append((i, BOHR_TO_ANGSTROM))
+                continue
+            match = _SKIPPED_MODES.search(line)
+            if match:
+                skipped_entries.append(
+                    (i, range(int(match.group(1)) - 1, int(match.group(2))))
+                )
+            if "FREQUENCIES IN CM**-1" in line:
+                starts.append(i)
+            else:
+                step_m = _SEARCH_POINT.search(line)
+                if step_m:
+                    opt_steps.append((i, int(step_m.group(1))))
+                elif (
+                    "EQUILIBRIUM GEOMETRY LOCATED" in line
+                    or "SADDLE POINT LOCATED" in line
+                ):
+                    converged_line = i
+
+        if not starts:
+            return
+
+        expected_atoms = self.data.get("atoms") or []
+        default_coords = self.data.get("coords") or []
+        total = len(starts)
+        frequency_sets = []
+
+        for idx, start in enumerate(starts):
+            prev_start = starts[idx - 1] if idx > 0 else -1
+            block_end = starts[idx + 1] if idx + 1 < total else len(self.lines)
+
+            skipped = range(0)
+            for sk_line, sk_range in skipped_entries:
+                if prev_start < sk_line < start:
+                    skipped = sk_range
+
+            modes, has_ir, has_raman = self._parse_frequency_block(
+                start, block_end, skipped
+            )
+
+            coords = default_coords
+            for ch_line, scale in reversed(coord_headers):
+                if ch_line < start:
+                    atoms, cand_coords = self._read_geometry(ch_line, scale)
+                    if cand_coords and (
+                        not expected_atoms or atoms == expected_atoms
+                    ):
+                        coords = cand_coords
+                    break
+
+            opt_step = None
+            for step_line, step_num in opt_steps:
+                if step_line < start:
+                    opt_step = step_num
+                else:
+                    break
+            is_final = converged_line is not None and start > converged_line
+
+            label = self._format_frequency_set_label(
+                idx, total, opt_step, is_final, modes
+            )
+            frequency_sets.append(
+                {
+                    "index": idx,
+                    "label": label,
+                    "opt_step": opt_step,
+                    "is_final": is_final,
+                    "coords": coords,
+                    "frequencies": modes,
+                    "has_ir": has_ir,
+                    "has_raman": has_raman,
+                }
+            )
+
+        self.data["frequency_sets"] = frequency_sets
+        self.data["frequencies"] = frequency_sets[-1]["frequencies"]
 
     @staticmethod
     def _new_modes(stripped):

@@ -765,5 +765,149 @@ class TestOpenSpectrum(_FreqCase):
         self.assertAlmostEqual(self.dlg.spectrum_win.scaling_b, 1.0)
 
 
+class TestFrequencySetSelection(_FreqCase):
+    def setUp(self):
+        super().setUp()
+        self._saved_item = F.QTreeWidgetItem
+        F.QTreeWidgetItem = _FakeTreeItem
+
+        self.coords_step1 = [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [-1.0, 0.0, 0.0]]
+        self.coords_final = [[0.0, 0.0, 0.5], [0.8, 0.6, 0.5], [-0.8, 0.6, 0.5]]
+
+        self.freqs_step1 = [
+            {
+                "freq": -310.0,
+                "ir": 10.0,
+                "raman": 0.0,
+                "vector": [[0.1, 0.0, 0.0]] * 3,
+            },
+            {
+                "freq": 1500.0,
+                "ir": 20.0,
+                "raman": 0.0,
+                "vector": [[0.0, 0.1, 0.0]] * 3,
+            },
+        ]
+        self.freqs_final = [
+            {
+                "freq": 520.0,
+                "ir": 30.0,
+                "raman": 0.0,
+                "vector": [[0.0, 0.0, 0.1]] * 3,
+            },
+            {
+                "freq": 1600.0,
+                "ir": 40.0,
+                "raman": 0.0,
+                "vector": [[0.0, 0.1, 0.0]] * 3,
+            },
+        ]
+        self.fsets = [
+            {
+                "index": 0,
+                "label": "#1: Opt Step 0 (1 imag)",
+                "opt_step": 0,
+                "is_final": False,
+                "coords": self.coords_step1,
+                "frequencies": self.freqs_step1,
+                "has_ir": True,
+                "has_raman": False,
+            },
+            {
+                "index": 1,
+                "label": "#2: Final Freq (0 imag)",
+                "opt_step": 1,
+                "is_final": True,
+                "coords": self.coords_final,
+                "frequencies": self.freqs_final,
+                "has_ir": True,
+                "has_raman": False,
+            },
+        ]
+
+    def tearDown(self):
+        F.QTreeWidgetItem = self._saved_item
+        super().tearDown()
+
+    def test_single_set_hides_selector(self):
+        self.assertIsNone(self.dlg.combo_freq_set)
+        single = F.FrequencyDialog(
+            self.mw,
+            self.freqs_final,
+            self.atoms,
+            self.coords_final,
+            self.context,
+            frequency_sets=[self.fsets[1]],
+        )
+        self.assertIsNone(single.combo_freq_set)
+
+    def test_switching_set_updates_modes_geometry_and_spectrum(self):
+        dlg = F.FrequencyDialog(
+            self.mw,
+            self.freqs_final,
+            self.atoms,
+            self.coords_final,
+            self.context,
+            frequency_sets=self.fsets,
+        )
+        dlg.settings_file = self.settings_path
+        dlg.tree = _FakeTree()
+        dlg.populate_list()
+
+        self.assertIsNotNone(dlg.combo_freq_set)
+        self.assertEqual(dlg.combo_freq_set.currentIndex(), 1)
+        self.assertEqual(dlg.base_coords, self.coords_final)
+
+        dlg.open_spectrum()
+        self.conf.SetAtomPosition.reset_mock()
+
+        with patch.object(F, "Point3D", side_effect=lambda x, y, z: (x, y, z)):
+            dlg.on_freq_set_changed(0)
+
+        self.assertEqual(dlg.current_freq_set_idx, 0)
+        self.assertIs(dlg.frequencies, self.freqs_step1)
+        self.assertEqual(dlg.base_coords, self.coords_step1)
+        self.assertEqual(dlg.tree.topLevelItem(0).text(2), "-310.00")
+        self.assertIs(dlg.spectrum_win.frequencies, self.freqs_step1)
+        written = [call.args for call in self.conf.SetAtomPosition.call_args_list]
+        self.assertEqual(
+            written,
+            [
+                (0, (0.0, 0.0, 0.0)),
+                (1, (1.0, 0.0, 0.0)),
+                (2, (-1.0, 0.0, 0.0)),
+            ],
+        )
+
+    def test_closing_dialog_restores_original_geometry(self):
+        dlg = F.FrequencyDialog(
+            self.mw,
+            self.freqs_final,
+            self.atoms,
+            self.coords_final,
+            self.context,
+            frequency_sets=self.fsets,
+        )
+        dlg.settings_file = self.settings_path
+        dlg.tree = _FakeTree()
+        dlg.populate_list()
+
+        with patch.object(F, "Point3D", side_effect=lambda x, y, z: (x, y, z)):
+            dlg.on_freq_set_changed(0)
+            self.conf.SetAtomPosition.reset_mock()
+            dlg.closeEvent(MagicMock())
+
+        self.assertEqual(dlg.base_coords, self.coords_final)
+        written = [call.args for call in self.conf.SetAtomPosition.call_args_list]
+        self.assertEqual(
+            written,
+            [
+                (0, (0.0, 0.0, 0.5)),
+                (1, (0.8, 0.6, 0.5)),
+                (2, (-0.8, 0.6, 0.5)),
+            ],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
