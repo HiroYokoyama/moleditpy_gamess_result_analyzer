@@ -77,7 +77,7 @@ class ChargeDialog(QDialog):
     # pylint: disable=attribute-defined-outside-init,access-member-before-definition
     # Qt/PyVista pattern: label/actor/state attrs are created lazily, not in __init__.
 
-    def __init__(self, parent, all_charges):
+    def __init__(self, parent, all_charges, unconverged=False):
         super().__init__(parent)
         self.parent_dlg = parent  # GAMESSResultAnalyzerDialog
         self.setWindowTitle("Atomic Charges")
@@ -127,6 +127,13 @@ class ChargeDialog(QDialog):
         self.combo_type.currentTextChanged.connect(self.on_type_change)
         type_layout.addWidget(self.combo_type)
         main_layout.addWidget(type_group)
+        if unconverged:
+            warning = QLabel(
+                "The SCF did not converge: these charges are not reliable."
+            )
+            warning.setWordWrap(True)
+            warning.setStyleSheet("color: #dc3545; font-weight: bold;")
+            main_layout.addWidget(warning)
 
         # 2. Data Table Section
         table_group = QGroupBox("Charge Data")

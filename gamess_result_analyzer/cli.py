@@ -109,6 +109,8 @@ def summary_lines(path, data):
         )
     if data.get("scf_energy") is not None:
         lines.append(f"SCF energy:  {data['scf_energy']:.10f} Eh")
+    elif data.get("scf_unconverged"):
+        lines.append("SCF energy:  none, the SCF did not converge")
     s2 = data.get("spin_s2")
     if isinstance(s2, dict) and s2.get("actual") is not None:
         lines.append(f"<S**2>:      {s2['actual']:.4f} (ideal {s2.get('ideal')})")
@@ -120,7 +122,10 @@ def summary_lines(path, data):
         )
     dipole = data.get("dipole")
     if isinstance(dipole, dict) and dipole.get("magnitude_debye") is not None:
-        lines.append(f"Dipole:      {dipole['magnitude_debye']:.4f} D")
+        text = f"Dipole:      {dipole['magnitude_debye']:.4f} D"
+        if dipole.get("state") is not None:
+            text += f" (excited state {dipole['state']})"
+        lines.append(text)
     steps = data.get("scan_steps") or []
     if steps:
         kinds = Counter(step.get("type", "step") for step in steps)
@@ -159,7 +164,8 @@ def summary_lines(path, data):
         lines.append(text)
     charges = data.get("charges") or {}
     if charges:
-        lines.append("Charges:     " + ", ".join(charges))
+        mark = " (SCF not converged)" if data.get("scf_unconverged") else ""
+        lines.append("Charges:     " + ", ".join(charges) + mark)
     if data.get("nbo_orbitals"):
         lines.append(
             f"NBO:         {len(data['nbo_orbitals'])} orbitals, "

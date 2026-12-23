@@ -129,7 +129,7 @@ class TestPropertiesFollowTheStructure(unittest.TestCase):
 
     def test_mex_drops_the_starting_point_properties(self):
         data = _parse("methylene_mex")
-        self.assertAlmostEqual(data["scf_energy"], -38.8194607059)
+        self.assertAlmostEqual(data["scf_energy"], -38.8194599184)
         self.assertAlmostEqual(data["coords"][0][2], 0.3046308196)
         self.assertIsNone(data["dipole"])
         self.assertEqual(data["charges"], {})
@@ -138,8 +138,8 @@ class TestPropertiesFollowTheStructure(unittest.TestCase):
         self.assertEqual(data["orbital_energies"], [])
 
     def test_mex_s2_belongs_to_the_energy_shown(self):
-        # The last SCF is the singlet RHF state; <S**2> 2.000 was the triplet's.
-        self.assertIsNone(_parse("methylene_mex")["spin_s2"])
+        # The first state, a triplet; the last SCF is the singlet's.
+        self.assertEqual(_parse("methylene_mex")["spin_s2"]["actual"], 2.0)
 
     def test_other_jobs_keep_their_final_properties(self):
         expected = {

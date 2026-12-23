@@ -258,6 +258,10 @@ class TestPaths(unittest.TestCase):
         last = steps[-1]
         self.assertAlmostEqual(last["energy"], last["energy_2"], places=4)
         self.assertTrue(data["converged"])
+        # Energy, multiplicity and <S**2> are all the first state's, a triplet.
+        self.assertAlmostEqual(data["scf_energy"], last["energy"], delta=1e-7)
+        self.assertEqual(data["mult"], 3)
+        self.assertEqual(data["spin_s2"]["ideal"], 2.0)
 
 
 class TestTransitionMoments(unittest.TestCase):

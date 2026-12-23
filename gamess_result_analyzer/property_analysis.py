@@ -26,6 +26,8 @@ class PropertiesDialog(QDialog):
         energy = data.get("scf_energy")
         if energy is not None:
             rows.append(["SCF Energy (Eh)", f"{energy:.8f}"])
+        elif data.get("scf_unconverged"):
+            rows.append(["SCF Energy (Eh)", "SCF not converged"])
         rows.append(["Charge", str(data.get("charge", 0))])
         rows.append(["Multiplicity", str(data.get("mult", 1))])
         if data.get("version"):

@@ -24,7 +24,11 @@ _ESP_NAMES = {
     "CONNOLLY": "Connolly ESP",
     "GEODESIC": "Geodesic ESP",
 }
-_CIS_PROPERTIES = "PROPERTIES...FOR THE WAVEFUNCTION OF EXCITED STATE"
+#: Titles of an excited state's properties: CIS, then TD-DFT, spin-flip and MRSF
+_STATE_PROPERTIES = re.compile(
+    r"(?:PROPERTIES\.\.\.FOR THE WAVEFUNCTION|USING THE (?:UN)?RELAXED DENSITY)"
+    r" OF EXCITED STATE\s+(\d+)"
+)
 _NBO_SPIN_BANNER = re.compile(r"^\s*\*{3,}\s*(Alpha|Beta)\s+spin orbitals\s*\*{3,}\s*$")
 _NBO_TOTAL = re.compile(
     r"^\s*(Total Lewis|Valence non-Lewis|Rydberg non-Lewis|Total non-Lewis)"
@@ -57,21 +61,37 @@ class _PropertyParsingMixin:
     def _last_index(self, predicate):
         """Last line index satisfying *predicate* at the final structure, or None."""
         # Earlier blocks belong to another geometry (an IRC's saddle point,
-        # a MEX search's start), not to the structure shown; those after a CIS
-        # state's title to that state, not to the SCF energy shown.
+        # a MEX search's start), not to the structure shown; those after an excited
+        # state's title to that state, not to the SCF energy shown. They are used
+        # only when the SCF's own are missing, as after an optimization.
         start = getattr(self, "_structure_start", 0)
         end = next(
             (
                 i
                 for i in range(start, len(self.lines))
-                if _CIS_PROPERTIES in self.lines[i]
+                if _STATE_PROPERTIES.search(self.lines[i])
             ),
             len(self.lines),
         )
-        for i in range(end - 1, start - 1, -1):
-            if predicate(self.lines[i]):
-                return i
+        for first, last in ((start, end), (end, len(self.lines))):
+            for i in range(last - 1, first - 1, -1):
+                if predicate(self.lines[i]):
+                    return i
         return None
+
+    def _state_at(self, index):
+        """Number of the excited state the properties at *index* belong to, or None."""
+        start = getattr(self, "_structure_start", 0)
+        for line in reversed(self.lines[start:index]):
+            match = _STATE_PROPERTIES.search(line)
+            if match:
+                return int(match.group(1))
+        return None
+
+    def _charge_label(self, scheme, index):
+        """Name of a charge set, with the excited state it belongs to."""
+        state = self._state_at(index)
+        return scheme if state is None else f"{scheme} (excited state {state})"
 
     def parse_dipole(self):
         """The last dipole moment, printed in Debye."""
@@ -92,6 +112,9 @@ class _PropertyParsingMixin:
             "vector": (x, y, z),
             "magnitude": total,
         }
+        state = self._state_at(i)
+        if state is not None:
+            self.data["dipoles"]["state"] = state
         self.data["dipole"] = self.data["dipoles"]
 
     def parse_spin_contamination(self):
@@ -174,6 +197,8 @@ class _PropertyParsingMixin:
         atoms = self.data.get("atoms", [])
         if start is None:
             return
+        state = self._state_at(start)
+        mark = {} if state is None else {"state": state}
         for line in self.lines[start + 2 :]:
             if line.split()[:1] == ["TOTAL"]:
                 break
@@ -190,6 +215,7 @@ class _PropertyParsingMixin:
                         "atom_idx2": b,
                         "atom_sym2": atoms[b],
                         "order": float(match.group(4)),
+                        **mark,
                     }
                 )
 
@@ -719,8 +745,8 @@ class _PropertyParsingMixin:
                     {"atom_idx": idx, "atom_sym": sym, "charge": float(match.group(6))}
                 )
             if mulliken:
-                self.data["charges"]["Mulliken"] = mulliken
-                self.data["charges"]["Lowdin"] = lowdin
+                self.data["charges"][self._charge_label("Mulliken", start)] = mulliken
+                self.data["charges"][self._charge_label("Lowdin", start)] = lowdin
         # Natural (NBO) charges, when an NBO analysis was printed.
         start = _first_in_last_nbo_run(
             self.lines, "Summary of Natural Population Analysis"
@@ -768,4 +794,4 @@ class _PropertyParsingMixin:
                 }
             )
         if rows:
-            self.data["charges"][self._esp_scheme()] = rows
+            self.data["charges"][self._charge_label(self._esp_scheme(), start)] = rows

@@ -278,6 +278,12 @@ class TestFileInfoLabels(_GuiCase):
         self.dlg.update_file_info_labels()
         self.assertIn("imaginary mode", self.dlg.lbl_status.text())
 
+    def test_an_scf_that_did_not_converge_is_flagged_in_the_status(self):
+        self.parser.data = self._data(scf_energy=None, scf_unconverged=True)
+        self.dlg.update_file_info_labels()
+        self.assertIn("SCF not converged", self.dlg.lbl_status.text())
+        self.assertIn("#fd7e14", self.dlg.lbl_status.styleSheet())
+
     def test_a_converged_run_with_imaginary_modes_is_warned_in_amber(self):
         self.parser.data = self._data(frequencies=[{"freq": -120.0}])
         self.dlg.update_file_info_labels()
