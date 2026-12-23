@@ -850,12 +850,30 @@
   "cartesian_d": true,
   "cartesian_f": false,
   "charge": 0,
+  "charges": {
+   "abs_sum": 13.736179,
+   "entries": 2,
+   "sum": 12.000001,
+   "text": 3974157374
+  },
   "converged": true,
   "coords": {
    "abs_sum": 5.341904,
    "entries": 4,
    "sum": -2.0826,
    "text": 0
+  },
+  "dipole": {
+   "abs_sum": 7.8559,
+   "entries": 7,
+   "sum": 1.0,
+   "text": 938260983
+  },
+  "dipoles": {
+   "abs_sum": 7.8559,
+   "entries": 7,
+   "sum": 1.0,
+   "text": 938260983
   },
   "gradients": {
    "abs_sum": 6.000052,
@@ -1020,7 +1038,7 @@
    "abs_sum": 3.118822,
    "entries": 2,
    "sum": 2.0,
-   "text": 1782579141
+   "text": 1289829176
   },
   "converged": false,
   "coords": {
@@ -1030,16 +1048,16 @@
    "text": 0
   },
   "dipole": {
-   "abs_sum": 7.177261,
-   "entries": 6,
-   "sum": 7.177261,
-   "text": 982611087
+   "abs_sum": 8.177261,
+   "entries": 7,
+   "sum": 8.177261,
+   "text": 938260983
   },
   "dipoles": {
-   "abs_sum": 7.177261,
-   "entries": 6,
-   "sum": 7.177261,
-   "text": 982611087
+   "abs_sum": 8.177261,
+   "entries": 7,
+   "sum": 8.177261,
+   "text": 938260983
   },
   "gradients": {
    "abs_sum": 1.143233,
@@ -1048,10 +1066,10 @@
    "text": 193115168
   },
   "mayer_bond_orders": {
-   "abs_sum": 1.877,
+   "abs_sum": 2.877,
    "entries": 1,
-   "sum": 1.877,
-   "text": 752116843
+   "sum": 2.877,
+   "text": 3808958589
   },
   "mo_coeffs": {
    "abs_sum": 435.235208,
@@ -3791,9 +3809,9 @@
   "cartesian_f": false,
   "charge": 0,
   "charges": {
-   "abs_sum": 7.532368,
+   "abs_sum": 7.333675,
    "entries": 2,
-   "sum": 6.0,
+   "sum": 6.000001,
    "text": 821395916
   },
   "converged": false,
@@ -3804,15 +3822,15 @@
    "text": 0
   },
   "dipole": {
-   "abs_sum": 5.367555,
+   "abs_sum": 3.486586,
    "entries": 6,
-   "sum": -6.2e-05,
+   "sum": -5.3e-05,
    "text": 982611087
   },
   "dipoles": {
-   "abs_sum": 5.367555,
+   "abs_sum": 3.486586,
    "entries": 6,
-   "sum": -6.2e-05,
+   "sum": -5.3e-05,
    "text": 982611087
   },
   "frequencies": {
@@ -3834,9 +3852,9 @@
    "text": 4271886177
   },
   "mayer_bond_orders": {
-   "abs_sum": 4.758,
+   "abs_sum": 4.872,
    "entries": 2,
-   "sum": 4.758,
+   "sum": 4.872,
    "text": 1197774768
   },
   "mo_coeffs": {
@@ -4394,9 +4412,9 @@
   "cartesian_f": false,
   "charge": 0,
   "charges": {
-   "abs_sum": 13.562473,
+   "abs_sum": 13.294467,
    "entries": 2,
-   "sum": 12.000001,
+   "sum": 11.999999,
    "text": 608547134
   },
   "converged": false,
@@ -4407,15 +4425,15 @@
    "text": 0
   },
   "dipole": {
-   "abs_sum": 8.159285,
+   "abs_sum": 12.244203,
    "entries": 6,
-   "sum": -3.8e-05,
+   "sum": -5e-05,
    "text": 982611087
   },
   "dipoles": {
-   "abs_sum": 8.159285,
+   "abs_sum": 12.244203,
    "entries": 6,
-   "sum": -3.8e-05,
+   "sum": -5e-05,
    "text": 982611087
   },
   "frequencies": {
@@ -4437,9 +4455,9 @@
    "text": 3986104001
   },
   "mayer_bond_orders": {
-   "abs_sum": 8.904,
+   "abs_sum": 9.741,
    "entries": 3,
-   "sum": 8.904,
+   "sum": 9.741,
    "text": 3855933080
   },
   "mo_coeffs": {
@@ -4516,7 +4534,7 @@
    "abs_sum": 13.560934,
    "entries": 2,
    "sum": 12.0,
-   "text": 608547134
+   "text": 3974157374
   },
   "converged": true,
   "coords": {
@@ -4526,16 +4544,16 @@
    "text": 0
   },
   "dipole": {
-   "abs_sum": 7.765839,
-   "entries": 6,
-   "sum": -3.4e-05,
-   "text": 982611087
+   "abs_sum": 8.765839,
+   "entries": 7,
+   "sum": 0.999966,
+   "text": 938260983
   },
   "dipoles": {
-   "abs_sum": 7.765839,
-   "entries": 6,
-   "sum": -3.4e-05,
-   "text": 982611087
+   "abs_sum": 8.765839,
+   "entries": 7,
+   "sum": 0.999966,
+   "text": 938260983
   },
   "gradients": {
    "abs_sum": 6.000013,
@@ -4544,10 +4562,10 @@
    "text": 3986104001
   },
   "mayer_bond_orders": {
-   "abs_sum": 8.905,
+   "abs_sum": 11.905,
    "entries": 3,
-   "sum": 8.905,
-   "text": 3855933080
+   "sum": 11.905,
+   "text": 1699639132
   },
   "mo_coeffs": {
    "abs_sum": 728.010459,
@@ -4623,7 +4641,7 @@
    "abs_sum": 13.656456,
    "entries": 2,
    "sum": 12.0,
-   "text": 608547134
+   "text": 2680178660
   },
   "converged": true,
   "coords": {
@@ -4633,16 +4651,16 @@
    "text": 0
   },
   "dipole": {
-   "abs_sum": 9.531882,
-   "entries": 6,
-   "sum": -2.6e-05,
-   "text": 982611087
+   "abs_sum": 11.531882,
+   "entries": 7,
+   "sum": 1.999974,
+   "text": 938260983
   },
   "dipoles": {
-   "abs_sum": 9.531882,
-   "entries": 6,
-   "sum": -2.6e-05,
-   "text": 982611087
+   "abs_sum": 11.531882,
+   "entries": 7,
+   "sum": 1.999974,
+   "text": 938260983
   },
   "frequencies": {
    "abs_sum": 11122.324977,
@@ -4663,10 +4681,10 @@
    "text": 3986104001
   },
   "mayer_bond_orders": {
-   "abs_sum": 8.464,
+   "abs_sum": 14.464,
    "entries": 3,
-   "sum": 8.464,
-   "text": 3855933080
+   "sum": 14.464,
+   "text": 1699639132
   },
   "mo_coeffs": {
    "abs_sum": 728.935163,

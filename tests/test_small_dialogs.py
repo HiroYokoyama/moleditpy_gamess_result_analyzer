@@ -152,6 +152,11 @@ class TestDipole(_TempModuleDir):
         self.dipole = {"vector": [1.0, 0.0, 0.0], "magnitude": 1.0}
         self.dlg = DIP.DipoleDialog(self.host, self.dipole)
 
+    def test_a_dipole_of_an_excited_state_names_it(self):
+        with patch.object(DIP, "QLabel") as label:
+            DIP.DipoleDialog(self.host, dict(self.dipole, state=2))
+        self.assertIn("Excited state 2", label.call_args_list[0].args[0])
+
     def test_the_arrow_is_hidden_by_default(self):
         self.assertFalse(self.dlg.chk_show.isChecked())
         self.assertIsNone(self.dlg.arrow_actor)

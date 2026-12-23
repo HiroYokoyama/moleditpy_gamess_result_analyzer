@@ -64,6 +64,13 @@ class Summary(unittest.TestCase):
         self.assertIn("SCF energy:  none, the SCF did not converge", out)
         self.assertIn("Charges:     Mulliken, Lowdin (SCF not converged)", out)
 
+    def test_properties_of_an_excited_state_are_marked(self):
+        _, out, _ = _run("parse", _sample("job_outputs/tddft_opt.out"))
+        self.assertRegex(out, r"Dipole:      1\.\d+ D \(excited state 1\)")
+        self.assertIn("Mulliken (excited state 1), Lowdin (excited state 1)", out)
+        _, out, _ = _run("parse", _sample("job_outputs/tddft_hess.out"))
+        self.assertIn("Dipole:      2.5579 D\n", out)
+
     def test_an_irc_reports_the_last_points_orbitals(self):
         code, out, err = _run("parse", _sample("hcn_irc.out"))
         self.assertEqual(code, 0, err)

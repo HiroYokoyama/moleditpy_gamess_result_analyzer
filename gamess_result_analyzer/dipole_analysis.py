@@ -137,6 +137,8 @@ class DipoleDialog(QDialog):
             f"<b>{vec[0]:.4f}, {vec[1]:.4f}, {vec[2]:.4f}</b> Debye<br><br>"
             f"Magnitude: <b>{mag:.4f} Debye</b>"
         )
+        if dipole_data.get("state") is not None:
+            info_text = f"<b>Excited state {dipole_data['state']}</b><br>" + info_text
         if vec_au is not None and mag_au is not None:
             info_text += (
                 f"<br><br><span style='color:#666;'>"

@@ -222,6 +222,41 @@ class TestAgainstTheText(unittest.TestCase):
         thermal = _data("tddft_opthss.out")["thermal"]
         self.assertAlmostEqual(thermal["electronic_energy"], want, places=9)
 
+    def _debye(self, name, which):
+        """The magnitude in the first or last dipole table of the text."""
+        rows = _text(name).split("/D/  (DEBYE)")[1:]
+        return float(rows[which].split()[3])
+
+    def test_properties_belong_to_the_scf_energy_shown(self):
+        """Ground state (or reference) first, then the differentiated state."""
+        for name in ("tddft_hess.out", "spnflp_hess.out", "cis_hess.out"):
+            with self.subTest(output=name):
+                data = _data(name)
+                self.assertNotEqual(self._debye(name, 0), self._debye(name, 1))
+                self.assertEqual(data["dipole"]["magnitude"], self._debye(name, 0))
+                self.assertNotIn("state", data["dipole"])
+                self.assertEqual(list(data["charges"]), ["Mulliken", "Lowdin"])
+                self.assertFalse([b for b in data["mayer_bond_orders"] if "state" in b])
+
+    def test_properties_of_an_excited_state_alone_name_it(self):
+        for name, state in (
+            ("tddft_opt.out", 1),
+            ("tddft_opthss.out", 2),
+            ("cis_uhf_tddft_opt.out", 1),
+            ("cis_opt.out", 1),
+        ):
+            with self.subTest(output=name):
+                data = _data(name)
+                self.assertEqual(data["dipole"]["magnitude"], self._debye(name, -1))
+                self.assertEqual(data["dipole"]["state"], state)
+                self.assertEqual(
+                    list(data["charges"]),
+                    [f"{s} (excited state {state})" for s in ("Mulliken", "Lowdin")],
+                )
+                bonds = data["mayer_bond_orders"]
+                self.assertEqual(bool(bonds), name != "cis_opt.out")
+                self.assertTrue(all(b["state"] == state for b in bonds))
+
     def test_a_crossing_shows_its_first_state(self):
         data = _data("mex_singlet_first.out")
         self.assertEqual(data["mult"], 1)

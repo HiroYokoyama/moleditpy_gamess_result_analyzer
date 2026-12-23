@@ -145,6 +145,20 @@ class TestBondDialog(_BondCase):
         dlg = B.BondAnalysisDialog(self.host, {})
         self.assertEqual(dlg._mbo, [])
 
+    def test_bond_orders_of_an_excited_state_name_it(self):
+        for state, title in (
+            (None, "Mayer Bond Orders (2)"),
+            (1, "Mayer Bond Orders, excited state 1 (2)"),
+        ):
+            data = _bond_data()
+            if state is not None:
+                for bond in data["mayer_bond_orders"]:
+                    bond["state"] = state
+            tabs = _FakeTabs()
+            with patch.object(B, "QTabWidget", return_value=tabs):
+                B.BondAnalysisDialog(self.host, data)
+            self.assertEqual(tabs.added[0][0], title)
+
     def test_coordinates_come_from_the_parser(self):
         self.assertEqual(len(self.dlg._coords()), 3)
 
