@@ -58,6 +58,12 @@ class Summary(unittest.TestCase):
         self.assertIn("multiplicity 3", out)
         self.assertIn("<S**2>:      2.0320 (ideal 2.0)", out)
 
+    def test_an_scf_that_did_not_converge_is_marked(self):
+        code, out, _ = _run("parse", _sample("job_outputs/unconv_energy.out"))
+        self.assertEqual(code, 0)
+        self.assertIn("SCF energy:  none, the SCF did not converge", out)
+        self.assertIn("Charges:     Mulliken, Lowdin (SCF not converged)", out)
+
     def test_an_irc_reports_the_last_points_orbitals(self):
         code, out, err = _run("parse", _sample("hcn_irc.out"))
         self.assertEqual(code, 0, err)

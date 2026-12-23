@@ -12,7 +12,7 @@ import sys
 import types
 import tempfile
 import unittest
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(__file__))
 import gui_harness
@@ -150,6 +150,16 @@ class TestChargeDialog(unittest.TestCase):
     def test_construct_runs_update_table(self):
         dlg, _ = self._dialog()
         self.assertEqual(dlg.current_type, "Mulliken")
+
+    def test_charges_of_an_unconverged_scf_are_marked(self):
+        with patch.object(_C, "QLabel") as label:
+            ChargeDialog(_make_host(COORDS, 3), _charges(), unconverged=True)
+            texts = [call.args[0] for call in label.call_args_list if call.args]
+            self.assertTrue(any("did not converge" in str(t) for t in texts))
+            label.reset_mock()
+            self._dialog()
+            texts = [call.args[0] for call in label.call_args_list if call.args]
+            self.assertFalse(any("did not converge" in str(t) for t in texts))
 
     def test_empty_charges(self):
         dlg, _ = self._dialog(charges={})

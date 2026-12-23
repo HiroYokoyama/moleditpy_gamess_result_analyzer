@@ -46,7 +46,9 @@ _CIS_TABLE = "CI-SINGLES EXCITATION ENERGIES"
 _CIS_ROW = re.compile(
     r"^\s*(\d)([A-Z]\S*)\s+(-?\d+\.\d+)(?:\s+-?\d+\.\d+){4}(?:\s+(\d+\.\d+))?\s*$"
 )
-_CIS_STATE = re.compile(r"^\s*EXCITED STATE\s+(\d+)\s+ENERGY=")
+_CIS_STATE = re.compile(r"^\s*EXCITED STATE\s+(\d+)\s+ENERGY=\s*(-?\d+\.\d+)")
+_ROOT = re.compile(r"^\s*NSTATE\s*=\s*\d+\s+IROOT\s*=\s*(\d+)")
+_TDDFT_SELECTED = re.compile(r"^\s*SELECTING EXCITED STATE\s.*?\bE=\s*(-?\d+\.\d+)")
 _CIS_AMPLITUDE = re.compile(r"^\s*(\d+)\s+(\d+)\s+(-?\d+\.\d+)\s*$")
 _CIS_TRANSITION = re.compile(
     r"^\s*TRANSITION FROM THE GROUND STATE TO EXCITED STATE\s+(\d+)"
@@ -308,12 +310,13 @@ class _SpectraParsingMixin:
         """The electronic energy at the geometry of the analysis at line *start*.
 
         A search with a hessian at every step goes on to other geometries after it.
-        An MP2 or coupled-cluster hessian belongs to that energy, printed after
-        the SCF one.
+        An MP2, coupled-cluster or excited-state hessian belongs to that energy,
+        printed after the SCF one.
         """
         before = [n for n in getattr(self, "_energy_lines", []) if n < start]
         if not before:
             return self.data.get("scf_energy")
+        root = next((int(m.group(1)) for l in self.lines if (m := _ROOT.match(l))), 1)
         energy = None
         for n in range(before[-1], start):
             line = self.lines[n]
@@ -323,8 +326,10 @@ class _SpectraParsingMixin:
                 energy = float(match.group(1))
             elif (match := _MP2_ENERGY.match(line)) and self._is_mp2_job():
                 return float(match.group(1))
-            elif match := _CC_ENERGY.match(line):
+            elif match := _CC_ENERGY.match(line) or _TDDFT_SELECTED.match(line):
                 energy = float(match.group(1))
+            elif (match := _CIS_STATE.match(line)) and int(match.group(1)) == root:
+                energy = float(match.group(2))
         return energy
 
     def _is_mp2_job(self):

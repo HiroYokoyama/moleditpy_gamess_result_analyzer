@@ -989,11 +989,14 @@ class GAMESSResultAnalyzerDialog(QDialog):
             suffix, imag_count = (
                 build_status_suffix(self.parser.data) if self.parser else ("", 0)
             )
+            unconverged = bool(self.parser and self.parser.data.get("scf_unconverged"))
+            if unconverged:
+                suffix += " - SCF not converged"
             self.lbl_status.setText(f"Status: {status}{suffix}")
             self.lbl_status.setToolTip(
                 build_status_tooltip(self.parser.data) if self.parser else ""
             )
-            if "Terminated normally" in status and imag_count > 0:
+            if "Terminated normally" in status and (imag_count > 0 or unconverged):
                 self.lbl_status.setStyleSheet(
                     "color: #fd7e14; font-size: 9pt; font-weight: bold; background: transparent; border: none; padding: 0;"
                 )
@@ -1386,7 +1389,9 @@ class GAMESSResultAnalyzerDialog(QDialog):
             and self.charges_dlg is not None
         ):
             self.charges_dlg.close()
-        self.charges_dlg = ChargeDialog(self, charges)
+        self.charges_dlg = ChargeDialog(
+            self, charges, bool(self.parser.data.get("scf_unconverged"))
+        )
         self.charges_dlg.show()
 
     def show_nmr(self):

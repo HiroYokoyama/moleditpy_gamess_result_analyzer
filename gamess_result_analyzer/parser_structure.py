@@ -171,6 +171,7 @@ _NAMED_VECTOR = re.compile(
 _MEX_STEP = re.compile(
     r"^\s*NSERCH:\s*(\d+)\s+E=\s*(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+GM=\s*(\d+\.\d+)\s+GR=\s*(\d+\.\d+)"
 )
+_MEX_STATE = re.compile(r"STATE #\s*(\d)\s+MULTIPLICITY OF STATE \d IS:\s*(\d+)")
 _NUMERICAL_HESSIAN = re.compile(r"^\s*METHOD=(SEMINUM|NUMERIC|FULLNUM)\b")
 _NUMERICAL_GRADIENT = re.compile(r"\bNUMGRD\s*=\s*T\b")
 _COUPLED_CLUSTER = "COUPLED-CLUSTER ENERGY E("
@@ -274,6 +275,7 @@ class _StructureParsingMixin:
                     continue
                 # GAMESS prints 0 for an SCF that did not converge.
                 self.data["scf_energy"] = float(match.group(1)) or None
+                self.data["scf_unconverged"] = self.data["scf_energy"] is None
                 self._energy_line = i
                 if self.data["scf_energy"] is not None:
                     self._energy_lines.append(i)
@@ -711,6 +713,23 @@ class _StructureParsingMixin:
             steps.append(step)
         if not partial:
             self.data["scan_steps"].extend(steps)
+        self._use_first_mex_state()
+
+    def _use_first_mex_state(self):
+        """Energy and multiplicity of the first state, whose energy the steps hold.
+
+        GAMESS ends on the second state, and prints the input's MULT besides.
+        """
+        state = None
+        for i, line in enumerate(self.lines):
+            if match := _MEX_STATE.search(line):
+                state = match.group(1)
+                if state == "1":
+                    self.data["mult"] = int(match.group(2))
+            elif state == "1" and (match := _FINAL.match(line)):
+                self.data["scf_energy"] = float(match.group(1)) or None
+                self.data["scf_unconverged"] = self.data["scf_energy"] is None
+                self._energy_line = i
 
     def _fmo_structure(self):
         """(atoms, coords in Angstrom) of the $FMOXYZ input echoed in the log."""

@@ -2,6 +2,19 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## 2.4.1 — 2026-12-23
+
+Checked against real GAMESS jobs run for this release.
+
+### Wrong results
+
+- **Hessians of excited states** (TD-DFT, spin-flip and MRSF TD-DFT, CIS) (up to 2.4.0): the thermal corrections were added to the SCF energy of the reference; the energy of the state that was differentiated (`IROOT`) is now used. Recheck enthalpies and Gibbs energies of such jobs.
+- **Crossing points (`RUNTYP=MEX`)** (up to 2.4.0): the energy and <S**2> were those of the second state, and the multiplicity was that of the input, 1 when `MULT` was not given. All are now the first state's, like the energies of the steps.
+
+### Fixed
+
+- Charges of an SCF that did not converge were shown without a mark. The main window, the charge window, the properties window and `parse` now say so.
+
 ## 2.4.0 — 2026-12-23
 
 Checked against real GAMESS jobs run for this release.

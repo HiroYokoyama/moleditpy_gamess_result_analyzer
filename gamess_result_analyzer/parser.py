@@ -44,6 +44,7 @@ class GAMESSParser(
             "scf_traces": [],  # List of SCF energy values per iteration
             "converged": False,
             "scf_energy": None,
+            "scf_unconverged": False,  # charges and orbitals of a stopped SCF
             "atoms": [],
             "coords": [],
             "charge": 0,

@@ -26,8 +26,8 @@ FOLDER = os.path.join(HERE, "sample_outputs", "job_outputs")
 EXPECTED = os.path.join(FOLDER, "expected.json")
 _NUMBER = r"-?\d+\.\d+"
 _PARSED = {}
-#: The last point of this scan did not converge.
-_UNCONVERGED = {"surface_unconverged.out"}
+#: The last SCF of these did not converge.
+_UNCONVERGED = {"surface_unconverged.out", "unconv_energy.out", "unconv_opt.out"}
 
 
 def _names(extension=".out"):
@@ -174,8 +174,11 @@ class TestAgainstTheText(unittest.TestCase):
                     )
                 ]
                 got = data["scf_energy"]
+                self.assertEqual(data["scf_unconverged"], name in _UNCONVERGED)
                 if name in _UNCONVERGED or not printed:
                     self.assertIsNone(got)
+                elif "RUNTYP=MEX" in text:  # two states; the first one's is shown
+                    self.assertAlmostEqual(got, printed[-2], delta=1e-6)
                 elif re.search(r"METHOD=(?:SEMINUM|FULLNUM|NUMERIC)|NUMGRD", text):
                     self.assertLess(min(abs(got - x) for x in printed), 1e-6)
                 else:
@@ -197,6 +200,64 @@ class TestAgainstTheText(unittest.TestCase):
                     self.assertIn(round(value, 2), [round(x, 2) for x in want])
                 if got:
                     self.assertAlmostEqual(got[-1], want[-1], places=2)
+
+    def test_thermochemistry_uses_the_energy_of_the_state(self):
+        """Hessians of an excited state: its energy at the undisplaced geometry."""
+        for name, pattern in (
+            ("tddft_hess.out", rf"SELECTING EXCITED STATE +1 E= +({_NUMBER})"),
+            ("spnflp_hess.out", rf"SELECTING EXCITED STATE .*E= +({_NUMBER})"),
+            ("cis_hess.out", rf"EXCITED STATE +1 +ENERGY= +({_NUMBER})"),
+        ):
+            with self.subTest(output=name):
+                want = float(re.search(pattern, _text(name)).group(1))
+                thermal = _data(name)["thermal"]
+                self.assertAlmostEqual(thermal["electronic_energy"], want, places=9)
+                self.assertAlmostEqual(
+                    thermal["gibbs"], want + thermal["gibbs_corr"], places=9
+                )
+
+    def test_thermochemistry_after_an_excited_state_search(self):
+        text = _text("tddft_opthss.out")
+        want = _last_float(rf"^ NSERCH: +\d+ +E= +({_NUMBER})", text)
+        thermal = _data("tddft_opthss.out")["thermal"]
+        self.assertAlmostEqual(thermal["electronic_energy"], want, places=9)
+
+    def test_a_crossing_shows_its_first_state(self):
+        data = _data("mex_singlet_first.out")
+        self.assertEqual(data["mult"], 1)
+        self.assertIsNone(data["spin_s2"])
+        self.assertAlmostEqual(
+            data["scf_energy"], data["scan_steps"][-1]["energy"], delta=1e-7
+        )
+
+    def test_core_orbitals_that_are_not_canonicalized_are_occupied(self):
+        for name, electrons in (("casscf_nocanon.out", 16), ("casscf_guga.out", 10)):
+            with self.subTest(output=name):
+                self.assertIn("NO ORBITALS WILL BE CANONICALIZED", _text(name))
+                orbitals = _data(name)["mo_coeffs"]
+                self.assertEqual(orbitals["0_restricted"]["occ"], 2.0)
+                total = sum(mo["occ"] for mo in orbitals.values())
+                self.assertAlmostEqual(total, electrons, delta=1e-3)
+
+    def test_elements_with_effective_core_potentials(self):
+        """A surface point's own table holds the charge left outside the core."""
+        self.assertRegex(_text("surface_ecp.out"), r"(?m)^ S +6\.0 ")
+        for name in ("surface_ecp.out", "opt_hss_ecp.out"):
+            with self.subTest(output=name):
+                data = _data(name)
+                self.assertEqual(data["atoms"], ["S", "H", "H"])
+                for step in data["scan_steps"]:
+                    self.assertEqual(step["atoms"], ["S", "H", "H"])
+
+    def test_a_restarted_irc_goes_on_from_its_point(self):
+        text = _text("irc_restart.out")
+        steps = _data("irc_restart.out")["scan_steps"]
+        want = re.findall(rf"STOTAL = +({_NUMBER}) +SQRT", text)
+        self.assertEqual([s["scan_coord"] for s in steps], [float(x) for x in want])
+        self.assertEqual([s["scan_step_id"] for s in steps], [6, 7])
+        want = re.findall(rf"TOTAL ENERGY +=\s+({_NUMBER}) HARTREE", text)
+        for step, energy in zip(steps, want):
+            self.assertAlmostEqual(step["energy"], float(energy), delta=1e-6)
 
 
 def _update():

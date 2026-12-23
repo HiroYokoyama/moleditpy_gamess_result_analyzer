@@ -1,4 +1,75 @@
 {
+ "casscf_guga.out": {
+  "atom_ghost": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 15822030
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 2405246385
+  },
+  "basis_set_shells": {
+   "abs_sum": 6686.424135,
+   "entries": 10,
+   "sum": 6679.124127,
+   "text": 3947810928
+  },
+  "cartesian_d": true,
+  "cartesian_f": false,
+  "charge": 0,
+  "charges": {
+   "abs_sum": 8.989352,
+   "entries": 2,
+   "sum": 6.0,
+   "text": 1117388417
+  },
+  "converged": false,
+  "coords": {
+   "abs_sum": 2.5701,
+   "entries": 3,
+   "sum": -0.8211,
+   "text": 0
+  },
+  "dipole": {
+   "abs_sum": 9.995987,
+   "entries": 6,
+   "sum": -2e-06,
+   "text": 982611087
+  },
+  "dipoles": {
+   "abs_sum": 9.995987,
+   "entries": 6,
+   "sum": -2e-06,
+   "text": 982611087
+  },
+  "mo_coeffs": {
+   "abs_sum": 362.679474,
+   "entries": 19,
+   "sum": 301.290416,
+   "text": 2511260552
+  },
+  "mos": {
+   "abs_sum": 362.0002,
+   "entries": 19,
+   "sum": 362.0002,
+   "text": 487490219
+  },
+  "mult": 1,
+  "orbital_energies": {
+   "abs_sum": 362.0002,
+   "entries": 19,
+   "sum": 362.0002,
+   "text": 487490219
+  },
+  "scf_energy": -76.0642887464,
+  "scf_unconverged": false,
+  "termination_status": "Terminated normally",
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+ },
  "casscf_h2co.out": {
   "atom_ghost": {
    "abs_sum": 0.0,
@@ -66,6 +137,78 @@
    "text": 3546887122
   },
   "scf_energy": -113.8711308379,
+  "scf_unconverged": false,
+  "termination_status": "Terminated normally",
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+ },
+ "casscf_nocanon.out": {
+  "atom_ghost": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 1972217510
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 7029072
+  },
+  "basis_set_shells": {
+   "abs_sum": 10389.154539,
+   "entries": 16,
+   "sum": 10369.088959,
+   "text": 3233288814
+  },
+  "cartesian_d": true,
+  "cartesian_f": false,
+  "charge": 0,
+  "charges": {
+   "abs_sum": 13.356289,
+   "entries": 2,
+   "sum": 11.999999,
+   "text": 608547134
+  },
+  "converged": false,
+  "coords": {
+   "abs_sum": 5.3052,
+   "entries": 4,
+   "sum": -2.0826,
+   "text": 0
+  },
+  "dipole": {
+   "abs_sum": 12.686238,
+   "entries": 6,
+   "sum": 0.0,
+   "text": 982611087
+  },
+  "dipoles": {
+   "abs_sum": 12.686238,
+   "entries": 6,
+   "sum": 0.0,
+   "text": 982611087
+  },
+  "mo_coeffs": {
+   "abs_sum": 1598.282698,
+   "entries": 34,
+   "sum": 1427.80883,
+   "text": 3325060148
+  },
+  "mos": {
+   "abs_sum": 1154.0,
+   "entries": 34,
+   "sum": 1154.0,
+   "text": 3689639815
+  },
+  "mult": 1,
+  "orbital_energies": {
+   "abs_sum": 1154.0,
+   "entries": 34,
+   "sum": 1154.0,
+   "text": 3689639815
+  },
+  "scf_energy": -113.8711308379,
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -148,6 +291,7 @@
    "sum": -1287.992712,
    "text": 2465660946
   },
+  "scf_unconverged": false,
   "termination_status": "ERROR",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -181,6 +325,7 @@
    "text": 0
   },
   "mult": 1,
+  "scf_unconverged": false,
   "termination_status": "ERROR",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -293,6 +438,7 @@
    "sum": -94909.654635,
    "text": 3028803415
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "thermal": {
    "abs_sum": 603.073893,
@@ -387,6 +533,7 @@
    "sum": -1287.992712,
    "text": 2465660946
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -469,6 +616,7 @@
    "sum": -475.756719,
    "text": 1908785389
   },
+  "scf_unconverged": false,
   "spin_s2": {
    "abs_sum": 1.508,
    "entries": 3,
@@ -551,6 +699,7 @@
    "sum": -1287.992712,
    "text": 2465660946
   },
+  "scf_unconverged": false,
   "tddft": {
    "abs_sum": 296742.063761,
    "entries": 4,
@@ -558,6 +707,119 @@
    "text": 667335600
   },
   "termination_status": "Terminated normally",
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+ },
+ "cis_hess.out": {
+  "all_gradients": {
+   "abs_sum": 109002.205338,
+   "entries": 26,
+   "sum": 108998.0,
+   "text": 2785791729
+  },
+  "atom_ghost": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 1972217510
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 7029072
+  },
+  "basis_set_shells": {
+   "abs_sum": 10389.793539,
+   "entries": 16,
+   "sum": 10369.727959,
+   "text": 3233288814
+  },
+  "cartesian_d": true,
+  "cartesian_f": false,
+  "charge": 0,
+  "charges": {
+   "abs_sum": 13.614612,
+   "entries": 2,
+   "sum": 12.0,
+   "text": 608547134
+  },
+  "converged": false,
+  "coords": {
+   "abs_sum": 5.4117,
+   "entries": 4,
+   "sum": -1.9761,
+   "text": 0
+  },
+  "dipole": {
+   "abs_sum": 15.483105,
+   "entries": 6,
+   "sum": 0.0,
+   "text": 982611087
+  },
+  "dipoles": {
+   "abs_sum": 15.483105,
+   "entries": 6,
+   "sum": 0.0,
+   "text": 982611087
+  },
+  "frequencies": {
+   "abs_sum": 10676.110811,
+   "entries": 6,
+   "sum": 10665.189199,
+   "text": 1142795557
+  },
+  "frequency_sets": {
+   "abs_sum": 10681.522511,
+   "entries": 1,
+   "sum": 10663.213099,
+   "text": 3501791888
+  },
+  "gradients": {
+   "abs_sum": 6.16054,
+   "entries": 4,
+   "sum": 6.0,
+   "text": 3986104001
+  },
+  "mo_coeffs": {
+   "abs_sum": 1686.073437,
+   "entries": 34,
+   "sum": 1424.317863,
+   "text": 232097403
+  },
+  "mos": {
+   "abs_sum": 3499.624656,
+   "entries": 34,
+   "sum": 1372.422298,
+   "text": 1425581427
+  },
+  "mult": 1,
+  "orbital_energies": {
+   "abs_sum": 3499.624656,
+   "entries": 34,
+   "sum": 1372.422298,
+   "text": 1425581427
+  },
+  "scf_energy": -113.8430106487,
+  "scf_traces": {
+   "abs_sum": 27244.622909,
+   "entries": 25,
+   "sum": -24894.622909,
+   "text": 4009465888
+  },
+  "scf_unconverged": false,
+  "tddft": {
+   "abs_sum": 101283.930493,
+   "entries": 2,
+   "sum": 101283.930493,
+   "text": 1531138465
+  },
+  "termination_status": "Terminated normally",
+  "thermal": {
+   "abs_sum": 753.030499,
+   "entries": 22,
+   "sum": -156.403554,
+   "text": 1555965634
+  },
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
  "cis_opt.out": {
@@ -633,6 +895,7 @@
    "sum": -6393.143041,
    "text": 28636153
   },
+  "scf_unconverged": false,
   "tddft": {
    "abs_sum": 184161.16967,
    "entries": 3,
@@ -715,6 +978,7 @@
    "sum": -1287.992712,
    "text": 2465660946
   },
+  "scf_unconverged": false,
   "tddft": {
    "abs_sum": 221031.377034,
    "entries": 4,
@@ -821,6 +1085,7 @@
    "sum": -3942.360351,
    "text": 2891375811
   },
+  "scf_unconverged": false,
   "spin_s2": {
    "abs_sum": 1.502,
    "entries": 3,
@@ -842,6 +1107,7 @@
   "charge": 0,
   "converged": false,
   "mult": 1,
+  "scf_unconverged": false,
   "termination_status": "ERROR",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -930,6 +1196,7 @@
    "sum": -1287.992712,
    "text": 2465660946
   },
+  "scf_unconverged": false,
   "tddft": {
    "abs_sum": 196133.796173,
    "entries": 3,
@@ -945,6 +1212,7 @@
   "charge": 0,
   "converged": false,
   "mult": 1,
+  "scf_unconverged": false,
   "termination_status": "ERROR",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -1033,6 +1301,7 @@
    "sum": -1287.992712,
    "text": 2465660946
   },
+  "scf_unconverged": false,
   "tddft": {
    "abs_sum": 376820.50402,
    "entries": 5,
@@ -1048,6 +1317,7 @@
   "charge": 0,
   "converged": false,
   "mult": 1,
+  "scf_unconverged": false,
   "termination_status": "ERROR",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -1136,6 +1406,7 @@
    "sum": -1287.992712,
    "text": 2465660946
   },
+  "scf_unconverged": false,
   "tddft": {
    "abs_sum": 196133.67876,
    "entries": 3,
@@ -1182,6 +1453,7 @@
    "sum": -7303.055142,
    "text": 1089618336
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -1294,6 +1566,7 @@
    "sum": -2582.968077,
    "text": 2685842423
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "thermal": {
    "abs_sum": 602.221739,
@@ -1364,6 +1637,7 @@
    "sum": -322.625966,
    "text": 3636975206
   },
+  "scf_unconverged": false,
   "termination_status": "ERROR",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -1446,6 +1720,7 @@
    "sum": -1502.54667,
    "text": 2091971468
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -1528,6 +1803,7 @@
    "sum": -48248.729999,
    "text": 3349765334
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -1640,6 +1916,7 @@
    "sum": -157.579566,
    "text": 4104524284
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "thermal": {
    "abs_sum": 345.366836,
@@ -1647,6 +1924,136 @@
    "sum": 251.091475,
    "text": 1555965634
   },
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+ },
+ "irc_restart.out": {
+  "all_gradients": {
+   "abs_sum": 6631.237718,
+   "entries": 4,
+   "sum": 6631.0,
+   "text": 3131695869
+  },
+  "atom_ghost": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 15822030
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 1310766082
+  },
+  "basis_set_shells": {
+   "abs_sum": 8771.892897,
+   "entries": 14,
+   "sum": 8770.245419,
+   "text": 2597215285
+  },
+  "cartesian_d": true,
+  "cartesian_f": false,
+  "charge": 0,
+  "converged": false,
+  "coords": {
+   "abs_sum": 3.013971,
+   "entries": 3,
+   "sum": 2.927479,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 186.420077,
+   "entries": 3,
+   "sum": -186.420077,
+   "text": 2698375071
+  },
+  "gradients": {
+   "abs_sum": 3.056947,
+   "entries": 3,
+   "sum": 3.0,
+   "text": 843625746
+  },
+  "mo_coeffs": {
+   "abs_sum": 1376.370752,
+   "entries": 32,
+   "sum": 1135.149992,
+   "text": 2090875529
+  },
+  "mos": {
+   "abs_sum": 3120.506072,
+   "entries": 32,
+   "sum": 1331.29698,
+   "text": 1074557974
+  },
+  "mult": 1,
+  "orbital_energies": {
+   "abs_sum": 3120.506072,
+   "entries": 32,
+   "sum": 1331.29698,
+   "text": 1074557974
+  },
+  "scan_steps": {
+   "abs_sum": 214.545231,
+   "entries": 2,
+   "sum": -158.03824,
+   "text": 2195358872
+  },
+  "scf_energy": -92.804358284,
+  "scf_traces": {
+   "abs_sum": 3739.087971,
+   "entries": 4,
+   "sum": -3313.087971,
+   "text": 347402337
+  },
+  "scf_unconverged": false,
+  "termination_status": "Terminated normally",
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+ },
+ "mex_singlet_first.out": {
+  "atom_ghost": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 15822030
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 1252903088
+  },
+  "basis_set_shells": {
+   "abs_sum": 3744.772382,
+   "entries": 10,
+   "sum": 3736.257683,
+   "text": 3947810928
+  },
+  "cartesian_d": false,
+  "cartesian_f": false,
+  "charge": 0,
+  "converged": true,
+  "coords": {
+   "abs_sum": 2.977163,
+   "entries": 3,
+   "sum": -1.0,
+   "text": 0
+  },
+  "mult": 1,
+  "scan_steps": {
+   "abs_sum": 1345.898961,
+   "entries": 15,
+   "sum": -1045.737203,
+   "text": 4026586535
+  },
+  "scf_energy": -38.8551139734,
+  "scf_traces": {
+   "abs_sum": 9339.991809,
+   "entries": 30,
+   "sum": -7523.991809,
+   "text": 3774369012
+  },
+  "scf_unconverged": false,
+  "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
  "mp2_hess.out": {
@@ -1758,6 +2165,7 @@
    "sum": -10387.259118,
    "text": 96207435
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "thermal": {
    "abs_sum": 603.03047,
@@ -1846,6 +2254,7 @@
    "sum": -8794.909238,
    "text": 226408028
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -1928,6 +2337,7 @@
    "sum": -5373.66119,
    "text": 546646062
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -2046,6 +2456,7 @@
    "sum": -13177.539241,
    "text": 794294764
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "thermal": {
    "abs_sum": 603.03021,
@@ -2170,6 +2581,7 @@
    "sum": -33280.18431,
    "text": 2381086560
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "thermal": {
    "abs_sum": 1981.517133,
@@ -2294,6 +2706,7 @@
    "sum": -33280.18431,
    "text": 2381086560
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "thermal": {
    "abs_sum": 1981.517133,
@@ -2382,6 +2795,7 @@
    "sum": -465.953774,
    "text": 1908785389
   },
+  "scf_unconverged": false,
   "spin_s2": {
    "abs_sum": 4.0,
    "entries": 3,
@@ -2500,7 +2914,133 @@
    "sum": -20084.417471,
    "text": 1398265808
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+ },
+ "opt_hss_ecp.out": {
+  "all_gradients": {
+   "abs_sum": 132293.013678,
+   "entries": 43,
+   "sum": 132291.0,
+   "text": 3107645888
+  },
+  "atom_ghost": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 15822030
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 709713714
+  },
+  "basis_set_shells": {
+   "abs_sum": 62.118418,
+   "entries": 8,
+   "sum": 50.269128,
+   "text": 3266417464
+  },
+  "cartesian_d": false,
+  "cartesian_f": false,
+  "charge": 0,
+  "charges": {
+   "abs_sum": 6.503664,
+   "entries": 2,
+   "sum": 6.0,
+   "text": 1052104479
+  },
+  "converged": true,
+  "coords": {
+   "abs_sum": 3.816492,
+   "entries": 3,
+   "sum": -1.56,
+   "text": 0
+  },
+  "dipole": {
+   "abs_sum": 8.669919,
+   "entries": 6,
+   "sum": -0.0,
+   "text": 982611087
+  },
+  "dipoles": {
+   "abs_sum": 8.669919,
+   "entries": 6,
+   "sum": -0.0,
+   "text": 982611087
+  },
+  "energy_components": {
+   "abs_sum": 22.270202,
+   "entries": 3,
+   "sum": -22.270202,
+   "text": 2698375071
+  },
+  "frequencies": {
+   "abs_sum": 6500.318149,
+   "entries": 3,
+   "sum": 6497.205044,
+   "text": 2226015247
+  },
+  "frequency_sets": {
+   "abs_sum": 6507.134641,
+   "entries": 1,
+   "sum": 6498.645044,
+   "text": 2507068935
+  },
+  "gradients": {
+   "abs_sum": 3.000012,
+   "entries": 3,
+   "sum": 3.0,
+   "text": 1157556654
+  },
+  "mayer_bond_orders": {
+   "abs_sum": 4.816,
+   "entries": 2,
+   "sum": 4.816,
+   "text": 1763399152
+  },
+  "mo_coeffs": {
+   "abs_sum": 205.286612,
+   "entries": 12,
+   "sum": 151.259096,
+   "text": 1184035314
+  },
+  "mos": {
+   "abs_sum": 388.406788,
+   "entries": 12,
+   "sum": 245.434579,
+   "text": 1322011404
+  },
+  "mult": 1,
+  "orbital_energies": {
+   "abs_sum": 388.406788,
+   "entries": 12,
+   "sum": 245.434579,
+   "text": 1322011404
+  },
+  "scan_steps": {
+   "abs_sum": 91.671985,
+   "entries": 4,
+   "sum": -18.668199,
+   "text": 2233257594
+  },
+  "scf_energy": -11.0576557717,
+  "scf_traces": {
+   "abs_sum": 4342.360771,
+   "entries": 40,
+   "sum": -1982.360771,
+   "text": 1693380673
+  },
+  "scf_unconverged": false,
+  "termination_status": "Terminated normally",
+  "thermal": {
+   "abs_sum": 342.674848,
+   "entries": 22,
+   "sum": 253.862794,
+   "text": 1555965634
+  },
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
  "opt_nstep.out": {
@@ -2600,6 +3140,7 @@
    "sum": -3036.65176,
    "text": 244255476
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -2700,6 +3241,7 @@
    "sum": -2810.787878,
    "text": 3243437421
   },
+  "scf_unconverged": false,
   "termination_status": "ERROR",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -2812,6 +3354,7 @@
    "sum": -10400.419977,
    "text": 2442465281
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "thermal": {
    "abs_sum": 603.766362,
@@ -2906,6 +3449,7 @@
    "sum": -1300.977116,
    "text": 2926951916
   },
+  "scf_unconverged": false,
   "spin_s2": {
    "abs_sum": 4.0,
    "entries": 3,
@@ -2994,6 +3538,7 @@
    "sum": -280.355245,
    "text": 2660119780
   },
+  "scf_unconverged": false,
   "spin_s2": {
    "abs_sum": 1.5,
    "entries": 3,
@@ -3112,6 +3657,7 @@
    "sum": -3842.446581,
    "text": 2513423636
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "thermal": {
    "abs_sum": 1897.914936,
@@ -3200,6 +3746,7 @@
    "sum": -465.954979,
    "text": 1908785389
   },
+  "scf_unconverged": false,
   "spin_s2": {
    "abs_sum": 4.0,
    "entries": 3,
@@ -3213,6 +3760,131 @@
    "text": 2288066683
   },
   "termination_status": "Terminated normally",
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+ },
+ "spnflp_hess.out": {
+  "all_gradients": {
+   "abs_sum": 42329.04938,
+   "entries": 20,
+   "sum": 42326.0,
+   "text": 2306854213
+  },
+  "atom_ghost": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 15822030
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 1252903088
+  },
+  "basis_set_shells": {
+   "abs_sum": 3744.209224,
+   "entries": 10,
+   "sum": 3735.648851,
+   "text": 3947810928
+  },
+  "cartesian_d": true,
+  "cartesian_f": false,
+  "charge": 0,
+  "charges": {
+   "abs_sum": 7.532368,
+   "entries": 2,
+   "sum": 6.0,
+   "text": 821395916
+  },
+  "converged": false,
+  "coords": {
+   "abs_sum": 3.0,
+   "entries": 3,
+   "sum": -1.0,
+   "text": 0
+  },
+  "dipole": {
+   "abs_sum": 5.367555,
+   "entries": 6,
+   "sum": -6.2e-05,
+   "text": 982611087
+  },
+  "dipoles": {
+   "abs_sum": 5.367555,
+   "entries": 6,
+   "sum": -6.2e-05,
+   "text": 982611087
+  },
+  "frequencies": {
+   "abs_sum": 7562.953375,
+   "entries": 3,
+   "sum": 7559.823254,
+   "text": 2226015247
+  },
+  "frequency_sets": {
+   "abs_sum": 7565.953375,
+   "entries": 1,
+   "sum": 7558.823254,
+   "text": 453506437
+  },
+  "gradients": {
+   "abs_sum": 3.151058,
+   "entries": 3,
+   "sum": 3.0,
+   "text": 4271886177
+  },
+  "mayer_bond_orders": {
+   "abs_sum": 4.758,
+   "entries": 2,
+   "sum": 4.758,
+   "text": 1197774768
+  },
+  "mo_coeffs": {
+   "abs_sum": 398.832248,
+   "entries": 19,
+   "sum": 304.723528,
+   "text": 3449381723
+  },
+  "mos": {
+   "abs_sum": 1268.299824,
+   "entries": 19,
+   "sum": 558.28787,
+   "text": 1192267436
+  },
+  "mult": 3,
+  "orbital_energies": {
+   "abs_sum": 1268.299824,
+   "entries": 19,
+   "sum": 558.28787,
+   "text": 1192267436
+  },
+  "scf_energy": -39.1142346977,
+  "scf_traces": {
+   "abs_sum": 5978.848607,
+   "entries": 19,
+   "sum": -4814.848607,
+   "text": 2459683341
+  },
+  "scf_unconverged": false,
+  "spin_s2": {
+   "abs_sum": 4.0,
+   "entries": 3,
+   "sum": 4.0,
+   "text": 3954006329
+  },
+  "tddft": {
+   "abs_sum": 48481.980435,
+   "entries": 2,
+   "sum": 48481.980435,
+   "text": 2379585227
+  },
+  "termination_status": "Terminated normally",
+  "thermal": {
+   "abs_sum": 454.404523,
+   "entries": 22,
+   "sum": 142.14928,
+   "text": 1555965634
+  },
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
  "surface.out": {
@@ -3300,6 +3972,7 @@
    "sum": -2621.626046,
    "text": 98736818
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -3333,6 +4006,7 @@
    "text": 0
   },
   "mult": 1,
+  "scf_unconverged": false,
   "termination_status": "ERROR",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -3427,6 +4101,96 @@
    "sum": -2949.747201,
    "text": 2418590716
   },
+  "scf_unconverged": false,
+  "termination_status": "Terminated normally",
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+ },
+ "surface_ecp.out": {
+  "atom_ghost": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 15822030
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 709713714
+  },
+  "basis_set_shells": {
+   "abs_sum": 61.870461,
+   "entries": 8,
+   "sum": 50.254156,
+   "text": 3266417464
+  },
+  "cartesian_d": false,
+  "cartesian_f": false,
+  "charge": 0,
+  "charges": {
+   "abs_sum": 6.444184,
+   "entries": 2,
+   "sum": 6.0,
+   "text": 1052104479
+  },
+  "converged": false,
+  "coords": {
+   "abs_sum": 3.7,
+   "entries": 3,
+   "sum": -1.56,
+   "text": 0
+  },
+  "dipole": {
+   "abs_sum": 9.120872,
+   "entries": 6,
+   "sum": -2e-06,
+   "text": 982611087
+  },
+  "dipoles": {
+   "abs_sum": 9.120872,
+   "entries": 6,
+   "sum": -2e-06,
+   "text": 982611087
+  },
+  "mayer_bond_orders": {
+   "abs_sum": 4.886,
+   "entries": 2,
+   "sum": 4.886,
+   "text": 1763399152
+  },
+  "mo_coeffs": {
+   "abs_sum": 207.322364,
+   "entries": 12,
+   "sum": 146.50798,
+   "text": 1184035314
+  },
+  "mos": {
+   "abs_sum": 390.956942,
+   "entries": 12,
+   "sum": 246.319684,
+   "text": 1322011404
+  },
+  "mult": 1,
+  "orbital_energies": {
+   "abs_sum": 390.956942,
+   "entries": 12,
+   "sum": 246.319684,
+   "text": 1322011404
+  },
+  "scan_steps": {
+   "abs_sum": 34.464435,
+   "entries": 2,
+   "sum": -20.328795,
+   "text": 2624303233
+  },
+  "scf_energy": -11.0574030486,
+  "scf_traces": {
+   "abs_sum": 268.789262,
+   "entries": 2,
+   "sum": -106.789262,
+   "text": 393826101
+  },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -3515,6 +4279,7 @@
    "sum": -2429.63741,
    "text": 3893780636
   },
+  "scf_unconverged": false,
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
@@ -3596,7 +4361,127 @@
    "sum": -3190.025642,
    "text": 1469636636
   },
+  "scf_unconverged": true,
   "termination_status": "Terminated normally",
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+ },
+ "tddft_hess.out": {
+  "all_gradients": {
+   "abs_sum": 107628.503211,
+   "entries": 26,
+   "sum": 107627.0,
+   "text": 2785791729
+  },
+  "atom_ghost": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 1972217510
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 7029072
+  },
+  "basis_set_shells": {
+   "abs_sum": 10389.793539,
+   "entries": 16,
+   "sum": 10369.727959,
+   "text": 3233288814
+  },
+  "cartesian_d": true,
+  "cartesian_f": false,
+  "charge": 0,
+  "charges": {
+   "abs_sum": 13.562473,
+   "entries": 2,
+   "sum": 12.000001,
+   "text": 608547134
+  },
+  "converged": false,
+  "coords": {
+   "abs_sum": 5.4117,
+   "entries": 4,
+   "sum": -1.9761,
+   "text": 0
+  },
+  "dipole": {
+   "abs_sum": 8.159285,
+   "entries": 6,
+   "sum": -3.8e-05,
+   "text": 982611087
+  },
+  "dipoles": {
+   "abs_sum": 8.159285,
+   "entries": 6,
+   "sum": -3.8e-05,
+   "text": 982611087
+  },
+  "frequencies": {
+   "abs_sum": 10270.267394,
+   "entries": 6,
+   "sum": 9383.576907,
+   "text": 1142795557
+  },
+  "frequency_sets": {
+   "abs_sum": 10275.679094,
+   "entries": 1,
+   "sum": 9381.600807,
+   "text": 1331927310
+  },
+  "gradients": {
+   "abs_sum": 6.056633,
+   "entries": 4,
+   "sum": 6.0,
+   "text": 3986104001
+  },
+  "mayer_bond_orders": {
+   "abs_sum": 8.904,
+   "entries": 3,
+   "sum": 8.904,
+   "text": 3855933080
+  },
+  "mo_coeffs": {
+   "abs_sum": 1674.954031,
+   "entries": 34,
+   "sum": 1429.015651,
+   "text": 232097403
+  },
+  "mos": {
+   "abs_sum": 3188.873929,
+   "entries": 34,
+   "sum": 1276.556371,
+   "text": 1425581427
+  },
+  "mult": 1,
+  "orbital_energies": {
+   "abs_sum": 3188.873929,
+   "entries": 34,
+   "sum": 1276.556371,
+   "text": 1425581427
+  },
+  "scf_energy": -114.4283986678,
+  "scf_traces": {
+   "abs_sum": 22823.87672,
+   "entries": 25,
+   "sum": -21109.87672,
+   "text": 2250620317
+  },
+  "scf_unconverged": false,
+  "tddft": {
+   "abs_sum": 162158.544739,
+   "entries": 3,
+   "sum": 162158.544739,
+   "text": 1326014989
+  },
+  "termination_status": "Terminated normally",
+  "thermal": {
+   "abs_sum": 1193.507817,
+   "entries": 22,
+   "sum": -594.904526,
+   "text": 1555965634
+  },
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
  "tddft_opt.out": {
@@ -3696,6 +4581,7 @@
    "sum": -8045.866829,
    "text": 3550883790
   },
+  "scf_unconverged": false,
   "tddft": {
    "abs_sum": 163290.246741,
    "entries": 3,
@@ -3703,6 +4589,131 @@
    "text": 213898707
   },
   "termination_status": "Terminated normally",
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+ },
+ "tddft_opthss.out": {
+  "all_gradients": {
+   "abs_sum": 158413.464148,
+   "entries": 32,
+   "sum": 158413.0,
+   "text": 111344358
+  },
+  "atom_ghost": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 1972217510
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 7029072
+  },
+  "basis_set_shells": {
+   "abs_sum": 10390.64569,
+   "entries": 16,
+   "sum": 10369.205936,
+   "text": 3233288814
+  },
+  "cartesian_d": true,
+  "cartesian_f": false,
+  "charge": 0,
+  "charges": {
+   "abs_sum": 13.656456,
+   "entries": 2,
+   "sum": 12.0,
+   "text": 608547134
+  },
+  "converged": true,
+  "coords": {
+   "abs_sum": 5.565086,
+   "entries": 4,
+   "sum": -1.9761,
+   "text": 0
+  },
+  "dipole": {
+   "abs_sum": 9.531882,
+   "entries": 6,
+   "sum": -2.6e-05,
+   "text": 982611087
+  },
+  "dipoles": {
+   "abs_sum": 9.531882,
+   "entries": 6,
+   "sum": -2.6e-05,
+   "text": 982611087
+  },
+  "frequencies": {
+   "abs_sum": 11122.324977,
+   "entries": 6,
+   "sum": 9019.681573,
+   "text": 1142795557
+  },
+  "frequency_sets": {
+   "abs_sum": 11132.890062,
+   "entries": 1,
+   "sum": 9022.705473,
+   "text": 124793914
+  },
+  "gradients": {
+   "abs_sum": 6.00007,
+   "entries": 4,
+   "sum": 6.0,
+   "text": 3986104001
+  },
+  "mayer_bond_orders": {
+   "abs_sum": 8.464,
+   "entries": 3,
+   "sum": 8.464,
+   "text": 3855933080
+  },
+  "mo_coeffs": {
+   "abs_sum": 728.935163,
+   "entries": 18,
+   "sum": 586.768325,
+   "text": 3274912378
+  },
+  "mos": {
+   "abs_sum": 1420.869009,
+   "entries": 18,
+   "sum": -486.097023,
+   "text": 1760942163
+  },
+  "mult": 1,
+  "orbital_energies": {
+   "abs_sum": 1420.869009,
+   "entries": 18,
+   "sum": -486.097023,
+   "text": 1760942163
+  },
+  "scan_steps": {
+   "abs_sum": 796.422587,
+   "entries": 6,
+   "sum": -618.736794,
+   "text": 206827060
+  },
+  "scf_energy": -114.3816569394,
+  "scf_traces": {
+   "abs_sum": 44428.624772,
+   "entries": 30,
+   "sum": -39522.624772,
+   "text": 1263974426
+  },
+  "scf_unconverged": false,
+  "tddft": {
+   "abs_sum": 128541.557668,
+   "entries": 3,
+   "sum": 128541.557668,
+   "text": 3761776973
+  },
+  "termination_status": "Terminated normally",
+  "thermal": {
+   "abs_sum": 1804.070934,
+   "entries": 22,
+   "sum": -1205.463922,
+   "text": 1555965634
+  },
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
  "udft_opthss.out": {
@@ -3802,6 +4813,7 @@
    "sum": -1604.541212,
    "text": 667177612
   },
+  "scf_unconverged": false,
   "spin_s2": {
    "abs_sum": 1.508,
    "entries": 3,
@@ -3920,6 +4932,7 @@
    "sum": -8592.883579,
    "text": 2674299230
   },
+  "scf_unconverged": false,
   "spin_s2": {
    "abs_sum": 1.508,
    "entries": 3,
@@ -3933,6 +4946,176 @@
    "sum": 139.193033,
    "text": 1555965634
   },
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+ },
+ "unconv_energy.out": {
+  "atom_ghost": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 15822030
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 2405246385
+  },
+  "basis_set_shells": {
+   "abs_sum": 6686.424135,
+   "entries": 10,
+   "sum": 6679.124127,
+   "text": 3947810928
+  },
+  "cartesian_d": true,
+  "cartesian_f": false,
+  "charge": 0,
+  "charges": {
+   "abs_sum": 9.188651,
+   "entries": 2,
+   "sum": 6.000001,
+   "text": 1117388417
+  },
+  "converged": false,
+  "coords": {
+   "abs_sum": 2.5701,
+   "entries": 3,
+   "sum": -0.8211,
+   "text": 0
+  },
+  "dipole": {
+   "abs_sum": 10.670453,
+   "entries": 6,
+   "sum": 0.0,
+   "text": 982611087
+  },
+  "dipoles": {
+   "abs_sum": 10.670453,
+   "entries": 6,
+   "sum": 0.0,
+   "text": 982611087
+  },
+  "mayer_bond_orders": {
+   "abs_sum": 4.572,
+   "entries": 2,
+   "sum": 4.572,
+   "text": 1539606016
+  },
+  "mo_coeffs": {
+   "abs_sum": 415.010978,
+   "entries": 19,
+   "sum": 295.28048,
+   "text": 3810310116
+  },
+  "mos": {
+   "abs_sum": 1734.201948,
+   "entries": 19,
+   "sum": 350.248259,
+   "text": 1192267436
+  },
+  "mult": 1,
+  "orbital_energies": {
+   "abs_sum": 1734.201948,
+   "entries": 19,
+   "sum": 350.248259,
+   "text": 1192267436
+  },
+  "scf_traces": {
+   "abs_sum": 313.779944,
+   "entries": 1,
+   "sum": -293.779944,
+   "text": 424055702
+  },
+  "scf_unconverged": true,
+  "termination_status": "Terminated normally",
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+ },
+ "unconv_opt.out": {
+  "atom_ghost": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 15822030
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 1252903088
+  },
+  "basis_set_shells": {
+   "abs_sum": 3744.209224,
+   "entries": 10,
+   "sum": 3735.648851,
+   "text": 3947810928
+  },
+  "cartesian_d": true,
+  "cartesian_f": false,
+  "charge": 0,
+  "charges": {
+   "abs_sum": 7.29602,
+   "entries": 2,
+   "sum": 6.0,
+   "text": 821395916
+  },
+  "converged": false,
+  "coords": {
+   "abs_sum": 3.0,
+   "entries": 3,
+   "sum": -1.0,
+   "text": 0
+  },
+  "dipole": {
+   "abs_sum": 2.99702,
+   "entries": 6,
+   "sum": 0.0,
+   "text": 982611087
+  },
+  "dipoles": {
+   "abs_sum": 2.99702,
+   "entries": 6,
+   "sum": 0.0,
+   "text": 982611087
+  },
+  "mayer_bond_orders": {
+   "abs_sum": 4.874,
+   "entries": 2,
+   "sum": 4.874,
+   "text": 1197774768
+  },
+  "mo_coeffs": {
+   "abs_sum": 797.399921,
+   "entries": 38,
+   "sum": 601.231955,
+   "text": 4178350724
+  },
+  "mos": {
+   "abs_sum": 2727.833985,
+   "entries": 38,
+   "sum": 1195.340398,
+   "text": 3692914445
+  },
+  "mult": 3,
+  "orbital_energies": {
+   "abs_sum": 2727.833985,
+   "entries": 38,
+   "sum": 1195.340398,
+   "text": 3692914445
+  },
+  "scf_traces": {
+   "abs_sum": 209.463464,
+   "entries": 1,
+   "sum": -179.463464,
+   "text": 3609079455
+  },
+  "scf_unconverged": true,
+  "spin_s2": {
+   "abs_sum": 4.024,
+   "entries": 3,
+   "sum": 4.024,
+   "text": 3954006329
+  },
+  "termination_status": "ERROR",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
  },
  "utddft.out": {
@@ -4014,6 +5197,7 @@
    "sum": -522.368683,
    "text": 1796209689
   },
+  "scf_unconverged": false,
   "spin_s2": {
    "abs_sum": 1.508,
    "entries": 3,
