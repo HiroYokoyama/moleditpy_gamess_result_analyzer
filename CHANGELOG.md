@@ -12,7 +12,6 @@ An audit of the whole plugin found 17 points, listed in issue 71. All are fixed 
 - Morokuma analysis: the energy shown was that of the last partial SCF. It is now that of the whole complex.
 - `RUNTYP=FFIELD`: the energy shown was that of the last SCF in an applied field. It is now that without a field.
 - `RUNTYP=GRADIENT` with `NUMGRD=.TRUE.` (such as CCSD(T)): the energy, the structure and the orbitals were those of the last displaced geometry. They are now those of the input structure.
-- More than 99 atoms: GAMESS prints two digits of the atom number in the orbital table, so atom 100 and later were read as 0, 1, 2, ... and orbitals were drawn on the wrong atoms.
 - A `.log` and a `.out` of the same name in one folder shared their orbital cubes, so orbitals of one could be drawn for the other. Each now has its own folder, `<job>.log_cubes` and `<job>.out_cubes`. The folder is still `<job>_cubes` when there is only one.
 - `parse` and `summary` commands: an orbital with an occupation close to 0 was taken as the HOMO.
 
@@ -22,6 +21,7 @@ An audit of the whole plugin found 17 points, listed in issue 71. All are fixed 
 
 ### Fixed
 
+- More than 99 atoms: GAMESS prints two digits of the atom number in the orbital table, so in the JSON output the coefficients of atom 100 and later belonged to atoms 0, 1, 2, ... Figures were not affected.
 - `NPRINT=3`: no charges were read.
 - CIS with `HAMTYP=DETS`: no transitions were read. They are shown with their spin, and the multiplicity of each state is in the window, the report and the CSV.
 - States without any oscillator strength (triplets, spin-flip): they could not be selected in the spectrum and were missing in the CSV.

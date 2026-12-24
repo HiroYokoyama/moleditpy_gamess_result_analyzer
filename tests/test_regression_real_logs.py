@@ -133,6 +133,20 @@ class TestOldVersions(unittest.TestCase):
                 lines.append(line)
         return "\n".join(lines)
 
+    def test_the_search_points_of_1999(self):
+        old = self._old().replace(
+            "BEGINNING GEOMETRY SEARCH POINT NSERCH=", "\n1NSERCH="
+        )
+        old = "\n".join(
+            line.lstrip() if "1NSERCH=" in line else line for line in old.splitlines()
+        )
+        self.assertIn("\n1NSERCH=", old)
+        steps = _parse(old)["scan_steps"]
+        self.assertEqual(
+            [s["coords"] for s in steps],
+            [s["coords"] for s in _data("water_opt_freq.out")["scan_steps"]],
+        )
+
     def test_the_search_is_read_from_the_two_lines(self):
         new = _data("water_opt_freq.out")["scan_steps"]
         old = _parse(self._old())["scan_steps"]
@@ -273,6 +287,33 @@ class TestWindows(unittest.TestCase):
                     self.assertEqual(found, [])
                 else:
                     self.assertIn(wanted, found[0])
+
+    def _spectrum(self, states):
+        module = self._load("tddft_analysis")
+        host = MagicMock()
+        host.file_path = os.path.join(self.folder, "job.out")
+        return module.TDDFTDialog(host, states).spectrum
+
+    def test_dark_states_beside_bright_ones_are_exported(self):
+        # Determinant CIS lists triplets, without strength, among the singlets.
+        states = [dict(s) for s in _data("result_tables/cis_dets.out")["tddft"]]
+        for osc in (0.0, 0.25):
+            states[1]["osc"] = states[1]["osc_len"] = osc
+            path = os.path.join(self.folder, "sticks.csv")
+            with self.subTest(strength=osc):
+                self.assertTrue(self._spectrum(states).save_sticks_csv(path))
+                with open(path, encoding="utf-8") as handle:
+                    rows = [line.strip().split(",") for line in handle][1:]
+                self.assertEqual([r[-1] for r in rows], ["3", "1", "3"])
+
+    def test_dark_states_alone_are_drawn(self):
+        spectrum = self._spectrum(_data("result_tables/cis_dets.out")["tddft"])
+        spectrum.update()
+        axes = spectrum.canvas.axes
+        self.assertEqual([t.get_text() for t in axes.texts], [])
+        low, high = sorted(axes.get_xlim())
+        self.assertLess(low, 249.3)
+        self.assertGreater(high, 318.6)
 
     def test_dark_states_are_written_to_the_stick_csv(self):
         module = self._load("spectrum_widget")

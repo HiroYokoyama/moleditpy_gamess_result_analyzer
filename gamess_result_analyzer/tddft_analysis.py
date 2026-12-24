@@ -761,7 +761,7 @@ class TDDFTDialog(QDialog):
         self.spectrum.y_key = "processed_y"
         self.spectrum.y_key_sticks = target_key
         # Triplets, spin-flip states and EOM-CCSD without CCPRPE have no strength.
-        self.spectrum.keep_zero_sticks = not any(
+        self.spectrum.keep_zero_sticks = not all(
             i.get(target_key) for i in self.excitations
         )
         mults = {i.get("mult") for i in self.excitations}

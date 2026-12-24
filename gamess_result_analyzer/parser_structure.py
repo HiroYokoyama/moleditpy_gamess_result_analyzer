@@ -136,7 +136,9 @@ BOHR_TO_ANGSTROM = 0.529177249
 _VERSION = re.compile(r"GAMESS VERSION\s*=\s*(.+?)\s*\*")
 _FINAL = re.compile(r"^\s*FINAL\s+\S+\s+ENERGY IS\s+(-?\d+\.\d+)")
 _MP2_TOTAL = re.compile(r"^\s*E\(MP2\)=\s*(-?\d+\.\d+)")
-_SEARCH_POINT = re.compile(r"BEGINNING GEOMETRY SEARCH POINT NSERCH=\s*(\d+)")
+_SEARCH_POINT = re.compile(
+    r"(?:BEGINNING GEOMETRY SEARCH POINT |^1)NSERCH=\s*(\d+)"  # "1NSERCH=" in 1999
+)
 _SEARCH_RESULT = re.compile(
     r"^\s*NSERCH:\s*(\d+)\s+E=\s*(-?\d+\.\d+)\s+GRAD\. MAX=\s*(\d+\.\d+)"
     r"\s+R\.M\.S\.=\s*(\d+\.\d+)"
