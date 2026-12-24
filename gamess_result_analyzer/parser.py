@@ -3,6 +3,7 @@
 from .parser_structure import _StructureParsingMixin
 from .parser_electronic import _ElectronicParsingMixin
 from .parser_properties import _PropertyParsingMixin, AU_TO_DEBYE
+from .parser_results import _ResultsParsingMixin
 from .parser_spectra import (
     _SpectraParsingMixin,
     IMAGINARY_FREQ_THRESHOLD,
@@ -29,6 +30,7 @@ class GAMESSParser(
     _ElectronicParsingMixin,
     _PropertyParsingMixin,
     _SpectraParsingMixin,
+    _ResultsParsingMixin,
 ):
     """Parser for GAMESS output files (.log, .out)"""
 
@@ -70,6 +72,14 @@ class GAMESSParser(
             "scan_steps": [],
             "all_steps": [],
             "termination_status": "Running",
+            "nuclear_charges": [],  # per atom, reduced by an ECP
+            "nuclear_properties": {},  # density, potential, field at the nuclei
+            "rotational_constants": [],  # GHz
+            "multipoles": [],  # moments beyond the dipole
+            "polarizabilities": [],
+            "solvation": None,
+            "interaction": [],  # LMOEDA / Morokuma decompositions
+            "soc": None,
         }
 
     #: (method name, label) in execution order. Gradients must be parsed
@@ -101,6 +111,14 @@ class GAMESSParser(
         ("parse_basis_set", "Reading basis set"),
         ("parse_scf_trace", "Reading SCF convergence"),
         ("parse_scan_results_table", "Reading scan results"),
+        ("parse_nuclear_charges", "Reading nuclear charges"),
+        ("parse_nuclear_properties", "Reading properties at the nuclei"),
+        ("parse_multipoles", "Reading multipole moments"),
+        ("parse_polarizabilities", "Reading polarizabilities"),
+        ("parse_solvation", "Reading solvation energies"),
+        ("parse_interaction", "Reading energy decomposition"),
+        ("parse_soc", "Reading spin-orbit coupling"),
+        # Last: it takes away what belongs to single fragments.
         ("parse_fmo", "Reading FMO results"),
     )
 

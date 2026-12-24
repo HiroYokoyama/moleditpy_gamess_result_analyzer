@@ -791,6 +791,12 @@ class _StructureParsingMixin:
             ("charges", {}),
             ("mayer_bond_orders", []),
             ("energy_components", []),
+            ("nuclear_charges", []),
+            ("nuclear_properties", {}),
+            ("rotational_constants", []),
+            ("multipoles", []),
+            ("solvation", None),
+            ("interaction", []),
         ):
             self.data[key] = empty
         self.data["dipole"] = self.data["dipoles"] = None

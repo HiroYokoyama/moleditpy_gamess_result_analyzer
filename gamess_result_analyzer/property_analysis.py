@@ -9,9 +9,11 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QHBoxLayout,
     QPushButton,
+    QTabWidget,
 )
 
 from .bond_analysis import _make_table
+from .result_tables import electric_tabs
 
 
 class PropertiesDialog(QDialog):
@@ -20,7 +22,7 @@ class PropertiesDialog(QDialog):
     def __init__(self, parent, data):
         super().__init__(parent)
         self.setWindowTitle("Properties")
-        self.resize(440, 400)
+        self.resize(640, 440)
 
         rows = []
         energy = data.get("scf_energy")
@@ -51,7 +53,11 @@ class PropertiesDialog(QDialog):
                 rows.append(["Spin contamination", f"{s2['contamination']:+.4f}"])
 
         layout = QVBoxLayout(self)
-        layout.addWidget(_make_table(["Property", "Value"], rows))
+        tabs = QTabWidget()
+        tabs.addTab(_make_table(["Property", "Value"], rows), "General")
+        for title, headers, tab_rows in electric_tabs(data):
+            tabs.addTab(_make_table(headers, tab_rows), title)
+        layout.addWidget(tabs)
 
         btn_row = QHBoxLayout()
         btn_row.addStretch()

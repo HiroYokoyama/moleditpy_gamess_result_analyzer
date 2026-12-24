@@ -27,13 +27,22 @@ follows: orbitals as isosurfaces, modes as arrows and animation, steps as geomet
 |---|---|
 | ![Benzene out-of-plane C-H bend, the strongest IR band](img/frequencies.gif) | ![Water optimization, energy against step](img/optimization.gif) |
 
-**Main window**: one button per analysis, enabled when the output holds the data.
+**Main window**: a button for each common analysis, enabled when the output holds the
+data. The **Analysis** menu has these and the rest.
 
-![MoleditPy with the GAMESS Result Analyzer open on a benzene optimization and Hessian](img/main.png)
+![MoleditPy with the GAMESS Result Analyzer and its Analysis menu open on a benzene optimization and Hessian](img/main.png)
 
 | Molecular orbitals | Frequencies |
 |---|---|
 | ![Formaldehyde HOMO](img/mo.png) | ![Benzene IR-active mode with displacement vectors](img/frequencies.png) |
+
+| Electrostatic potential | Spin density |
+|---|---|
+| ![Electrostatic potential of formaldehyde on the 0.002 density surface](img/esp.png) | ![Spin density of the NH2 radical](img/spin_density.png) |
+
+| Density of states | Interaction energy |
+|---|---|
+| ![Density of states of formaldehyde](img/dos.png) | ![Energy decomposition of the water dimer](img/interaction.png) |
 
 | Atomic charges | NMR |
 |---|---|
@@ -43,7 +52,7 @@ follows: orbitals as isosurfaces, modes as arrows and animation, steps as geomet
 |---|---|
 | ![Water optimization energy profile](img/optimization.png) | ![Formaldehyde absorption spectrum](img/tddft.png) |
 
-All taken with MoleditPy 5.3.2 from the jobs in `tests/sample_outputs`.
+All taken from the jobs in `tests/sample_outputs`.
 
 ## Features
 
@@ -56,6 +65,12 @@ All taken with MoleditPy 5.3.2 from the jobs in `tests/sample_outputs`.
   geometry it prints, whose energy and orbitals are unknown.
 - **Forces**: gradients for each geometry.
 - **Atomic charges**: Mulliken, Lowdin, and fitted ESP charges from `$ELPOT`/`$PDC`.
+- **Electron density, spin density and electrostatic potential (ESP)** in a window of
+  their own, each with its own isovalue, colors, opacity and grid. The potential is
+  mapped on an isosurface of the electron density, with a choice of color maps and an
+  adjustable range. They are computed from the occupied orbitals, so they need the same
+  printout as the orbitals, and finished results are reused the next time.
+- **Density of states** (total) from the orbital energies, with alpha and beta mirrored.
 - **Dipole moment** as a vector on the structure.
 - **Frequencies**: normal modes with IR intensities, and Raman activities and
   depolarization ratios from `RUNTYP=RAMAN`, animated. The spectra's Sigma is the standard deviation of each
@@ -66,6 +81,13 @@ All taken with MoleditPy 5.3.2 from the jobs in `tests/sample_outputs`.
   summary table.
 - **NMR**: GIAO shieldings, with a stick spectrum.
 - **Bond analysis**: Mayer bond orders.
+- **Properties at nuclei**: spin density, electron density, electrostatic potential,
+  electric field and field gradient.
+- **Properties**: rotational constants, quadrupole and octupole moments, polarizability
+  and hyperpolarizability from `RUNTYP=TDHF`, `FFIELD` and `RAMAN`.
+- **Interaction energies**: LMOEDA, CMOEDA and Kitaura-Morokuma decompositions.
+- **Spin-orbit coupling**: coupling constants between CI roots and the spin-mixed states.
+- **Solvation**: energy terms and settings of PCM and SMD.
 - **Post-HF energies**: MP2, SCS-MP2, CCSD and CCSD(T); dispersion corrections.
 
 Atoms carry GAMESS's own numbers, from 1, in every table, export and label.
@@ -79,12 +101,17 @@ handles it.
 
 | Analysis | Input |
 |---|---|
+| Densities and ESP | none: the occupied orbitals GAMESS prints are enough |
 | All orbitals in 3D | `$CONTRL NPRINT=7 $END`, and a single-point job |
 | Fitted ESP charges | `$ELPOT IEPOT=1 WHERE=PDC OUTPUT=BOTH $END` with `$PDC PTSEL=CHELPG CONSTR=CHARGE $END` |
 | Frequencies | `RUNTYP=HESSIAN` |
 | Raman | `RUNTYP=RAMAN` with `$HESS` and `$DIPDR` from the Hessian's punch file |
 | TD-DFT | `TDDFT=EXCITE` with `DFTTYP` |
 | NMR | `RUNTYP=NMR`, on one core; RHF only |
+| Density, potential and field gradient at nuclei | `$ELDENS IEDEN=1 $END $ELPOT IEPOT=1 $END $ELFLDG IEFLD=2 $END` |
+| Quadrupole, octupole | `$ELMOM IEMOM=2 $END` or `IEMOM=3` |
+| Interaction energy | `RUNTYP=EDA` with `$LMOEDA` or `$MOROKM` |
+| Spin-orbit coupling | `RUNTYP=TRANSITN` with `$TRANST OPERAT=HSO2 $END` |
 | CCSD and CCSD(T) | `CCTYP=` with `$SYSTEM MEMDDI` above zero |
 
 The **MO** window has a button that copies the orbital keyword to the clipboard.
@@ -93,6 +120,9 @@ The **MO** window has a button that copies the orbital keyword to the clipboard.
 
 These follow from what GAMESS prints, so the plugin offers no control for them:
 
+- Densities and the ESP are those of the SCF orbitals, also after MP2, coupled cluster or
+  TD-DFT. GAMESS prints one orbital set for ROHF, so there is no spin density for it.
+- No densities for semi-empirical methods, whose basis set GAMESS does not print.
 - No J couplings, so NMR shows sticks without multiplets.
 - TD-DFT reports length-gauge oscillator strengths only: no velocity gauge and no CD.
 - No NBO tables, unless a linked NBO program writes them, which the plugin does not read.
@@ -114,6 +144,10 @@ each job enables its button, and `tests/test_real_windows.py` opens each window 
 real Qt and presses its buttons. `tests/test_gamess_parser.py` integrates the orbitals
 on a real-space grid and requires them to be orthonormal, and compares water at
 RHF/6-31G(d) against Gaussian 16.
+
+`tests/test_against_gamess_grids.py` compares the electron density, spin density and ESP
+that the plugin computes with the grids of GAMESS itself, at every point, for six
+molecules. The CHANGELOG gives the differences.
 
 ## Command line
 

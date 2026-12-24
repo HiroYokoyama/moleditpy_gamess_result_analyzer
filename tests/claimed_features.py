@@ -38,6 +38,19 @@ CLAIMS = [
     ("water_ccsdt", "show_energy_components", "EnergyComponentsDialog"),
     ("water_d3", "show_properties", "PropertiesDialog"),
     ("water_rhf_mo", "show_properties", "PropertiesDialog"),
+    ("result_tables/tdhf", "show_properties", "PropertiesDialog"),
+    ("result_tables/finite_field", "show_properties", "PropertiesDialog"),
+    ("result_tables/nuclei", "show_density", "DensityDialog"),
+    ("water_rhf_mo", "show_density", "DensityDialog"),
+    ("result_tables/nuclei", "show_dos", "DosDialog"),
+    ("water_rhf_mo", "show_dos", "DosDialog"),
+    ("result_tables/nuclei", "show_nuclei", "ResultTableDialog"),
+    ("result_tables/soc", "show_soc", "ResultTableDialog"),
+    ("result_tables/smd", "show_solvation", "ResultTableDialog"),
+    ("result_tables/pcm", "show_solvation", "ResultTableDialog"),
+    ("result_tables/lmoeda", "show_interaction", "ResultTableDialog"),
+    ("result_tables/lmoeda_dft", "show_interaction", "ResultTableDialog"),
+    ("result_tables/morokuma", "show_interaction", "ResultTableDialog"),
 ]
 
 # (fixture, slot, controls that must be there, controls that must not).
@@ -56,6 +69,8 @@ CONTROLS = [
 TABS = [
     ("water_rhf_mo", "show_bond_analysis", "Mayer", "NBO"),
     ("water_raman", "show_freq", "Mode Vectors", "Dipole"),
+    ("result_tables/tdhf", "show_properties", "Polarizability", "Hyperpolarizability"),
+    ("result_tables/nuclei", "show_nuclei", "Spin Density", "Mössbauer"),
 ]
 
 # (fixture, slot, list column that must be there, list column that must not).
