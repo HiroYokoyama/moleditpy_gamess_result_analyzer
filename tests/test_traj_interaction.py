@@ -196,7 +196,7 @@ class TestHoverTooltip(_TrajCase):
 
     def test_the_tooltip_names_the_step(self):
         self._hover(index=1)
-        self.assertIn("Step 1", self.dlg.annot.set_text.call_args.args[0])
+        self.assertIn("Step 2", self.dlg.annot.set_text.call_args.args[0])
 
     def test_the_tooltip_reports_the_displayed_energy(self):
         self._hover(index=1)

@@ -9,6 +9,8 @@ _NUMBER = r"(-?\d*\.\d+)"
 _POPULATION = re.compile(
     rf"^\s*(\d+)\s+([A-Za-z]\S*)\s+{_NUMBER}\s+{_NUMBER}\s+{_NUMBER}\s+{_NUMBER}\s*$"
 )
+#: With NPRINT=3 each atom is printed first without its charges.
+_POPULATION_ONLY = re.compile(rf"^\s*\d+\s+[A-Za-z]\S*\s+{_NUMBER}\s+{_NUMBER}\s*$")
 _NBO_POPULATION = re.compile(
     rf"^\s*([A-Za-z]+?)\s*(\d+)\s+{_NUMBER}\s+{_NUMBER}\s+{_NUMBER}\s+{_NUMBER}\s+{_NUMBER}"
     r"(?:\s+-?\d+\.\d+)?\s*$"
@@ -58,8 +60,11 @@ def _first_in_last_nbo_run(lines, title):
 class _PropertyParsingMixin:
     """Parsing of scalar and per-atom properties."""
 
-    def _last_index(self, predicate):
-        """Last line index satisfying *predicate* at the final structure, or None."""
+    def _last_index(self, predicate, skipped=()):
+        """Last line index satisfying *predicate* at the final structure, or None.
+
+        Lines whose index is in *skipped* do not count.
+        """
         # Earlier blocks belong to another geometry (an IRC's saddle point,
         # a MEX search's start), not to the structure shown; those after an excited
         # state's title to that state, not to the SCF energy shown. They are used
@@ -75,7 +80,7 @@ class _PropertyParsingMixin:
         )
         for first, last in ((start, end), (end, len(self.lines))):
             for i in range(last - 1, first - 1, -1):
-                if predicate(self.lines[i]):
+                if i not in skipped and predicate(self.lines[i]):
                     return i
         return None
 
@@ -97,7 +102,14 @@ class _PropertyParsingMixin:
         """The last dipole moment, printed in Debye."""
         self.data["dipoles"] = None
         self.data["dipole"] = None
-        i = self._last_index(lambda l: "/D/  (DEBYE)" in l)
+        # With PCM the last table holds the solute and the charges the solvent
+        # places on its surface, which cancel most of the dipole.
+        with_solvent = {
+            k + 1
+            for k, line in enumerate(self.lines)
+            if "INCLUDING PCM SURFACE CHARGES" in line
+        }
+        i = self._last_index(lambda l: "/D/  (DEBYE)" in l, with_solvent)
         if i is None or i + 1 >= len(self.lines):
             return
         try:
@@ -733,6 +745,8 @@ class _PropertyParsingMixin:
         if start is not None:
             mulliken, lowdin = [], []
             for line in self.lines[start + 2 :]:
+                if _POPULATION_ONLY.match(line):
+                    continue
                 match = _POPULATION.match(line)
                 if not match:
                     break

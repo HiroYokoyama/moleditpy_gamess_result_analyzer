@@ -22,18 +22,17 @@ MODialog.get_engine -> the coefficient list of the tree row the user picks
 (MODialog._generate_single_mo, the worker it would start) ->
 BasisSetEngine.evaluate_mo_on_grid. The overlap matrix S is analytic over the
 engine's own basis functions (helpers of test_mo_orthonormality). The tree
-numbers orbitals from 0, as the whole package does: GAMESS's orbital n is the
-row "n-1".
+numbers orbitals from 1, as GAMESS does; the ids behind the rows start at 0.
 
 Measured when written (numpy float64; tolerances are in the tests):
 
 (a) Spins and occupations. UHF: 58 alpha and 58 beta, nothing restricted;
     alpha 0-4 and beta 0-2 hold one electron each, 8 in all. Tree: 116 rows,
-    "4 (a)" HOMO, "5 (a)" LUMO, "3 (a)" HOMO-1, "2 (b)" HOMO, "3 (b)" LUMO,
-    "4 (b)" LUMO+1. ROHF: 58 restricted orbitals, occupations 2, 2, 2, 1, 1,
+    "5 (a)" HOMO, "6 (a)" LUMO, "4 (a)" HOMO-1, "3 (b)" HOMO, "4 (b)" LUMO,
+    "5 (b)" LUMO+1. ROHF: 58 restricted orbitals, occupations 2, 2, 2, 1, 1,
     then 0. Tree: 58 rows; the two singly occupied orbitals show occupation
-    1.00, the higher one "4" as HOMO and "3" as HOMO-1; "2" (2.00) is HOMO-2,
-    "5" LUMO. <S**2>: 2.016 (UHF) and 2.000 (ROHF), ideal 2.
+    1.00, the higher one "5" as HOMO and "4" as HOMO-1; "3" (2.00) is HOMO-2,
+    "6" LUMO. <S**2>: 2.016 (UHF) and 2.000 (ROHF), ideal 2.
 
 (b) C^T S C with the log's coefficients, every element against the rounding
     bound of 6 decimals (_rounding_bound of test_mo_reference_gamess): UHF
@@ -53,8 +52,8 @@ Measured when written (numpy float64; tolerances are in the tests):
 
 (e) The dialog's rows on a 20^3 grid (the molecule +- 4 bohr), against the
     same orbital from the .dat through the same engine: relative L2 (UHF)
-    3 (a) 1.7e-6, 4 (a) 9.2e-7, 5 (a) 1.2e-6, 2 (b) 1.5e-6, 3 (b) 1.4e-6,
-    4 (b) 1.0e-6; (ROHF) 1 2.1e-6, 2 1.8e-6, 3 1.1e-6, 4 1.0e-6, 5 1.6e-6;
+    4 (a) 1.7e-6, 5 (a) 9.2e-7, 6 (a) 1.2e-6, 3 (b) 1.5e-6, 4 (b) 1.4e-6,
+    5 (b) 1.0e-6; (ROHF) 2 2.1e-6, 3 1.8e-6, 4 1.1e-6, 5 1.0e-6, 6 1.6e-6;
     max|diff|/max|ref| at most 4.1e-6. The other spin's .dat orbital of the
     same number, in either phase, is 0.40, 0.37, 0.10, 0.061, 0.40 and 0.36
     away (relative L2); the neighbouring orbitals have |cosine| <= 0.16.
@@ -63,16 +62,16 @@ What the checks catch (each run against a scratch copy of the package with the
 fault put in; the package itself was not changed):
 
 - beta occupations counted against the alpha electrons: (a) 10 electrons,
-  "4 (b)" shown as HOMO and "2 (b)" as HOMO-2.
+  "5 (b)" shown as HOMO and "3 (b)" as HOMO-2.
 - the ALPHA SET and BETA SET headers read the other way round: the beta set
   is lost and the alpha rows draw the beta table, (a), (c) 4.77, (e).
 - the dialog drawing the other spin's coefficients for a row: (e), relative
   L2 0.061 ... 2.
 - the dialog drawing the next orbital for a row: (e), relative L2 1.4.
-- HOMO/LUMO found over both spins together: "2 (b)" shown as HOMO-2 and the
-  empty "4 (b)" as HOMO.
+- HOMO/LUMO found over both spins together: "3 (b)" shown as HOMO-2 and the
+  empty "5 (b)" as HOMO.
 - the ROHF singly occupied orbitals given two electrons: (a) 10 electrons,
-  "3" and "4" shown with 2.00.
+  "4" and "5" shown with 2.00.
 - every Cartesian function normalized as x^L: (b) 7.5e5 times its bound,
   (d) 1.23. (e) does not see it: both sides go through the same engine.
 """
@@ -418,12 +417,12 @@ class TestUHF(_OpenShell, unittest.TestCase):
     energy = -38.9376878645
     s2 = 2.016
     rows: ClassVar[dict] = {
-        "3 (a)": ("3_alpha", "HOMO-1", "1.00"),
-        "4 (a)": ("4_alpha", "HOMO", "1.00"),
-        "5 (a)": ("5_alpha", "LUMO", "0.00"),
-        "2 (b)": ("2_beta", "HOMO", "1.00"),
-        "3 (b)": ("3_beta", "LUMO", "0.00"),
-        "4 (b)": ("4_beta", "LUMO+1", "0.00"),
+        "4 (a)": ("3_alpha", "HOMO-1", "1.00"),
+        "5 (a)": ("4_alpha", "HOMO", "1.00"),
+        "6 (a)": ("5_alpha", "LUMO", "0.00"),
+        "3 (b)": ("2_beta", "HOMO", "1.00"),
+        "4 (b)": ("3_beta", "LUMO", "0.00"),
+        "5 (b)": ("4_beta", "LUMO+1", "0.00"),
     }
 
     def test_five_alpha_and_three_beta_electrons(self):
@@ -466,11 +465,11 @@ class TestROHF(_OpenShell, unittest.TestCase):
     energy = -38.9321132760
     s2 = 2.000
     rows: ClassVar[dict] = {
-        "1": ("1_restricted", "HOMO-3", "2.00"),
-        "2": ("2_restricted", "HOMO-2", "2.00"),
-        "3": ("3_restricted", "HOMO-1", "1.00"),
-        "4": ("4_restricted", "HOMO", "1.00"),
-        "5": ("5_restricted", "LUMO", "0.00"),
+        "2": ("1_restricted", "HOMO-3", "2.00"),
+        "3": ("2_restricted", "HOMO-2", "2.00"),
+        "4": ("3_restricted", "HOMO-1", "1.00"),
+        "5": ("4_restricted", "HOMO", "1.00"),
+        "6": ("5_restricted", "LUMO", "0.00"),
     }
 
     def test_doubly_singly_and_unoccupied(self):

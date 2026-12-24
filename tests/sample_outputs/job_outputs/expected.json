@@ -778,7 +778,7 @@
    "abs_sum": 296742.063761,
    "entries": 4,
    "sum": 296742.063761,
-   "text": 667335600
+   "text": 3660274667
   },
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
@@ -898,7 +898,7 @@
    "abs_sum": 101283.930493,
    "entries": 2,
    "sum": 101283.930493,
-   "text": 1531138465
+   "text": 2539670122
   },
   "termination_status": "Terminated normally",
   "thermal": {
@@ -1012,7 +1012,7 @@
    "abs_sum": 184161.16967,
    "entries": 3,
    "sum": 184161.16967,
-   "text": 1226872065
+   "text": 1827213977
   },
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
@@ -1102,7 +1102,7 @@
    "abs_sum": 221031.377034,
    "entries": 4,
    "sum": 221031.377034,
-   "text": 991543499
+   "text": 559345197
   },
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
@@ -1222,7 +1222,7 @@
    "abs_sum": 165803.714263,
    "entries": 3,
    "sum": 165803.714263,
-   "text": 315708675
+   "text": 3658017474
   },
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
@@ -1335,7 +1335,7 @@
    "abs_sum": 196133.796173,
    "entries": 3,
    "sum": 196133.796173,
-   "text": 3784915460
+   "text": 3194089919
   },
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
@@ -1448,7 +1448,7 @@
    "abs_sum": 376820.50402,
    "entries": 5,
    "sum": 376820.50402,
-   "text": 3812742221
+   "text": 3504185550
   },
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
@@ -1561,7 +1561,7 @@
    "abs_sum": 196133.67876,
    "entries": 3,
    "sum": 196133.67876,
-   "text": 2506555040
+   "text": 1042514939
   },
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
@@ -3091,7 +3091,7 @@
    "abs_sum": 85029.767828,
    "entries": 3,
    "sum": 85029.767828,
-   "text": 2062514216
+   "text": 1026852342
   },
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
@@ -3499,15 +3499,15 @@
    "text": 0
   },
   "dipole": {
-   "abs_sum": 0.285651,
+   "abs_sum": 11.301905,
    "entries": 6,
-   "sum": 0.027366,
+   "sum": -0.002338,
    "text": 982611087
   },
   "dipoles": {
-   "abs_sum": 0.285651,
+   "abs_sum": 11.301905,
    "entries": 6,
-   "sum": 0.027366,
+   "sum": -0.002338,
    "text": 982611087
   },
   "gradients": {
@@ -3607,15 +3607,15 @@
    "text": 0
   },
   "dipole": {
-   "abs_sum": 0.285651,
+   "abs_sum": 11.301905,
    "entries": 6,
-   "sum": 0.027366,
+   "sum": -0.002338,
    "text": 982611087
   },
   "dipoles": {
-   "abs_sum": 0.285651,
+   "abs_sum": 11.301905,
    "entries": 6,
-   "sum": 0.027366,
+   "sum": -0.002338,
    "text": 982611087
   },
   "frequencies": {
@@ -4141,7 +4141,7 @@
    "abs_sum": 38839.738122,
    "entries": 3,
    "sum": 38839.738122,
-   "text": 2288066683
+   "text": 2440515997
   },
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
@@ -4279,7 +4279,7 @@
    "abs_sum": 48481.980435,
    "entries": 2,
    "sum": 48481.980435,
-   "text": 2379585227
+   "text": 641374853
   },
   "termination_status": "Terminated normally",
   "thermal": {
@@ -4931,7 +4931,7 @@
    "abs_sum": 162158.544739,
    "entries": 3,
    "sum": 162158.544739,
-   "text": 1326014989
+   "text": 1589734399
   },
   "termination_status": "Terminated normally",
   "thermal": {
@@ -5051,7 +5051,7 @@
    "abs_sum": 163290.246741,
    "entries": 3,
    "sum": 163290.246741,
-   "text": 213898707
+   "text": 2778072692
   },
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
@@ -5183,7 +5183,7 @@
    "abs_sum": 128541.557668,
    "entries": 3,
    "sum": 128541.557668,
-   "text": 3761776973
+   "text": 2815945786
   },
   "termination_status": "Terminated normally",
   "thermal": {
@@ -5751,7 +5751,7 @@
    "abs_sum": 252935.593214,
    "entries": 4,
    "sum": 252935.593214,
-   "text": 3175624036
+   "text": 2366285351
   },
   "termination_status": "Terminated normally",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",

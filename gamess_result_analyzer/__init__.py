@@ -1,7 +1,7 @@
 """Plugin entry points and metadata for the GAMESS Result Analyzer plugin."""
 
 PLUGIN_NAME = "GAMESS Result Analyzer"
-PLUGIN_VERSION = "2.5.1"
+PLUGIN_VERSION = "2.5.2"
 PLUGIN_AUTHOR = "HiroYokoyama"
 PLUGIN_DESCRIPTION = "Comprehensive analyzer for GAMESS output files (.log, .out). Includes Vibrational, MO, TDDFT, and NMR analysis."
 PLUGIN_TAGS = ["Analysis", "DFT", "File"]
@@ -11,6 +11,7 @@ PLUGIN_DEPENDENCIES = ["rdkit", "PySide6-Essentials", "matplotlib", "Pillow"]
 PLUGIN_OPTIONAL_DEPENDENCIES = []
 
 from PySide6.QtWidgets import QApplication, QMessageBox
+import codecs
 import logging
 
 _context = None  # Stored from initialize() so run() can use the registry API
@@ -136,8 +137,11 @@ def _on_document_reset(context):
 def is_gamess_output(path):
     """Whether the start of *path* identifies it as GAMESS output."""
     # rungms prints a few hundred lines of settings before the program's banner.
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        header = f.read(200000)
+    with open(path, "rb") as f:
+        raw = f.read(400000)
+    # PowerShell 5 writes UTF-16 when output is redirected with ">".
+    utf16 = raw.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE))
+    header = raw.decode("utf-16" if utf16 else "utf-8", errors="ignore")
     return "GAMESS VERSION =" in header or "GAMESS execution script" in header
 
 

@@ -57,12 +57,12 @@ class _MOCase(unittest.TestCase):
         self.dlg.mw = MagicMock()
 
     def _row(self, mo_id):
-        """The tree row whose MO column reads `mo_id`."""
+        """The tree row of the orbital `mo_id`; the MO column counts from 1."""
         tree = self.dlg.tree
         return next(
             tree.topLevelItem(i)
             for i in range(tree.topLevelItemCount())
-            if tree.topLevelItem(i).text(0) == str(mo_id)
+            if tree.topLevelItem(i).text(0) == str(int(mo_id) + 1)
         )
 
     def _select(self, *mo_ids):
@@ -73,7 +73,7 @@ class _MOCase(unittest.TestCase):
     def _cube_for(self, mo_id):
         cube_dir = os.path.join(self.tmp, "job_cubes")
         os.makedirs(cube_dir, exist_ok=True)
-        path = os.path.join(cube_dir, f"job_MO_{mo_id}.cube")
+        path = os.path.join(cube_dir, f"job_MO_{int(mo_id) + 1}.cube")
         with open(path, "w", encoding="utf-8") as fh:
             fh.write("cube")
         return path
@@ -233,16 +233,16 @@ class TestCubesFromAnEarlierRun(_MOCase):
         with patch.object(self.dlg, "show_cube") as show:
             self.dlg.on_item_changed(self._row(1), None)
         show.assert_not_called()
-        self.assertIsNone(self.dlg.cached_cube_path("1"))
-        self.assertFalse(self.dlg._is_cube_cached(self.path))
+        self.assertIsNone(self.dlg.cached_cube_path("2"))
+        self.assertFalse(self.dlg._is_cube_cached(self.path, "2"))
         self.assertEqual(
             self.dlg.describe_cached_cube(self._row(1)), "Not generated yet"
         )
 
     def test_a_newer_cube_is_reused(self):
         os.utime(self.path, (3000, 3000))
-        self.assertEqual(self.dlg.cached_cube_path("1"), self.path)
-        self.assertTrue(self.dlg._is_cube_cached(self.path))
+        self.assertEqual(self.dlg.cached_cube_path("2"), self.path)
+        self.assertTrue(self.dlg._is_cube_cached(self.path, "2"))
 
 
 if __name__ == "__main__":

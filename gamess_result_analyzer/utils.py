@@ -3,8 +3,12 @@
 import json
 import logging
 import os
+import re
 import stat
 import time
+
+# Line 1 of a cube CalcWorker writes: "... Cube File: MO 93_alpha".
+_CUBE_ORBITAL = re.compile(r"\bMO (\d+)(?:_([A-Za-z]+))?\s*$")
 
 # Known dummy / pseudo-atom labels used in GAMESS and other QC output files.
 _DUMMY_SYMBOLS: frozenset[str] = frozenset(
@@ -36,6 +40,59 @@ def cube_is_current(path, source):
         return os.path.getmtime(path) >= os.path.getmtime(source)
     except (OSError, TypeError):
         return True  # no output on disk to compare with
+
+
+def cube_folder(path):
+    """Folder for the cubes of the output *path*: "job_cubes" beside "job.out".
+
+    While the folder also has a "job.log", each gets its own, such as
+    "job.log_cubes"; one could otherwise be drawn with the other's orbitals.
+    """
+    directory, name = os.path.split(path)
+    base, own = os.path.splitext(name)
+    twin = own.lower() in (".log", ".out") and any(
+        ext != own.lower() and os.path.exists(os.path.join(directory, base + ext))
+        for ext in (".log", ".out")
+    )
+    return os.path.join(directory, f"{name if twin else base}_cubes")
+
+
+def mo_number(orbital_id):
+    """GAMESS's 1-based orbital number, as text, for an MO dict's 0-based id."""
+    try:
+        return str(int(orbital_id) + 1)
+    except (TypeError, ValueError):
+        return str(orbital_id)
+
+
+def cube_orbital(path):
+    """(number, spin) that a cube's first comment line names, or None if it names none."""
+    with open(path, "r", encoding="utf-8", errors="replace") as fh:
+        match = _CUBE_ORBITAL.search(fh.readline())
+    if not match:
+        return None
+    return int(match.group(1)), (match.group(2) or "").lower() or None
+
+
+def cube_holds_other_orbital(path, number, spin=None):
+    """Whether a cube's comment names an orbital other than GAMESS's *number*.
+
+    Up to 2.5.1 cubes were named from 0, so the file now named for orbital 5
+    may hold orbital 6; its comment line has always carried the 1-based number.
+    """
+    try:
+        found = cube_orbital(path)
+    except OSError as e:
+        logging.warning("MO: reading the orbital number of cube %s failed: %s", path, e)
+        return False
+    if found is None:
+        return False
+    found_number, found_spin = found
+    if found_number != int(number):
+        return True
+    if spin in ("alpha", "beta") or found_spin in ("alpha", "beta"):
+        return found_spin != spin
+    return False
 
 
 def _replace_with_retry(tmp_path, path, attempts=5, delay=0.05):

@@ -2,6 +2,40 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## 2.5.2 — 2026-12-25
+
+An audit of the whole plugin found 17 points, listed in issue 71. All are fixed here.
+
+### Wrong results
+
+- Jobs with PCM or SMD: the dipole moment shown was that of the molecule together with the charges on the cavity, which nearly cancel it: 0.06 D instead of 2.36 D for water in the test suite. It is now that of the molecule. Check dipole moments read from solvent jobs with 2.5.1 and earlier.
+- Morokuma analysis: the energy shown was that of the last partial SCF. It is now that of the whole complex.
+- `RUNTYP=FFIELD`: the energy shown was that of the last SCF in an applied field. It is now that without a field.
+- `RUNTYP=GRADIENT` with `NUMGRD=.TRUE.` (such as CCSD(T)): the energy, the structure and the orbitals were those of the last displaced geometry. They are now those of the input structure.
+- More than 99 atoms: GAMESS prints two digits of the atom number in the orbital table, so atom 100 and later were read as 0, 1, 2, ... and orbitals were drawn on the wrong atoms.
+- A `.log` and a `.out` of the same name in one folder shared their orbital cubes, so orbitals of one could be drawn for the other. Each now has its own folder, `<job>.log_cubes` and `<job>.out_cubes`. The folder is still `<job>_cubes` when there is only one.
+- `parse` and `summary` commands: an orbital with an occupation close to 0 was taken as the HOMO.
+
+### Changed
+
+- **Orbitals are numbered from 1, as GAMESS prints them**, in the orbital table, the diagram, the names of cube files and the transitions of excited states. They were numbered from 0. MO 8 of the output was "7" in 2.5.1 and earlier. A cube file made before is not used for another orbital: the number inside the file is checked, and the cube is computed again. In the JSON output `id` is still counted from 0, but the transitions have GAMESS's numbers.
+
+### Fixed
+
+- `NPRINT=3`: no charges were read.
+- CIS with `HAMTYP=DETS`: no transitions were read. They are shown with their spin, and the multiplicity of each state is in the window, the report and the CSV.
+- States without any oscillator strength (triplets, spin-flip): they could not be selected in the spectrum and were missing in the CSV.
+- Frequencies computed only at the start of an optimization are announced as such.
+- Optimizations of GAMESS versions up to 2010 had no trajectory, and their frequencies started with the 6 translations and rotations.
+- Charges: colors and labels in the 3D view kept the previous method after another was chosen.
+- Trajectory: the number of the step under the mouse was one too low.
+- Files in UTF-16, as PowerShell writes them with `>`, were not recognised when opened from the main window.
+
+### Verification
+
+- For each point a job was run with GAMESS 2024 R2 or taken from the test suite, and what the plugin shows was compared with the numbers in the output: dipole moments of three solvent jobs (2.469682, 2.435038 and 2.360538 D), a numerical CCSD(T) gradient, a determinant CIS, `NPRINT=3`, and a row of 102 helium atoms for the atom numbers. For the old versions, two public outputs of GAMESS 2006 and 2010 were read (24 and 7 steps).
+- These outputs are part of the tests now, except the two old ones. The values of the other sample outputs were compared before and after: only the dipole moments of the PCM jobs and the numbers in the transitions changed.
+
 ## 2.5.1 — 2026-12-25
 
 An audit of the ORCA Result Analyzer 6.5 was repeated on this plugin. Two of its twelve findings applied here.

@@ -261,6 +261,7 @@ class _ElectronicParsingMixin:
                 break
             if _is_coefficient_header(parts):
                 columns = [int(p) - 1 for p in parts]
+                previous = None
                 expect_energy = True
                 continue
             if expect_energy:
@@ -326,7 +327,11 @@ class _ElectronicParsingMixin:
             return previous[0]
         if not row.group(3):
             return None
-        return int(row.group(3)) - 1
+        # The number has two digits: "HE 0" is atom 100 and "HE 1" the one after.
+        index = int(row.group(3)) - 1
+        while previous is not None and index < previous[0]:
+            index += 100
+        return index
 
     def _note_cartesian(self, orb):
         """Record which Cartesian shells the MO table holds, from its labels."""

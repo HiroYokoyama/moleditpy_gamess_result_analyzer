@@ -397,6 +397,8 @@ class TDDFTDialog(QDialog):
             container.setLayout(row)
             return container
 
+        if item.get("mult") is not None:
+            self._energy_layout.addWidget(_row("Multiplicity:", str(item["mult"])))
         self._energy_layout.addWidget(_row("Energy (eV):", f"{energy_ev:.4f} eV", True))
         self._energy_layout.addWidget(_row("Wavelength:", f"{energy_nm:.2f} nm", True))
         if energy_cm > 0:
@@ -678,6 +680,8 @@ class TDDFTDialog(QDialog):
                     )
 
                     f.write(f"  f (Osc): {fmt_val(f_len)}\n")
+                    if item.get("mult") is not None:
+                        f.write(f"  Multiplicity : {item['mult']}\n")
 
                     f.write("\n  Major Transitions:\n")
 
@@ -756,6 +760,16 @@ class TDDFTDialog(QDialog):
         self.spectrum.data_list = processed_data
         self.spectrum.y_key = "processed_y"
         self.spectrum.y_key_sticks = target_key
+        # Triplets, spin-flip states and EOM-CCSD without CCPRPE have no strength.
+        self.spectrum.keep_zero_sticks = not any(
+            i.get(target_key) for i in self.excitations
+        )
+        mults = {i.get("mult") for i in self.excitations}
+        if self.spectrum.keep_zero_sticks or len(mults) > 1:
+            self.spectrum.stick_extra_columns = [
+                ("state", "State"),
+                ("mult", "Multiplicity"),
+            ]
 
         self.spectrum.y_unit = y_unit_main
         self.spectrum.y_unit_sticks = y_unit_sticks
