@@ -1535,7 +1535,10 @@ class GAMESSResultAnalyzerDialog(QDialog):
                 "natural orbitals of the active space.",
             )
             return
-        self._replace_dialog("dos_dlg", DosDialog(self, orbitals, self.parser.filename))
+        cut = bool(self.parser.data.get("virtual_orbitals_cut"))
+        self._replace_dialog(
+            "dos_dlg", DosDialog(self, orbitals, self.parser.filename, cut)
+        )
 
     def show_nuclei(self):
         """Open the densities, potential and field gradient at the nuclei."""

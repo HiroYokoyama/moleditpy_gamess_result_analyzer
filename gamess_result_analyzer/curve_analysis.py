@@ -109,16 +109,25 @@ class _CurveDialog(QDialog):
             "CSV Files (*.csv)",
         )
         headers, columns = self.curves()
-        rows = [[f"{v:.8g}" for v in row] for row in zip(*columns)]
+        rows = [
+            ["" if np.isnan(v) else f"{v:.8g}" for v in row] for row in zip(*columns)
+        ]
         if path and write_csv(self, path, headers, rows):
             notify(self, f"Data saved to: {os.path.basename(path)}", 5000)
 
 
 class DosDialog(_CurveDialog):
-    """Total density of states of the last orbital list, spin channels mirrored."""
+    """Total density of states of the last orbital list, spin channels mirrored.
 
-    def __init__(self, parent, orbitals, source=None):
+    *cut* says that GAMESS printed the first virtual orbitals only. The density above
+    the last of them is then unknown, not zero, and is left out.
+    """
+
+    cut = False
+
+    def __init__(self, parent, orbitals, source=None, cut=False):
         super().__init__(parent, "Density of States", source, "_dos")
+        self.cut = cut
         self.levels = orbital_levels(orbitals)
         every = [e for spin in self.levels.values() for e in spin]
         occupied = [e for e, occ in every if occ > 0.1]
@@ -137,6 +146,13 @@ class DosDialog(_CurveDialog):
         self.chk_levels.toggled.connect(self.redraw)
         self.controls.addWidget(self.chk_levels)
         self.controls.addStretch()
+        if cut:
+            note = QLabel(
+                "GAMESS printed only the first virtual orbitals, so the DOS ends at "
+                "the last of them. A RUNTYP=ENERGY job prints all."
+            )
+            note.setWordWrap(True)
+            self.root.addWidget(note)
         self._add_buttons()
         self.redraw()
 
@@ -168,8 +184,11 @@ class DosDialog(_CurveDialog):
     def curves(self):
         """Energy, then total and occupied DOS of each spin channel."""
         low, high = sorted((self.spin_min.value(), self.spin_max.value()))
-        grid = np.linspace(low, high if high > low else low + 1.0, 2000)
+        high = high if high > low else low + 1.0
         fwhm = self.spin_fwhm.value()
+        # Ten points per width, or narrow levels fall between the points.
+        count = min(50_000, max(2000, int(10 * (high - low) / fwhm)))
+        grid = np.linspace(low, high, count)
         headers, columns = ["Energy (eV)"], [grid]
         for spin, levels in self.levels.items():
             # A restricted level holds one state of each spin.
@@ -177,8 +196,11 @@ class DosDialog(_CurveDialog):
             name = "" if spin == "restricted" else f" {spin}"
             shifted = [(e - self._origin(), occ) for e, occ in levels]
             headers += [f"DOS{name} (1/eV)", f"Occupied{name} (1/eV)"]
+            total = weight * density_of_states([e for e, _o in shifted], grid, fwhm)
+            if self.cut:
+                total[grid > max(e for e, _o in shifted)] = np.nan
             columns += [
-                weight * density_of_states([e for e, _o in shifted], grid, fwhm),
+                total,
                 density_of_states(
                     [e for e, _o in shifted], grid, fwhm, [o for _e, o in shifted]
                 ),

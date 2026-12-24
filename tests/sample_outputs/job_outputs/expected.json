@@ -74,7 +74,8 @@
   "scf_energy": -76.0642887464,
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "casscf_h2co.out": {
   "atom_ghost": {
@@ -151,7 +152,8 @@
   "scf_energy": -113.8711308379,
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "casscf_nocanon.out": {
   "atom_ghost": {
@@ -228,7 +230,8 @@
   "scf_energy": -113.8711308379,
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "ccsdt.out": {
   "atom_ghost": {
@@ -317,7 +320,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "ERROR",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "ccsdt_hessian.out": {
   "atom_ghost": {
@@ -357,7 +361,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "ERROR",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "ccsdt_hessian_run2.out": {
   "all_gradients": {
@@ -488,7 +493,8 @@
    "sum": -6.477817,
    "text": 1555965634
   },
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "ccsdt_run2.out": {
   "atom_ghost": {
@@ -583,7 +589,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "ch3_nbo.out": {
   "atom_ghost": {
@@ -684,7 +691,8 @@
    "text": 3954006329
   },
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "cis.out": {
   "atom_ghost": {
@@ -773,7 +781,8 @@
    "text": 667335600
   },
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "cis_hess.out": {
   "all_gradients": {
@@ -898,7 +907,8 @@
    "sum": -156.403554,
    "text": 1555965634
   },
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "cis_opt.out": {
   "all_gradients": {
@@ -1005,7 +1015,8 @@
    "text": 1226872065
   },
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "cis_triplet.out": {
   "atom_ghost": {
@@ -1094,7 +1105,8 @@
    "text": 991543499
   },
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "cis_uhf_tddft_opt.out": {
   "all_gradients": {
@@ -1213,7 +1225,8 @@
    "text": 315708675
   },
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "eom_properties.out": {
   "cartesian_d": false,
@@ -1223,7 +1236,8 @@
   "mult": 1,
   "scf_unconverged": false,
   "termination_status": "ERROR",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "eom_properties_run2.out": {
   "atom_ghost": {
@@ -1324,7 +1338,8 @@
    "text": 3784915460
   },
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "eom_symmetry.out": {
   "cartesian_d": false,
@@ -1334,7 +1349,8 @@
   "mult": 1,
   "scf_unconverged": false,
   "termination_status": "ERROR",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "eom_symmetry_run2.out": {
   "atom_ghost": {
@@ -1435,7 +1451,8 @@
    "text": 3812742221
   },
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "eomcc.out": {
   "cartesian_d": false,
@@ -1445,7 +1462,8 @@
   "mult": 1,
   "scf_unconverged": false,
   "termination_status": "ERROR",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "eomcc_serial.out": {
   "atom_ghost": {
@@ -1546,7 +1564,8 @@
    "text": 2506555040
   },
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "fmo_cation.out": {
   "atoms": {
@@ -1587,7 +1606,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "hess_vibanl.out": {
   "all_gradients": {
@@ -1712,7 +1732,8 @@
    "sum": -5.662643,
    "text": 1555965634
   },
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "hexane_irc_run2.out": {
   "atom_ghost": {
@@ -1783,7 +1804,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "ERROR",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "hexane_opt.out": {
   "all_gradients": {
@@ -1872,7 +1894,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "hexane_sad.out": {
   "all_gradients": {
@@ -1961,7 +1984,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "hi_ecp_opt.out": {
   "all_gradients": {
@@ -2092,7 +2116,8 @@
    "sum": 251.091475,
    "text": 1555965634
   },
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "irc_restart.out": {
   "all_gradients": {
@@ -2181,7 +2206,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "mex_singlet_first.out": {
   "atom_ghost": {
@@ -2234,7 +2260,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "mp2_hess.out": {
   "all_gradients": {
@@ -2365,7 +2392,8 @@
    "sum": -6.433358,
    "text": 1555965634
   },
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "mp2_irc.out": {
   "all_gradients": {
@@ -2454,7 +2482,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "mp2_irc_noets.out": {
   "all_gradients": {
@@ -2543,7 +2572,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "mp2_opthss.out": {
   "all_gradients": {
@@ -2680,7 +2710,8 @@
    "sum": -6.439134,
    "text": 1555965634
   },
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "mp2_sad.out": {
   "all_gradients": {
@@ -2817,7 +2848,8 @@
    "sum": -1383.005444,
    "text": 1555965634
   },
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "mp2_sad_run2.out": {
   "all_gradients": {
@@ -2954,7 +2986,8 @@
    "sum": -1383.005444,
    "text": 1555965634
   },
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "mrsf.out": {
   "atom_ghost": {
@@ -3061,7 +3094,8 @@
    "text": 2062514216
   },
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "numgrad_opt.out": {
   "all_gradients": {
@@ -3174,7 +3208,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "opt_hss_ecp.out": {
   "all_gradients": {
@@ -3311,7 +3346,8 @@
    "sum": 253.862794,
    "text": 1555965634
   },
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "opt_nstep.out": {
   "all_gradients": {
@@ -3418,7 +3454,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "pcm_opt.out": {
   "all_gradients": {
@@ -3525,7 +3562,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "ERROR",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "pcm_opt_run2.out": {
   "all_gradients": {
@@ -3656,7 +3694,8 @@
    "sum": -7.179478,
    "text": 1555965634
   },
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "rohf_mp2.out": {
   "atom_ghost": {
@@ -3763,7 +3802,8 @@
    "text": 3954006329
   },
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "rohf_nbo.out": {
   "atom_ghost": {
@@ -3864,7 +3904,8 @@
    "text": 3954006329
   },
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "sad_hf.out": {
   "all_gradients": {
@@ -3995,7 +4036,8 @@
    "sum": -1299.398457,
    "text": 1555965634
   },
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "spnflp.out": {
   "atom_ghost": {
@@ -4102,7 +4144,8 @@
    "text": 2288066683
   },
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "spnflp_hess.out": {
   "all_gradients": {
@@ -4245,7 +4288,8 @@
    "sum": 142.14928,
    "text": 1555965634
   },
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "surface.out": {
   "atom_ghost": {
@@ -4340,7 +4384,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "surface2d.out": {
   "atom_ghost": {
@@ -4380,7 +4425,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "ERROR",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "surface2d_run3.out": {
   "atom_ghost": {
@@ -4481,7 +4527,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "surface_ecp.out": {
   "atom_ghost": {
@@ -4576,7 +4623,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "surface_two_levels.out": {
   "atom_ghost": {
@@ -4671,7 +4719,8 @@
   },
   "scf_unconverged": false,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "surface_unconverged.out": {
   "atom_ghost": {
@@ -4759,7 +4808,8 @@
   },
   "scf_unconverged": true,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "tddft_hess.out": {
   "all_gradients": {
@@ -4890,7 +4940,8 @@
    "sum": -594.904526,
    "text": 1555965634
   },
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "tddft_opt.out": {
   "all_gradients": {
@@ -5003,7 +5054,8 @@
    "text": 213898707
   },
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "tddft_opthss.out": {
   "all_gradients": {
@@ -5140,7 +5192,8 @@
    "sum": -1205.463922,
    "text": 1555965634
   },
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "udft_opthss.out": {
   "all_gradients": {
@@ -5259,7 +5312,8 @@
    "text": 3954006329
   },
   "termination_status": "ERROR",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "udft_opthss_run2.out": {
   "all_gradients": {
@@ -5402,7 +5456,8 @@
    "sum": 139.193033,
    "text": 1555965634
   },
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": true
  },
  "unconv_energy.out": {
   "atom_ghost": {
@@ -5490,7 +5545,8 @@
   },
   "scf_unconverged": true,
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "unconv_opt.out": {
   "atom_ghost": {
@@ -5590,7 +5646,8 @@
    "text": 3954006329
   },
   "termination_status": "ERROR",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  },
  "utddft.out": {
   "atom_ghost": {
@@ -5697,6 +5754,7 @@
    "text": 3175624036
   },
   "termination_status": "Terminated normally",
-  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
+  "version": "GAMESS 15 JUL 2024 (R2 Patch 1)",
+  "virtual_orbitals_cut": false
  }
 }

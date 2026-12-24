@@ -316,6 +316,40 @@ class TestDensityOfStates(unittest.TestCase):
         self.assertAlmostEqual(float(total.sum() * step), 6.0, 6)
         self.assertAlmostEqual(float(occupied.sum() * step), 3.0, 6)
 
+    def _dialog(self, levels, low, high, fwhm, cut=False):
+        dialog = self.curves.DosDialog.__new__(self.curves.DosDialog)
+        dialog.levels, dialog.homo, dialog.cut = {"restricted": levels}, None, cut
+        for name, value in (("spin_min", low), ("spin_max", high), ("spin_fwhm", fwhm)):
+            setattr(dialog, name, MagicMock(value=MagicMock(return_value=value)))
+        dialog.chk_shift = MagicMock(isChecked=MagicMock(return_value=False))
+        return dialog
+
+    def test_dos_ends_with_the_printed_virtual_orbitals(self):
+        """Zero above the last printed level would read as an absence of states."""
+        for name, wanted in (("benzene_opt_hess", True), ("water_rhf_mo", False)):
+            parser = load_standalone_parser("cut_virtuals").GAMESSParser()
+            path = os.path.join(FOLDER, "..", name + ".out")
+            with open(path, encoding="utf-8") as fh:
+                parser.load_from_memory(fh.read(), path)
+            data = parser.data
+            levels = self.curves.orbital_levels(data["orbital_energies"])["restricted"]
+            last = max(e for e, _o in levels)
+            with self.subTest(output=name):
+                self.assertIs(data["virtual_orbitals_cut"], wanted)
+                _headers, columns = self._dialog(
+                    levels, -20, last + 5, 0.5, wanted
+                ).curves()
+                above = columns[0] > last
+                self.assertIs(bool(np.isnan(columns[1][above]).all()), wanted)
+                self.assertFalse(np.isnan(columns[1][~above]).any())
+                self.assertFalse(np.isnan(columns[2]).any())
+
+    def test_narrow_levels_keep_their_height(self):
+        dialog = self._dialog([(-5.00314, 2.0)], -20, 10, 0.01)
+        _headers, columns = dialog.curves()
+        peak = 2.0 * 2.0 * np.sqrt(np.log(2.0) / np.pi) / 0.01
+        self.assertAlmostEqual(columns[1].max() / peak, 1.0, 2)
+
     def test_levels_by_spin(self):
         levels = self.curves.orbital_levels(_data("nuclei")["orbital_energies"])
         self.assertEqual(set(levels), {"alpha", "beta"})

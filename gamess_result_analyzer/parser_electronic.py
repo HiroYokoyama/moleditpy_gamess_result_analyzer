@@ -45,6 +45,13 @@ def _is_coefficient_header(parts):
     return bool(parts) and all(p.isdigit() for p in parts)
 
 
+#: The variation space, printed later, is the smaller of the two with ISPHER=1.
+_ORBITAL_COUNT = re.compile(
+    r"^\s*(?:NUMBER OF CARTESIAN GAUSSIAN BASIS FUNCTIONS|"
+    r"TOTAL NUMBER OF MOS IN VARIATION SPACE)\s*=\s*(\d+)"
+)
+
+
 class _ElectronicParsingMixin:
     """Parsing of orbitals, the basis set and SCF convergence."""
 
@@ -328,6 +335,19 @@ class _ElectronicParsingMixin:
         elif len(orb) == 3 and set(orb) <= set("XYZ"):
             self.data["cartesian_f"] = True
 
+    def _virtual_orbitals_cut(self, entries):
+        """Whether the last table has fewer orbitals than the basis set makes.
+
+        Geometry searches print the occupied ones and a few more.
+        """
+        total = None
+        for line in self.lines:
+            match = _ORBITAL_COUNT.match(line)
+            if match:
+                total = int(match.group(1))
+        spins = [entry[0] for entry in entries]
+        return total is not None and any(spins.count(s) < total for s in set(spins))
+
     def parse_orbital_energies(self):
         """Orbital energies, from the final MO table."""
         self.data["orbital_energies"] = []
@@ -336,6 +356,7 @@ class _ElectronicParsingMixin:
             (mo["spin"], mo["id"], mo["energy"], mo["occ"])
             for mo in self.data.get("mo_coeffs", {}).values()
         ]
+        self.data["virtual_orbitals_cut"] = self._virtual_orbitals_cut(entries)
         for spin, index, energy, occ in sorted(entries, key=lambda e: (e[0], e[1])):
             orb = {
                 "index": index,

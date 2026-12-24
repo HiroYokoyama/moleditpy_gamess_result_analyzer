@@ -77,6 +77,7 @@ class GAMESSParser(
             "rotational_constants": [],  # GHz
             "multipoles": [],  # moments beyond the dipole
             "polarizabilities": [],
+            "virtual_orbitals_cut": False,  # only the first virtual levels printed
             "solvation": None,
             "interaction": [],  # LMOEDA / Morokuma decompositions
             "soc": None,
