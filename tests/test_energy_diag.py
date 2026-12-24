@@ -540,6 +540,8 @@ class TestMousePress(unittest.TestCase):
 
 
 class TestTryLoadCube(unittest.TestCase):
+    """try_load_cube takes the 0-based id; cube files carry GAMESS's id + 1."""
+
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.dir = self._tmp.name
@@ -574,25 +576,25 @@ class TestTryLoadCube(unittest.TestCase):
         host.load_file_by_path.assert_not_called()
 
     def test_finds_restricted_cube_by_mo_index(self):
-        path = self._touch("job_MO_5.cube")
+        path = self._touch("job_MO_6.cube")
         host = self._host()
         self._dialog(host).try_load_cube(5, "HOMO")
         host.load_file_by_path.assert_called_once_with(path)
 
     def test_finds_alpha_cube_via_spin_suffix(self):
-        path = self._touch("job_MO_5_a.cube")
+        path = self._touch("job_MO_6_a.cube")
         host = self._host()
         self._dialog(host).try_load_cube(5, "HOMO", "_A")
         host.load_file_by_path.assert_called_once_with(path)
 
     def test_finds_beta_cube_via_spin_suffix(self):
-        path = self._touch("job_MO_5_b.cube")
+        path = self._touch("job_MO_6_b.cube")
         host = self._host()
         self._dialog(host).try_load_cube(5, "HOMO", "_B")
         host.load_file_by_path.assert_called_once_with(path)
 
     def test_alpha_lookup_ignores_the_beta_file(self):
-        self._touch("job_MO_5_b.cube")
+        self._touch("job_MO_6_b.cube")
         host = self._host()
         with patch.object(E.QMessageBox, "question", return_value="no"):
             self._dialog(host).try_load_cube(5, "HOMO", "_A")
@@ -605,7 +607,7 @@ class TestTryLoadCube(unittest.TestCase):
         host.load_file_by_path.assert_called_once_with(path)
 
     def test_searches_a_cubes_subfolder(self):
-        path = self._touch("job_MO_5.cube", subdir="job_cubes")
+        path = self._touch("job_MO_6.cube", subdir="job_cubes")
         host = self._host()
         self._dialog(host).try_load_cube(5, "HOMO")
         host.load_file_by_path.assert_called_once_with(path)
@@ -690,14 +692,14 @@ class TestCubeLookupStaysWithTheLoadedFile(TestTryLoadCube):
         return host
 
     def test_another_jobs_cube_folder_is_not_searched(self):
-        self._touch("other_MO_5.cube", subdir="other_cubes")
+        self._touch("other_MO_6.cube", subdir="other_cubes")
         host = self._host_for("job.out")
         with patch.object(E.QMessageBox, "question", return_value="no"):
             self._dialog(host).try_load_cube(5, "HOMO")
         host.load_file_by_path.assert_not_called()
 
     def test_the_loaded_files_own_cube_folder_is_searched(self):
-        path = self._touch("job_MO_5.cube", subdir="job_cubes")
+        path = self._touch("job_MO_6.cube", subdir="job_cubes")
         host = self._host_for("job.out")
         self._dialog(host).try_load_cube(5, "HOMO")
         host.load_file_by_path.assert_called_once_with(path)
@@ -714,7 +716,7 @@ class TestDoubleClickReset(unittest.TestCase):
 
 class TestSharedDirectoryCubeProvenance(TestCubeLookupStaysWithTheLoadedFile):
     def test_foreign_cube_in_result_directory_is_not_loaded(self):
-        self._touch("other_MO_5.cube")
+        self._touch("other_MO_6.cube")
         self._touch("005_HOMO.cube")
         host = self._host_for("current.out")
         with patch.object(
@@ -725,14 +727,14 @@ class TestSharedDirectoryCubeProvenance(TestCubeLookupStaysWithTheLoadedFile):
         host.generate_specific_orbital.assert_called_once_with(5, "HOMO", "")
 
     def test_exact_current_cube_wins_over_foreign_file(self):
-        self._touch("other_MO_5.cube")
-        path = self._touch("current_MO_5.cube")
+        self._touch("other_MO_6.cube")
+        path = self._touch("current_MO_6.cube")
         host = self._host_for("current.out")
         self._dialog(host).try_load_cube(5, "HOMO")
         host.load_file_by_path.assert_called_once_with(path)
 
     def test_restricted_request_does_not_load_spin_cube(self):
-        self._touch("current_MO_5_b.cube")
+        self._touch("current_MO_6_b.cube")
         host = self._host_for("current.out")
         with patch.object(E.QMessageBox, "question", return_value="no"):
             self._dialog(host).try_load_cube(5, "HOMO")

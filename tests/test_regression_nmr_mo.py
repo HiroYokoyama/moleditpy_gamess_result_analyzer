@@ -24,6 +24,18 @@ from unittest.mock import MagicMock
 _SRC_DIR = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 
 
+def _add_mo_helpers(stub):
+    """Give a utils stub the real cube and orbital-number helpers mo_analysis imports."""
+    spec = importlib.util.spec_from_file_location(
+        "gamess_utils_for_stubs",
+        os.path.join(_SRC_DIR, "gamess_result_analyzer", "utils.py"),
+    )
+    real = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(real)
+    for name in ("cube_folder", "cube_holds_other_orbital", "mo_number"):
+        setattr(stub, name, getattr(real, name))
+
+
 # ---------------------------------------------------------------------------
 # Shared stub helpers
 # ---------------------------------------------------------------------------
@@ -318,7 +330,10 @@ def _install_nmr_stubs():
     _utils_mod = types.ModuleType("gamess_result_analyzer.utils")
     _utils_mod.get_default_export_path = MagicMock(return_value="")
     _utils_mod.clear_atom_color_overrides = MagicMock()
-    _utils_mod.cube_is_current = lambda path, source: bool(path) and os.path.exists(path)
+    _utils_mod.cube_is_current = lambda path, source: (
+        bool(path) and os.path.exists(path)
+    )
+    _add_mo_helpers(_utils_mod)
 
     def _save_json_atomic(path, data, indent=2):
         import json as _json
@@ -598,6 +613,7 @@ def _install_mo_stubs():
     _utils_mo.get_default_export_path = MagicMock(return_value="")
     _utils_mo.clear_atom_color_overrides = MagicMock()
     _utils_mo.cube_is_current = lambda path, source: bool(path) and os.path.exists(path)
+    _add_mo_helpers(_utils_mo)
     sys.modules.setdefault("gamess_result_analyzer.utils", _utils_mo)
 
     sys.modules[marker] = types.ModuleType(marker)

@@ -50,6 +50,8 @@ class SpectrumWidget(QWidget):
         self.x_unit = x_unit
         self.y_unit = y_unit
         self.y_unit_sticks = "Intensity"  # Default for dual axis stick labels
+        #: Whether the stick CSV lists points of zero intensity too.
+        self.keep_zero_sticks = False
         self.stick_extra_columns = []  # (key, header) pairs added to the sticks CSV
         self.sigma = sigma
         self.invert_x = invert_x
@@ -269,7 +271,7 @@ class SpectrumWidget(QWidget):
         for item in self.data_list:
             x = item.get(self.x_key, 0.0)
             y = item.get(stick_key, 0.0)
-            if abs(y) > 1e-12:
+            if self.keep_zero_sticks or abs(y) > 1e-12:
                 extra = [item.get(key, "") for key, _ in self.stick_extra_columns]
                 points.append((x, y, extra))
 
@@ -359,7 +361,16 @@ class SpectrumWidget(QWidget):
                 if abs(y) > 1e-12:
                     stick_points.append((x, y))
 
-            if not gamess_points and not stick_points:
+            # Points of zero intensity (dark or spin-forbidden states) still get
+            # markers to click on, so they set the range when nothing else does.
+            marker_points = []
+            if self.show_markers:
+                for item in self.data_list:
+                    x = item.get(self.x_key)
+                    if isinstance(x, (int, float)) and not isinstance(x, bool):
+                        marker_points.append((x, 0.0))
+
+            if not gamess_points and not stick_points and not marker_points:
                 self.canvas.axes.text(
                     0.5,
                     0.5,
@@ -372,7 +383,7 @@ class SpectrumWidget(QWidget):
                 return
 
             # Use GAMESS points for X range if available, else Stick points
-            pts_for_range = gamess_points if gamess_points else stick_points
+            pts_for_range = gamess_points or stick_points or marker_points
 
             xs = [p[0] for p in pts_for_range]
             # ys not needed here for range

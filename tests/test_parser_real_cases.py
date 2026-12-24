@@ -285,7 +285,7 @@ class TestExcitedStatesOfOtherMethods(unittest.TestCase):
         self.assertEqual(
             [s["osc"] for s in states], [0.0, 0.001254, 0.209472, 0.370860]
         )
-        self.assertIn("7 -> 8 (coeff: 0.98327477)", states[0]["transitions"])
+        self.assertIn("8 -> 9 (coeff: 0.98327477)", states[0]["transitions"])
 
     def test_unrestricted_tddft_states_have_no_symmetry_label(self):
         # ch3_utddft.out: "5   7  (ALP)  0.139207" and "4   5  (BET)  -0.989200"
@@ -296,7 +296,7 @@ class TestExcitedStatesOfOtherMethods(unittest.TestCase):
         self.assertAlmostEqual(states[2]["osc"], 0.000676, places=6)
         self.assertEqual(
             states[0]["transitions"][:2],
-            ["4a -> 6a (coeff: 0.139207)", "3b -> 4b (coeff: -0.989200)"],
+            ["5a -> 7a (coeff: 0.139207)", "4b -> 5b (coeff: -0.989200)"],
         )
 
     def test_eom_ccsd_states_have_no_oscillator_strength(self):
@@ -306,7 +306,7 @@ class TestExcitedStatesOfOtherMethods(unittest.TestCase):
             self.assertNotIn("osc", state)
         self.assertEqual(
             states[1]["transitions"],
-            ["5 -> 8 (coeff: 0.6719172982)", "5 -> 12 (coeff: 0.0811733639)"],
+            ["6 -> 9 (coeff: 0.6719172982)", "6 -> 13 (coeff: 0.0811733639)"],
         )
 
     def test_a_cis_job_shows_the_charges_and_dipole_of_its_scf_energy(self):
@@ -360,7 +360,7 @@ class TestExcitedStatesOfOtherMethods(unittest.TestCase):
             self.assertAlmostEqual(state["energy_ev"], ev, delta=6e-4)
         self.assertEqual([s["osc"] for s in states], [0.0016, 0.0025, 0.0])
         self.assertEqual({s["mult"] for s in states}, {1})
-        self.assertIn("3a -> 4b (coeff: 0.970557)", states[1]["transitions"])
+        self.assertIn("4a -> 5b (coeff: 0.970557)", states[1]["transitions"])
         self.assertEqual(data["spin_s2"]["actual"], 2.0)
 
     def test_spin_flip_states_have_no_strength(self):
@@ -373,7 +373,7 @@ class TestExcitedStatesOfOtherMethods(unittest.TestCase):
         self.assertEqual([s["s2"] for s in states], [0.0038, 0.0088, 0.0155])
         self.assertEqual({s["mult"] for s in states}, {None})
         self.assertFalse([s for s in states if "osc" in s])
-        self.assertIn("4a -> 3b (coeff: -0.975117)", states[0]["transitions"])
+        self.assertIn("5a -> 4b (coeff: -0.975117)", states[0]["transitions"])
         self.assertEqual(data["spin_s2"]["actual"], 2.0)
 
     def test_a_strength_between_excited_states_is_not_the_last_states(self):

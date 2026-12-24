@@ -157,7 +157,9 @@ other test modules stub out.
 
 Match what `parser.py` actually produces, or tests pass against fiction:
 
-- MO dicts are keyed `"0_alpha"` but carry a numeric `"id"`.
+- MO dicts are keyed `"0_alpha"` but carry a numeric `"id"`, both from 0. What the
+  user sees (tree rows, cube names `<job>_MO_<id+1>.cube`, TD-DFT transitions) is
+  GAMESS's number, from 1: use `utils.mo_number`.
 - Convergence entries store the raw GAMESS verdict string (`"YES"`/`"NO"`), not a
   bool.
 - `spin_s2` is a dict (`actual`/`ideal`/`contamination`), not a float. It is set

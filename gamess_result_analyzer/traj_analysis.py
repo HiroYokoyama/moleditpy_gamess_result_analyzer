@@ -845,9 +845,9 @@ class TrajectoryResultDialog(QDialog):
                     coord_txt += "\n"
 
                 if self.show_relative:
-                    text = f"Step {idx}\n{coord_txt}{val:.8f} {self.current_unit}\n(Abs: {abs_h:.10f} Eh)"
+                    text = f"Step {idx + 1}\n{coord_txt}{val:.8f} {self.current_unit}\n(Abs: {abs_h:.10f} Eh)"
                 else:
-                    text = f"Step {idx}\n{coord_txt}{val:.8f} {self.current_unit}"
+                    text = f"Step {idx + 1}\n{coord_txt}{val:.8f} {self.current_unit}"
                 self.annot.set_text(text)
                 self.annot.set_visible(True)
                 self.canvas.draw_idle()

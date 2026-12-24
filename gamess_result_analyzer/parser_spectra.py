@@ -15,7 +15,7 @@ EV_NM = 1239.841984
 #: km/mol per Debye**2/(amu*Angstrom**2), the unit GAMESS prints IR intensity in
 IR_TO_KM_MOL = 42.2561
 
-_SKIPPED_MODES = re.compile(r"MODES\s+(\d+) TO\s+(\d+) ARE TAKEN AS ROTATIONS")
+_SKIPPED_MODES = re.compile(r"MODES\s+(\d+) TO\s*(\d+) ARE TAKEN AS ROTATIONS")
 _MODE_ATOM = re.compile(r"^\s*\d+\s+[A-Za-z]\S*\s+X\s+(.+)$")
 _MODE_AXIS = re.compile(r"^\s+([YZ])\s+(.+)$")
 _FINAL_ENERGY = re.compile(r"^\s*FINAL\s+\S+\s+ENERGY IS\s+(-?\d+\.\d+)")
@@ -49,7 +49,8 @@ _CIS_ROW = re.compile(
 _CIS_STATE = re.compile(r"^\s*EXCITED STATE\s+(\d+)\s+ENERGY=\s*(-?\d+\.\d+)")
 _ROOT = re.compile(r"^\s*NSTATE\s*=\s*\d+\s+IROOT\s*=\s*(\d+)")
 _TDDFT_SELECTED = re.compile(r"^\s*SELECTING EXCITED STATE\s.*?\bE=\s*(-?\d+\.\d+)")
-_CIS_AMPLITUDE = re.compile(r"^\s*(\d+)\s+(\d+)\s+(-?\d+\.\d+)\s*$")
+#: "ALPHA" or "BETA" leads the row with HAMTYP=DETS
+_CIS_AMPLITUDE = re.compile(r"^\s*(?:(ALPHA|BETA)\s+)?(\d+)\s+(\d+)\s+(-?\d+\.\d+)\s*$")
 _CIS_TRANSITION = re.compile(
     r"^\s*TRANSITION FROM THE GROUND STATE TO EXCITED STATE\s+(\d+)"
 )
@@ -476,11 +477,10 @@ class _SpectraParsingMixin:
                 continue
             amplitude = _AMPLITUDE.match(line)
             if amplitude and current is not None:
-                # GAMESS prints orbitals from 1; the MO table numbers them from 0.
                 spin = {"ALP": "a", "BET": "b"}.get(amplitude.group(3), "")
                 current["transitions"].append(
-                    f"{int(amplitude.group(1)) - 1}{spin} -> "
-                    f"{int(amplitude.group(2)) - 1}{spin} "
+                    f"{amplitude.group(1)}{spin} -> "
+                    f"{amplitude.group(2)}{spin} "
                     f"(coeff: {amplitude.group(4)})"
                 )
         self.data["tddft"] = [states[k] for k in sorted(states)]
@@ -523,9 +523,10 @@ class _SpectraParsingMixin:
                 continue
             match = _CIS_AMPLITUDE.match(line)
             if match and current is not None:
+                spin = (match.group(1) or "")[:1].lower()
                 current["transitions"].append(
-                    f"{int(match.group(1)) - 1} -> {int(match.group(2)) - 1} "
-                    f"(coeff: {match.group(3)})"
+                    f"{match.group(2)}{spin} -> {match.group(3)}{spin} "
+                    f"(coeff: {match.group(4)})"
                 )
         current = None
         for line in self.lines[tables[-1] :]:
@@ -555,8 +556,7 @@ class _SpectraParsingMixin:
             match = _EOM_AMPLITUDE.match(line)
             if match:
                 pending.append(
-                    f"{int(match.group(2)) - 1} -> {int(match.group(3)) - 1} "
-                    f"(coeff: {match.group(1)})"
+                    f"{match.group(2)} -> {match.group(3)} (coeff: {match.group(1)})"
                 )
                 continue
             match = _EOM_SYMMETRY.match(line)
@@ -654,8 +654,7 @@ class _SpectraParsingMixin:
             match = _SPIN_FLIP_AMPLITUDE.match(line)
             if match and current is not None:
                 current.append(
-                    f"{int(match.group(2)) - 1}a -> {int(match.group(3)) - 1}b "
-                    f"(coeff: {match.group(1)})"
+                    f"{match.group(2)}a -> {match.group(3)}b (coeff: {match.group(1)})"
                 )
         mult = self._tddft_multiplicity(tables[-1])
         states, lowest = [], None

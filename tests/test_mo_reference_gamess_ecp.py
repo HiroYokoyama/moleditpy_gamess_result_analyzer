@@ -24,9 +24,9 @@ used: each warned shell's printed coefficients are its input coefficients
 times the factor in the warning (checked below: to 1.2e-8 relatively). Built from the raw
 input coefficients instead, the basis is not the one the vectors belong to.
 
-The tree numbers orbitals from 0, as the whole package does: GAMESS's HOMO 13
-and LUMO 14 are the rows "12" and "13". HI's HOMO is one of the degenerate
-pair of iodine p-pi lone pairs (rows "11" and "12", both -0.2791 Eh); any
+The tree numbers orbitals from 1, as GAMESS does: GAMESS's HOMO 13
+and LUMO 14 are the rows "13" and "14". HI's HOMO is one of the degenerate
+pair of iodine p-pi lone pairs (rows "12" and "13", both -0.2791 Eh); any
 rotation within the pair is as good an eigenvector, and GAMESS and ORCA did
 not pick the same one.
 
@@ -36,8 +36,8 @@ Measured when written (numpy float64; tolerances are in the tests):
     53.0, which the parser reads as iodine (ORCA's cube prints the
     ECP-reduced 25.0 in its charge column instead). The occupied-orbital
     count is the "KEPT IS" one, 13, not the 27 printed before the ECP
-    removes the core: 26 electrons, occupations 2.0 for rows 0-12. Tree: 56
-    rows, "12" HOMO, "11" HOMO-1, "13" LUMO, "14" LUMO+1.
+    removes the core: 26 electrons, occupations 2.0 for rows 1-13. Tree: 56
+    rows, "13" HOMO, "12" HOMO-1, "14" LUMO, "15" LUMO+1.
 
 (b) C^T S C with the log's coefficients: max |dev| 2.31e-6, 0.73 of the
     6-decimal rounding bound.
@@ -61,21 +61,21 @@ Measured when written (numpy float64; tolerances are in the tests):
 (f) Against ORCA, on all 64000 points of each cube (box steps reconstructed
     as (extent + 14)/39 bohr; the printed 6-decimal steps give the same
     numbers to two digits), with the phase that overlaps positively:
-      LUMO, row "13" against ORCA MO 13: 1 - cosine 5.2e-7, relative L2
+      LUMO, row "14" against ORCA MO 13: 1 - cosine 5.2e-7, relative L2
       1.02e-3, max|diff|/max|cube| 9.8e-4 (phase +1).
-      HOMO, row "12" against ORCA MO 12 directly: 1 - cosine 0.84, another
-      rotation of the degenerate pair. The cube lies in the span of rows "11"
-      and "12": least-squares residual 1.8e-4, coefficients (0.9865,
+      HOMO, row "13" against ORCA MO 12 directly: 1 - cosine 0.84, another
+      rotation of the degenerate pair. The cube lies in the span of rows "12"
+      and "13": least-squares residual 1.8e-4, coefficients (0.9865,
       -0.1638), norm 0.999999.
-    Negative controls: the HOMO row "12" and the LUMO+1 row "14" against
-    the LUMO cube give 1 - cosine 1.0 and 0.998; the pair "11", "12" fitted
-    to the LUMO cube and "13", "14" to the HOMO cube leave residual 1.0.
+    Negative controls: the HOMO row "13" and the LUMO+1 row "15" against
+    the LUMO cube give 1 - cosine 1.0 and 0.998; the pair "12", "13" fitted
+    to the LUMO cube and "14", "15" to the HOMO cube leave residual 1.0.
 
 What the checks catch (each run against a scratch copy of the package with the
 fault put in; the package itself was not changed):
 
 - the first occupied-orbital count (27) taken instead of the "KEPT IS" one:
-  (a) 54 electrons, "26" shown as HOMO and "13" as HOMO-13.
+  (a) 54 electrons, "27" shown as HOMO and "14" as HOMO-13.
 - every Cartesian function normalized as x^L (I has d and f shells): (b)
   1.3e7 times its bound, (d) 0.93, (f) LUMO 1 - cosine 1.1e-4 and relative
   L2 1.6e-2, HOMO span residual 1.05e-2.
@@ -213,7 +213,7 @@ class TestHydrogenIodide(unittest.TestCase):
         cls.vec = R.read_vec(cls.dat_text, _N_BASIS)
         cls.mos, cls.C = R.orbitals(cls.data, "restricted")
         cls.workers = {
-            row: R.capture_worker(cls.dialog, row) for row in ("11", "12", "13", "14")
+            row: R.capture_worker(cls.dialog, row) for row in ("12", "13", "14", "15")
         }
 
     @classmethod
@@ -264,11 +264,11 @@ class TestHydrogenIodide(unittest.TestCase):
     def test_tree_rows(self):
         self.assertEqual(len(self.tree), _N_MO)
         expected = {
-            "10": ("10_restricted", "HOMO-2", "2.00"),
-            "11": ("11_restricted", "HOMO-1", "2.00"),
-            "12": ("12_restricted", "HOMO", "2.00"),
-            "13": ("13_restricted", "LUMO", "0.00"),
-            "14": ("14_restricted", "LUMO+1", "0.00"),
+            "11": ("10_restricted", "HOMO-2", "2.00"),
+            "12": ("11_restricted", "HOMO-1", "2.00"),
+            "13": ("12_restricted", "HOMO", "2.00"),
+            "14": ("13_restricted", "LUMO", "0.00"),
+            "15": ("14_restricted", "LUMO+1", "0.00"),
         }
         for row, values in expected.items():
             with self.subTest(row=row):
@@ -285,7 +285,7 @@ class TestHydrogenIodide(unittest.TestCase):
         for row, worker in self.workers.items():
             with self.subTest(row=row):
                 self.assertEqual(worker["engine"].n_basis, _N_BASIS)
-                np.testing.assert_array_equal(worker["coeffs"], self.C[:, int(row)])
+                np.testing.assert_array_equal(worker["coeffs"], self.C[:, int(row) - 1])
 
     def test_orthonormal_to_printed_precision(self):
         # measured 2.31e-6, 0.73 of the bound
@@ -353,7 +353,7 @@ class TestHydrogenIodide(unittest.TestCase):
         ):
             with self.subTest(grid=name):
                 grid = cube_points(cube["origin"], axes, cube["counts"])
-                drawn, _ = signed(self._draw("13", grid), cube["values"])
+                drawn, _ = signed(self._draw("14", grid), cube["values"])
                 found = R.compare(drawn, cube["values"])
                 # measured 1 - cos 5.2e-7, relative L2 1.0e-3, max 9.8e-4
                 self.assertLess(found["one_minus_cos"], _LUMO_ONE_MINUS_COS, found)
@@ -364,11 +364,11 @@ class TestHydrogenIodide(unittest.TestCase):
         cube = read_cube(os.path.join(_ORCA, "hi_ecp_mo13.cube.gz"))
         self.assertEqual(cube["orbitals"], [12])
         grid = cube_points(cube["origin"], unrounded_axes(cube), cube["counts"])
-        drawn, _ = signed(self._draw("12", grid), cube["values"])
+        drawn, _ = signed(self._draw("13", grid), cube["values"])
         # Another rotation of the degenerate pair: measured 1 - cos 0.84.
         self.assertGreater(R.compare(drawn, cube["values"])["one_minus_cos"], 1e-3)
         coefficients, residual = span_fit(
-            [self._draw("11", grid), self._draw("12", grid)], cube["values"]
+            [self._draw("12", grid), self._draw("13", grid)], cube["values"]
         )
         # measured residual 1.8e-4, coefficients (0.9865, -0.1638), norm 0.999999
         self.assertLess(residual, _HOMO_SPAN_RESIDUAL)
@@ -379,21 +379,21 @@ class TestHydrogenIodide(unittest.TestCase):
         homo = read_cube(os.path.join(_ORCA, "hi_ecp_mo13.cube.gz"))
         lumo_grid = cube_points(lumo["origin"], unrounded_axes(lumo), lumo["counts"])
         homo_grid = cube_points(homo["origin"], unrounded_axes(homo), homo["counts"])
-        for row in ("12", "14"):
+        for row in ("13", "15"):
             with self.subTest(row=row, cube="LUMO"):
                 drawn, _ = signed(self._draw(row, lumo_grid), lumo["values"])
                 self.assertGreater(
                     R.compare(drawn, lumo["values"])["one_minus_cos"], _WRONG
                 )
-        with self.subTest(row="11 and 12", cube="LUMO"):
+        with self.subTest(row="12 and 13", cube="LUMO"):
             _, residual = span_fit(
-                [self._draw("11", lumo_grid), self._draw("12", lumo_grid)],
+                [self._draw("12", lumo_grid), self._draw("13", lumo_grid)],
                 lumo["values"],
             )
             self.assertGreater(residual, _WRONG)
-        with self.subTest(row="13 and 14", cube="HOMO"):
+        with self.subTest(row="14 and 15", cube="HOMO"):
             _, residual = span_fit(
-                [self._draw("13", homo_grid), self._draw("14", homo_grid)],
+                [self._draw("14", homo_grid), self._draw("15", homo_grid)],
                 homo["values"],
             )
             self.assertGreater(residual, _WRONG)

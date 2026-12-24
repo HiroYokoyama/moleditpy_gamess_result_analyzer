@@ -567,6 +567,20 @@ class FrequencyDialog(QDialog):
             self.combo_freq_set.currentIndexChanged.connect(self.on_freq_set_changed)
             fset_layout.addWidget(self.combo_freq_set, 1)
             list_layout.addLayout(fset_layout)
+        elif self.frequency_sets:
+            only = self.frequency_sets[0]
+            if only.get("opt_step") is not None and not only.get("is_final"):
+                warning = QLabel(
+                    "These are the frequencies of the "
+                    + (
+                        f"structure at search point {only['opt_step']}"
+                        if only["opt_step"]
+                        else "starting structure"
+                    )
+                    + ", not of the optimized one."
+                )
+                warning.setWordWrap(True)
+                list_layout.addWidget(warning)
 
         # Preset row
         preset_layout = QHBoxLayout()

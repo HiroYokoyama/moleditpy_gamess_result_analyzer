@@ -4,6 +4,7 @@ from ._qt_callbacks import connect_queued
 
 import csv
 import os
+import re
 import tempfile
 import numpy as np
 from PySide6.QtWidgets import (
@@ -33,7 +34,14 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QBrush
-from .utils import cube_is_current, get_default_export_path, notify
+from .utils import (
+    cube_folder,
+    cube_holds_other_orbital,
+    cube_is_current,
+    get_default_export_path,
+    mo_number,
+    notify,
+)
 from .settings import load_section, save_section
 import logging
 
@@ -135,9 +143,8 @@ class MODialog(QDialog):
         parser = self.parent_dlg.parser
         if hasattr(parser, "filename") and parser.filename:
             fpath = parser.filename
-            base_dir = os.path.dirname(fpath)
             filename_base = os.path.splitext(os.path.basename(fpath))[0]
-            out_dir = os.path.join(base_dir, f"{filename_base}_cubes")
+            out_dir = cube_folder(fpath)
 
             # Just return the path, don't create dir here (lazy creation requested)
             # Sanitize display ID (which might contain "1 (a)")
@@ -157,6 +164,23 @@ class MODialog(QDialog):
             return os.path.join(out_dir, f"{filename_base}_MO_{safe_id}.cube")
         return None
 
+    @staticmethod
+    def _stale_cube(path, display_id):
+        """Whether the cube at *path* holds another orbital than the row *display_id*."""
+        match = re.match(r"\s*(\d+)\s*(?:\((a|b)\))?", str(display_id))
+        if not match:
+            return False
+        spin = {"a": "alpha", "b": "beta"}.get(match.group(2))
+        if cube_holds_other_orbital(path, int(match.group(1)), spin):
+            logging.info(
+                "MO: cube %s holds another orbital than MO %s (named from 0 "
+                "before 2.5.2); it will be regenerated",
+                path,
+                display_id,
+            )
+            return True
+        return False
+
     def _output_path(self):
         """Path of the output file the orbitals were read from, or None."""
         return getattr(getattr(self.parent_dlg, "parser", None), "filename", None)
@@ -164,7 +188,9 @@ class MODialog(QDialog):
     def cached_cube_path(self, display_id):
         """The up-to-date cube file already written for the row *display_id*, or None."""
         path = self.get_cube_path(display_id)
-        return path if cube_is_current(path, self._output_path()) else None
+        if not cube_is_current(path, self._output_path()):
+            return None
+        return None if self._stale_cube(path, display_id) else path
 
     def setup_ui(self):
         """Build the orbital tree, visualization controls and action buttons."""
@@ -471,7 +497,8 @@ class MODialog(QDialog):
             if spin in spin_homo_idx:
                 h = spin_homo_idx[spin]
 
-            display_id = str(mo_idx_val)
+            # GAMESS numbers orbitals from 1.
+            display_id = mo_number(mo_idx_val)
 
             label_id = display_id
             if spin == "alpha":
@@ -902,7 +929,7 @@ class MODialog(QDialog):
             it += 1
 
         if display_id is None:
-            display_id = str(mo_data.get("id", key))
+            display_id = mo_number(mo_data.get("id", key))
             spin = mo_data.get("spin", "")
             if spin == "alpha":
                 display_id += " (a)"
@@ -986,10 +1013,12 @@ class MODialog(QDialog):
 
         return (display_id, engine, dense_vec, out_path)
 
-    def _is_cube_cached(self, out_path):
+    def _is_cube_cached(self, out_path, display_id):
         """Whether *out_path* can be reused without recomputing."""
-        return not getattr(self, "generation_force", False) and cube_is_current(
-            out_path, self._output_path()
+        return (
+            not getattr(self, "generation_force", False)
+            and cube_is_current(out_path, self._output_path())
+            and not self._stale_cube(out_path, display_id)
         )
 
     def _ensure_progress_dialog(self, label_text):
@@ -1084,7 +1113,7 @@ class MODialog(QDialog):
             if prepared is None:
                 continue
             display_id, engine, dense_vec, out_path = prepared
-            if self._is_cube_cached(out_path):
+            if self._is_cube_cached(out_path, display_id):
                 self._highlight_mo_item(key)
                 last_cached_path = out_path
                 if not getattr(self, "generation_silent", False):
@@ -1175,7 +1204,7 @@ class MODialog(QDialog):
         if not getattr(self, "generation_silent", False):
             self.last_cube_path = out_path
 
-        if self._is_cube_cached(out_path):
+        if self._is_cube_cached(out_path, display_id):
             self._display_cube(out_path)
             self._highlight_mo_item(key)
 
@@ -1596,10 +1625,7 @@ class MODialog(QDialog):
             ):
                 res_dir = os.path.dirname(self.parent_dlg.parser.filename)
                 # Check for dedicated cube dir?
-                base = os.path.splitext(
-                    os.path.basename(self.parent_dlg.parser.filename)
-                )[0]
-                cube_dir = os.path.join(res_dir, f"{base}_cubes")
+                cube_dir = cube_folder(self.parent_dlg.parser.filename)
                 if os.path.exists(cube_dir):
                     res_dir = cube_dir
 
@@ -1724,5 +1750,7 @@ class MODialog(QDialog):
                 it += 1
         else:
             QMessageBox.warning(
-                self, "Error", f"Could not find MO for Index {index} ({target_spin})"
+                self,
+                "Error",
+                f"Could not find MO {mo_number(index)} ({target_spin})",
             )

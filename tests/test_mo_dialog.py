@@ -103,10 +103,10 @@ class TestOrbitalList(_MOCase):
         self.assertEqual(self.dlg.tree.topLevelItemCount(), 4)
 
     def test_highest_energy_orbital_is_listed_first(self):
-        self.assertEqual(self._ids()[0], "3")
+        self.assertEqual(self._ids()[0], "4")
 
     def test_orbitals_are_listed_in_descending_order(self):
-        self.assertEqual(self._ids(), ["3", "2", "1", "0"])
+        self.assertEqual(self._ids(), ["4", "3", "2", "1"])
 
     def test_the_frontier_orbitals_are_labelled(self):
         labels = self._labels()
@@ -116,12 +116,12 @@ class TestOrbitalList(_MOCase):
     def test_homo_is_the_highest_occupied(self):
         rows = self._rows()
         homo = next(r for r in rows if r[1] == "HOMO")
-        self.assertEqual(homo[0], "1")
+        self.assertEqual(homo[0], "2")
 
     def test_lumo_is_the_lowest_virtual(self):
         rows = self._rows()
         lumo = next(r for r in rows if r[1] == "LUMO")
-        self.assertEqual(lumo[0], "2")
+        self.assertEqual(lumo[0], "3")
 
     def test_deeper_orbitals_are_numbered_below_homo(self):
         self.assertIn("HOMO-1", self._labels())
@@ -145,7 +145,7 @@ class TestOrbitalList(_MOCase):
             for i in range(dlg.tree.topLevelItemCount())
         ]
         homo = next(r for r in rows if r[1] == "HOMO")
-        self.assertEqual(homo[0], "2")
+        self.assertEqual(homo[0], "3")
 
     def test_occupancy_is_shown_to_two_decimals(self):
         rows = self._rows()
@@ -216,13 +216,13 @@ class TestUnrestrictedList(_MOCase):
     def test_each_spin_channel_gets_its_own_frontier_labels(self):
         rows = self._rows()
         homos = {r[0] for r in rows if r[1] == "HOMO"}
-        # alpha HOMO is orbital 1, beta HOMO is orbital 0
-        self.assertEqual(homos, {"1 (a)", "0 (b)"})
+        # alpha HOMO is orbital 2, beta HOMO is orbital 1
+        self.assertEqual(homos, {"2 (a)", "1 (b)"})
 
     def test_each_spin_channel_gets_its_own_lumo(self):
         rows = self._rows()
         lumos = {r[0] for r in rows if r[1] == "LUMO"}
-        self.assertEqual(lumos, {"2 (a)", "1 (b)"})
+        self.assertEqual(lumos, {"3 (a)", "2 (b)"})
 
 
 # ---------------------------------------------------------------------------

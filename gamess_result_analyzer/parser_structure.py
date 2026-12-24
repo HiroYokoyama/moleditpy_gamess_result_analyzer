@@ -136,10 +136,17 @@ BOHR_TO_ANGSTROM = 0.529177249
 _VERSION = re.compile(r"GAMESS VERSION\s*=\s*(.+?)\s*\*")
 _FINAL = re.compile(r"^\s*FINAL\s+\S+\s+ENERGY IS\s+(-?\d+\.\d+)")
 _MP2_TOTAL = re.compile(r"^\s*E\(MP2\)=\s*(-?\d+\.\d+)")
-_SEARCH_POINT = re.compile(r"BEGINNING GEOMETRY SEARCH POINT NSERCH=\s*(\d+)")
+_SEARCH_POINT = re.compile(
+    r"(?:BEGINNING GEOMETRY SEARCH POINT |^1)NSERCH=\s*(\d+)"  # "1NSERCH=" in 1999
+)
 _SEARCH_RESULT = re.compile(
     r"^\s*NSERCH:\s*(\d+)\s+E=\s*(-?\d+\.\d+)\s+GRAD\. MAX=\s*(\d+\.\d+)"
     r"\s+R\.M\.S\.=\s*(\d+\.\d+)"
+)
+#: The two lines GAMESS printed instead up to 2010
+_OLD_SEARCH_RESULT = re.compile(r"^\s*NSERCH=\s*(\d+)\s+ENERGY=\s*(-?\d+\.\d+)\s*$")
+_OLD_SEARCH_GRADIENT = re.compile(
+    r"^\s*MAXIMUM GRADIENT =\s*(\d+\.\d+)\s+RMS GRADIENT =\s*(\d+\.\d+)"
 )
 _ATOM_XYZ = re.compile(
     r"^\s*(\S+)\s+(\d+\.\d*)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$"
@@ -174,6 +181,11 @@ _MEX_STEP = re.compile(
 _MEX_STATE = re.compile(r"STATE #\s*(\d)\s+MULTIPLICITY OF STATE \d IS:\s*(\d+)")
 _NUMERICAL_HESSIAN = re.compile(r"^\s*METHOD=(SEMINUM|NUMERIC|FULLNUM)\b")
 _NUMERICAL_GRADIENT = re.compile(r"\bNUMGRD\s*=\s*T\b")
+_GRADIENT_RUN = re.compile(r"\bRUNTYP\s*=\s*GRADIENT\b")
+#: Runs whose later SCFs are done in an applied field
+_FIELD_RUN = re.compile(r"\bRUNTYP\s*=\s*(?:RAMAN|FFIELD)\b")
+#: Kitaura-Morokuma steps; only "E3 AND E4" is the supermolecule itself
+_MOROKUMA_STEP = re.compile(r"^\s*RUNNING FOR (E\d.*?)\s*$")
 _COUPLED_CLUSTER = "COUPLED-CLUSTER ENERGY E("
 _OPTTOL = re.compile(r"OPTTOL\s*=\s*(\d*\.?\d+E[-+]\d+)")
 
@@ -224,9 +236,12 @@ class _StructureParsingMixin:
     def parse_basic(self):
         """Version, charge/multiplicity, final energy and geometry, job status."""
         last_angs = last_bohr = None
-        raman = any("RUNTYP=RAMAN" in line for line in self.lines)
+        in_field = any(_FIELD_RUN.search(line) for line in self.lines)
         numerical = any(_NUMERICAL_GRADIENT.search(line) for line in self.lines)
         displaced = False
+        if numerical and any(_GRADIENT_RUN.search(line) for line in self.lines):
+            displaced = "next"  # no geometry search announces the first point
+        partial = False
         predicted = False
         located = False
         self._atom_names = []
@@ -259,6 +274,10 @@ class _StructureParsingMixin:
             if match:
                 self.data["mult"] = int(match.group(1))
                 continue
+            match = _MOROKUMA_STEP.match(line)
+            if match:
+                partial = match.group(1) != "E3 AND E4"
+                continue
             match = _FINAL.match(line)
             if match:
                 # A Raman job's later SCFs run under finite electric fields, and
@@ -268,7 +287,8 @@ class _StructureParsingMixin:
                 elif (
                     located  # HSSEND's hessian follows the converged geometry
                     or displaced
-                    or (raman and self.data.get("scf_energy") is not None)
+                    or partial
+                    or (in_field and self.data.get("scf_energy") is not None)
                 ):
                     if self._displaced_line is None:
                         self._displaced_line = i
@@ -357,6 +377,32 @@ class _StructureParsingMixin:
             )
         return block
 
+    def _search_results(self):
+        """{line: (NSERCH, energy, maximum gradient, RMS gradient)} of a search."""
+        results = {}
+        for i, line in enumerate(self.lines):
+            match = _SEARCH_RESULT.match(line)
+            if match:
+                results[i] = (
+                    int(match.group(1)),
+                    float(match.group(2)),
+                    *match.group(3, 4),
+                )
+        if results:
+            return results
+        pending = None
+        for i, line in enumerate(self.lines):
+            match = _OLD_SEARCH_RESULT.match(line)
+            if match:
+                energy = self._precise_energy(i, float(match.group(2)))
+                pending = (int(match.group(1)), energy)
+                continue
+            match = _OLD_SEARCH_GRADIENT.match(line)
+            if match and pending is not None:
+                results[i] = (*pending, *match.groups())
+                pending = None
+        return results
+
     def parse_trajectory(self):
         """One entry per geometry search point in data["scan_steps"]."""
         self.data["scan_steps"] = []
@@ -367,17 +413,18 @@ class _StructureParsingMixin:
                 tolerance = float(match.group(1))
         grads = self.data["all_gradients"]
         point = None
+        results = self._search_results()
         for i, line in enumerate(self.lines):
             match = _SEARCH_POINT.search(line)
             if match:
                 point = i
                 continue
-            result = _SEARCH_RESULT.match(line)
-            if result is None:
+            if i not in results:
                 continue
+            number, energy, maximum_text, rms_text = results[i]
             atoms, coords = [], []
             if point is None:
-                if self.data["scan_steps"] or int(result.group(1)) != 0:
+                if self.data["scan_steps"] or number != 0:
                     continue
                 # HESS=CALC computes the starting point before announcing any.
                 atoms, coords = self._first_structure()
@@ -389,23 +436,23 @@ class _StructureParsingMixin:
             if not atoms:
                 continue
             step = len(self.data["scan_steps"]) + 1
-            maximum, rms = float(result.group(3)), float(result.group(4))
+            maximum, rms = float(maximum_text), float(rms_text)
             self.data["scan_steps"].append(
                 {
                     "type": "opt_cycle",
                     "scan_step_id": step,
                     "step": step,
-                    "energy": float(result.group(2)),
+                    "energy": energy,
                     "atoms": atoms,
                     "coords": coords,
                     "convergence": {
                         "Maximum Gradient": {
-                            "value": result.group(3),
+                            "value": maximum_text,
                             "tolerance": f"{tolerance:.6f}",
                             "converged": "YES" if maximum < tolerance else "NO",
                         },
                         "RMS Gradient": {
-                            "value": result.group(4),
+                            "value": rms_text,
                             "tolerance": f"{tolerance / 3.0:.6f}",
                             "converged": "YES" if rms < tolerance / 3.0 else "NO",
                         },

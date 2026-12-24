@@ -76,10 +76,10 @@ class TestDiagramHover(unittest.TestCase):
             (_Rect(100, 200, 80, 14), 2, "LUMO", "_A"),
         ]
 
-    def test_hovering_a_level_shows_its_index(self):
+    def test_hovering_a_level_shows_its_number(self):
         with patch.object(E.QToolTip, "showText") as tip:
             self.dlg.mouseMoveEvent(_move_event(120, 105))
-        self.assertIn("Index: 1", tip.call_args.args[1])
+        self.assertIn("MO 2", tip.call_args.args[1])
 
     def test_the_tooltip_names_the_orbital(self):
         with patch.object(E.QToolTip, "showText") as tip:
@@ -117,7 +117,7 @@ class TestDiagramDragZoom(TestDiagramHover):
         self.dlg.current_min, self.dlg.current_max = -1.0, 1.0
 
     # the hover assertions above do not apply while dragging
-    test_hovering_a_level_shows_its_index = None
+    test_hovering_a_level_shows_its_number = None
     test_the_tooltip_names_the_orbital = None
     test_the_tooltip_marks_the_spin_channel = None
     test_moving_off_the_levels_hides_the_tooltip = None

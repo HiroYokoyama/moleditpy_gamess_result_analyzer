@@ -237,6 +237,11 @@ class ChargeDialog(QDialog):
         """Switch the displayed charge type when the combo box selection changes."""
         self.current_type = text
         self.update_table()
+        # What is drawn in the 3D view would otherwise stay the previous method's.
+        if getattr(self, "_charge_scalar_bar", None) is not None:
+            self.apply_colors()
+        elif self.chk_show_labels.isChecked():
+            self.toggle_labels()
 
     def on_scheme_change(self, text):
         """Apply the newly-selected color scheme to the gradient bar and save it."""

@@ -83,7 +83,7 @@ def _frontier(orbitals):
         energy = orb.get("energy_eh", orb.get("energy"))
         if energy is None:
             continue
-        if orb.get("occupation", orb.get("occ", 0)) > 0:
+        if orb.get("occupation", orb.get("occ", 0)) > 0.1:
             homo = energy if homo is None else max(homo, energy)
         else:
             lumo = energy if lumo is None else min(lumo, energy)

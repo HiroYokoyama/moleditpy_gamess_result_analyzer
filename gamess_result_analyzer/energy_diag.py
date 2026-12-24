@@ -20,7 +20,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, QRect
 from PySide6.QtGui import QPainter, QPen, QColor, QFont, QAction
 
-from .utils import cube_is_current
+from .utils import cube_folder, cube_holds_other_orbital, cube_is_current, mo_number
 
 #: CODATA 2018 Hartree energy in eV.
 HARTREE_TO_EV = 27.211386245988
@@ -345,24 +345,25 @@ class EnergyDiagramDialog(QDialog):
 
         patterns = []
 
-        # index is 0-based logic.
+        # index is 0-based; cube files carry GAMESS's number.
         target_idx = int(index)
+        number = target_idx + 1
+        spin = {"_A": "alpha", "_B": "beta"}.get(spin_suffix)
 
         if spin_suffix == "_A":
             # Matches "16 (a)" -> "16_a"
-            patterns.append(f"*_MO_{target_idx}_a.cube")
-            patterns.append(f"*_MO_{target_idx}_alpha.cube")  # Fallback
+            patterns.append(f"*_MO_{number}_a.cube")
+            patterns.append(f"*_MO_{number}_alpha.cube")  # Fallback
             # Legacy padded
             patterns.append(f"{target_idx:03d}a_*.cube")
         elif spin_suffix == "_B":
-            patterns.append(f"*_MO_{target_idx}_b.cube")
-            patterns.append(f"*_MO_{target_idx}_beta.cube")
+            patterns.append(f"*_MO_{number}_b.cube")
+            patterns.append(f"*_MO_{number}_beta.cube")
             patterns.append(f"{target_idx:03d}b_*.cube")
         else:
             # RHF/RKS: "16" -> "16"
-            patterns.append(f"*_MO_{target_idx}.cube")
-            patterns.append(f"{target_idx:03d}_*.cube")  # Legacy
-            patterns.append(f"{index:03d}_*.cube")  # Legacy 0-based
+            patterns.append(f"*_MO_{number}.cube")
+            patterns.append(f"{target_idx:03d}_*.cube")  # Legacy 0-based
 
         # Check for dedicated _cubes subfolder
         search_dirs = [self.result_dir]
@@ -376,12 +377,11 @@ class EnergyDiagramDialog(QDialog):
             if hasattr(main_dlg, "parser") and main_dlg.parser:
                 if hasattr(main_dlg.parser, "filename") and main_dlg.parser.filename:
                     source = main_dlg.parser.filename
-                    res_dir = os.path.dirname(main_dlg.parser.filename)
                     base = os.path.splitext(os.path.basename(main_dlg.parser.filename))[
                         0
                     ]
-                    own_cube_dir_name = f"{base}_cubes"
-                    cube_dir = os.path.join(res_dir, own_cube_dir_name)
+                    cube_dir = cube_folder(main_dlg.parser.filename)
+                    own_cube_dir_name = os.path.basename(cube_dir)
                     if os.path.exists(cube_dir) and cube_dir not in search_dirs:
                         search_dirs.append(cube_dir)
 
@@ -421,7 +421,13 @@ class EnergyDiagramDialog(QDialog):
                     ]
             for p in search_patterns:
                 full_p = os.path.join(s_dir, p)
-                files = [f for f in glob.glob(full_p) if cube_is_current(f, source)]
+                # A cube named from 0 (2.5.1 and earlier) holds the next orbital.
+                files = [
+                    f
+                    for f in sorted(glob.glob(full_p))
+                    if cube_is_current(f, source)
+                    and not cube_holds_other_orbital(f, number, spin)
+                ]
                 if files:
                     break
             if files:
@@ -443,10 +449,13 @@ class EnergyDiagramDialog(QDialog):
             # Use safe 0-based syntax for worker
 
             # User Request: Confirm dialog "same with the rest"
+            name = f"MO {number}"
+            if label and label != name:
+                name = f"{label} (MO {number})"
             reply = QMessageBox.question(
                 self,
                 "Confirm Analysis",
-                f"Generate cube file for Orbital {label} (Index {index})?\nThis may take some time.",
+                f"Generate the cube file for {name}?\nThis may take some time.",
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             )
 
@@ -475,9 +484,9 @@ class EnergyDiagramDialog(QDialog):
                         hovering_over_orbital = True
                         hit_found = True
 
-                        # The internal 0-based index; GAMESS numbers orbitals from 1.
-                        tip_text = f"Index: {index}"
-                        if label:
+                        # GAMESS's MO numbering, from 1.
+                        tip_text = f"MO {mo_number(index)}"
+                        if label and label != tip_text:
                             # A real newline: "\\n" showed a literal backslash-n.
                             tip_text += f"\n{label}"
                         if spin_suffix:
@@ -882,7 +891,7 @@ class EnergyDiagramDialog(QDialog):
 
                     # Store Hit Zone
                     r = QRect(int(x1), int(y) - 7, int(level_w + 80), 14)
-                    gen_label = label_txt if label_txt else f"MO_{i_orig}"
+                    gen_label = label_txt if label_txt else f"MO {mo_number(i_orig)}"
 
                     spin_suffix = ""
                     if self.is_uhf:

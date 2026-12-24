@@ -101,8 +101,8 @@ class TestDiagramFrontierMatchesTheMoTable(unittest.TestCase):
             tree.topLevelItem(i).text(0): tree.topLevelItem(i).text(1)
             for i in range(tree.topLevelItemCount())
         }
-        self.assertEqual(rows["3"], "HOMO")
-        self.assertEqual(rows["4"], "LUMO")
+        self.assertEqual(rows["4"], "HOMO")
+        self.assertEqual(rows["5"], "LUMO")
 
 
 class TestMoTableElectronvolts(unittest.TestCase):
