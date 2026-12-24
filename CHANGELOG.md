@@ -2,6 +2,23 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## 2.5.1 — 2026-12-25
+
+An audit of the ORCA Result Analyzer 6.5 was repeated on this plugin. Two of its twelve findings applied here.
+
+### Wrong results
+
+- (2.5.0) Density of states of geometry searches (`RUNTYP=OPTIMIZE`, `SADPOINT`): GAMESS prints the occupied and the first few virtual orbitals only, and the curve was drawn as zero above them. It now ends at the last printed level, the values above are empty in the CSV, and the window says so. The occupied part was right.
+
+### Fixed
+
+- (2.5.0) Density of states with a FWHM below about 0.05 eV: narrow levels fell between the points of the curve and had wrong heights.
+
+### Verification
+
+- The number of printed orbitals was compared with the size of the basis set for the 103 outputs of the test suite that list orbitals; 26 lists end early, all of them geometry searches.
+- 41 outputs of optimizations, scans and IRC runs were cut at 14 places each, as in a running job. The orbitals shown were normalised at the structure shown, within 1e-3; at the start of a restarted IRC, within 5e-3, because GAMESS does not print the structure of that step.
+
 ## 2.5.0 — 2026-12-25
 
 The new windows are in the `Analysis` menu. How the numbers were checked is described under Verification.
