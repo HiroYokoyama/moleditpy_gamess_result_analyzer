@@ -18,15 +18,17 @@ as a zip of that directory.
   `PLUGIN_VERSION` constant. Registers windows through the host's context
   registry rather than holding references itself.
 - `parser.py` — `GAMESSParser` itself: `__init__`, `load_from_memory`, `parse_all`.
-  The ~30 `parse_*` methods live in four mixins it inherits —
+  The ~30 `parse_*` methods live in five mixins it inherits —
   `parser_structure.py` (geometry, trajectory, gradients, scans),
   `parser_electronic.py` (MO coefficients, orbital energies, basis, SCF trace),
   `parser_properties.py` (dipole, charges, Mayer, energy components) and
-  `parser_spectra.py` (NMR, TD-DFT, thermochemistry, frequencies). They all
+  `parser_spectra.py` (NMR, TD-DFT, thermochemistry, frequencies). `parser_results.py`
+  has the tables of the property windows (nuclei, polarizabilities, solvation, EDA,
+  spin-orbit coupling). They all
   fill one `self.data` dict; every dialog reads from that dict. A new GAMESS
   block means a new `parse_*` method in the matching mixin, called from
   `parse_all()`. Ordering there matters — gradients are parsed before the
-  trajectory so they can be linked to it. All five modules are listed in
+  trajectory so they can be linked to it. All six modules are listed in
   `tests/test_exception_policy.py`'s `_FULLY_NARROWED`: no broad `except` is
   allowed in any of them.
 - `gui.py` — `GAMESSResultAnalyzerDialog`, the main window. Owns the file loading,
@@ -44,6 +46,12 @@ as a zip of that directory.
   bookkeeping in `mo_analysis.py` — resolving the wrong orbital also produces a
   plausible picture. Keep the explanatory comments in the MO modules; the usual
   minimum-comment rule does not apply there.
+- `density_analysis.py` — window of the electron density, spin density and ESP;
+  `density.py` and `esp.py` hold the numerics (no Qt), `esp_view.py` the worker and
+  drawing. `tests/test_against_gamess_grids.py` compares them with grids written by the program itself:
+  keep it passing without loosening its tolerances.
+- `curve_analysis.py` — curve windows (density of states);
+  `result_tables.py` — `*_tabs(data)` functions and the table window that shows them.
 - `settings.py` — the shared read-merge-atomic-write for the single
   `settings.json` beside the package. Every dialog owns one top-level key, so a
   save must merge rather than replace. Call `load_section(path, key)` /

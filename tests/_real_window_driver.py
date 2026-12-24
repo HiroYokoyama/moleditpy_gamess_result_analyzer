@@ -12,6 +12,7 @@ import faulthandler
 import importlib
 import json
 import os
+import shutil
 import sys
 import tempfile
 import traceback
@@ -182,6 +183,8 @@ def main():
     report = {}
     for fixture, slots in request.items():
         path = os.path.join(SAMPLES, fixture + ".out")
+        # Windows write cube files beside the output.
+        path = shutil.copy(path, settings_home)
         parser = parser_cls()
         with open(path, encoding="utf-8") as handle:
             parser.load_from_memory(handle.read(), path)

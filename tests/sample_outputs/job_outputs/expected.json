@@ -59,6 +59,12 @@
    "text": 487490219
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 10.0,
+   "entries": 3,
+   "sum": 10.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 362.0002,
    "entries": 19,
@@ -130,6 +136,12 @@
    "text": 3546887122
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 4,
+   "sum": 16.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 3470.056891,
    "entries": 34,
@@ -201,6 +213,12 @@
    "text": 3689639815
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 4,
+   "sum": 16.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1154.0,
    "entries": 34,
@@ -278,6 +296,12 @@
    "text": 1425581427
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 4,
+   "sum": 16.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 3530.448511,
    "entries": 34,
@@ -325,6 +349,12 @@
    "text": 0
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 10.0,
+   "entries": 3,
+   "sum": 10.0,
+   "text": 0
+  },
   "scf_unconverged": false,
   "termination_status": "ERROR",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
@@ -425,11 +455,23 @@
    "text": 1192267436
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 10.0,
+   "entries": 3,
+   "sum": 10.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1739.597291,
    "entries": 19,
    "sum": 356.292095,
    "text": 1192267436
+  },
+  "rotational_constants": {
+   "abs_sum": 1541.93376,
+   "entries": 3,
+   "sum": 1541.93376,
+   "text": 0
   },
   "scf_energy": -76.0105049982,
   "scf_traces": {
@@ -520,6 +562,12 @@
    "text": 1425581427
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 4,
+   "sum": 16.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 3530.448511,
    "entries": 34,
@@ -603,6 +651,18 @@
    "text": 2338837949
   },
   "mult": 2,
+  "nuclear_charges": {
+   "abs_sum": 9.0,
+   "entries": 4,
+   "sum": 9.0,
+   "text": 0
+  },
+  "nuclear_properties": {
+   "abs_sum": 119.028269,
+   "entries": 1,
+   "sum": 118.932372,
+   "text": 1187920617
+  },
   "orbital_energies": {
    "abs_sum": 2694.321216,
    "entries": 42,
@@ -686,6 +746,12 @@
    "text": 1425581427
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 4,
+   "sum": 16.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 3530.448511,
    "entries": 34,
@@ -793,11 +859,23 @@
    "text": 1425581427
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 4,
+   "sum": 16.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 3499.624656,
    "entries": 34,
    "sum": 1372.422298,
    "text": 1425581427
+  },
+  "rotational_constants": {
+   "abs_sum": 348.37965,
+   "entries": 3,
+   "sum": 348.37965,
+   "text": 0
   },
   "scf_energy": -113.8430106487,
   "scf_traces": {
@@ -894,6 +972,12 @@
    "text": 1760942163
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 4,
+   "sum": 16.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1594.892922,
    "entries": 18,
@@ -983,6 +1067,12 @@
    "text": 1425581427
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 4,
+   "sum": 16.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 3530.448511,
    "entries": 34,
@@ -1084,6 +1174,12 @@
    "text": 685560873
   },
   "mult": 2,
+  "nuclear_charges": {
+   "abs_sum": 9.0,
+   "entries": 2,
+   "sum": 9.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 2404.314806,
    "entries": 30,
@@ -1201,6 +1297,12 @@
    "text": 1425581427
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 4,
+   "sum": 16.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 3530.448511,
    "entries": 34,
@@ -1306,6 +1408,12 @@
    "text": 1425581427
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 4,
+   "sum": 16.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 3530.448511,
    "entries": 34,
@@ -1411,6 +1519,12 @@
    "text": 1425581427
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 4,
+   "sum": 16.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 3530.448511,
    "entries": 34,
@@ -1565,6 +1679,12 @@
    "text": 1359801688
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 10.0,
+   "entries": 3,
+   "sum": 10.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1269.525154,
    "entries": 15,
@@ -1642,6 +1762,12 @@
    "text": 2887021684
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 50.0,
+   "entries": 20,
+   "sum": 50.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1947.203011,
    "entries": 38,
@@ -1719,6 +1845,12 @@
    "text": 3025802198
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 50.0,
+   "entries": 20,
+   "sum": 50.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1299.272949,
    "entries": 29,
@@ -1802,6 +1934,12 @@
    "text": 3025802198
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 50.0,
+   "entries": 20,
+   "sum": 50.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1299.281713,
    "entries": 29,
@@ -1915,11 +2053,23 @@
    "text": 493702938
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 8.0,
+   "entries": 2,
+   "sum": 8.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 308.385247,
    "entries": 10,
    "sum": 177.792824,
    "text": 493702938
+  },
+  "rotational_constants": {
+   "abs_sum": 389.7678,
+   "entries": 3,
+   "sum": 389.7678,
+   "text": 0
   },
   "scan_steps": {
    "abs_sum": 55.215497,
@@ -2004,6 +2154,12 @@
    "text": 1074557974
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 14.0,
+   "entries": 3,
+   "sum": 14.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 3120.506072,
    "entries": 32,
@@ -2057,6 +2213,12 @@
    "text": 0
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 8.0,
+   "entries": 3,
+   "sum": 8.0,
+   "text": 0
+  },
   "scan_steps": {
    "abs_sum": 1345.898961,
    "entries": 15,
@@ -2170,11 +2332,23 @@
    "text": 1192267436
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 10.0,
+   "entries": 3,
+   "sum": 10.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1739.597291,
    "entries": 19,
    "sum": 356.292095,
    "text": 1192267436
+  },
+  "rotational_constants": {
+   "abs_sum": 1541.93376,
+   "entries": 3,
+   "sum": 1541.93376,
+   "text": 0
   },
   "scf_energy": -76.0105049982,
   "scf_traces": {
@@ -2253,6 +2427,12 @@
    "text": 1074557974
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 14.0,
+   "entries": 3,
+   "sum": 14.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 3119.916002,
    "entries": 32,
@@ -2336,6 +2516,12 @@
    "text": 1074557974
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 14.0,
+   "entries": 3,
+   "sum": 14.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 3126.295769,
    "entries": 32,
@@ -2455,11 +2641,23 @@
    "text": 1359801688
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 10.0,
+   "entries": 3,
+   "sum": 10.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1267.591361,
    "entries": 15,
    "sum": -115.065342,
    "text": 1359801688
+  },
+  "rotational_constants": {
+   "abs_sum": 1501.36157,
+   "entries": 3,
+   "sum": 1501.36157,
+   "text": 0
   },
   "scan_steps": {
    "abs_sum": 532.820312,
@@ -2580,11 +2778,23 @@
    "text": 2706810825
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 14.0,
+   "entries": 3,
+   "sum": 14.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1371.140638,
    "entries": 17,
    "sum": -416.590358,
    "text": 2706810825
+  },
+  "rotational_constants": {
+   "abs_sum": 517.78686,
+   "entries": 3,
+   "sum": 517.78686,
+   "text": 0
   },
   "scan_steps": {
    "abs_sum": 308.25722,
@@ -2705,11 +2915,23 @@
    "text": 2706810825
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 14.0,
+   "entries": 3,
+   "sum": 14.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1371.140638,
    "entries": 17,
    "sum": -416.590358,
    "text": 2706810825
+  },
+  "rotational_constants": {
+   "abs_sum": 517.78686,
+   "entries": 3,
+   "sum": 517.78686,
+   "text": 0
   },
   "scan_steps": {
    "abs_sum": 308.25722,
@@ -2800,6 +3022,18 @@
    "text": 1192267436
   },
   "mult": 3,
+  "nuclear_charges": {
+   "abs_sum": 8.0,
+   "entries": 3,
+   "sum": 8.0,
+   "text": 0
+  },
+  "nuclear_properties": {
+   "abs_sum": 119.28297,
+   "entries": 1,
+   "sum": 119.28297,
+   "text": 2573751670
+  },
   "orbital_energies": {
    "abs_sum": 1271.632843,
    "entries": 19,
@@ -2913,6 +3147,12 @@
    "text": 1359801688
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 10.0,
+   "entries": 3,
+   "sum": 10.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1267.091846,
    "entries": 15,
@@ -3032,11 +3272,23 @@
    "text": 1322011404
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 8.0,
+   "entries": 3,
+   "sum": 8.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 388.406788,
    "entries": 12,
    "sum": 245.434579,
    "text": 1322011404
+  },
+  "rotational_constants": {
+   "abs_sum": 674.57143,
+   "entries": 3,
+   "sum": 674.57143,
+   "text": 0
   },
   "scan_steps": {
    "abs_sum": 91.671985,
@@ -3139,6 +3391,12 @@
    "text": 1760942163
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 4,
+   "sum": 16.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1604.675815,
    "entries": 18,
@@ -3240,6 +3498,12 @@
    "text": 1359801688
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 10.0,
+   "entries": 3,
+   "sum": 10.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1127.195596,
    "entries": 15,
@@ -3353,11 +3617,23 @@
    "text": 1359801688
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 10.0,
+   "entries": 3,
+   "sum": 10.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1127.195596,
    "entries": 15,
    "sum": -117.618417,
    "text": 1359801688
+  },
+  "rotational_constants": {
+   "abs_sum": 1484.72356,
+   "entries": 3,
+   "sum": 1484.72356,
+   "text": 0
   },
   "scan_steps": {
    "abs_sum": 533.954271,
@@ -3454,6 +3730,18 @@
    "text": 2964212770
   },
   "mult": 3,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 2,
+   "sum": 16.0,
+   "text": 0
+  },
+  "nuclear_properties": {
+   "abs_sum": 582.35092,
+   "entries": 1,
+   "sum": 582.35092,
+   "text": 107415286
+  },
   "orbital_energies": {
    "abs_sum": 3445.899861,
    "entries": 30,
@@ -3543,6 +3831,18 @@
    "text": 2491780068
   },
   "mult": 2,
+  "nuclear_charges": {
+   "abs_sum": 9.0,
+   "entries": 4,
+   "sum": 9.0,
+   "text": 0
+  },
+  "nuclear_properties": {
+   "abs_sum": 119.33754,
+   "entries": 1,
+   "sum": 119.33754,
+   "text": 1187920617
+  },
   "orbital_energies": {
    "abs_sum": 1498.0111,
    "entries": 21,
@@ -3656,11 +3956,23 @@
    "text": 2706810825
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 14.0,
+   "entries": 3,
+   "sum": 14.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1372.276961,
    "entries": 17,
    "sum": -415.249556,
    "text": 2706810825
+  },
+  "rotational_constants": {
+   "abs_sum": 522.4695,
+   "entries": 3,
+   "sum": 522.4695,
+   "text": 0
   },
   "scan_steps": {
    "abs_sum": 522.671757,
@@ -3751,6 +4063,18 @@
    "text": 1192267436
   },
   "mult": 3,
+  "nuclear_charges": {
+   "abs_sum": 8.0,
+   "entries": 3,
+   "sum": 8.0,
+   "text": 0
+  },
+  "nuclear_properties": {
+   "abs_sum": 119.28297,
+   "entries": 1,
+   "sum": 119.28297,
+   "text": 2573751670
+  },
   "orbital_energies": {
    "abs_sum": 1271.632843,
    "entries": 19,
@@ -3870,11 +4194,29 @@
    "text": 1192267436
   },
   "mult": 3,
+  "nuclear_charges": {
+   "abs_sum": 8.0,
+   "entries": 3,
+   "sum": 8.0,
+   "text": 0
+  },
+  "nuclear_properties": {
+   "abs_sum": 119.482165,
+   "entries": 1,
+   "sum": 119.482165,
+   "text": 2573751670
+  },
   "orbital_energies": {
    "abs_sum": 1268.299824,
    "entries": 19,
    "sum": 558.28787,
    "text": 1192267436
+  },
+  "rotational_constants": {
+   "abs_sum": 1215.52347,
+   "entries": 3,
+   "sum": 1215.52347,
+   "text": 0
   },
   "scf_energy": -39.1142346977,
   "scf_traces": {
@@ -3971,6 +4313,12 @@
    "text": 1192267436
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 10.0,
+   "entries": 3,
+   "sum": 10.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1723.235993,
    "entries": 19,
@@ -4024,6 +4372,12 @@
    "text": 0
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 10.0,
+   "entries": 3,
+   "sum": 10.0,
+   "text": 0
+  },
   "scf_unconverged": false,
   "termination_status": "ERROR",
   "version": "GAMESS 15 JUL 2024 (R2 Patch 1)"
@@ -4100,6 +4454,12 @@
    "text": 1192267436
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 10.0,
+   "entries": 3,
+   "sum": 10.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1721.725765,
    "entries": 19,
@@ -4189,6 +4549,12 @@
    "text": 1322011404
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 8.0,
+   "entries": 3,
+   "sum": 8.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 390.956942,
    "entries": 12,
@@ -4278,6 +4644,12 @@
    "text": 1192267436
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 10.0,
+   "entries": 3,
+   "sum": 10.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1723.235993,
    "entries": 19,
@@ -4367,6 +4739,12 @@
    "text": 1192267436
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 10.0,
+   "entries": 3,
+   "sum": 10.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1743.75115,
    "entries": 19,
@@ -4473,11 +4851,23 @@
    "text": 1425581427
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 4,
+   "sum": 16.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 3188.873929,
    "entries": 34,
    "sum": 1276.556371,
    "text": 1425581427
+  },
+  "rotational_constants": {
+   "abs_sum": 348.37965,
+   "entries": 3,
+   "sum": 348.37965,
+   "text": 0
   },
   "scf_energy": -114.4283986678,
   "scf_traces": {
@@ -4580,6 +4970,12 @@
    "text": 1760942163
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 4,
+   "sum": 16.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1426.016056,
    "entries": 18,
@@ -4699,11 +5095,23 @@
    "text": 1760942163
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 16.0,
+   "entries": 4,
+   "sum": 16.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1420.869009,
    "entries": 18,
    "sum": -486.097023,
    "text": 1760942163
+  },
+  "rotational_constants": {
+   "abs_sum": 300.84846,
+   "entries": 3,
+   "sum": 300.84846,
+   "text": 0
   },
   "scan_steps": {
    "abs_sum": 796.422587,
@@ -4812,6 +5220,18 @@
    "text": 685560873
   },
   "mult": 2,
+  "nuclear_charges": {
+   "abs_sum": 9.0,
+   "entries": 4,
+   "sum": 9.0,
+   "text": 0
+  },
+  "nuclear_properties": {
+   "abs_sum": 119.019795,
+   "entries": 1,
+   "sum": 118.923599,
+   "text": 1187920617
+  },
   "orbital_energies": {
    "abs_sum": 1459.679919,
    "entries": 30,
@@ -4931,11 +5351,29 @@
    "text": 685560873
   },
   "mult": 2,
+  "nuclear_charges": {
+   "abs_sum": 9.0,
+   "entries": 4,
+   "sum": 9.0,
+   "text": 0
+  },
+  "nuclear_properties": {
+   "abs_sum": 119.019795,
+   "entries": 1,
+   "sum": 118.923599,
+   "text": 1187920617
+  },
   "orbital_energies": {
    "abs_sum": 1459.679919,
    "entries": 30,
    "sum": 82.403953,
    "text": 685560873
+  },
+  "rotational_constants": {
+   "abs_sum": 711.84737,
+   "entries": 3,
+   "sum": 711.84737,
+   "text": 0
   },
   "scan_steps": {
    "abs_sum": 279.238904,
@@ -5032,6 +5470,12 @@
    "text": 1192267436
   },
   "mult": 1,
+  "nuclear_charges": {
+   "abs_sum": 10.0,
+   "entries": 3,
+   "sum": 10.0,
+   "text": 0
+  },
   "orbital_energies": {
    "abs_sum": 1734.201948,
    "entries": 19,
@@ -5114,6 +5558,18 @@
    "text": 3692914445
   },
   "mult": 3,
+  "nuclear_charges": {
+   "abs_sum": 8.0,
+   "entries": 3,
+   "sum": 8.0,
+   "text": 0
+  },
+  "nuclear_properties": {
+   "abs_sum": 119.785979,
+   "entries": 1,
+   "sum": 119.721868,
+   "text": 2573751670
+  },
   "orbital_energies": {
    "abs_sum": 2727.833985,
    "entries": 38,
@@ -5202,6 +5658,18 @@
    "text": 2338837949
   },
   "mult": 2,
+  "nuclear_charges": {
+   "abs_sum": 9.0,
+   "entries": 4,
+   "sum": 9.0,
+   "text": 0
+  },
+  "nuclear_properties": {
+   "abs_sum": 119.028274,
+   "entries": 1,
+   "sum": 118.932373,
+   "text": 1187920617
+  },
   "orbital_energies": {
    "abs_sum": 2694.321216,
    "entries": 42,
