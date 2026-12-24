@@ -233,6 +233,27 @@ class TestReuse(_Case):
         self.assertEqual(os.listdir(folder), ["job_potential.npz"])
 
 
+class TestOuterSurface(unittest.TestCase):
+    """The valence density has a small shell in the core of an ECP atom."""
+
+    def _kept(self, pieces, coords):
+        view = gui_harness.load_isolated("esp_view")
+        ball = np.vstack([np.eye(3), -np.eye(3)])
+        points = np.vstack([np.add(c, r * ball) for c, r in pieces])
+        keep = view.outside_cores(points, np.repeat(np.arange(len(pieces)), 6), coords)
+        return keep.reshape(-1, 6).all(axis=1).tolist()
+
+    def test_shell_in_the_core_is_dropped(self):
+        pieces = [((0, 0, 0), 2.5), ((0, 0, 0), 0.18), ((9, 0, 0), 1.0)]
+        self.assertEqual(
+            self._kept(pieces, [[0, 0, 0], [9, 0, 0]]), [True, False, True]
+        )
+
+    def test_separate_molecules_cavities_and_small_atoms_stay(self):
+        pieces = [((0, 0, 0), 5.0), ((0, 0, 0), 2.0), ((9, 0, 0), 0.3)]
+        self.assertEqual(self._kept(pieces, [[3.5, 0, 0], [9, 0, 0]]), [True] * 3)
+
+
 class TestRunning(_Case):
     def _finish(self, dialog, done, before=None):
         """Run _run() and deliver a success to it, after *before*()."""
@@ -293,13 +314,29 @@ class TestRefusals(_Case):
 
     def test_potential_needs_charges_that_add_up(self):
         text = self._message(A.POTENTIAL, nuclear_charges=[1.0, 3.0])
-        self.assertIn("do not add up", text)
+        self.assertIn("all electrons", text)
         text = self._message(A.POTENTIAL, nuclear_charges=[])
-        self.assertIn("do not add up", text)
+        self.assertIn("all electrons", text)
+
+    def test_orbitals_that_are_not_normalised_are_refused(self):
+        """Semi-empirical coefficients belong to an orthogonalised basis."""
+        with (
+            patch.object(A, "orbital_norms", return_value=np.array([1.0, 1.4])),
+            patch.object(A.DensityDialog, "get_engine", return_value=_engine()),
+        ):
+            for kind in (A.ELECTRON, A.POTENTIAL):
+                self.assertIn("not normalised", self._message(kind))
 
     def test_missing_orbitals_are_refused(self):
         text = self._message(A.ELECTRON, orbital_energies=[{"occ": 2.0}] * 3)
-        self.assertIn("every occupied orbital", text)
+        self.assertIn("all electrons", text)
+
+    def test_a_log_cut_inside_the_orbitals_is_refused(self):
+        """Orbitals and occupations come from one table, so both miss electrons."""
+        one = {"0_alpha": {"spin": "alpha", "occ": 1.0, "coeffs": [{"coeff": 1.0}]}}
+        for kind in (A.ELECTRON, A.POTENTIAL):
+            text = self._message(kind, mo_coeffs=one, orbital_energies=[{"occ": 1.0}])
+            self.assertIn("all electrons", text)
 
 
 class TestPotential(unittest.TestCase):

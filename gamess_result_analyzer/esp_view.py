@@ -4,6 +4,7 @@ import logging
 import os
 
 import numpy as np
+import pyvista as pv
 from PySide6.QtCore import QThread, Signal
 
 from .esp import ElectrostaticPotential
@@ -12,6 +13,8 @@ from .vis import BOHR_TO_ANG, CubeVisualizer
 ACTOR = "density_potential"
 BAR_TITLE = "V (a.u.)\n"  # the line break keeps it off the labels
 CANCELLED = "cancelled"
+#: Angstrom; a surface that stays this close to a nucleus is a shell in its core.
+_CORE_RADIUS = 0.6
 #: The choices of the Mapped Cube Viewer plugin; the first is red where negative.
 COLORMAPS = (
     "jet_r", "jet", "rainbow_r", "rainbow", "bwr_r", "bwr", "seismic_r", "seismic",
@@ -62,13 +65,48 @@ class PotentialWorker(QThread):
         self.finished_sig.emit(done, "" if done else CANCELLED)
 
 
-def density_surface(mw, path, isovalue):
+def outside_cores(points, region, coords):
+    """Mask of *points* without the small shells inside the core of an ECP atom.
+
+    The valence density falls below the isovalue near such a nucleus, where the
+    potential is large and would set the color range of the visible surface.
+    *region* numbers the connected piece of each point.
+    """
+    labels = np.unique(region)
+    pieces = [points[region == label] for label in labels]
+    low = np.array([p.min(axis=0) for p in pieces])
+    high = np.array([p.max(axis=0) for p in pieces])
+    keep = np.ones(len(points), dtype=bool)
+    for k, piece in enumerate(pieces):
+        enclosed = ((low < low[k]) & (high > high[k])).all(axis=1).any()
+        if enclosed and any(
+            np.linalg.norm(piece - centre, axis=1).max() < _CORE_RADIUS
+            for centre in np.asarray(coords, dtype=float)
+        ):
+            keep[region == labels[k]] = False
+    return keep
+
+
+def outer_surface(surface, coords):
+    """The triangles of *surface* that are not inside the core of an atom."""
+    parts = surface.connectivity()
+    points = np.asarray(parts.points, dtype=float)
+    keep = outside_cores(points, np.asarray(parts.point_data["RegionId"]), coords)
+    if keep.all():
+        return surface
+    triangles = np.asarray(parts.faces).reshape(-1, 4)[:, 1:]
+    triangles = (np.cumsum(keep) - 1)[triangles[keep[triangles].all(axis=1)]]
+    sizes = np.full((len(triangles), 1), 3)
+    return pv.PolyData(points[keep], np.hstack([sizes, triangles]))
+
+
+def density_surface(mw, path, isovalue, coords):
     """The isosurface of the density cube *path* in Angstrom, or None if empty."""
     visualizer = CubeVisualizer(mw)
     if not visualizer.load_file(path):
         return None
     surface = visualizer.current_grid.contour([isovalue], scalars="values")
-    return surface if surface.n_points > 0 else None
+    return outer_surface(surface, coords) if surface.n_points > 0 else None
 
 
 def draw_potential(plotter, surface, values, limits, cmap, **options):

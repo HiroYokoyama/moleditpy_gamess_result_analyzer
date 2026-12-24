@@ -5,8 +5,11 @@ an engine of its own here: CalcWorker evaluates it as it would an orbital.
 """
 
 import hashlib
+import math
 
 import numpy as np
+
+from .esp import shell_parts
 
 
 class IncompleteOrbitalsError(ValueError):
@@ -46,6 +49,92 @@ def occupied_orbitals(mo_coeffs, orbital_energies, spin_density=False):
             "and this output does not list them all."
         )
     return rows, weights
+
+
+def _overlaps_1d(la, lb, pa, pb, p):
+    """S[i][j] of x_A^i x_B^j along one axis, without the common factor."""
+    table = [[None] * (lb + 1) for _ in range(la + 1)]
+    table[0][0] = np.ones_like(p)
+    for i in range(la + 1):
+        for j in range(lb + 1):
+            if i:
+                value = pa * table[i - 1][j]
+                if i > 1:
+                    value = value + (i - 1) / (2.0 * p) * table[i - 2][j]
+                if j:
+                    value = value + j / (2.0 * p) * table[i - 1][j - 1]
+                table[i][j] = value
+            elif j:
+                value = pb * table[0][j - 1]
+                if j > 1:
+                    value = value + (j - 1) / (2.0 * p) * table[0][j - 2]
+                table[0][j] = value
+    return table
+
+
+def orbital_norms(engine, matrix):
+    """<psi|psi> of each column of *matrix*, by analytic overlap integrals.
+
+    Anything but 1 means that the coefficients do not belong to this basis, as those
+    of semi-empirical methods, which refer to an orthogonalised one.
+    """
+    matrix = np.asarray(matrix, dtype=float)
+    kinds = {}
+    for shell in engine.shells:
+        exps, radial, monomials, weights = shell_parts(shell)
+        key = (tuple(monomials), len(exps), np.round(weights, 9).tobytes())
+        kind = kinds.setdefault(key, (monomials, weights, [], [], [], []))
+        for store, item in zip(
+            kind[2:], (exps, radial, shell["center"], shell["start_idx"])
+        ):
+            store.append(item)
+    kinds = [
+        (mono, weights, np.array(e), np.array(c), np.array(r, dtype=float), np.array(s))
+        for mono, weights, e, c, r, s in kinds.values()
+    ]
+    norms = np.zeros(matrix.shape[1])
+    for mono_i, weight_i, all_exps, all_radial, all_centres, starts in kinds:
+        la = sum(mono_i[0])
+        for exps, radial, centre, start in zip(
+            all_exps, all_radial, all_centres, starts
+        ):
+            product = np.zeros((len(weight_i), matrix.shape[1]))
+            for mono_j, weight_j, exps_j, radial_j, centres_j, starts_j in kinds:
+                lb = sum(mono_j[0])
+                a, b = exps[None, :, None], exps_j[:, None, :]
+                p = a + b
+                apart = centre - centres_j
+                factor = (
+                    (math.pi / p) ** 1.5
+                    * np.exp(-a * b / p * (apart**2).sum(axis=1)[:, None, None])
+                    * radial[None, :, None]
+                    * radial_j[:, None, :]
+                )
+                axes = [
+                    _overlaps_1d(la, lb, -b / p * d, a / p * d, p)
+                    for d in apart.T[:, :, None, None]
+                ]
+                block = np.array(
+                    [
+                        [
+                            (
+                                factor
+                                * axes[0][m[0]][n[0]]
+                                * axes[1][m[1]][n[1]]
+                                * axes[2][m[2]][n[2]]
+                            ).sum(axis=(1, 2))
+                            for n in mono_j
+                        ]
+                        for m in mono_i
+                    ]
+                )
+                block = np.einsum(
+                    "im,mnk,jn->ikj", weight_i, block, weight_j, optimize=True
+                )
+                rows = starts_j[:, None] + np.arange(len(weight_j))
+                product += block.reshape(len(weight_i), -1) @ matrix[rows.ravel()]
+            norms += (matrix[start : start + len(weight_i)] * product).sum(axis=0)
+    return norms
 
 
 def fingerprint(engine, matrix, weights, atoms, coords):

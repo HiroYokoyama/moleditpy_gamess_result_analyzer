@@ -81,6 +81,14 @@ class TestAgainstGamessGrids(unittest.TestCase):
         )
         return engine, np.column_stack(rows), weights
 
+    def test_occupied_orbitals_are_normalised(self):
+        """Every shell type, contraction and position enters the overlap."""
+        for name, parser in self.parsers.items():
+            engine, matrix, _weights = self._orbitals(parser)
+            with self.subTest(job=name):
+                norms = self.density.orbital_norms(engine, matrix)
+                self.assertLess(np.abs(norms - 1.0).max(), 1e-4)
+
     def test_electron_density_at_every_grid_point(self):
         for name, electrons in SYSTEMS.items():
             with self.subTest(job=name):

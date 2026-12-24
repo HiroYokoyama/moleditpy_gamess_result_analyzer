@@ -31,6 +31,7 @@ from .density import (
     IncompleteOrbitalsError,
     fingerprint,
     occupied_orbitals,
+    orbital_norms,
 )
 from .mo_analysis import _RUNNING_WORKERS, MODialog
 from .mo_engine import (
@@ -63,8 +64,8 @@ KINDS = (
     (POTENTIAL, "Electrostatic potential (ESP)"),
 )
 _NOTES = {
-    ELECTRON: "Density of all occupied orbitals (of the reference after MP2 or "
-    "coupled cluster).",
+    ELECTRON: "Density of all occupied orbitals (of the reference after a "
+    "correlated or excited-state method).",
     SPIN: "Alpha minus beta density.",
     POTENTIAL: "Potential of nuclei and electrons on the isosurface of the electron "
     "density.",
@@ -311,7 +312,7 @@ class DensityDialog(QDialog):
     def _charges_consistent(self):
         """Whether nuclei minus electrons give the charge of the molecule.
 
-        A wrong count of electrons or ECP cores would shift the whole potential.
+        A log cut off in the middle of the orbitals would give a partial density.
         """
         charges = self._data.get("nuclear_charges") or []
         electrons = sum(
@@ -333,12 +334,12 @@ class DensityDialog(QDialog):
         if CubeVisualizer is None:
             QMessageBox.warning(self, title, "3D drawing needs pyvista.")
             return
-        if kind == POTENTIAL and not self._charges_consistent():
+        if not self._charges_consistent():
             QMessageBox.warning(
                 self,
                 title,
-                "The nuclear charges and the orbital occupations in this output do "
-                "not add up to the charge of the molecule.",
+                "The occupied orbitals listed in this output do not hold all "
+                "electrons of the molecule.",
             )
             return
         try:
@@ -368,6 +369,10 @@ class DensityDialog(QDialog):
             engine, matrix, weights, self._data["atoms"], self._data["coords"]
         )
         self._refused_iso = None
+        if not self._cube_reusable(path, digest) and not self._normalised(
+            engine, matrix, title
+        ):
+            return
         worker = CalcWorker(
             DensityEngine(engine, matrix, weights),
             f"{'Spin' if kind == SPIN else 'Electron'} density [{digest}]",
@@ -390,6 +395,23 @@ class DensityDialog(QDialog):
             done()
         else:
             self._run(worker, "Calculating the density...", done)
+
+    def _normalised(self, engine, matrix, title):
+        """Whether every orbital is normalised in the basis; tells the user if not."""
+        norms = orbital_norms(engine, matrix)
+        if np.abs(norms - 1.0).max() < 0.02:
+            return True
+        logging.warning(
+            "Density: orbital norms from %.4f to %.4f", norms.min(), norms.max()
+        )
+        QMessageBox.warning(
+            self,
+            title,
+            "The orbitals are not normalised in the basis set at this structure, so "
+            "the density would be wrong. Semi-empirical methods and some rigid scans "
+            "give such orbitals.",
+        )
+        return False
 
     def _cube_reusable(self, path, digest):
         """Whether *path* already holds this density on the grid asked for."""
@@ -452,7 +474,9 @@ class DensityDialog(QDialog):
     def _map_potential(self, path, source, digest):
         """Compute the potential on the isosurface of the density cube *path*."""
         isovalue = self.spin_iso.value()
-        surface = density_surface(self.parent_dlg.mw, path, isovalue)
+        surface = density_surface(
+            self.parent_dlg.mw, path, isovalue, self._data["coords"]
+        )
         if surface is None:
             # Leaving the field for the message reports the same value again.
             self._refused_iso = isovalue

@@ -1527,6 +1527,14 @@ class GAMESSResultAnalyzerDialog(QDialog):
                 self, "Density of States", "This output has no orbital energies."
             )
             return
+        if any(o.get("energy_eh") is None and o.get("occ") for o in orbitals):
+            QMessageBox.information(
+                self,
+                "Density of States",
+                "Some occupied orbitals in this output have no energy, such as the "
+                "natural orbitals of the active space.",
+            )
+            return
         self._replace_dialog("dos_dlg", DosDialog(self, orbitals, self.parser.filename))
 
     def show_nuclei(self):

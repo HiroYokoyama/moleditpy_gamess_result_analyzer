@@ -3649,12 +3649,6 @@
    "text": 2442465281
   },
   "scf_unconverged": false,
-  "solvation": {
-   "abs_sum": 0.0,
-   "entries": 3,
-   "sum": 0.0,
-   "text": 66260162
-  },
   "termination_status": "Terminated normally",
   "thermal": {
    "abs_sum": 603.766362,

@@ -44,7 +44,7 @@ def _multipole_tab(data):
         [
             moment["title"],
             name,
-            "" if value is None else f"{value + 0.0:g}",
+            "" if value is None else f"{value + 0.0:.10g}",
             moment["unit"],
         ]
         for moment in data.get("multipoles") or []
@@ -63,9 +63,9 @@ def electric_tabs(data):
         name = f"{p['method']}, ω = {p['frequency']:g} a.u."
         unit = p["unit"]
         for axis, values in zip("XYZ", p["tensor"]):
-            rows.append([name, axis] + [f"{v + 0.0:g}" for v in values] + [unit])
+            rows.append([name, axis] + [f"{v + 0.0:.10g}" for v in values] + [unit])
         if p["isotropic"] is not None:
-            rows.append([name, "isotropic", f"{p['isotropic']:g}", "", "", unit])
+            rows.append([name, "isotropic", f"{p['isotropic']:.10g}", "", "", unit])
         for key, columns in (("beta", "X Y Z"), ("gamma", "XX YY ZZ")):
             for axis, values in p.get(key, []):
                 for column, value in zip(columns.split(), values):
@@ -74,7 +74,7 @@ def electric_tabs(data):
                             p["method"],
                             key.capitalize(),
                             axis + column,
-                            f"{value + 0.0:g}",
+                            f"{value + 0.0:.10g}",
                         ]
                     )
     if rows:
@@ -104,12 +104,13 @@ def nuclear_tabs(data):
         ),
         (
             "efg",
-            "Electric Field / Gradient",
+            "Electric Field / Gradient (a.u.)",
             ["Point", "EX", "EY", "EZ", "|E|", "XX", "YY", "ZZ", "XY", "XZ", "YZ"],
         ),
     ):
         rows = [
-            [row["atom"]] + [f"{v:.7g}" for v in row["values"]]
+            [row["atom"]]
+            + ["***" if v is None else f"{v + 0.0:.10g}" for v in row["values"]]
             for row in tables.get(key, [])
         ]
         if rows:

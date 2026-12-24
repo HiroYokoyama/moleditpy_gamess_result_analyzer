@@ -8,12 +8,13 @@ The new windows are in the `Analysis` menu. How the numbers were checked is desc
 
 ### Added
 
-- `Electron Density / ESP`: isosurfaces of the electron density and the spin density, and the electrostatic potential mapped on the electron density. They are computed from the basis set and the occupied orbitals in the output, and refused when an occupied orbital is missing. After MP2, coupled cluster or TD-DFT they are those of the SCF orbitals.
+- `Electron Density / ESP`: isosurfaces of the electron density and the spin density, and the electrostatic potential mapped on the electron density. They are computed from the basis set and the occupied orbitals in the output. After MP2, coupled cluster or TD-DFT they are those of the SCF orbitals.
+  - They are refused, with the reason, when an occupied orbital is missing (such as in the log of a running job) or when the orbitals are not normalised in the basis set at the structure shown, which is checked with analytic overlap integrals. Semi-empirical outputs, which print no basis set, have neither.
   - Isovalue, colors, opacity and grid are kept separately for each of the three, and saved.
   - The potential has the color maps of the Mapped Cube Viewer plugin (`jet_r` by default: red where negative), an adjustable range and `Fit to Surface`. Its lowest and highest values on the surface are given in a.u. and kcal/mol.
   - Effective core potentials are taken into account in the nuclear charges.
   - Cube files and potentials already computed are reused as long as the orbitals, the geometry, the grid and the plugin version are the same.
-- Density of states from the orbital energies, with alpha and beta mirrored, adjustable broadening, and PNG and CSV export. It is the total one, not projected on atoms.
+- Density of states from the orbital energies, with alpha and beta mirrored, adjustable broadening, and PNG and CSV export. It is the total one, not projected on atoms. It is not drawn after CASSCF, where the active orbitals have no energies.
 - `Properties at Nuclei`: spin density, electron density, electrostatic potential, electric field and field gradient.
 - `Spin-Orbit Coupling`: coupling constants between CI roots, and the spin-mixed states.
 - `Solvation`: energy terms and settings of PCM and SMD.
@@ -26,15 +27,17 @@ Reference jobs were run for this release with GAMESS 2024 R2. All comparisons be
 
 What GAMESS prints is shown as printed. The tests compare it with numbers in the outputs: values at the nuclei, multipole moments, polarizabilities and hyperpolarizabilities, spin-orbit coupling, LMOEDA, CMOEDA, Kitaura-Morokuma, PCM and SMD.
 
+The norms of the occupied orbitals are 1 within 1e-4 for each of the 100 outputs of the test suite that list orbitals and a basis set.
+
 What the plugin computes itself is compared with GAMESS's own result for the same six molecules (H2CO, NH2, FeO, AgCl with effective core potentials, OH and O2; closed-shell, open-shell and ROHF), at every one of the 1,728 points of each grid:
 
 | Quantity | Reference | Largest difference |
 |---|---|---|
-| Electron density | `$ELDENS` grid | 1.0e-5 (relative) |
+| Electron density, where above 1e-3 e/Bohr³ | `$ELDENS` grid | 1.0e-5 (relative) |
 | Spin density (NH2, OH) | twice the sum of the punched alpha orbital densities, minus the total density | 6.9e-6 a.u. |
 | Electrostatic potential | `$ELPOT` grid | 1.5e-4 a.u. close to a nucleus, where the potential is 25 a.u.; median below 3e-6 |
 
-GAMESS writes no spin-density grid, hence the comparison through its orbitals.
+Where the density is below 1e-3 e/Bohr³, it differs by less than 1e-8 e/Bohr³. GAMESS writes no spin-density grid, hence the comparison through its orbitals.
 
 ## 2.4.1 — 2026-12-23
 

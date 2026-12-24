@@ -69,6 +69,31 @@ class TestElectricProperties(unittest.TestCase):
         )
 
 
+class TestSeveralOrigins(unittest.TestCase):
+    def test_moments_about_each_point_are_kept_apart(self):
+        with open(os.path.join(FOLDER, "nuclei.out"), encoding="utf-8") as fh:
+            text = fh.read()
+        head = text.index(" POINT   1", text.index("ELECTROSTATIC MOMENTS"))
+        end = text.index("-----", head)
+        end = text.rindex("\n", 0, end) + 1
+        block = text[head:end]
+        other = block.replace("POINT   1", "POINT   2").replace("0.114757", "1.000000")
+        parser = load_standalone_parser("points").GAMESSParser()
+        parser.load_from_memory(text[:end] + other + text[end:], "x.out")
+        found = parser.data["multipoles"]
+        self.assertEqual([len(m["components"]) for m in found], [6, 10, 6, 10])
+        self.assertEqual(found[0]["title"], "Quadrupole about (0, 0, 0.114757) Bohr")
+        self.assertEqual(found[2]["title"], "Quadrupole about (0, 0, 1) Bohr")
+
+    def test_an_overflowed_value_keeps_its_row(self):
+        with open(os.path.join(FOLDER, "nuclei.out"), encoding="utf-8") as fh:
+            text = fh.read()
+        parser = load_standalone_parser("stars").GAMESSParser()
+        parser.load_from_memory(text.replace("191.502174", "**********"), "x.out")
+        rows = parser.data["nuclear_properties"]["density"]
+        self.assertEqual([row["values"][0] for row in rows], [None, 0.420918, 0.420917])
+
+
 class TestNuclei(unittest.TestCase):
     def test_properties_at_the_nuclei(self):
         tables = _data("nuclei")["nuclear_properties"]
@@ -159,6 +184,17 @@ class TestSolvation(unittest.TestCase):
             dict(solvation["hartree"])["ELECTROSTATIC INTERACTION"], "-0.0113090165"
         )
         self.assertEqual(dict(solvation["kcal"])["TOTAL INTERACTION"], "-7.10")
+        self.assertEqual(
+            dict(solvation["kcal"])["GAS PHASE TO SOLVENT, ELEC+CAV+DIS+REP"], "-6.491"
+        )
+
+    def test_a_displaced_geometry_is_left_out(self):
+        """A numerical hessian prints the summary for its last displacement only."""
+        path = os.path.join(FOLDER, "..", "job_outputs", "pcm_opt_run2.out")
+        parser = load_standalone_parser("displaced").GAMESSParser()
+        with open(path, encoding="utf-8") as fh:
+            parser.load_from_memory(fh.read(), path)
+        self.assertIsNone(parser.data["solvation"])
 
 
 class TestInteraction(unittest.TestCase):
@@ -192,6 +228,37 @@ class TestSpinOrbit(unittest.TestCase):
         self.assertEqual((first["mult"], first["root"]), ((1, 3), (1, 1)))
         self.assertEqual((first["full"], first["one_electron"]), (9.41, 19.23))
         self.assertEqual((third["mult"], third["full"]), ((3, 3), 13.11))
+
+
+class TestCutOff(unittest.TestCase):
+    def test_no_partial_density_at_any_cut(self):
+        """However a running job's log ends, all electrons are there or none is drawn."""
+        analysis = gui_harness.load_isolated("density_analysis")
+        density = gui_harness.load_isolated("density")
+        path = os.path.join(FOLDER, "..", "o2_uhf_opt.out")
+        with open(path, encoding="utf-8") as fh:
+            lines = fh.read().split("\n")
+        first = next(i for i, l in enumerate(lines) if "EIGENVECTORS" in l)
+        drawn = refused = 0
+        for cut in range(first, len(lines), len(lines) // 60):
+            parser = load_standalone_parser("cut").GAMESSParser()
+            parser.load_from_memory("\n".join(lines[:cut]), path)
+            dialog = analysis.DensityDialog.__new__(analysis.DensityDialog)
+            dialog.parent_dlg = MagicMock(parser=parser)
+            try:
+                _rows, weights = density.occupied_orbitals(
+                    parser.data["mo_coeffs"], parser.data["orbital_energies"]
+                )
+            except density.IncompleteOrbitalsError:
+                refused += 1
+                continue
+            if analysis.DensityDialog._charges_consistent(dialog):
+                drawn += 1
+                self.assertAlmostEqual(sum(weights), 16)
+            else:
+                refused += 1
+        self.assertGreater(refused, 3)
+        self.assertGreater(drawn, 0)
 
 
 class TestTabs(unittest.TestCase):

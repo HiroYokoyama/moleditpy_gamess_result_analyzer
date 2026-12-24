@@ -87,7 +87,7 @@ def _hermite(la, lb, a, b, distance):
     return e
 
 
-def _shell_parts(shell):
+def shell_parts(shell):
     """(exponents, radial coefficients, monomials, weights[function, monomial]).
 
     The engine stores contraction, norm and angular weight multiplied together. Its
@@ -127,7 +127,7 @@ class ElectrostaticPotential:
     @staticmethod
     def _expand(shells, density, stop=None):
         """{L: (exponents, centres, coefficients[centre, tuv])} of the density."""
-        parts = [_shell_parts(s) for s in shells]
+        parts = [shell_parts(s) for s in shells]
         centres = [np.asarray(s["center"], dtype=float) for s in shells]
         terms = {}
         for i, (exps_i, radial_i, mono_i, weight_i) in enumerate(parts):

@@ -13,8 +13,7 @@ _ALPHA_AT = re.compile(rf"^\s*ALPHA AT\s+({_NUMBER}) A\.U\.")
 _ALPHA_ROW = re.compile(rf"^\s*ALPHA ([XYZ])([XYZ])\s*=\s*({_NUMBER})")
 _AXIS_ROW = re.compile(rf"^\s*([XYZ]{{1,2}})\s*#\s*((?:{_NUMBER}\s*){{3}})$")
 _NUCLEAR_SPIN = re.compile(
-    rf"^\s*(\d+)\s+([A-Z][A-Z]?)\s+{_NUMBER}\s+({_NUMBER})\s+({_NUMBER})\s+({_NUMBER})\s*$",
-    re.IGNORECASE,
+    rf"^\s*(\d+)\s+(\S+)\s+{_NUMBER}" + rf"\s+({_NUMBER}|\*+)" * 3 + r"\s*$"
 )
 _SOLVENT_ENERGY = re.compile(rf"^ (\S.*?)\s*=\s*({_NUMBER}) (A\.U\.|KCAL/MOL)\s*(.*)$")
 _SOLVENT_SETTING = re.compile(r"(SOLVNT|EPSINF|EPS|TEMP|RSOLV)\s*=\s*(\S+)")
@@ -32,6 +31,14 @@ def _floats(line):
     return [float(v.replace("D", "E")) for v in _NUMBERS.findall(line)]
 
 
+def _fields(line):
+    """The numbers of *line*, None for one that overflowed to asterisks."""
+    return [
+        None if v.startswith("*") else float(v)
+        for v in re.findall(rf"{_NUMBER}|\*+", line)
+    ]
+
+
 class _ResultsParsingMixin:
     """Parsing of the tables shown in the property windows."""
 
@@ -41,10 +48,14 @@ class _ResultsParsingMixin:
         """Charge of each nucleus as the electrons see it, lowered by an ECP."""
         self.data["nuclear_charges"] = []
         charges = []
-        for symbol in self.data.get("atoms") or []:
-            if symbol not in ELEMENTS:
+        ghosts = self.data.get("atom_ghost") or []
+        for i, symbol in enumerate(self.data.get("atoms") or []):
+            if i < len(ghosts) and ghosts[i]:
+                charges.append(0.0)
+            elif symbol in ELEMENTS:
+                charges.append(float(ELEMENTS.index(symbol)))
+            else:
                 return
-            charges.append(float(ELEMENTS.index(symbol)))
         cores = {}
         for line in self.lines:
             match = _ZCORE.search(line)
@@ -77,7 +88,7 @@ class _ResultsParsingMixin:
             match = _NUCLEAR_SPIN.match(line)
             if not match:
                 break
-            values = [float(v) for v in match.groups()[2:]]
+            values = _fields(" ".join(match.groups()[2:]))
             rows.append(
                 {"atom": f"{match.group(1)} {match.group(2)}", "values": values}
             )
@@ -91,7 +102,7 @@ class _ResultsParsingMixin:
             start = self._table_after(title)
             for line in self.lines[start:] if start is not None else []:
                 parts = line.split()
-                values = _floats(line)
+                values = _fields(line)
                 if parts and parts[0].isdigit() and len(values) == 3 + count:
                     rows.append(
                         {"atom": self._point_label(values[:3]), "values": values[3:]}
@@ -117,7 +128,7 @@ class _ResultsParsingMixin:
             if line.strip().startswith("POINT "):
                 position, values = None, []
                 continue
-            numbers = _floats(line)
+            numbers = _fields(line)
             if not numbers:
                 continue
             if position is None:
@@ -152,6 +163,10 @@ class _ResultsParsingMixin:
         )
         if start is not None and start + 1 < len(self.lines):
             self.data["rotational_constants"] = _floats(self.lines[start + 1])
+        self.data["multipoles"] = self._moments()
+
+    def _moments(self):
+        """Quadrupole and octupole moments of the last table, for each origin."""
         start = self._last_index(
             lambda line: (
                 line.strip()
@@ -159,12 +174,31 @@ class _ResultsParsingMixin:
             )
         )
         if start is None:
-            return
-        found = {"Q": ([], ""), "O": ([], "")}
-        names = []
-        for line in self.lines[start + 2 : start + 20]:
-            if line.strip().startswith("---"):
+            return []
+        points = []
+        last = i = start + 2
+        while i < len(self.lines) and i < last + 20:
+            text = self.lines[i].strip()
+            if text.startswith("---"):
                 break
+            if text.startswith("POINT "):
+                points.append(i)
+                last = i
+            i += 1
+        moments = []
+        for first, end in zip(points, points[1:] + [i]):
+            moments += self._moments_at(first, end, self._charge_label("", start))
+        return moments
+
+    def _moments_at(self, first, end, state):
+        """The moments between two POINT lines; the second line has the origin."""
+        origin = _floats(self.lines[first + 1])[:3] if first + 1 < end else []
+        if len(origin) != 3:
+            return []
+        suffix = "{} about ({:g}, {:g}, {:g}) Bohr".format(state, *origin)
+        found = {"Q": ([], ""), "O": ([], "")}
+        names, moments = [], []
+        for line in self.lines[first + 2 : end]:
             match = _MOMENT_NAMES.match(line)
             if match:
                 names = match.group(1).split()
@@ -172,7 +206,7 @@ class _ResultsParsingMixin:
                 if match.group(2):
                     found[kind] = (found[kind][0], match.group(2))
                 continue
-            values = _floats(line)
+            values = _fields(line)
             if names and len(values) == len(names):
                 found[names[0][0]][0].extend((n[1:], v) for n, v in zip(names, values))
             names = []
@@ -180,13 +214,10 @@ class _ResultsParsingMixin:
             components, unit = found[kind]
             if components:
                 unit = {"BUCKINGHAMS": "Buckingham"}.get(unit, "10⁻³⁴ esu·cm³")
-                self.data["multipoles"].append(
-                    {
-                        "title": self._charge_label(title, start),
-                        "unit": unit,
-                        "components": components,
-                    }
+                moments.append(
+                    {"title": title + suffix, "unit": unit, "components": components}
                 )
+        return moments
 
     def parse_polarizabilities(self):
         """Polarizability tensors of TDHF, finite-field and Raman runs."""
@@ -272,7 +303,9 @@ class _ResultsParsingMixin:
                 re.search(r"RESULTS OF (PCM|SMD) CALCULATION", line) is not None
             )
         )
-        if start is None:
+        # A numerical hessian ends with the summary of a displaced geometry.
+        displaced = getattr(self, "_displaced_line", None)
+        if start is None or (displaced is not None and start > displaced):
             return
         model = "SMD" if "SMD" in self.lines[start] else "PCM"
         settings = [("Model", model)]
@@ -281,8 +314,17 @@ class _ResultsParsingMixin:
                 settings = settings[:1] + _SOLVENT_SETTING.findall(line)
         hartree, kcal = [], []
         for line in self.lines[start + 1 :]:
-            if "ENERGY CHANGE FROM GAS PHASE" in line or "DONE PRINTING" in line:
+            if "DONE PRINTING" in line or "TERMINATED" in line:
                 break
+            change = re.match(
+                rf"^\s*({_NUMBER})\s+({_NUMBER})\s+({_NUMBER}) KCAL", line
+            )
+            if change:
+                names = ("ELEC", "ELEC+CAV", "ELEC+CAV+DIS+REP")
+                kcal += [
+                    (f"GAS PHASE TO SOLVENT, {name}", value)
+                    for name, value in zip(names, change.groups())
+                ]
             match = _SOLVENT_ENERGY.match(line)
             if match:
                 label = " ".join(match.group(1).split())
