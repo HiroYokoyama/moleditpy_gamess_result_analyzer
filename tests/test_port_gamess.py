@@ -15,7 +15,9 @@ import gui_harness
 import test_mo_orthonormality as _overlap
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_SAMPLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_outputs")
+_SAMPLES = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "sample_outputs", "basic"
+)
 _PKG = "_gamess_parser_only"
 
 #: FWHM-to-width factor of the widget's exp(-((x-x0)/sigma)^2) lineshape

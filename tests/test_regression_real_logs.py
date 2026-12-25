@@ -121,7 +121,7 @@ class TestOldVersions(unittest.TestCase):
 
     def _old(self):
         lines = []
-        for line in _text("water_opt_freq.out").splitlines():
+        for line in _text("basic/water_opt_freq.out").splitlines():
             if line.lstrip().startswith("NSERCH:"):
                 parts = line.replace("=", " ").split()
                 lines += [
@@ -144,11 +144,11 @@ class TestOldVersions(unittest.TestCase):
         steps = _parse(old)["scan_steps"]
         self.assertEqual(
             [s["coords"] for s in steps],
-            [s["coords"] for s in _data("water_opt_freq.out")["scan_steps"]],
+            [s["coords"] for s in _data("basic/water_opt_freq.out")["scan_steps"]],
         )
 
     def test_the_search_is_read_from_the_two_lines(self):
-        new = _data("water_opt_freq.out")["scan_steps"]
+        new = _data("basic/water_opt_freq.out")["scan_steps"]
         old = _parse(self._old())["scan_steps"]
         self.assertGreater(len(new), 2)
         self.assertEqual(len(old), len(new))
@@ -159,7 +159,7 @@ class TestOldVersions(unittest.TestCase):
             self.assertEqual(a["gradients"], b["gradients"])
 
     def test_skipped_modes_without_a_space_after_to(self):
-        text = _text("water_opt_freq.out")
+        text = _text("basic/water_opt_freq.out")
         self.assertIn("MODES    1 TO    6 ARE", text)
         old = text.replace("MODES    1 TO    6 ARE", "MODES 1 TO6 ARE")
         self.assertEqual(_parse(old)["frequencies"], _parse(text)["frequencies"])

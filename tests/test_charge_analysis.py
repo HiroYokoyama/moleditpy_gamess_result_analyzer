@@ -389,7 +389,7 @@ class TestChargeDialog(unittest.TestCase):
         from _parser_loader import load_standalone_parser
 
         path = os.path.join(
-            os.path.dirname(__file__), "sample_outputs", "water_rhf_mo.out"
+            os.path.dirname(__file__), "sample_outputs", "basic", "water_rhf_mo.out"
         )
         parser = load_standalone_parser().GAMESSParser()
         with open(path, encoding="utf-8") as f:

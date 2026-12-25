@@ -39,7 +39,8 @@ _SAFE_MOLECULES = {
 
 
 def _samples():
-    return sorted(f for f in os.listdir(SAMPLES) if f.endswith((".log", ".out")))
+    names = sorted(os.listdir(os.path.join(SAMPLES, "basic")))
+    return [f"basic/{name}" for name in names if name.endswith((".log", ".out"))]
 
 
 def _job_outputs(extension):
@@ -52,7 +53,7 @@ def _reference_outputs():
     """Files of the property and grid jobs, as paths below SAMPLES."""
     return [
         f"{folder}/{name}"
-        for folder in ("result_tables", "gamess_grids")
+        for folder in ("result_tables", "program_grids")
         for name in sorted(os.listdir(os.path.join(SAMPLES, folder)))
     ]
 
@@ -79,7 +80,7 @@ class TestFixturePrivacy(unittest.TestCase):
     def test_only_textbook_molecules(self):
         for name in _samples():
             with self.subTest(fixture=name):
-                self.assertIn(name.split("_")[0], _SAFE_MOLECULES)
+                self.assertIn(os.path.basename(name).split("_")[0], _SAFE_MOLECULES)
 
     def test_the_log_starts_at_the_program_banner(self):
         for name in _samples():

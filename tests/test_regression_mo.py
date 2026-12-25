@@ -43,7 +43,7 @@ class _Rect:
 def _gvb_orbitals():
     """(energies, occupations) of the methylene GVB sample, as the parser reads them."""
     parser = load_standalone_parser().GAMESSParser()
-    path = os.path.join(_ROOT, "tests", "sample_outputs", "methylene_gvb.out")
+    path = os.path.join(_ROOT, "tests", "sample_outputs", "basic", "methylene_gvb.out")
     with open(path, encoding="utf-8") as handle:
         parser.load_from_memory(handle.read(), "methylene_gvb.out")
     mos = sorted(parser.data["mo_coeffs"].values(), key=lambda mo: mo["id"])

@@ -4,7 +4,7 @@ Electron density and electrostatic potential are compared at every one of the 1,
 points of the cube-format grids that GAMESS punched in the same job ($ELDENS and
 $ELPOT). GAMESS has no spin-density grid; it is compared with twice the sum of the
 alpha orbital densities, each punched by GAMESS (MORB), minus the total density.
-The jobs in sample_outputs/gamess_grids (xz-compressed) were run with GAMESS 2024 R2.
+The jobs in sample_outputs/program_grids (xz-compressed) were run with GAMESS 2024 R2.
 The log prints six decimals per coefficient and the grids six significant digits,
 which sets the tolerances.
 """
@@ -23,7 +23,7 @@ sys.path.insert(0, HERE)
 import gui_harness
 from _parser_loader import load_standalone_parser
 
-FOLDER = os.path.join(HERE, "sample_outputs", "gamess_grids")
+FOLDER = os.path.join(HERE, "sample_outputs", "program_grids")
 BOHR = 0.52917724924  # the constant GAMESS converts its geometry with
 
 #: Job: electrons

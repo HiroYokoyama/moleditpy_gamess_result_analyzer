@@ -89,9 +89,22 @@ its Agg backend from `sys.modules` at call time.
 
 ## Sample output files
 
-Real GAMESS 2024 R2 output lives in `tests/sample_outputs/`, cleaned by
+`tests/sample_outputs/` holds real GAMESS output, one folder per purpose:
+
+| Folder | What | Read by |
+|---|---|---|
+| `basic/` | One typical file per kind of job, listed below | most parser and window tests |
+| `job_outputs/` | Every output of the reference jobs, failed runs included | `test_job_outputs.py` |
+| `result_tables/` | Jobs behind the property windows | `test_result_tables.py` |
+| `mo_reference/` | Orbitals with reference data to compare with | `test_mo_reference_*.py` |
+| `program_grids/` | Grids written by GAMESS (xz-compressed) | `test_against_gamess_grids.py` |
+| `pyscf_reference/` | The same orbitals calculated by PySCF | `test_pyscf_reference_gamess.py` |
+
+The files are cleaned by
 `tools/sanitize_gamess_log.py`. `test_fixture_privacy.py` fails if a path, name,
 address or timing gets into one, so run new files through the tool first.
+
+Files in `basic/`:
 
 | File | Job | Key data |
 |---|---|---|

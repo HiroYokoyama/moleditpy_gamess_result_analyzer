@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gui_harness
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_SAMPLES = os.path.join(_ROOT, "tests", "sample_outputs")
+_SAMPLES = os.path.join(_ROOT, "tests", "sample_outputs", "basic")
 _PKG = "_gamess_depolarization"
 
 F = gui_harness.load_isolated("freq_analysis")
