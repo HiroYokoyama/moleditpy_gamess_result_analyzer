@@ -81,6 +81,8 @@ assert abs(d.spin_sigma.value() - 500.0) < 1.0
 
 T.load_section = lambda *a: {"sigma": 0.05, "sigma_unit_idx": 1}
 d = T.TDDFTDialog(parent, states)
+d.settings_file = sys.executable  # any file that exists
+d.load_settings()
 assert abs(d.spin_sigma.value() - 0.05) < 1e-9, d.spin_sigma.value()
 """
         )
