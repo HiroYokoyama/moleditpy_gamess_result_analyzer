@@ -15,14 +15,21 @@ import os
 import sys
 import csv
 import json
+import math
 import tempfile
 import unittest
 from unittest.mock import MagicMock, patch
+
+import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 import gui_harness
 
 T = gui_harness.load_isolated("tddft_analysis")
+
+# CODATA 2018, cgs units: electron mass, light speed, Avogadro, charge, Planck.
+M_E, C, N_A = 9.1093837015e-28, 2.99792458e10, 6.02214076e23
+E_ESU, H = 4.803204713e-10, 6.62607015e-27
 
 ABS_FACTOR = 2.315e8
 CD_FACTOR = 0.04355
@@ -149,6 +156,40 @@ class TestSwitchSpectrumType(_TDDFTCase):
     def test_arbitrary_units_pass_the_raw_value_through(self):
         spec = self._configure(cd=False, physical=False)
         self.assertAlmostEqual(spec.data_list[0]["processed_y"], 0.05)
+
+    def _expected(self, key, factor, wavelengths, fwhm):
+        """Sum of the bands of area factor(state) x strength, at each wavelength."""
+        width = fwhm / (2.0 * math.sqrt(math.log(2.0)))
+        total = np.zeros(len(wavelengths))
+        for state in _excitations():
+            shape = np.exp(-(((1e7 / wavelengths - state["energy_cm"]) / width) ** 2))
+            area = factor(state) * state[key]
+            total += area * shape / (math.sqrt(math.pi) * width)
+        return total
+
+    def _compare_curves(self, cd, gauge, key, factor):
+        self.dlg.spin_sigma.setValue(3000.0)
+        self.dlg.combo_sigma_unit.setCurrentIndex(0)
+        self.dlg.update_spectrum_sigma()
+        spec = self._configure(cd=cd, physical=True, gauge=gauge)
+        path = self._out("curve.csv")
+        self.assertTrue(spec.save_csv(path))
+        with open(path, encoding="utf-8") as fh:
+            rows = np.array([[float(v) for v in r] for r in list(csv.reader(fh))[1:]])
+        line = spec.canvas.axes.lines[0]
+        drawn = np.array([line.get_xdata(), line.get_ydata()], dtype=float).T
+        for name, curve in (("drawn", drawn), ("csv", rows)):
+            curve = curve[(curve[:, 0] > 250.0) & (curve[:, 0] < 500.0)]
+            expected = self._expected(key, factor, curve[:, 0], 3000.0)
+            with self.subTest(curve=name, gauge=gauge):
+                self.assertGreater(len(curve), 500)
+                error = np.abs(curve[:, 1] - expected).max() / np.abs(expected).max()
+                self.assertLess(error, 3e-4)
+
+    def test_the_absorption_curve_follows_from_the_physical_constants(self):
+        """f = 1000 ln(10) m c^2 / (pi N e^2) x area of epsilon over wavenumber."""
+        per_area = 1000 * math.log(10) * M_E * C**2 / (math.pi * N_A * E_ESU**2)
+        self._compare_curves(False, 0, "osc_len", lambda _state: 1.0 / per_area)
 
     def test_physical_absorption_applies_the_epsilon_factor(self):
         spec = self._configure(cd=False, physical=True)
