@@ -35,6 +35,7 @@ An audit of the whole plugin found 17 points, listed in issue 71. All are fixed 
 
 - For each point a job was run with GAMESS 2024 R2 or taken from the test suite, and what the plugin shows was compared with the numbers in the output: dipole moments of three solvent jobs (2.469682, 2.435038 and 2.360538 D), a numerical CCSD(T) gradient, a determinant CIS, `NPRINT=3`, and a row of 102 helium atoms for the atom numbers. For the old versions, two public outputs of GAMESS 2006 and 2010 were read (24 and 7 steps).
 - These outputs are part of the tests now, except the two old ones. The values of the other sample outputs were compared before and after: only the dipole moments of the PCM jobs and the numbers in the transitions changed.
+- The absorption curve in physical units (`ε`), as drawn and as exported to CSV, was compared over the whole band with a curve computed from the physical constants alone (CODATA 2018): the difference is below 0.03 % of the maximum. This is in the test suite, and the formulas are in the code.
 
 ## 2.5.1 — 2026-12-25
 

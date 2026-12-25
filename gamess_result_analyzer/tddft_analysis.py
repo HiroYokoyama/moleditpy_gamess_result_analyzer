@@ -740,6 +740,10 @@ class TDDFTDialog(QDialog):
         y_unit_sticks = "f (osc)"
         y_unit_main = "ε (M⁻¹ cm⁻¹)" if is_physical else "Intensity (Arb.)"
 
+        # f = 1000 ln(10) m c^2 / (pi N e^2) * integral of epsilon d(nu), nu in cm-1,
+        # = 4.319e-9 * integral, so the area of a band is f / 4.319e-9 = 2.315e8 f.
+        # The curve is area / (sqrt(pi) sigma) * exp(-((nu - nu0) / sigma)^2) with
+        # sigma = FWHM / (2 sqrt(ln 2)).
         ABS_FACTOR = 2.315e8
 
         processed_data = []
