@@ -8,11 +8,11 @@ import pyvista as pv
 from PySide6.QtCore import QThread, Signal
 
 from .esp import ElectrostaticPotential
+from .mo_engine import CANCELLED
 from .vis import BOHR_TO_ANG, CubeVisualizer
 
 ACTOR = "density_potential"
 BAR_TITLE = "V (a.u.)\n"  # the line break keeps it off the labels
-CANCELLED = "cancelled"
 #: Angstrom; a surface that stays this close to a nucleus is a shell in its core.
 _CORE_RADIUS = 0.6
 #: The choices of the Mapped Cube Viewer plugin; the first is red where negative.
@@ -101,10 +101,13 @@ def outer_surface(surface, coords):
 
 
 def density_surface(mw, path, isovalue, coords):
-    """The isosurface of the density cube *path* in Angstrom, or None if empty."""
+    """The isosurface of the density cube *path* in Angstrom, or None if empty.
+
+    Raises ValueError when the file is not a complete cube.
+    """
     visualizer = CubeVisualizer(mw)
     if not visualizer.load_file(path):
-        return None
+        raise ValueError(f"{path} is not a readable cube file")
     surface = visualizer.current_grid.contour([isovalue], scalars="values")
     return outer_surface(surface, coords) if surface.n_points > 0 else None
 

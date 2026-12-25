@@ -115,6 +115,7 @@ class TestDrawing(_Case):
             "values": np.array([-0.05, 0.02]),
             "source": (1, 2, 3),
             "digest": "abc",
+            "made": {"grid": 60, "margin": 4.0},
         }
         dialog.fit_range()
         return dialog
@@ -162,27 +163,150 @@ class TestReuse(_Case):
         super().setUp()
         self.cube = os.path.join(self.tmp, "job_electron_density.cube")
 
-    def _stamp(self, digest="abc", grid=60, margin="4.0", version=A.PLUGIN_VERSION):
-        with open(self.cube, "w", encoding="utf-8") as fh:
+    def _stamp(self, digest="abc", grid=60, margin="4.0", version="6.5.0", path=None):
+        with open(path or self.cube, "w", encoding="utf-8") as fh:
             fh.write(
                 f"GAMESS Result Analyzer Cube File: MO Electron density [{digest}]\n"
                 f"GAMESS Result Analyzer v{version} grid={grid} margin={margin}\n"
             )
 
-    def test_cube_is_reused_only_for_the_same_density_grid_and_version(self):
+    def test_cube_is_reused_for_the_same_density_whatever_made_it(self):
         dialog = self._dialog()
         self.assertFalse(dialog._cube_reusable(self.cube, "abc"))
         self._stamp()
         self.assertTrue(dialog._cube_reusable(self.cube, "abc"))
-        for changed in (
-            {"digest": "abd"},  # another molecule, geometry or set of orbitals
-            {"grid": 40},
-            {"margin": "3.0"},
-            {"version": "1.0.0"},
-        ):
+        for changed in ({"grid": 40}, {"margin": "3.0"}, {"version": "1.0.0"}):
             with self.subTest(changed=changed):
                 self._stamp(**changed)
-                self.assertFalse(dialog._cube_reusable(self.cube, "abc"))
+                self.assertTrue(dialog._cube_reusable(self.cube, "abc"))
+        # Another molecule, geometry or set of orbitals.
+        self._stamp(digest="abd")
+        self.assertFalse(dialog._cube_reusable(self.cube, "abc"))
+
+    def test_the_grid_of_the_result_is_shown(self):
+        dialog = self._dialog()
+        self._stamp(grid=60)
+        dialog.spin_margin.setValue(4.0)
+        dialog.spin_pts.setValue(60)
+        dialog.results[A.ELECTRON] = self.cube
+        dialog.redraw()
+        self.assertTrue(dialog.lbl_result.text().endswith("Grid: 60 pts, margin 4 Å."))
+        for change in (dialog.spin_pts, dialog.spin_margin):
+            before = change.value()
+            change.setValue(before + 2)
+            change.valueChanged.emit(before + 2)
+            self.assertIn("60 pts", dialog.lbl_result.text())
+            self.assertIn("Press Regenerate", dialog.lbl_result.text())
+            change.setValue(before)
+            change.valueChanged.emit(before)
+            self.assertNotIn("Press Regenerate", dialog.lbl_result.text())
+
+    def _calculate(self, dialog, button, finish=True):
+        """Click *button* with the numerics replaced; the texts of the runs started."""
+        texts = []
+
+        def run(worker, text, done, part=None):
+            texts.append(text)
+            if part is not None:
+                self._stamp(path=part, grid=dialog.spin_pts.value())
+            if finish:
+                done()
+
+        surface = MagicMock(points=np.zeros((2, 3)))
+        with (
+            patch.object(A.DensityDialog, "get_engine", return_value=_engine()),
+            patch.object(
+                dialog,
+                "_cube_file",
+                side_effect=lambda name: os.path.join(self.tmp, f"job_{name}.cube"),
+            ),
+            patch.object(dialog, "_normalised", return_value=True) as self.checked,
+            patch.object(A, "fingerprint", return_value="abc"),
+            patch.object(A, "CalcWorker"),
+            patch.object(A, "density_surface", return_value=surface),
+            patch.object(A, "PotentialWorker") as worker,
+            patch.object(dialog, "_run", side_effect=run),
+        ):
+            worker.return_value.values = np.array([-0.1, 0.1])
+            button.clicked.emit()
+        return texts
+
+    def test_only_regenerate_replaces_a_saved_density(self):
+        dialog = self._dialog()
+        self._stamp(version="1.0.0", grid=40)
+        dialog.spin_pts.setValue(80)
+        self.assertEqual(self._calculate(dialog, dialog.btn_calculate), [])
+        self.assertIn("Grid: 40 pts", dialog.lbl_result.text())
+        self.checked.assert_called_once()  # 6.5.1 and earlier did not check
+        self.assertEqual(len(self._calculate(dialog, dialog.btn_regenerate)), 1)
+        self.assertIn("Grid: 80 pts", dialog.lbl_result.text())
+
+    def test_a_stopped_run_leaves_the_saved_density(self):
+        dialog = self._dialog()
+        self._stamp(grid=40)
+        self._calculate(dialog, dialog.btn_regenerate, finish=False)
+        self.assertEqual(A.read_generation_settings(self.cube)["grid"], 40)
+
+    def test_regenerate_calculates_density_and_potential(self):
+        dialog = self._dialog()
+        self._select(dialog, A.POTENTIAL)
+        dialog.spin_iso.setValue(0.002)
+        first = self._calculate(dialog, dialog.btn_calculate)
+        self.assertEqual(len(first), 2)
+        self.assertEqual(self._calculate(dialog, dialog.btn_calculate), [])
+        other = os.path.join(self.tmp, "job_potential_0.01.npz")
+        shutil.copy(os.path.join(self.tmp, "job_potential_0.002.npz"), other)
+        self.assertEqual(self._calculate(dialog, dialog.btn_regenerate), first)
+        self.assertFalse(os.path.exists(other))
+        self.assertTrue(os.path.exists(other.replace("0.01", "0.002")))
+
+    def test_the_potential_keeps_a_density_of_its_own(self):
+        dialog = self._dialog()
+        self._stamp(grid=40)
+        self._select(dialog, A.POTENTIAL)
+        self._calculate(dialog, dialog.btn_calculate)
+        self.assertEqual(A.read_generation_settings(self.cube)["grid"], 40)
+        path = dialog.results[A.POTENTIAL]["path"]
+        self.assertTrue(path.endswith("job_potential_density.cube"))
+
+    def test_the_label_keeps_the_grid_of_the_surface_drawn(self):
+        """The cube on disk may be a newer one after a cancelled run."""
+        dialog = self._dialog()
+        self._select(dialog, A.POTENTIAL)
+        dialog.spin_pts.setValue(60)
+        self._calculate(dialog, dialog.btn_calculate)
+        self._stamp(path=dialog.results[A.POTENTIAL]["path"], grid=30)
+        dialog.spin_opacity.setValue(0.3)
+        dialog.redraw()
+        self.assertIn("Grid: 60 pts", dialog.lbl_result.text())
+
+    def test_a_click_that_ends_the_typing_is_not_overtaken(self):
+        dialog = self._dialog()
+        self._select(dialog, A.POTENTIAL)
+        self._calculate(dialog, dialog.btn_calculate)
+        dialog.spin_iso.setValue(0.05)
+        with patch.object(dialog, "_map_potential") as start:
+            with patch.object(dialog.btn_regenerate, "isDown", lambda: True):
+                dialog._isovalue_entered()
+            start.assert_not_called()
+            dialog._isovalue_entered()
+            start.assert_called_once()
+
+    def test_an_unreadable_density_is_not_called_empty(self):
+        dialog = self._dialog()
+        self._select(dialog, A.POTENTIAL)
+        with (
+            patch.object(A, "density_surface", side_effect=ValueError("cut")),
+            patch.object(A.QMessageBox, "warning") as warning,
+        ):
+            dialog._map_potential("job_potential_density.cube", (1, 2, 3), "abc")
+        self.assertIn("Press Regenerate", warning.call_args[0][2])
+
+    def test_both_workers_say_cancelled_alike(self):
+        view = gui_harness.load_isolated("esp_view")
+        self.assertEqual(
+            view.CANCELLED, gui_harness.load_isolated("mo_engine").CANCELLED
+        )
 
     def test_potential_is_reused_only_for_the_same_density_and_points(self):
         dialog = self._dialog()
@@ -195,6 +319,8 @@ class TestReuse(_Case):
         )
         self.assertIsNone(dialog._saved_potential(path, points, "abd"))
         self.assertIsNone(dialog._saved_potential(path, points + 1e-6, "abc"))
+        with patch.object(dialog, "_charges", return_value=np.array([1.0, 2.0])):
+            self.assertIsNone(dialog._saved_potential(path, points, "abc"))
         with open(path, "w", encoding="utf-8") as fh:
             fh.write("damaged")
         self.assertIsNone(dialog._saved_potential(path, points, "abc"))
@@ -216,8 +342,8 @@ class TestReuse(_Case):
                 changed = [*base[:k], other, *base[k + 1 :]]
                 self.assertNotEqual(first, density.fingerprint(*changed))
 
-    def test_potential_file_leaves_the_folder_name_alone(self):
-        folder = os.path.join(self.tmp, "electron_density_runs")
+    def test_each_isovalue_has_a_potential_file_beside_the_cube(self):
+        folder = os.path.join(self.tmp, "potential_density_runs")
         os.makedirs(folder)
         dialog = self._dialog()
         self._select(dialog, A.POTENTIAL)
@@ -228,9 +354,15 @@ class TestReuse(_Case):
             patch.object(A, "PotentialWorker") as worker,
         ):
             worker.return_value.values = np.array([0.1])
-            path = os.path.join(folder, "job_electron_density.cube")
-            dialog._map_potential(path, (1, 2, 3), "abc")
-        self.assertEqual(os.listdir(folder), ["job_potential.npz"])
+            path = os.path.join(folder, "job_potential_density.cube")
+            for isovalue in (0.002, 0.0004, 0.002):
+                dialog.spin_iso.setValue(isovalue)
+                dialog._map_potential(path, (1, 2, 3), "abc")
+        self.assertEqual(worker.call_count, 2)  # the first one was saved
+        self.assertEqual(
+            sorted(os.listdir(folder)),
+            ["job_potential_0.0004.npz", "job_potential_0.002.npz"],
+        )
 
 
 class TestOuterSurface(unittest.TestCase):
@@ -289,6 +421,7 @@ class TestRunning(_Case):
             "iso": 0.002,
             "source": (1, 2, 3),
             "digest": "abc",
+            "made": {"grid": 60, "margin": 4.0},
         }
         dialog.spin_iso.setValue(9.9)
         with (
