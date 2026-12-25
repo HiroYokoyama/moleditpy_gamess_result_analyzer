@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.5.5 — 2026-12-25
+
+### Wrong results
+
+- **Forces of an unfinished seminumerical Hessian** (2.5.4 and earlier): the gradient of the last displaced geometry was shown with the undisplaced structure (#78).
+- **MO cubes** (2.5.4 and earlier): values below 1e-99 ran into the next column, so the cube of a large molecule could not be read, and the orbital shown before stayed in the view under the new name. Such values are now written as 0, and a cube that cannot be read clears the view and is reported.
+
+### Fixed
+
+- File > New with the trajectory window open brought the old molecule back (#77).
+- An orbital of an earlier job could be drawn after its new calculation was cancelled.
+- TD-DFT window: "Reset" ticked "Show sticks" without drawing them, and a band width below 807 cm-1 was widened when the unit was changed to eV.
+
 ## 2.5.4 — 2026-12-25
 
 ### Fixed

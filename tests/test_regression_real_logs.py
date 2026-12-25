@@ -331,5 +331,34 @@ class TestWindows(unittest.TestCase):
             self.assertEqual(handle.read().split()[-1], "318.6,0.0,1,3")
 
 
+class TestGradientOfAnUnfinishedHessian(unittest.TestCase):
+    """The gradients after the first are those of the displaced geometries."""
+
+    def _vectors(self, text):
+        return [g["vector"] for g in _parse(text)["gradients"]]
+
+    def test_the_undisplaced_gradient_is_shown(self):
+        for name, lines in (("mp2_hess", 2822), ("mp2_opthss", 3727)):
+            with self.subTest(name):
+                text = _text(f"job_outputs/{name}.out")
+                complete = self._vectors(text)
+                cut = self._vectors("".join(text.splitlines(True)[:lines]))
+                self.assertEqual(len(cut), len(complete))
+                for a, b in zip(cut, complete):
+                    for x, y in zip(a, b):
+                        self.assertAlmostEqual(x, y, places=6)
+
+    def test_a_numerical_gradient_is_that_of_the_last_point(self):
+        text = _text("job_outputs/numgrad_opt.out")
+        table = text[text.rindex("GRADIENT (HARTREE/BOHR)") :].splitlines()
+        rows = [row.split() for row in table[1:8]]
+        printed = [[float(v) for v in row[3:]] for row in rows if len(row) == 6]
+        self.assertTrue(printed)
+        for shown, row in zip(self._vectors(text), printed):
+            for x, y in zip(shown, row):
+                self.assertAlmostEqual(x, y, places=6)
+
+
+
 if __name__ == "__main__":
     unittest.main()
