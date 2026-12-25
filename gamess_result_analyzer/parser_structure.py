@@ -248,6 +248,7 @@ class _StructureParsingMixin:
         self._energy_line = None
         self._energy_lines = []
         self._displaced_line = None
+        self._numerical_hessian = False
         for i, line in enumerate(self.lines):
             if "THE NEXT PREDICTED SET OF COORDINATES FOLLOWS" in line:
                 predicted = True
@@ -303,6 +304,7 @@ class _StructureParsingMixin:
                 continue
             if _NUMERICAL_HESSIAN.match(line):
                 displaced = "next"
+                self._numerical_hessian = True
                 continue
             if "BEGINNING GEOMETRY SEARCH POINT NSERCH" in line:
                 located = False
@@ -351,10 +353,14 @@ class _StructureParsingMixin:
                 block = self._read_gradient_block(i)
                 if block:
                     self.data["all_gradients"].append({"line": i, "grads": block})
-        if self.data["all_gradients"]:
+        tables = self.data["all_gradients"]
+        if self._numerical_hessian and self._displaced_line is not None:
+            # Until the hessian is done the last table is a displaced geometry's.
+            own = [t for t in tables if t["line"] < self._displaced_line]
+            tables = own or tables
+        if tables:
             self.data["gradients"] = [
-                dict(g, vector=list(g["vector"]))
-                for g in self.data["all_gradients"][-1]["grads"]
+                dict(g, vector=list(g["vector"])) for g in tables[-1]["grads"]
             ]
 
     def _read_gradient_block(self, header_idx):
