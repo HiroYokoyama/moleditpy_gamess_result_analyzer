@@ -17,10 +17,10 @@ M = gui_harness.load_isolated("mo_analysis")
 SAMPLES = os.path.join(HERE, "sample_outputs")
 _PAIR = re.compile(r"^(\d+)([ab]?) -> (\d+)([ab]?) ")
 NAMES = (
-    "h2co_tddft.out",
-    "h2co_cis.out",
-    "h2co_eomccsd.out",
-    "ch3_utddft.out",
+    "basic/h2co_tddft.out",
+    "basic/h2co_cis.out",
+    "basic/h2co_eomccsd.out",
+    "basic/ch3_utddft.out",
     "result_tables/cis_dets.out",
     "job_outputs/eom_symmetry_run2.out",
 )
@@ -70,7 +70,7 @@ class TestTransitionsNameTheRowsOfTheOrbitalWindow(unittest.TestCase):
         self.assertGreater(checked, MINIMUM)
 
     def test_the_first_state_of_formaldehyde_is_homo_to_lumo(self):
-        data = CLI.parse_file(os.path.join(SAMPLES, "h2co_tddft.out"))
+        data = CLI.parse_file(os.path.join(SAMPLES, "basic/h2co_tddft.out"))
         data["mos"] = data["mo_coeffs"] or {
             f"{o['id']}_{o['spin']}": o for o in data["orbital_energies"]
         }

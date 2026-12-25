@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Qt, QTimer
 from .gif_export import Image, HAS_PIL, encode_frames_to_gif
+from .graph_tooltip import place_tooltip, point_under_mouse
 from .scan_map import (
     DEFAULT_OPTIONS,
     LOG_FLOOR,
@@ -156,19 +157,10 @@ class TrajectoryResultDialog(QDialog):
         # Connect events
         self.canvas.mpl_connect("pick_event", self.on_pick)
         self.canvas.mpl_connect("motion_notify_event", self.on_hover)
+        self.canvas.mpl_connect("figure_leave_event", self.hide_tooltip)
         self.canvas.mpl_connect("scroll_event", self.on_scroll)
 
-        # Tooltip annotation
-        self.annot = self.canvas.axes.annotate(
-            "",
-            xy=(0, 0),
-            xytext=(20, 20),
-            textcoords="offset points",
-            bbox=dict(boxstyle="round", fc="w", alpha=0.9),
-            arrowprops=dict(arrowstyle="->"),
-            zorder=1000,
-        )
-        self.annot.set_visible(False)
+        self._add_tooltip()
 
         self.init_ui()
         self.plot_data()
@@ -621,17 +613,7 @@ class TrajectoryResultDialog(QDialog):
     def _finish_plot(self):
         """Put the tooltip and the marker of the current step on the redrawn plot."""
         apply_text(self.canvas.axes, self.graph_options)
-        # Re-add tooltip annotation to cleared axis
-        self.annot = self.canvas.axes.annotate(
-            "",
-            xy=(0, 0),
-            xytext=(20, 20),
-            textcoords="offset points",
-            bbox=dict(boxstyle="round", fc="w", alpha=0.9),
-            arrowprops=dict(arrowstyle="->"),
-            zorder=1000,
-        )
-        self.annot.set_visible(False)
+        self._add_tooltip()
 
         self.highlight_point(self.slider.value())
         self.canvas.fig.tight_layout()
@@ -819,42 +801,47 @@ class TrajectoryResultDialog(QDialog):
                 idx = self._map_indices[idx]
             self._select_step(idx)
 
+    def _add_tooltip(self):
+        """Put a new, hidden tooltip on the axes, which lose theirs when cleared."""
+        self.canvas.axes.set_zorder(1)  # above the color bar of the map
+        self.annot = self.canvas.axes.annotate(
+            "",
+            xy=(0, 0),
+            xytext=(0, 0),
+            textcoords="offset points",
+            bbox=dict(boxstyle="round", fc="w", alpha=0.9),
+            arrowprops=dict(arrowstyle="->"),
+            zorder=1000,
+        )
+        self.annot.set_visible(False)
+
+    def hide_tooltip(self, _event=None):
+        """Hide the tooltip once the mouse is no longer on a point."""
+        if self.annot.get_visible():
+            self.annot.set_visible(False)
+            self.canvas.draw_idle()
+
     def on_hover(self, event):
-        """Show or hide the tooltip annotation as the mouse moves over a plotted point."""
+        """Show the tooltip of the point under the mouse, or hide it."""
         if not self.scatter:
             return
-        vis = self.annot.get_visible()
-        if event.inaxes == self.canvas.axes:
-            cont, ind = self.scatter.contains(event)
-            if cont:
-                point = idx = ind["ind"][0]
-                if self._map_indices is not None:
-                    idx = self._map_indices[point]
-                if (
-                    idx < 0
-                    or idx >= len(self.display_energies)
-                    or idx >= len(self.steps)
-                ):
-                    return
-                pos = self.scatter.get_offsets()[point]
-                self.annot.xy = pos
-                val = self.display_energies[idx]
-                abs_h = self.steps[idx]["energy"]
-                coord_txt = coordinate_text(self.steps[idx])
-                if coord_txt:
-                    coord_txt += "\n"
-
-                if self.show_relative:
-                    text = f"Step {idx + 1}\n{coord_txt}{val:.8f} {self.current_unit}\n(Abs: {abs_h:.10f} Eh)"
-                else:
-                    text = f"Step {idx + 1}\n{coord_txt}{val:.8f} {self.current_unit}"
-                self.annot.set_text(text)
-                self.annot.set_visible(True)
-                self.canvas.draw_idle()
-            else:
-                if vis:
-                    self.annot.set_visible(False)
-                    self.canvas.draw_idle()
+        point = idx = point_under_mouse(self.canvas.axes, self.scatter, event)
+        if point is not None and self._map_indices is not None:
+            idx = self._map_indices[point]
+        if idx is None or not 0 <= idx < min(
+            len(self.display_energies), len(self.steps)
+        ):
+            self.hide_tooltip()
+            return
+        lines = [f"Step {idx + 1}"]
+        coord_txt = coordinate_text(self.steps[idx])
+        if coord_txt:
+            lines.append(coord_txt)
+        lines.append(f"{self.display_energies[idx]:.8f} {self.current_unit}")
+        if self.show_relative:
+            lines.append(f"(Abs: {self.steps[idx]['energy']:.10f} Eh)")
+        place_tooltip(self.annot, self.scatter.get_offsets()[point], "\n".join(lines))
+        self.canvas.draw_idle()
 
     def toggle_play(self):
         """Start or stop step-by-step playback of the trajectory."""

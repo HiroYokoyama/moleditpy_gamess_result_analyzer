@@ -8,7 +8,9 @@ import types
 import unittest
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_SAMPLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_outputs")
+_SAMPLES = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "sample_outputs", "basic"
+)
 _PKG = "_gamess_parser_audit"
 
 

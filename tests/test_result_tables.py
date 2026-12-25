@@ -59,7 +59,7 @@ class TestElectricProperties(unittest.TestCase):
 
     def test_raman_job(self):
         parser = load_standalone_parser("raman").GAMESSParser()
-        path = os.path.join(FOLDER, "..", "water_raman.out")
+        path = os.path.join(FOLDER, "..", "basic", "water_raman.out")
         with open(path, encoding="utf-8") as fh:
             parser.load_from_memory(fh.read(), path)
         (alpha,) = parser.data["polarizabilities"]
@@ -235,7 +235,7 @@ class TestCutOff(unittest.TestCase):
         """However a running job's log ends, all electrons are there or none is drawn."""
         analysis = gui_harness.load_isolated("density_analysis")
         density = gui_harness.load_isolated("density")
-        path = os.path.join(FOLDER, "..", "o2_uhf_opt.out")
+        path = os.path.join(FOLDER, "..", "basic", "o2_uhf_opt.out")
         with open(path, encoding="utf-8") as fh:
             lines = fh.read().split("\n")
         first = next(i for i, l in enumerate(lines) if "EIGENVECTORS" in l)
@@ -328,7 +328,7 @@ class TestDensityOfStates(unittest.TestCase):
         """Zero above the last printed level would read as an absence of states."""
         for name, wanted in (("benzene_opt_hess", True), ("water_rhf_mo", False)):
             parser = load_standalone_parser("cut_virtuals").GAMESSParser()
-            path = os.path.join(FOLDER, "..", name + ".out")
+            path = os.path.join(FOLDER, "..", "basic", name + ".out")
             with open(path, encoding="utf-8") as fh:
                 parser.load_from_memory(fh.read(), path)
             data = parser.data

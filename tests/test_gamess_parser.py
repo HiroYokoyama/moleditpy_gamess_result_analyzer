@@ -22,7 +22,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gui_harness
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_SAMPLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_outputs")
+_SAMPLES = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "sample_outputs", "basic"
+)
 _PKG = "_gamess_parser_only"
 _BOHR = 0.529177249
 

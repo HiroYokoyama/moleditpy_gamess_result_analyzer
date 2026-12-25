@@ -18,7 +18,7 @@ from _parser_loader import load_standalone_parser
 F = gui_harness.load_isolated("force_analysis")
 PROPS = gui_harness.load_isolated("property_analysis")
 _P = load_standalone_parser("gamess_parser_bugfix_other")
-_SAMPLES = os.path.join(os.path.dirname(__file__), "sample_outputs")
+_SAMPLES = os.path.join(os.path.dirname(__file__), "sample_outputs", "basic")
 
 
 def _parse(name):
