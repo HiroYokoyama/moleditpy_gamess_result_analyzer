@@ -518,7 +518,7 @@ class DensityDialog(QDialog):
             surface = density_surface(
                 self.parent_dlg.mw, path, isovalue, self._data["coords"]
             )
-        except ValueError as e:
+        except (TypeError, ValueError) as e:
             logging.warning("Density: reading the surface failed: %s", e)
             self._refused_iso = isovalue
             QMessageBox.warning(self, dict(KINDS)[POTENTIAL], _UNREADABLE)
