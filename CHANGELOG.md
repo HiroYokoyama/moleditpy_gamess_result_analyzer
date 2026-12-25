@@ -2,6 +2,13 @@
 
 Compiled from the release notes and git history. Dates are those of the GitHub releases. Bugs that gave wrong results are stated as such, with the versions they affected.
 
+## 2.5.3 — 2026-12-25
+
+### Improved
+
+- Electron density, spin density and potential: a saved result is now reused until the new **Regenerate** button is pressed, as for the orbitals. Before, an update of the plugin or another grid setting calculated it again. The window shows the grid of the saved result, and says so when it is not the one entered. A result of another molecule, geometry or set of orbitals is still never shown: a repeated job of the same name is calculated anew.
+- The potential is saved for every isovalue, in a file that ends with it (`<job>_potential_0.002.npz`, about 0.1 MB on the default grid), so going back to an earlier isovalue needs no calculation.
+
 ## 2.5.2 — 2026-12-25
 
 An audit of the whole plugin found 17 points, listed in issue 71. All are fixed here.

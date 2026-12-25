@@ -162,27 +162,70 @@ class TestReuse(_Case):
         super().setUp()
         self.cube = os.path.join(self.tmp, "job_electron_density.cube")
 
-    def _stamp(self, digest="abc", grid=60, margin="4.0", version=A.PLUGIN_VERSION):
+    def _stamp(self, digest="abc", grid=60, margin="4.0", version="6.5.0"):
         with open(self.cube, "w", encoding="utf-8") as fh:
             fh.write(
                 f"GAMESS Result Analyzer Cube File: MO Electron density [{digest}]\n"
                 f"GAMESS Result Analyzer v{version} grid={grid} margin={margin}\n"
             )
 
-    def test_cube_is_reused_only_for_the_same_density_grid_and_version(self):
+    def test_cube_is_reused_for_the_same_density_whatever_made_it(self):
         dialog = self._dialog()
         self.assertFalse(dialog._cube_reusable(self.cube, "abc"))
         self._stamp()
         self.assertTrue(dialog._cube_reusable(self.cube, "abc"))
-        for changed in (
-            {"digest": "abd"},  # another molecule, geometry or set of orbitals
-            {"grid": 40},
-            {"margin": "3.0"},
-            {"version": "1.0.0"},
-        ):
+        for changed in ({"grid": 40}, {"margin": "3.0"}, {"version": "1.0.0"}):
             with self.subTest(changed=changed):
                 self._stamp(**changed)
-                self.assertFalse(dialog._cube_reusable(self.cube, "abc"))
+                self.assertTrue(dialog._cube_reusable(self.cube, "abc"))
+        # Another molecule, geometry or set of orbitals.
+        self._stamp(digest="abd")
+        self.assertFalse(dialog._cube_reusable(self.cube, "abc"))
+
+    def test_another_grid_is_announced_and_used_by_regenerate(self):
+        dialog = self._dialog()
+        dialog.spin_pts.setValue(60)
+        dialog.spin_margin.setValue(4.0)
+        self._stamp()
+        self.assertEqual(dialog._grid_note(self.cube), "\nGrid: 60 pts, margin 4 Å.")
+        dialog.spin_pts.setValue(80)
+        self.assertIn("60 pts", dialog._grid_note(self.cube))
+        self.assertIn("Press Regenerate", dialog._grid_note(self.cube))
+
+    def test_only_regenerate_replaces_a_saved_density(self):
+        dialog = self._dialog()
+        with (
+            patch.object(A.DensityDialog, "get_engine", return_value=_engine()),
+            patch.object(dialog, "_cube_file", return_value=self.cube),
+            patch.object(dialog, "_normalised", return_value=True),
+            patch.object(A, "fingerprint", return_value="abc"),
+            patch.object(A, "CalcWorker") as worker,
+            patch.object(dialog, "_run") as run,
+        ):
+            self._stamp(version="1.0.0", grid=40)
+            dialog.calculate()
+            run.assert_not_called()
+            self.assertEqual(dialog.results[A.ELECTRON], self.cube)
+            dialog.regenerate()
+            run.assert_called_once()
+            self.assertEqual(worker.call_args[0][2], dialog.spin_pts.value())
+
+    def test_regenerate_ignores_the_saved_potential(self):
+        dialog = self._dialog()
+        self._select(dialog, A.POTENTIAL)
+        surface = MagicMock(points=np.zeros((1, 3)))
+        dialog.spin_iso.setValue(0.002)
+        store = os.path.join(self.tmp, "job_potential_0.002.npz")
+        dialog._save_potential(store, surface.points, np.array([0.1]), "abc")
+        with (
+            patch.object(A, "density_surface", return_value=surface),
+            patch.object(A, "PotentialWorker"),
+            patch.object(dialog, "_run") as run,
+        ):
+            dialog._map_potential(self.cube, (1, 2, 3), "abc")
+            run.assert_not_called()
+            dialog._map_potential(self.cube, (1, 2, 3), "abc", True)
+            run.assert_called_once()
 
     def test_potential_is_reused_only_for_the_same_density_and_points(self):
         dialog = self._dialog()
@@ -216,7 +259,7 @@ class TestReuse(_Case):
                 changed = [*base[:k], other, *base[k + 1 :]]
                 self.assertNotEqual(first, density.fingerprint(*changed))
 
-    def test_potential_file_leaves_the_folder_name_alone(self):
+    def test_each_isovalue_has_a_potential_file_beside_the_cube(self):
         folder = os.path.join(self.tmp, "electron_density_runs")
         os.makedirs(folder)
         dialog = self._dialog()
@@ -229,8 +272,14 @@ class TestReuse(_Case):
         ):
             worker.return_value.values = np.array([0.1])
             path = os.path.join(folder, "job_electron_density.cube")
-            dialog._map_potential(path, (1, 2, 3), "abc")
-        self.assertEqual(os.listdir(folder), ["job_potential.npz"])
+            for isovalue in (0.002, 0.0004, 0.002):
+                dialog.spin_iso.setValue(isovalue)
+                dialog._map_potential(path, (1, 2, 3), "abc")
+        self.assertEqual(worker.call_count, 2)  # the first one was saved
+        self.assertEqual(
+            sorted(os.listdir(folder)),
+            ["job_potential_0.0004.npz", "job_potential_0.002.npz"],
+        )
 
 
 class TestOuterSurface(unittest.TestCase):

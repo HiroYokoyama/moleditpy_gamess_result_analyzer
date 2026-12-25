@@ -36,7 +36,6 @@ from .density import (
 from .mo_analysis import _RUNNING_WORKERS, MODialog
 from .mo_engine import (
     CANCELLED,
-    PLUGIN_VERSION,
     CalcWorker,
     read_generation_settings,
 )
@@ -204,10 +203,17 @@ class DensityDialog(QDialog):
         # Enter in a number field must not start a calculation as well.
         self.btn_calculate.setAutoDefault(False)
         self.btn_calculate.clicked.connect(self.calculate)
+        self.btn_regenerate = QPushButton("Regenerate")
+        self.btn_regenerate.setAutoDefault(False)
+        self.btn_regenerate.setToolTip(
+            "Calculate again with the grid above, replacing the saved result."
+        )
+        self.btn_regenerate.clicked.connect(self.regenerate)
         close = QPushButton("Close")
         close.setAutoDefault(False)
         close.clicked.connect(self.close)
         buttons.addWidget(self.btn_calculate)
+        buttons.addWidget(self.btn_regenerate)
         buttons.addStretch()
         buttons.addWidget(close)
         layout.addLayout(buttons)
@@ -325,8 +331,12 @@ class DensityDialog(QDialog):
             and abs(total - (self._data.get("charge") or 0)) < 0.01
         )
 
-    def calculate(self, _checked=False):
-        """Compute what is selected, on the grid given, and draw it."""
+    def regenerate(self, _checked=False):
+        """Compute what is selected again, whatever is saved."""
+        self.calculate(again=True)
+
+    def calculate(self, _checked=False, again=False):
+        """Draw what is selected, computed first unless it is saved."""
         if self._busy():
             return
         kind = self.kind
@@ -369,9 +379,8 @@ class DensityDialog(QDialog):
             engine, matrix, weights, self._data["atoms"], self._data["coords"]
         )
         self._refused_iso = None
-        if not self._cube_reusable(path, digest) and not self._normalised(
-            engine, matrix, title
-        ):
+        reusable = not again and self._cube_reusable(path, digest)
+        if not reusable and not self._normalised(engine, matrix, title):
             return
         worker = CalcWorker(
             DensityEngine(engine, matrix, weights),
@@ -386,12 +395,12 @@ class DensityDialog(QDialog):
 
         def done():
             if kind == POTENTIAL:
-                self._map_potential(path, (engine, matrix, weights), digest)
+                self._map_potential(path, (engine, matrix, weights), digest, again)
             else:
                 self.results[kind] = path
                 self.redraw()
 
-        if self._cube_reusable(path, digest):
+        if reusable:
             done()
         else:
             self._run(worker, "Calculating the density...", done)
@@ -414,23 +423,28 @@ class DensityDialog(QDialog):
         return False
 
     def _cube_reusable(self, path, digest):
-        """Whether *path* already holds this density on the grid asked for."""
+        """Whether *path* already holds this density, on any grid."""
         if not os.path.exists(path):
             return False
         try:
             with open(path, encoding="utf-8", errors="replace") as fh:
-                if f"[{digest}]" not in fh.readline():
-                    return False
+                return f"[{digest}]" in fh.readline()
         except OSError as e:
             logging.warning("Density: could not read %s: %s", path, e)
             return False
+
+    def _grid_note(self, path):
+        """The grid the cube *path* was made with, and how to get the one entered."""
         made = read_generation_settings(path)
-        return (
-            made["version"] == PLUGIN_VERSION
-            and made["grid"] == self.spin_pts.value()
-            and made["margin"] is not None
-            and abs(made["margin"] - self.spin_margin.value()) < 1e-3
-        )
+        if made["grid"] is None or made["margin"] is None:
+            return ""
+        note = f"\nGrid: {made['grid']} pts, margin {made['margin']:g} Å."
+        if (
+            made["grid"] != self.spin_pts.value()
+            or abs(made["margin"] - self.spin_margin.value()) >= 1e-3
+        ):
+            note += " Press Regenerate to use the grid above."
+        return note
 
     def _saved_potential(self, path, points, digest):
         """Values saved for this density at exactly these points, or None."""
@@ -438,10 +452,8 @@ class DensityDialog(QDialog):
             return None
         try:
             with np.load(path, allow_pickle=False) as saved:
-                if (
-                    str(saved["version"]) == PLUGIN_VERSION
-                    and str(saved["digest"]) == digest
-                    and np.array_equal(saved["points"], points)
+                if str(saved["digest"]) == digest and np.array_equal(
+                    saved["points"], points
                 ):
                     return saved["values"]
         except (OSError, ValueError, KeyError, EOFError, zipfile.BadZipFile) as e:
@@ -452,7 +464,6 @@ class DensityDialog(QDialog):
         try:
             np.savez(
                 path,
-                version=PLUGIN_VERSION,
                 digest=digest,
                 points=points,
                 values=values,
@@ -471,7 +482,7 @@ class DensityDialog(QDialog):
             logging.warning("Density: could not create the cube folder: %s", e)
         return path
 
-    def _map_potential(self, path, source, digest):
+    def _map_potential(self, path, source, digest, again=False):
         """Compute the potential on the isosurface of the density cube *path*."""
         isovalue = self.spin_iso.value()
         surface = density_surface(
@@ -488,7 +499,7 @@ class DensityDialog(QDialog):
             return
         folder, name = os.path.split(path)
         name = os.path.splitext(name)[0].replace(ELECTRON, POTENTIAL)
-        store = os.path.join(folder, f"{name}.npz")
+        store = os.path.join(folder, f"{name}_{isovalue:g}.npz")
 
         def show(values):
             first = POTENTIAL not in self.results
@@ -505,7 +516,9 @@ class DensityDialog(QDialog):
             else:
                 self.redraw()
 
-        saved = self._saved_potential(store, surface.points, digest)
+        saved = None
+        if not again:
+            saved = self._saved_potential(store, surface.points, digest)
         if saved is not None:
             show(saved)
             return
@@ -615,7 +628,9 @@ class DensityDialog(QDialog):
             name_prefix=_PREFIX,
             **options,
         )
-        self.lbl_result.setText(f"Cube file: {os.path.basename(result)}")
+        self.lbl_result.setText(
+            f"Cube file: {os.path.basename(result)}{self._grid_note(result)}"
+        )
 
     def _draw_potential(self, result, options):
         limits = (self.spin_vmin.value(), self.spin_vmax.value())
@@ -635,6 +650,7 @@ class DensityDialog(QDialog):
         self.lbl_result.setText(
             f"On the {result['iso']:g} surface: {low:.4f} to {high:.4f} a.u. "
             f"({low * HARTREE_TO_KCAL:.1f} to {high * HARTREE_TO_KCAL:.1f} kcal/mol)"
+            f"{self._grid_note(result['path'])}"
         )
 
     def _clear(self):
