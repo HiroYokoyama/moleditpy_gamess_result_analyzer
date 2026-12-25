@@ -1,12 +1,14 @@
 """Electron density, spin density and electrostatic potential window."""
 
+import glob
 import logging
 import os
 import tempfile
+import uuid
 import zipfile
 
 import numpy as np
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -57,6 +59,9 @@ except ImportError:  # no pyvista: the window opens but draws nothing
     CubeVisualizer = None
 
 ELECTRON, SPIN, POTENTIAL = "electron_density", "spin_density", "potential"
+#: The potential has a density of its own, as its grid is set separately.
+CUBES = {ELECTRON: ELECTRON, SPIN: SPIN, POTENTIAL: "potential_density"}
+_UNREADABLE = "The saved cube file could not be read. Press Regenerate."
 KINDS = (
     (ELECTRON, "Electron density"),
     (SPIN, "Spin density"),
@@ -110,6 +115,7 @@ class DensityDialog(QDialog):
         self.worker = None
         self.progress_dialog = None
         self._is_closing = False
+        self._result = ("", None)  # text and grid of what is drawn
         self._cancelled = False
         self._refused_iso = None
         self._loading = False
@@ -139,7 +145,10 @@ class DensityDialog(QDialog):
         display = QGroupBox("Display")
         form = QFormLayout(display)
         self.spin_iso = self._spin(0.0001, 10.0, 4, 0.001)
-        self.spin_iso.editingFinished.connect(self._isovalue_entered)
+        # Later, so that a click that took the focus is seen first.
+        self.spin_iso.editingFinished.connect(
+            lambda: QTimer.singleShot(0, self._isovalue_entered)
+        )
         form.addRow("Isovalue (e/Bohr³):", self.spin_iso)
         self.spin_opacity = self._spin(0.0, 1.0, 2, 0.1)
         form.addRow("Opacity:", self.spin_opacity)
@@ -194,6 +203,8 @@ class DensityDialog(QDialog):
         form.addRow("Margin:", self.spin_margin)
         layout.addWidget(grid)
 
+        self.spin_pts.valueChanged.connect(self._show_result)
+        self.spin_margin.valueChanged.connect(self._show_result)
         self.lbl_result = QLabel("")
         self.lbl_result.setWordWrap(True)
         layout.addWidget(self.lbl_result)
@@ -295,7 +306,7 @@ class DensityDialog(QDialog):
         self._store_controls()
         self.kind = self.kinds[index][0]
         self._load_controls()
-        self.lbl_result.setText("")
+        self._show_result("")
         self._clear()
         self.redraw()
 
@@ -374,14 +385,17 @@ class DensityDialog(QDialog):
             return
         self._store_controls()
         matrix = np.column_stack(rows)
-        path = self._cube_file(SPIN if kind == SPIN else ELECTRON)
+        path = self._cube_file(CUBES[kind])
         digest = fingerprint(
             engine, matrix, weights, self._data["atoms"], self._data["coords"]
         )
         self._refused_iso = None
         reusable = not again and self._cube_reusable(path, digest)
-        if not reusable and not self._normalised(engine, matrix, title):
+        # Also for a saved density, which an earlier version may not have checked.
+        if not self._normalised(engine, matrix, title):
             return
+        # Moved into place when complete, so a stopped run leaves the saved result.
+        part = f"{path}.{uuid.uuid4().hex[:8]}.part"
         worker = CalcWorker(
             DensityEngine(engine, matrix, weights),
             f"{'Spin' if kind == SPIN else 'Electron'} density [{digest}]",
@@ -390,7 +404,7 @@ class DensityDialog(QDialog):
             self._data["atoms"],
             self._data["coords"],
             matrix,
-            path,
+            part,
         )
 
         def done():
@@ -403,7 +417,17 @@ class DensityDialog(QDialog):
         if reusable:
             done()
         else:
-            self._run(worker, "Calculating the density...", done)
+
+            def calculated():
+                try:
+                    os.replace(part, path)
+                except OSError as e:
+                    logging.warning("Density: could not replace %s: %s", path, e)
+                    QMessageBox.warning(self, title, f"Could not save {path}: {e}")
+                    return
+                done()
+
+            self._run(worker, "Calculating the density...", calculated, part)
 
     def _normalised(self, engine, matrix, title):
         """Whether every orbital is normalised in the basis; tells the user if not."""
@@ -433,10 +457,9 @@ class DensityDialog(QDialog):
             logging.warning("Density: could not read %s: %s", path, e)
             return False
 
-    def _grid_note(self, path):
-        """The grid the cube *path* was made with, and how to get the one entered."""
-        made = read_generation_settings(path)
-        if made["grid"] is None or made["margin"] is None:
+    def _grid_note(self, made):
+        """The grid a result was *made* with, and how to get the one entered."""
+        if not made or made["grid"] is None or made["margin"] is None:
             return ""
         note = f"\nGrid: {made['grid']} pts, margin {made['margin']:g} Å."
         if (
@@ -452,19 +475,25 @@ class DensityDialog(QDialog):
             return None
         try:
             with np.load(path, allow_pickle=False) as saved:
-                if str(saved["digest"]) == digest and np.array_equal(
-                    saved["points"], points
+                if (
+                    str(saved["digest"]) == digest
+                    and np.array_equal(saved["charges"], self._charges())
+                    and np.array_equal(saved["points"], points)
                 ):
                     return saved["values"]
         except (OSError, ValueError, KeyError, EOFError, zipfile.BadZipFile) as e:
             logging.warning("Density: could not read %s: %s", path, e)
         return None
 
+    def _charges(self):
+        return np.array(self._data["nuclear_charges"], dtype=float)
+
     def _save_potential(self, path, points, values, digest):
         try:
             np.savez(
                 path,
                 digest=digest,
+                charges=self._charges(),
                 points=points,
                 values=values,
             )
@@ -485,9 +514,15 @@ class DensityDialog(QDialog):
     def _map_potential(self, path, source, digest, again=False):
         """Compute the potential on the isosurface of the density cube *path*."""
         isovalue = self.spin_iso.value()
-        surface = density_surface(
-            self.parent_dlg.mw, path, isovalue, self._data["coords"]
-        )
+        try:
+            surface = density_surface(
+                self.parent_dlg.mw, path, isovalue, self._data["coords"]
+            )
+        except ValueError as e:
+            logging.warning("Density: reading the surface failed: %s", e)
+            self._refused_iso = isovalue
+            QMessageBox.warning(self, dict(KINDS)[POTENTIAL], _UNREADABLE)
+            return
         if surface is None:
             # Leaving the field for the message reports the same value again.
             self._refused_iso = isovalue
@@ -497,9 +532,11 @@ class DensityDialog(QDialog):
                 f"The electron density has no surface at the isovalue {isovalue:g}.",
             )
             return
-        folder, name = os.path.split(path)
-        name = os.path.splitext(name)[0].replace(ELECTRON, POTENTIAL)
-        store = os.path.join(folder, f"{name}_{isovalue:g}.npz")
+        made = read_generation_settings(path)
+        base = path[: -len("_density.cube")]
+        store = f"{base}_{isovalue:g}.npz"
+        if again:
+            self._remove_potentials(base)
 
         def show(values):
             first = POTENTIAL not in self.results
@@ -510,6 +547,7 @@ class DensityDialog(QDialog):
                 "values": values,
                 "source": source,
                 "digest": digest,
+                "made": made,
             }
             if first:  # a range set by hand stays for the next isovalue
                 self.fit_range()
@@ -532,22 +570,46 @@ class DensityDialog(QDialog):
 
         self._run(worker, "Calculating the electrostatic potential...", done)
 
+    @staticmethod
+    def _remove_potentials(base):
+        """Remove what is saved for every isovalue, as the density is a new one."""
+        for path in glob.glob(f"{glob.escape(base)}_[0-9]*.npz"):
+            try:
+                os.remove(path)
+            except OSError as e:
+                logging.warning("Density: could not remove %s: %s", path, e)
+
     def _isovalue_entered(self):
         """Another isovalue is another surface, so the potential is needed there."""
+        pressed = (self.btn_calculate.isDown(), self.btn_regenerate.isDown())
+        if self._is_closing or True in pressed:
+            return  # the button that is being clicked uses the new isovalue
         result = self.results.get(POTENTIAL)
         if self.kind != POTENTIAL or result is None or self._busy():
             return
         if self.spin_iso.value() not in (result["iso"], self._refused_iso):
             self._map_potential(result["path"], result["source"], result["digest"])
 
-    def _run(self, worker, text, done):
-        """Run *worker* behind a progress dialog, then call *done*."""
+    def _run(self, worker, text, done, part=None):
+        """Run *worker* behind a progress dialog, then call *done*.
+
+        *part* is a file it writes, removed if *done* has not moved it.
+        """
+
+        def ended():
+            _RUNNING_WORKERS.discard(worker)
+            if part is not None and os.path.exists(part):
+                try:
+                    os.remove(part)
+                except OSError as e:
+                    logging.warning("Density: could not remove %s: %s", part, e)
+
         self.worker = worker
         self._cancelled = False
         _RUNNING_WORKERS.add(worker)
         connect_queued(
             worker.finished,
-            lambda: _RUNNING_WORKERS.discard(worker),
+            ended,
             cleanup=(worker.finished,),
         )
         if self.progress_dialog is None:
@@ -618,7 +680,7 @@ class DensityDialog(QDialog):
             return
         visualizer = CubeVisualizer(self.parent_dlg.mw)
         if not visualizer.load_file(result):
-            self.lbl_result.setText("The cube file could not be read.")
+            self._show_result(_UNREADABLE)
             return
         values = self.settings[self.kind]
         visualizer.show_iso(
@@ -628,14 +690,14 @@ class DensityDialog(QDialog):
             name_prefix=_PREFIX,
             **options,
         )
-        self.lbl_result.setText(
-            f"Cube file: {os.path.basename(result)}{self._grid_note(result)}"
+        self._show_result(
+            f"Cube file: {os.path.basename(result)}", read_generation_settings(result)
         )
 
     def _draw_potential(self, result, options):
         limits = (self.spin_vmin.value(), self.spin_vmax.value())
         if limits[0] >= limits[1]:
-            self.lbl_result.setText("The color minimum must be below the maximum.")
+            self._show_result("The color minimum must be below the maximum.")
             return
         values = result["values"]
         draw_potential(
@@ -647,11 +709,18 @@ class DensityDialog(QDialog):
             **options,
         )
         low, high = float(values.min()), float(values.max())
-        self.lbl_result.setText(
+        self._show_result(
             f"On the {result['iso']:g} surface: {low:.4f} to {high:.4f} a.u. "
-            f"({low * HARTREE_TO_KCAL:.1f} to {high * HARTREE_TO_KCAL:.1f} kcal/mol)"
-            f"{self._grid_note(result['path'])}"
+            f"({low * HARTREE_TO_KCAL:.1f} to {high * HARTREE_TO_KCAL:.1f} kcal/mol)",
+            result["made"],
         )
+
+    def _show_result(self, text=None, made=None):
+        """Show *text* with the grid of the result, or refresh the note on the grid."""
+        if isinstance(text, str):
+            self._result = (text, made)
+        text, made = self._result
+        self.lbl_result.setText(text + self._grid_note(made))
 
     def _clear(self):
         """Remove what this window has drawn."""
