@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.6.0 — 2026-12-26
+
+### Added
+
+- **Shift+click** on the MO Analysis, Atomic Charges, Dipole Moment and Thermochemistry buttons opens a second window, as it did on Forces and Select File.
+- While Shift is held, these buttons show what they will open: **Density / ESP** (MO Analysis), **Convergence** (Forces), **Bond Analysis** (Atomic Charges), **Properties** (Dipole Moment), **Energy Components** (Thermochemistry) and **Select Dir** (Select File).
+- **Analysis > Convergence Thresholds** opens the graph of the convergence criteria.
+
+### Changed
+
+- The buttons and the **Analysis** menu follow the order of a calculation: SCF, orbitals, charges, dipole, forces, optimization, frequencies, thermochemistry, TD-DFT, NMR.
+- Shift acts on the buttons only. In the menus, **Select File** and **Forces** open their own window whether or not Shift is held.
+
 ## 2.5.5 — 2026-12-25
 
 ### Wrong results
