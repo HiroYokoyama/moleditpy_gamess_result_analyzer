@@ -127,7 +127,7 @@ These follow from what GAMESS prints, so the plugin offers no control for them:
 - No densities for semi-empirical methods, whose basis set GAMESS does not print.
 - No J couplings, so NMR shows sticks without multiplets.
 - TD-DFT reports length-gauge oscillator strengths only: no velocity gauge and no CD.
-- No NBO tables, unless a linked NBO program writes them, which the plugin does not read.
+- No NBO tables, unless a linked NBO program writes them.
 - No relaxed scan view: GAMESS has no scan keyword.
 - After an optimization, GAMESS repeats only the occupied and a few virtual orbitals
   at the final geometry, and those are what the MO window shows. Run a single point

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.6.1 — 2026-12-26
+
+### Fixed
+
+- **Reload** in the **Forces** window also refreshes the status and the buttons of the main window.
+- **TD-DFT** window: a zoom or pan of the spectrum turns the **Auto** ranges off and shows the limits in the boxes. The limits stayed fixed while Auto was still ticked.
+- **Convergence** (Shift+click on **Forces**) is disabled, and **Analysis > Convergence Thresholds** says why, when no step has convergence data. An empty graph opened.
+- The dipole, charges and bond orders of an MP2 or CCSD density are marked as such in the windows and on the command line. They stood beside the SCF energy without a name.
+- NBO charges and tables of a geometry other than the one shown are left out, like the other properties.
+- **Compare MOs**: a cube file that cannot be read counts as missing and can be calculated again. The button said "All Cubes Ready" while the orbital was not drawn.
+- **NMR**: with "Show all atom labels" ticked, the labels are drawn again after a change of the nucleus.
+
 ## 2.6.0 — 2026-12-26
 
 ### Added

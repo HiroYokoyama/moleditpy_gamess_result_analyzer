@@ -623,5 +623,15 @@ class TestAtomNumbers(_NMRCase):
         self.assertEqual(ax.text.call_args[0][2], "H4,H5")
 
 
+class TestLabelsOfAnotherNucleus(unittest.TestCase):
+    def test_ticked_labels_are_drawn_for_the_new_nucleus(self):
+        for ticked in (True, False):
+            with self.subTest(ticked=ticked):
+                dlg = MagicMock()
+                dlg.chk_show_all_labels.isChecked.return_value = ticked
+                N.NMRDialog.on_nucleus_changed(dlg, "C")
+                self.assertEqual(dlg.toggle_all_labels.call_count, int(ticked))
+
+
 if __name__ == "__main__":
     unittest.main()

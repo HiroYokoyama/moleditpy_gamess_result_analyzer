@@ -516,6 +516,7 @@ class TestForceAnalysis(unittest.TestCase):
             # Since the job is running and only step 0 has gradients, self.current_step_idx should be 0
             self.assertEqual(dlg.current_step_idx, 0)
             mock_slider.setValue.assert_called_with(0)
+            mock_parent.refresh_loaded_data.assert_called_once_with()
 
         finally:
             fa.load_gamess_parser = original_loader

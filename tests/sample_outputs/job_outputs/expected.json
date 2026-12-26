@@ -1265,7 +1265,7 @@
    "abs_sum": 13.14915,
    "entries": 2,
    "sum": 12.0,
-   "text": 608547134
+   "text": 3193967697
   },
   "converged": false,
   "coords": {
@@ -1276,15 +1276,15 @@
   },
   "dipole": {
    "abs_sum": 10.595764,
-   "entries": 6,
+   "entries": 7,
    "sum": 0.0,
-   "text": 982611087
+   "text": 2781512777
   },
   "dipoles": {
    "abs_sum": 10.595764,
-   "entries": 6,
+   "entries": 7,
    "sum": 0.0,
-   "text": 982611087
+   "text": 2781512777
   },
   "energy_components": {
    "abs_sum": 228.66477,
@@ -1296,7 +1296,7 @@
    "abs_sum": 9.548,
    "entries": 3,
    "sum": 9.548,
-   "text": 3855933080
+   "text": 3002093011
   },
   "mo_coeffs": {
    "abs_sum": 1695.157664,
@@ -2295,7 +2295,7 @@
    "abs_sum": 9.100042,
    "entries": 2,
    "sum": 5.999998,
-   "text": 1117388417
+   "text": 1781136464
   },
   "converged": false,
   "coords": {
@@ -2306,15 +2306,15 @@
   },
   "dipole": {
    "abs_sum": 10.459161,
-   "entries": 6,
+   "entries": 7,
    "sum": 0.0,
-   "text": 982611087
+   "text": 580619645
   },
   "dipoles": {
    "abs_sum": 10.459161,
-   "entries": 6,
+   "entries": 7,
    "sum": 0.0,
-   "text": 982611087
+   "text": 580619645
   },
   "energy_components": {
    "abs_sum": 152.575313,
@@ -2344,7 +2344,7 @@
    "abs_sum": 4.53,
    "entries": 2,
    "sum": 4.53,
-   "text": 1539606016
+   "text": 314283649
   },
   "mo_coeffs": {
    "abs_sum": 416.008523,
@@ -2607,7 +2607,7 @@
    "abs_sum": 9.090315,
    "entries": 2,
    "sum": 6.000001,
-   "text": 1117388417
+   "text": 1781136464
   },
   "converged": true,
   "coords": {
@@ -2618,15 +2618,15 @@
   },
   "dipole": {
    "abs_sum": 10.528116,
-   "entries": 6,
+   "entries": 7,
    "sum": 0.0,
-   "text": 982611087
+   "text": 580619645
   },
   "dipoles": {
    "abs_sum": 10.528116,
-   "entries": 6,
+   "entries": 7,
    "sum": 0.0,
-   "text": 982611087
+   "text": 580619645
   },
   "energy_components": {
    "abs_sum": 152.57672,
@@ -2656,7 +2656,7 @@
    "abs_sum": 4.53,
    "entries": 2,
    "sum": 4.53,
-   "text": 1539606016
+   "text": 314283649
   },
   "mo_coeffs": {
    "abs_sum": 291.563623,
@@ -2745,7 +2745,7 @@
    "abs_sum": 7.287224,
    "entries": 2,
    "sum": 6.0,
-   "text": 1252503963
+   "text": 2729510900
   },
   "converged": true,
   "coords": {
@@ -2756,15 +2756,15 @@
   },
   "dipole": {
    "abs_sum": 7.098768,
-   "entries": 6,
+   "entries": 7,
    "sum": 6.077137,
-   "text": 982611087
+   "text": 580619645
   },
   "dipoles": {
    "abs_sum": 7.098768,
-   "entries": 6,
+   "entries": 7,
    "sum": 6.077137,
-   "text": 982611087
+   "text": 580619645
   },
   "energy_components": {
    "abs_sum": 186.404959,
@@ -2794,7 +2794,7 @@
    "abs_sum": 9.06,
    "entries": 3,
    "sum": 9.06,
-   "text": 2498118813
+   "text": 1406852240
   },
   "mo_coeffs": {
    "abs_sum": 584.221197,
@@ -2883,7 +2883,7 @@
    "abs_sum": 7.287224,
    "entries": 2,
    "sum": 6.0,
-   "text": 1252503963
+   "text": 2729510900
   },
   "converged": true,
   "coords": {
@@ -2894,15 +2894,15 @@
   },
   "dipole": {
    "abs_sum": 7.098768,
-   "entries": 6,
+   "entries": 7,
    "sum": 6.077137,
-   "text": 982611087
+   "text": 580619645
   },
   "dipoles": {
    "abs_sum": 7.098768,
-   "entries": 6,
+   "entries": 7,
    "sum": 6.077137,
-   "text": 982611087
+   "text": 580619645
   },
   "energy_components": {
    "abs_sum": 186.404959,
@@ -2932,7 +2932,7 @@
    "abs_sum": 9.06,
    "entries": 3,
    "sum": 9.06,
-   "text": 2498118813
+   "text": 1406852240
   },
   "mo_coeffs": {
    "abs_sum": 584.221197,
@@ -3243,7 +3243,7 @@
    "abs_sum": 6.503664,
    "entries": 2,
    "sum": 6.0,
-   "text": 1052104479
+   "text": 1379056741
   },
   "converged": true,
   "coords": {
@@ -3254,15 +3254,15 @@
   },
   "dipole": {
    "abs_sum": 8.669919,
-   "entries": 6,
+   "entries": 7,
    "sum": -0.0,
-   "text": 982611087
+   "text": 580619645
   },
   "dipoles": {
    "abs_sum": 8.669919,
-   "entries": 6,
+   "entries": 7,
    "sum": -0.0,
-   "text": 982611087
+   "text": 580619645
   },
   "energy_components": {
    "abs_sum": 22.270202,
@@ -3292,7 +3292,7 @@
    "abs_sum": 4.816,
    "entries": 2,
    "sum": 4.816,
-   "text": 1763399152
+   "text": 3547985956
   },
   "mo_coeffs": {
    "abs_sum": 205.286612,

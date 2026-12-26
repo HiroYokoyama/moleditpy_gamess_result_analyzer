@@ -283,6 +283,14 @@ class TestRemainingLaunchers(unittest.TestCase):
         # step 2 carries no convergence block, so step 1 is the latest with data
         self.assertEqual(graph.call_args.args[2], 1)
 
+    def test_the_shortcut_refuses_steps_without_convergence_data(self):
+        self.parser.data = {"scan_steps": [{"convergence": {}}, {}]}
+        with patch.object(G, "ConvergenceGraphDialog") as graph:
+            with patch.object(G.QMessageBox, "warning") as warn:
+                self.dlg.show_convergence_graph_direct()
+        graph.assert_not_called()
+        warn.assert_called_once()
+
     def test_the_shortcut_refuses_without_a_trajectory(self):
         self.parser.data = {}
         with patch.object(G, "ConvergenceGraphDialog") as graph:
