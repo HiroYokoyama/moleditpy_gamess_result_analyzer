@@ -210,6 +210,14 @@ your plugins folder.
 - MoleditPy 5.0 or later
 - numpy, pyvista, matplotlib, PySide6, rdkit (all provided by MoleditPy)
 
+## Other result analyzers
+
+- [ORCA Result Analyzer](../../../moleditpy_orca_result_analyzer_plugin/): ORCA output
+- [Gaussian Result Analyzer](../../../moleditpy_gaussian_result_analyzer/): Gaussian output and formatted checkpoints
+- [Molden Analyzer](../../../moleditpy_molden_analyzer/): Molden files from ORCA, Psi4, PySCF, Molpro, xtb and others
+- [Quantum ESPRESSO Result Analyzer](../../../moleditpy_quantum_espresso_result_analyzer/): `pw.x` output and the files of the post-processing programs
+- [VASP Result Analyzer](../../../moleditpy_vasp_result_analyzer/): `vasprun.xml`
+
 ## License
 
 Licensed under the GNU Lesser General Public License v3.0 or later. See
