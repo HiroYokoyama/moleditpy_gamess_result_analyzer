@@ -36,7 +36,7 @@ as a zip of that directory.
 - One module per analysis type (`freq_analysis.py`, `mo_analysis.py`, …), each a
   self-contained `QDialog`. `NMRDialog` is split the same way `GAMESSParser` is:
   `nmr_analysis.py` holds the dialog and its UI, with `nmr_merge.py` (peak
-  merging and its persistence), `nmr_plot.py` (stick spectra,
+  merging and its persistence; `nmr_equivalence.py`, no Qt, finds the atoms of Auto Merge), `nmr_plot.py` (stick spectra,
   highlighting, 3D labels) and `nmr_export.py` as mixins.
 - `mo_engine.py` — basis-set evaluation for MO cubes. Read
   `docs/MO_CALCULATION.md` before changing it: a mis-normalized basis function

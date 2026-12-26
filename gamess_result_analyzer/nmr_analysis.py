@@ -494,11 +494,11 @@ class NMRDialog(QDialog, _NMRMergeMixin, _NMRPlotMixin, _NMRExportMixin):
         spec_settings = QHBoxLayout()
 
         # Add checkbox to show all labels
-        self.chk_show_all_labels = QCheckBox("Show all atom labels")
+        self.chk_show_all_labels = QCheckBox("Atom labels")
         self.chk_show_all_labels.stateChanged.connect(self.toggle_all_labels)
         spec_settings.addWidget(self.chk_show_all_labels)
 
-        self.chk_label_shifts = QCheckBox("Show shift values")
+        self.chk_label_shifts = QCheckBox("Shift values")
         self.chk_label_shifts.setChecked(False)  # default: hide (labels stay compact)
         self.chk_label_shifts.setToolTip(
             "Add the chemical shift to 3D atom labels "
@@ -507,43 +507,48 @@ class NMRDialog(QDialog, _NMRMergeMixin, _NMRPlotMixin, _NMRExportMixin):
         self.chk_label_shifts.stateChanged.connect(self.on_label_shifts_toggled)
         spec_settings.addWidget(self.chk_label_shifts)
 
-        # Selection/merge workflow gets its own row: together with the two
-        # checkboxes and the export buttons a single line exceeds the
-        # dialog's 600px default width.
-        merge_row = QHBoxLayout()
-
         # Add button to clear selection
         btn_clear_selection = QPushButton("Clear Selection")
-        btn_clear_selection.setFixedWidth(120)
         btn_clear_selection.setAutoDefault(False)
         btn_clear_selection.setToolTip("Clear all selected peaks and labels")
         btn_clear_selection.clicked.connect(self.clear_peak_selection)
-        merge_row.addWidget(btn_clear_selection)
+        spec_settings.addWidget(btn_clear_selection)
+
+        btn_auto_merge = QPushButton("Auto Merge")
+        btn_auto_merge.setAutoDefault(False)
+        btn_auto_merge.setStyleSheet(
+            "QPushButton { background-color: #dcebfb; color: #0b4a8f; "
+            "border: 1px solid #a9cdf2; border-radius: 4px; padding: 4px 8px; }"
+            "QPushButton:hover { background-color: #c9e0f8; }"
+            "QPushButton:pressed { background-color: #b3d3f4; }"
+        )
+        btn_auto_merge.setToolTip(
+            "Merge and save all atoms that are equivalent by symmetry or fast rotation, "
+            "such as the hydrogens of a methyl group"
+        )
+        btn_auto_merge.clicked.connect(lambda: self.auto_merge_peaks())
+        spec_settings.addWidget(btn_auto_merge)
 
         btn_merge = QPushButton("Merge Selected")
-        btn_merge.setFixedWidth(120)
         btn_merge.setAutoDefault(False)
         btn_merge.setToolTip("Merge selected peaks into one entry")
         btn_merge.clicked.connect(self.merge_selected_peaks)
-        merge_row.addWidget(btn_merge)
+        spec_settings.addWidget(btn_merge)
 
         btn_unmerge = QPushButton("Unmerge")
-        btn_unmerge.setFixedWidth(120)
         btn_unmerge.setAutoDefault(False)
         btn_unmerge.setToolTip("Separate merged peaks back to individuals")
         btn_unmerge.clicked.connect(self.unmerge_selected_peaks)
-        merge_row.addWidget(btn_unmerge)
+        spec_settings.addWidget(btn_unmerge)
 
         self.btn_save_merge = QPushButton("Save Merges")
-        self.btn_save_merge.setFixedWidth(120)
         self.btn_save_merge.setAutoDefault(False)
         self.btn_save_merge.setToolTip(
             "Persist merged peak groups to disk (merges are no longer auto-saved)"
         )
         self.btn_save_merge.setEnabled(False)  # enabled once there are unsaved changes
         self.btn_save_merge.clicked.connect(self.save_merges_clicked)
-        merge_row.addWidget(self.btn_save_merge)
-        merge_row.addStretch()
+        spec_settings.addWidget(self.btn_save_merge)
 
         # X-Axis Range row
         x_range_layout = QHBoxLayout()
@@ -576,25 +581,22 @@ class NMRDialog(QDialog, _NMRMergeMixin, _NMRPlotMixin, _NMRExportMixin):
         update_x_spins_enabled()
 
         x_range_layout.addStretch()
-        spec_layout.addLayout(x_range_layout)
-
-        spec_settings.addStretch()
-
-        # Add spec_settings to layout if not already (it was implied in previous context to be added)
-        # spec_layout.addLayout(spec_settings)
 
         btn_export = QPushButton("Export Image")
         btn_export.setAutoDefault(False)
         btn_export.clicked.connect(self.export_spectrum)
-        spec_settings.addWidget(btn_export)
+        x_range_layout.addWidget(btn_export)
 
         btn_export_csv = QPushButton("Export CSV")
         btn_export_csv.setAutoDefault(False)
         btn_export_csv.clicked.connect(self.export_spectrum_csv)
-        spec_settings.addWidget(btn_export_csv)
+        x_range_layout.addWidget(btn_export_csv)
 
-        spec_layout.addLayout(spec_settings)
-        spec_layout.addLayout(merge_row)
+        for title, row in (("View", x_range_layout), ("Peaks", spec_settings)):
+            section = QGroupBox(title)
+            row.setContentsMargins(8, 2, 8, 4)
+            section.setLayout(row)
+            spec_layout.addWidget(section)
 
         # Matplotlib canvas - adjusted for narrower dialog
         self.figure = Figure(figsize=(5.5, 4))  # Narrower to fit 600px width
