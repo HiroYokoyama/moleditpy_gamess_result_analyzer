@@ -3,6 +3,7 @@
 import importlib.util
 import os
 import unittest
+from unittest.mock import patch
 
 import pytest
 
@@ -134,6 +135,91 @@ MOLECULES = {
         "-0.62 2.13 0.02 ",
         "0-1 1-2 2-3 3-4 4-5 5-6 6-1 0-7 0-8 0-9 2-10 3-11 4-12 5-13 6-14",
     ),
+    "DIMETHYL_CARBONATE": (
+        "C O C O O C H H H H H H",
+        "2.30 0.06 -0.10 "
+        "1.08 -0.47 -0.60 "
+        "0.00 -0.00 0.01 "
+        "-0.01 0.81 0.92 "
+        "-1.06 -0.57 -0.54 "
+        "-0.75 -1.48 -1.59 "
+        "3.12 -0.38 -0.66 "
+        "2.33 1.15 -0.24 "
+        "2.42 -0.19 0.96 "
+        "-0.14 -2.31 -1.21 "
+        "-0.24 -0.97 -2.41 "
+        "-1.69 -1.89 -1.97 ",
+        "0-1 1-2 2-3 2-4 4-5 0-6 0-7 0-8 5-9 5-10 5-11",
+    ),
+    "TETRAMETHYLUREA": (
+        "C N C C O N C C H H H H H H H H H H H H",
+        "1.56 1.08 0.62 "
+        "1.07 -0.26 0.33 "
+        "2.08 -1.30 0.36 "
+        "0.01 -0.45 -0.56 "
+        "0.03 -1.33 -1.42 "
+        "-1.07 0.42 -0.42 "
+        "-2.05 0.40 -1.48 "
+        "-1.59 0.73 0.91 "
+        "2.37 1.31 -0.07 "
+        "0.79 1.85 0.49 "
+        "1.93 1.11 1.65 "
+        "2.76 -1.17 -0.49 "
+        "2.64 -1.24 1.30 "
+        "1.61 -2.29 0.30 "
+        "-1.56 0.32 -2.45 "
+        "-2.72 -0.46 -1.34 "
+        "-2.63 1.33 -1.45 "
+        "-0.84 0.64 1.69 "
+        "-2.40 0.03 1.14 "
+        "-1.99 1.75 0.90 ",
+        "0-1 1-2 1-3 3-4 3-5 5-6 5-7 0-8 0-9 0-10 2-11 2-12 2-13 6-14 6-15 6-16 7-17 7-18 7-19",
+    ),
+    "DIAZABICYCLOHEPTANE": (
+        "C C N C C N C H H H H H H H H H H",
+        "-0.45 -1.15 -0.80 "
+        "-1.40 0.01 -0.45 "
+        "-0.71 0.70 0.68 "
+        "0.48 1.38 0.11 "
+        "1.43 0.23 -0.24 "
+        "0.67 -0.99 0.17 "
+        "-0.06 -0.46 1.33 "
+        "-0.94 -2.11 -0.64 "
+        "-0.11 -1.11 -1.84 "
+        "-1.58 0.68 -1.29 "
+        "-2.37 -0.38 -0.11 "
+        "0.93 2.03 0.88 "
+        "0.23 2.00 -0.75 "
+        "2.36 0.29 0.35 "
+        "1.70 0.21 -1.30 "
+        "0.60 -0.16 2.15 "
+        "-0.78 -1.18 1.74 ",
+        "0-1 1-2 2-3 3-4 4-5 5-6 5-0 6-2 0-7 0-8 1-9 1-10 3-11 3-12 4-13 4-14 6-15 6-16",
+    ),
+    "DIAZABICYCLOOCTANE": (
+        "C C N C C C N C H H H H H H H H H H H H",
+        "-2.13 -0.13 0.58 "
+        "-1.24 1.12 0.67 "
+        "0.07 0.51 0.62 "
+        "1.21 1.27 0.14 "
+        "2.13 0.13 -0.33 "
+        "1.24 -1.12 -0.42 "
+        "-0.07 -0.51 -0.37 "
+        "-1.21 -1.27 0.11 "
+        "-2.95 0.03 -0.12 "
+        "-2.56 -0.38 1.56 "
+        "-1.40 1.67 1.60 "
+        "-1.43 1.78 -0.18 "
+        "0.96 1.93 -0.70 "
+        "1.67 1.87 0.93 "
+        "2.56 0.38 -1.31 "
+        "2.95 -0.03 0.37 "
+        "1.40 -1.67 -1.35 "
+        "1.43 -1.78 0.43 "
+        "-1.67 -1.87 -0.68 "
+        "-0.96 -1.93 0.95 ",
+        "0-1 1-2 2-3 3-4 4-5 5-6 6-7 7-0 6-2 0-8 0-9 1-10 1-11 3-12 3-13 4-14 4-15 5-16 5-17 7-18 7-19",
+    ),
     "SULFOXIDE": (
         "C C S C O H H H H H H H H",
         "1.54 -0.68 -0.07 "
@@ -197,6 +283,15 @@ class TestOrganicMolecules(unittest.TestCase):
     def test_a_sulfoxide_is_a_stereocentre(self):
         self.assertEqual(sorted(map(len, groups("SULFOXIDE"))), [3, 3])
 
+    def test_ester_and_urea_bonds_rotate(self):
+        self.assertEqual(sorted(map(len, groups("DIMETHYL_CARBONATE"))), [6])
+        self.assertEqual(sorted(map(len, groups("TETRAMETHYLUREA"))), [12])
+
+    def test_nitrogen_inverts_unless_it_is_part_of_a_cage(self):
+        """1,4-Diazabicyclo[2.2.1]heptane and 1,5-diazabicyclo[3.3.0]octane."""
+        self.assertEqual(sorted(map(len, groups("DIAZABICYCLOHEPTANE"))), [2, 4, 4])
+        self.assertEqual(sorted(map(len, groups("DIAZABICYCLOOCTANE"))), [4, 8])
+
     def test_mirror_image_and_numbering_do_not_matter(self):
         for name, (symbols, _, _) in MOLECULES.items():
             with self.subTest(name):
@@ -223,6 +318,40 @@ class TestMetalsAndLargeStructures(unittest.TestCase):
             self._octahedron(["Cl", "F", "Cl", "F", "F", "F"]),
             [[1, 3], [2, 4], [5, 6]],
         )
+
+    def test_nine_ligands_are_compared_quickly(self):
+        """A tricapped trigonal prism has 9! arrangements of its ligands."""
+        turn = 2 * np.pi * np.arange(3) / 3
+        ring = np.column_stack([np.cos(turn), np.sin(turn), 0 * turn])
+        ligands = np.vstack([ring * 0.74 + [0, 0, z] for z in (0.67, -0.67)] + [-ring])
+        with patch.object(Q, "_MAX_STEPS_IN_ALL", 20_000):
+            found = Q.equivalent_atoms(
+                ["Re"] + ["H"] * 9,
+                np.vstack([[[0, 0, 0]], ligands]) * 1.7,
+                [(0, k) for k in range(1, 10)],
+                range(1, 10),
+            )
+        self.assertEqual(found, [list(range(1, 10))])
+
+    def test_a_square_complex_that_is_not_flat(self):
+        """Cis and trans ligands, also with trans angles of about 160 degrees."""
+        for bend in (0.0, 0.1, 0.17):
+            with self.subTest(bend):
+                ligands = np.array(
+                    [[1, 0, bend], [-1, 0, bend], [0, 1, -bend], [0, -1, -bend]]
+                )
+                found = Q.equivalent_atoms(
+                    ["Pd", "Cl", "P", "P", "P"],
+                    np.vstack([[[0, 0, 0]], ligands]) * 2.3,
+                    [(0, k) for k in range(1, 5)],
+                    range(1, 5),
+                )
+                self.assertEqual(found, [[3, 4]])
+
+    def test_the_search_ends(self):
+        """Without steps left, atoms stay apart."""
+        with patch.object(Q, "_MAX_STEPS_IN_ALL", 0):
+            self.assertEqual(groups("TOLUENE"), [])
 
     def test_the_rings_of_ferrocene_rotate(self):
         symbols, coords, bonds = ["Fe"], [[0, 0, 0]], []

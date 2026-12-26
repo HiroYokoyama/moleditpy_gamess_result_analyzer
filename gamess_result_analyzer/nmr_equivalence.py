@@ -16,14 +16,20 @@ _RADII = {"B": 0.84, "C": 0.76, "N": 0.71, "O": 0.66, "P": 1.07, "S": 1.05}
 _RIGID = 0.935
 # The same for the C-N bond of an amide or thioamide, 0.92 to 0.95
 _RIGID_AMIDE = 0.97
+# Four neighbours of these form a tetrahedron, those of a metal also a square
+_MAIN_GROUP = frozenset("B C N O Al Si P S Ga Ge As Se In Sn Sb Te".split())
 # Three-coordinate atoms that keep their configuration
 _PYRAMIDAL = frozenset({"P", "S", "As", "Se", "Sb", "Te"})
 # Volume of the unit vectors to the neighbours; a regular tetrahedron has 3.1
 _FLAT = 0.8
 # Largest distance of the unit vectors of two arrangements that are the same
 _SAME = 0.5
-# Steps after which the search for one exchange gives up: the atoms stay apart
+# Difference of the cosines of two angles that rules this out
+_OTHER_ANGLE = 0.7
+# Steps after which the search for one exchange, and for all of them, gives up:
+# the atoms stay apart
 _MAX_STEPS = 20_000
+_MAX_STEPS_IN_ALL = 200_000
 
 
 class _TooManySteps(Exception):
@@ -40,25 +46,40 @@ class _Structure:
         for a, b in bonds:
             self.neighbours[a].append(b)
             self.neighbours[b].append(a)
-        self.rigid = {frozenset((a, b)) for a, b in bonds if self._is_rigid(a, b)}
         bridges = self._bridges()
+        self.rigid = {frozenset((a, b)) for a, b in bonds if self._is_rigid(a, b)}
         # Bonds beyond which the arrangement does not depend on this side
         self.free = {
             edge
             for edge in (frozenset(bond) for bond in bonds)
             if edge in bridges and edge not in self.rigid
         }
+        self.caged = {
+            c
+            for c, symbol in enumerate(self.symbols)
+            if symbol == "N" and self._is_caged(c, bridges)
+        }
         self.kinds = [self._kind(c) for c in range(len(self.symbols))]
+        # Neighbours of a "shape" centre that turn with no other one
+        self.lone = {
+            c: {group[0] for group in self.ligands(c) if len(group) == 1}
+            for c, kind in enumerate(self.kinds)
+            if kind == "shape"
+        }
 
     def _is_rigid(self, a, b):
         ends = (a, b) if self.symbols[a] == "C" else (b, a)
         radii = [_RADII.get(self.symbols[k]) for k in ends]
         if None in radii or any(len(self.neighbours[k]) > 3 for k in ends):
             return False
+        if any(self.symbols[k] == "O" and len(self.neighbours[k]) > 1 for k in ends):
+            return False  # short in acids, esters and boronates, but it rotates
         amide = [self.symbols[k] for k in ends] == ["C", "N"] and any(
             self.symbols[k] in ("O", "S") and len(self.neighbours[k]) == 1
             for k in self.neighbours[ends[0]]
         )
+        if amide and sum(self.symbols[k] == "N" for k in self.neighbours[ends[0]]) > 1:
+            return False  # a urea rotates fast at room temperature
         length = np.linalg.norm(self.coords[a] - self.coords[b])
         return length < (_RIGID_AMIDE if amide else _RIGID) * sum(radii)
 
@@ -89,6 +110,23 @@ class _Structure:
                             found.add(frozenset((parent, atom)))
         return found
 
+    def _is_caged(self, atom, bridges):
+        """Whether *atom* joins three bridges of a cage, so that it cannot invert."""
+        around = self.neighbours[atom]
+        if len(around) != 3 or any(frozenset((atom, m)) in bridges for m in around):
+            return False
+        for middle in around:
+            first, last = (m for m in around if m != middle)
+            seen, queue = {atom, middle, first}, [first]
+            while queue:
+                for other in self.neighbours[queue.pop()]:
+                    if other not in seen:
+                        seen.add(other)
+                        queue.append(other)
+            if last not in seen:  # atom-middle is the bond of two fused rings
+                return False
+        return True
+
     def directions(self, centre, atoms):
         """Unit vectors from *centre* to *atoms*."""
         vectors = self.coords[list(atoms)] - self.coords[centre]
@@ -104,10 +142,13 @@ class _Structure:
     def _kind(self, centre):
         """How the arrangement at an atom is compared: "hand", "shape" or None."""
         around = self.neighbours[centre]
-        if len(around) == 3 and self.symbols[centre] in _PYRAMIDAL:
+        if len(around) == 3 and (
+            centre in self.caged or self.symbols[centre] in _PYRAMIDAL
+        ):
             return "hand" if abs(self.volume(centre, around)) > _FLAT else None
-        if len(around) == 4 and abs(self.volume(centre, around)) > _FLAT:
-            return "hand"
+        if len(around) == 4 and self.symbols[centre] in _MAIN_GROUP:
+            if abs(self.volume(centre, around)) > _FLAT:
+                return "hand"
         return "shape" if len(around) >= 4 else None
 
     def ligands(self, centre):
@@ -145,7 +186,7 @@ class _Exchanges:
 
     def __init__(self, structure):
         self.s = structure
-        self.steps = 0
+        self.steps = self.steps_in_all = 0
         self.known = {}
         colours = structure.symbols
         count = 0
@@ -210,7 +251,8 @@ class _Exchanges:
     def _around(self, images, centre, hand):
         """Every way to place the open neighbours of *centre*."""
         self.steps += 1
-        if self.steps > _MAX_STEPS:
+        self.steps_in_all += 1
+        if self.steps > _MAX_STEPS or self.steps_in_all > _MAX_STEPS_IN_ALL:
             raise _TooManySteps
         image = images[centre]
         around = self.s.neighbours[centre]
@@ -234,9 +276,22 @@ class _Exchanges:
                 for m in self.s.neighbours[atom]
             ):
                 continue
+            if not self._same_angles(images, centre, atom, place):
+                continue
             if free and not self._beyond(centre, atom, image, place, hand):
                 continue
             yield from self._around({**images, atom: place}, centre, hand)
+
+    def _same_angles(self, images, centre, atom, place):
+        """Whether a ligand can go there, by its angles to those that are placed."""
+        lone = self.s.lone.get(centre, ())
+        placed = [m for m in lone if m in images]
+        if atom not in lone or not placed:
+            return True
+        before = self.s.directions(centre, [atom] + placed)
+        after = self.s.directions(images[centre], [place] + [images[m] for m in placed])
+        change = before[1:] @ before[0] - after[1:] @ after[0]
+        return bool(np.abs(change).max() < _OTHER_ANGLE)
 
     def _fits(self, images, centre, done, hand):
         """Whether the arrangement at *centre* and at its rigid bonds is kept."""
