@@ -31,7 +31,7 @@ follows: orbitals as isosurfaces, modes as arrows and animation, steps as geomet
 **Main window**: a button for each common analysis, enabled when the output holds the
 data. The **Analysis** menu has these and the rest.
 
-![MoleditPy with the GAMESS Result Analyzer and its Analysis menu open on a benzene optimization and Hessian](img/main.png)
+![MoleditPy with the GAMESS Result Analyzer open on a benzene optimization and Hessian](img/main.png)
 
 | Molecular orbitals | Frequencies |
 |---|---|

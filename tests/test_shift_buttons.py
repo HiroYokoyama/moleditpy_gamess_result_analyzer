@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-from gui_harness import load_isolated  # noqa: E402
+from gui_harness import load_isolated
 
 M = load_isolated("shift_buttons")
 
@@ -77,7 +77,7 @@ class TestShiftButtons(unittest.TestCase):
     def setUp(self):
         self.held = False
         app = MagicMock()
-        app.keyboardModifiers.return_value.__and__ = lambda *_: int(self.held)
+        app.queryKeyboardModifiers.return_value.__and__ = lambda *_: int(self.held)
         patcher = patch.object(M, "QApplication", app)
         patcher.start()
         self.addCleanup(patcher.stop)
@@ -124,6 +124,22 @@ class TestShiftButtons(unittest.TestCase):
         self._send("WindowActivate")
         self.assertEqual(self.button.face(), self.OTHER)
 
+    def test_the_focus_returns_to_the_button_that_shift_disabled(self):
+        before, after = MagicMock(), MagicMock()
+        self.window.focusWidget.side_effect = [before, after]
+        self.buttons.set_shifted(True)
+        self.window.focusWidget.side_effect = [after, after]
+        self.buttons.set_shifted(False)
+        before.setFocus.assert_called_once_with()
+
+    def test_a_focus_moved_with_shift_tab_stays(self):
+        before, after, chosen = MagicMock(), MagicMock(), MagicMock()
+        self.window.focusWidget.side_effect = [before, after]
+        self.buttons.set_shifted(True)
+        self.window.focusWidget.side_effect = [chosen, chosen]
+        self.buttons.set_shifted(False)
+        before.setFocus.assert_not_called()
+
     def test_a_missing_result_disables_the_second_face_with_the_reason(self):
         self.buttons.set_other(self.button, None, "needs coefficients")
         self.buttons.set_shifted(True)
@@ -133,11 +149,11 @@ class TestShiftButtons(unittest.TestCase):
         self.buttons.set_shifted(False)
         self.assertEqual(self.button.face(), self.PLAIN)
 
-    def test_a_click_runs_the_action_of_the_shift_key(self):
+    def test_a_click_runs_the_action_of_the_face_shown(self):
         click = self.button.clicked.connect.call_args.args[0]
         click()
         self.assertEqual((self.plain.call_count, self.shifted.call_count), (1, 0))
-        self.held = True
+        self._send("KeyPress", M.Qt.Key.Key_Shift)
         click()
         self.assertEqual((self.plain.call_count, self.shifted.call_count), (1, 1))
 

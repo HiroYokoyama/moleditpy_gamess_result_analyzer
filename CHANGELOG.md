@@ -10,6 +10,7 @@
 
 ### Changed
 
+- The buttons and the **Analysis** menu follow the order of a calculation: SCF, orbitals, charges, dipole, forces, optimization, frequencies, thermochemistry, TD-DFT, NMR.
 - Shift acts on the buttons only. In the menus, **Select File** and **Forces** open their own window whether or not Shift is held.
 
 ## 2.5.5 — 2026-12-25

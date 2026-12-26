@@ -11,6 +11,8 @@ class ShiftButtons(QObject):
         super().__init__(window)
         self.shifted = False
         self._other = {}
+        self._window = window
+        self._moved_focus = None
         window.installEventFilter(self)
 
     def add(self, button, action, text, icon, shift_action):
@@ -34,8 +36,15 @@ class ShiftButtons(QObject):
         if shifted == self.shifted:
             return
         self.shifted = shifted
+        focused = self._window.focusWidget()
         for button in self._other:
             self._swap(button)
+        now = self._window.focusWidget()
+        if shifted:
+            # Qt moves the focus off a button that gets disabled.
+            self._moved_focus = (focused, now) if focused != now else None
+        elif self._moved_focus and self._moved_focus[1] == now:
+            self._moved_focus[0].setFocus()
 
     def eventFilter(self, _window, event):
         """Follow the Shift key while the window is active; consume nothing."""
@@ -51,13 +60,13 @@ class ShiftButtons(QObject):
 
     @staticmethod
     def _shift_held():
-        """Whether Shift is down now."""
-        held = QApplication.keyboardModifiers() & Qt.KeyboardModifier.ShiftModifier
-        return bool(held)
+        """Whether Shift is down now, even if another window saw the key change."""
+        held = QApplication.queryKeyboardModifiers()
+        return bool(held & Qt.KeyboardModifier.ShiftModifier)
 
     def _click(self, action, shift_action):
-        """Run the action that belongs to the state of the Shift key."""
-        if self._shift_held():
+        """Run the action of the face shown."""
+        if self.shifted:
             shift_action()
         else:
             action()
