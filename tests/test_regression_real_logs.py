@@ -359,6 +359,54 @@ class TestGradientOfAnUnfinishedHessian(unittest.TestCase):
                 self.assertAlmostEqual(x, y, places=6)
 
 
+class DensityOfTheProperties(unittest.TestCase):
+    """MP2 and CCSD print properties of their own density after those of the SCF."""
+
+    ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_outputs")
+
+    def _data(self, name, insert=None):
+        path = os.path.join(self.ROOT, *name.split("/"))
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+        if insert:
+            text = insert(text)
+        return _parse(text)
+
+    def test_a_correlated_density_is_named(self):
+        for name, method, debye in (
+            ("job_outputs/mp2_hess.out", "MP2", 2.1850),
+            ("job_outputs/eom_properties_run2.out", "CCSD", 2.2135),
+        ):
+            with self.subTest(name):
+                data = self._data(name)
+                self.assertAlmostEqual(
+                    data["dipole"]["magnitude_debye"], debye, places=3
+                )
+                self.assertEqual(data["dipole"]["density"], method)
+                self.assertIn(f"Mulliken ({method} density)", data["charges"])
+                self.assertEqual(data["mayer_bond_orders"][0]["density"], method)
+
+    def test_the_scf_density_is_not_marked(self):
+        data = self._data("basic/water_mp2.out")
+        self.assertNotIn("density", data["dipole"])
+        self.assertIn("Mulliken", data["charges"])
+
+    def test_nbo_tables_of_another_geometry_are_left_out(self):
+        with open(
+            os.path.join(self.ROOT, "basic", "water_nbo7_block.out"), encoding="utf-8"
+        ) as handle:
+            block = handle.read()
+
+        def before_the_last_points(text):
+            title = "BOND ORDER AND VALENCE ANALYSIS"
+            at = text.index("\n", text.index(title))
+            return text[:at] + "\n" + block + text[at:]
+
+        data = self._data("basic/water_surface2d.out", before_the_last_points)
+        self.assertNotIn("NBO", data["charges"])
+        self.assertEqual(data["nbo_orbitals"], [])
+        self.assertEqual(data["nbo_population"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

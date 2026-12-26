@@ -125,6 +125,8 @@ def summary_lines(path, data):
         text = f"Dipole:      {dipole['magnitude_debye']:.4f} D"
         if dipole.get("state") is not None:
             text += f" (excited state {dipole['state']})"
+        if dipole.get("density"):
+            text += f" ({dipole['density']} density)"
         lines.append(text)
     steps = data.get("scan_steps") or []
     if steps:

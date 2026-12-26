@@ -256,6 +256,8 @@ class BondAnalysisDialog(QDialog):
             t.itemSelectionChanged.connect(lambda tbl=t: self._on_mayer_selected(tbl))
             state = self._mbo[0].get("state")
             mark = "" if state is None else f", excited state {state}"
+            if self._mbo[0].get("density"):
+                mark = f", {self._mbo[0]['density']} density"
             tabs.addTab(t, f"Mayer Bond Orders{mark} ({len(self._mbo)})")
 
         if self._nbo:

@@ -961,6 +961,8 @@ class NMRDialog(QDialog, _NMRMergeMixin, _NMRPlotMixin, _NMRExportMixin):
         # Coupling simulation stays off until the user ticks "Simulate Coupling":
         # nmrsim is too slow on large molecules and merged peaks to run unasked.
         self.apply_filter()
+        if self.chk_show_all_labels.isChecked():
+            self.toggle_all_labels()
 
     def update_x_range_defaults(self, nucleus):
         """Set appropriate default X range based on nucleus type"""

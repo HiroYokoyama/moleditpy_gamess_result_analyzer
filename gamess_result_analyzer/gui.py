@@ -1008,6 +1008,11 @@ class GAMESSResultAnalyzerDialog(QDialog):
         except Exception as e:  # pylint: disable=broad-exception-caught
             QMessageBox.critical(self, "Error", f"Failed to load file:\n{e}")
 
+    def refresh_loaded_data(self):
+        """Show the state of the parsed data after a dialog read the file again."""
+        self.update_file_info_labels()
+        self.update_button_states()
+
     def update_file_info_labels(self):
         """Update the file info labels (Path, Time, Versions)"""
         if getattr(self, "lbl_file_path", None) is None:
@@ -1180,15 +1185,19 @@ class GAMESSResultAnalyzerDialog(QDialog):
         self.btn_dipole.setToolTip("Shift+Click: Properties")
         self.btn_therm.setToolTip("Shift+Click: Post-HF energy components")
 
-        self._update_shift_faces(has_forces and bool(scan_steps))
+        self._update_shift_faces()
 
-    def _update_shift_faces(self, has_steps):
+    def _update_shift_faces(self):
         """Set which windows Shift+click can open for the loaded file."""
         data = self.parser.data
         set_other = self.shift_buttons.set_other
         set_other(self.btn_open_large, True)
         set_other(self.btn_mo, data.get("mo_coeffs"), "Needs the orbital coefficients")
-        set_other(self.btn_forces, has_steps, "Needs optimization steps")
+        set_other(
+            self.btn_forces,
+            any(s.get("convergence") for s in data.get("scan_steps") or []),
+            "Needs optimization steps with convergence data",
+        )
         set_other(self.btn_charge, self._has_bond_data(), "Needs Mayer bond orders")
         set_other(self.btn_dipole, data.get("atoms"), "Needs a loaded file")
         set_other(self.btn_therm, data.get("energy_components"), "Needs a post-HF job")
@@ -1379,6 +1388,11 @@ class GAMESSResultAnalyzerDialog(QDialog):
             return
         # Find the current step index based on which step has data
         has_conv = [bool(s.get("convergence")) for s in scan_steps]
+        if not any(has_conv):
+            QMessageBox.warning(
+                self, "No Convergence Data", "No step has convergence data."
+            )
+            return
         current_idx = next(
             (len(scan_steps) - 1 - i for i, v in enumerate(reversed(has_conv)) if v),
             0,

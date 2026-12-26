@@ -31,6 +31,12 @@ _STATE_PROPERTIES = re.compile(
     r"(?:PROPERTIES\.\.\.FOR THE WAVEFUNCTION|USING THE (?:UN)?RELAXED DENSITY)"
     r" OF EXCITED STATE\s+(\d+)"
 )
+#: Titles of the properties of a ground state density, by the method in them
+_GROUND_PROPERTIES = re.compile(
+    r"\b(MP2|CCSD) PROPERTIES\.\.\.FOR THE"
+    r"|PROPERTY VALUES FOR THE .* SELF-CONSISTENT FIELD WAVEFUNCTION"
+    r"|PROPERTIES FOR THE .* DFT FUNCTIONAL"
+)
 _NBO_SPIN_BANNER = re.compile(r"^\s*\*{3,}\s*(Alpha|Beta)\s+spin orbitals\s*\*{3,}\s*$")
 _NBO_TOTAL = re.compile(
     r"^\s*(Total Lewis|Valence non-Lewis|Rydberg non-Lewis|Total non-Lewis)"
@@ -43,12 +49,17 @@ def _starts_nbo_run(line):
     return "N A T U R A L   A T O M I C   O R B I T A L" in line.upper()
 
 
-def _first_in_last_nbo_run(lines, title):
-    """Index of the first *title* line within the last NBO run that has one, or None."""
+def _first_in_last_nbo_run(lines, title, first=0):
+    """Index of the first *title* line within the last NBO run that has one, or None.
+
+    Runs before line *first* belong to another geometry.
+    """
     title = title.lower()
     start = None
     found_in_run = False
     for i, line in enumerate(lines):
+        if i < first:
+            continue
         if _starts_nbo_run(line):
             found_in_run = False
         elif not found_in_run and title in line.lower():
@@ -84,6 +95,20 @@ class _PropertyParsingMixin:
                     return i
         return None
 
+    def _structure_first(self):
+        """Line from which the output is of the structure shown."""
+        return getattr(self, "_structure_start", 0)
+
+    def _density_at(self, index):
+        """ "MP2" or "CCSD" when the properties at *index* are of its density, or None."""
+        for line in reversed(self.lines[self._structure_first() : index]):
+            if _STATE_PROPERTIES.search(line):
+                return None
+            match = _GROUND_PROPERTIES.search(line)
+            if match:
+                return match.group(1)
+        return None
+
     def _state_at(self, index):
         """Number of the excited state the properties at *index* belong to, or None."""
         start = getattr(self, "_structure_start", 0)
@@ -94,9 +119,12 @@ class _PropertyParsingMixin:
         return None
 
     def _charge_label(self, scheme, index):
-        """Name of a charge set, with the excited state it belongs to."""
+        """Name of a charge set, with the state or density it belongs to."""
         state = self._state_at(index)
-        return scheme if state is None else f"{scheme} (excited state {state})"
+        if state is not None:
+            return f"{scheme} (excited state {state})"
+        density = self._density_at(index)
+        return f"{scheme} ({density} density)" if density else scheme
 
     def parse_dipole(self):
         """The last dipole moment, printed in Debye."""
@@ -127,6 +155,9 @@ class _PropertyParsingMixin:
         state = self._state_at(i)
         if state is not None:
             self.data["dipoles"]["state"] = state
+        density = self._density_at(i)
+        if density:
+            self.data["dipoles"]["density"] = density
         self.data["dipole"] = self.data["dipoles"]
 
     def parse_spin_contamination(self):
@@ -211,6 +242,9 @@ class _PropertyParsingMixin:
             return
         state = self._state_at(start)
         mark = {} if state is None else {"state": state}
+        density = self._density_at(start)
+        if density:
+            mark["density"] = density
         for line in self.lines[start + 2 :]:
             if line.split()[:1] == ["TOTAL"]:
                 break
@@ -249,6 +283,7 @@ class _PropertyParsingMixin:
         run = max(
             (i for i, l in enumerate(self.lines) if _starts_nbo_run(l)), default=0
         )
+        run = max(run, self._structure_first())
         banners = [
             (i, match.group(1).lower())
             for i in range(run, len(self.lines))
@@ -256,7 +291,7 @@ class _PropertyParsingMixin:
             if match
         ]
         if not banners:
-            return [(None, 0, len(self.lines))]
+            return [(None, self._structure_first(), len(self.lines))]
         ends = [i for i, _spin in banners[1:]] + [len(self.lines)]
         return [(spin, i, end) for (i, spin), end in zip(banners, ends)]
 
@@ -431,7 +466,9 @@ class _PropertyParsingMixin:
         )
         rows = []
         start = _first_in_last_nbo_run(
-            self.lines, "Summary of Natural Population Analysis"
+            self.lines,
+            "Summary of Natural Population Analysis",
+            self._structure_first(),
         )
         if start is not None:
             for line in self.lines[start:]:
@@ -466,7 +503,9 @@ class _PropertyParsingMixin:
             r"(\d+[a-z][a-z0-9]*)\(\s*(\d+\.\d+)\)", re.IGNORECASE
         )
         configs = []
-        start = _first_in_last_nbo_run(self.lines, "Natural Electron Configuration")
+        start = _first_in_last_nbo_run(
+            self.lines, "Natural Electron Configuration", self._structure_first()
+        )
         if start is not None:
             for line in self.lines[start + 1 :]:
                 match = re.match(r"^\s*([A-Z][a-z]?)\s*(\d+)\s+(\S.*)$", line)
@@ -506,7 +545,9 @@ class _PropertyParsingMixin:
             r"(Cor|Val|Ryd)\(\s*([^)]+)\)\s+(\d+\.\d+)(?:\s+(-?\d+\.\d+))?\s*$"
         )
         rows = []
-        start = _first_in_last_nbo_run(self.lines, "natural atomic orbital occupancies")
+        start = _first_in_last_nbo_run(
+            self.lines, "natural atomic orbital occupancies", self._structure_first()
+        )
         if start is not None:
             gap = 0
             has_energy = True
@@ -763,7 +804,9 @@ class _PropertyParsingMixin:
                 self.data["charges"][self._charge_label("Lowdin", start)] = lowdin
         # Natural (NBO) charges, when an NBO analysis was printed.
         start = _first_in_last_nbo_run(
-            self.lines, "Summary of Natural Population Analysis"
+            self.lines,
+            "Summary of Natural Population Analysis",
+            self._structure_first(),
         )
         if start is not None:
             rows = []
