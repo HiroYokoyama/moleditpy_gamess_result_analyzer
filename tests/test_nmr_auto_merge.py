@@ -94,6 +94,11 @@ class TestAutoMerge(unittest.TestCase):
         self.assertEqual(self.dialog.merged_peaks, [])
         NM.QMessageBox.warning.assert_called_once()
 
+    def test_a_saved_merge_of_another_molecule_does_not_block(self):
+        self.dialog.merged_peaks = [{"indices": [1, 50]}, {"indices": [4, 5]}]
+        self._press()
+        self.assertIn({"indices": [1, 2, 3]}, self.dialog.merged_peaks)
+
     def test_a_failed_save_is_not_reported_as_saved(self):
         self.dialog.save_merges_clicked.return_value = False
         self._press()
@@ -113,6 +118,17 @@ class TestAutoMerge(unittest.TestCase):
                     )
                 )
                 self.assertEqual(calls, ["clear", "recalc"] + ["labels"] * ticked)
+
+
+class TestFindBonds(unittest.TestCase):
+    def test_an_unknown_element_gives_no_bonds(self):
+        chem = MagicMock()
+        chem.Atom.side_effect = RuntimeError("Element 'Q' not found")
+        rdkit = types.SimpleNamespace(Chem=chem)
+        modules = {"rdkit": rdkit, "rdkit.Chem": chem, "rdkit.Geometry": MagicMock()}
+        with patch.dict(sys.modules, modules):
+            with self.assertLogs(level="WARNING"):
+                self.assertEqual(NM.find_bonds(["Q"], [[0, 0, 0]]), [])
 
 
 if __name__ == "__main__":

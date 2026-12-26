@@ -11,17 +11,21 @@ from .utils import determine_bonds_without_dummies, notify, save_json_atomic
 
 def find_bonds(symbols, coords):
     """Bonds of a structure as pairs of atom indices; empty if RDKit finds none."""
-    from rdkit import Chem
-    from rdkit.Geometry import Point3D  # pylint: disable=no-name-in-module
+    try:
+        from rdkit import Chem
+        from rdkit.Geometry import Point3D  # pylint: disable=no-name-in-module
 
-    mol = Chem.RWMol()  # pylint: disable=no-member
-    conformer = Chem.Conformer(len(symbols))  # pylint: disable=no-member
-    for symbol, (x, y, z) in zip(symbols, coords):
-        index = mol.AddAtom(Chem.Atom(symbol))  # pylint: disable=no-member
-        conformer.SetAtomPosition(index, Point3D(float(x), float(y), float(z)))
-    mol.AddConformer(conformer)
-    determine_bonds_without_dummies(mol, bond_orders=False)
-    return [(b.GetBeginAtomIdx(), b.GetEndAtomIdx()) for b in mol.GetBonds()]
+        mol = Chem.RWMol()  # pylint: disable=no-member
+        conformer = Chem.Conformer(len(symbols))  # pylint: disable=no-member
+        for symbol, (x, y, z) in zip(symbols, coords):
+            index = mol.AddAtom(Chem.Atom(symbol))  # pylint: disable=no-member
+            conformer.SetAtomPosition(index, Point3D(float(x), float(y), float(z)))
+        mol.AddConformer(conformer)
+        determine_bonds_without_dummies(mol, bond_orders=False)
+        return [(b.GetBeginAtomIdx(), b.GetEndAtomIdx()) for b in mol.GetBonds()]
+    except (ImportError, RuntimeError, TypeError, ValueError) as e:
+        logging.warning("NMR: finding the bonds of the structure failed: %s", e)
+        return []
 
 
 def usable_merge_groups(merged_peaks, data):
@@ -183,7 +187,8 @@ class _NMRMergeMixin:
             )
             return
 
-        merged = {idx for group in self.merged_peaks for idx in group["indices"]}
+        kept = usable_merge_groups(self.merged_peaks, self.data)
+        merged = {idx for group in kept for idx in group["indices"]}
         # Groups that were merged by hand stay as they are.
         new = [
             {"indices": group}

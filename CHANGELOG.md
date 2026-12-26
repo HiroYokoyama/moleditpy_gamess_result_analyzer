@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.7.1 — 2026-12-26
+
+### Fixed
+
+- **NMR > Auto Merge** (2.7.0):
+  - Metal complexes with eight or nine ligands no longer stop the window for up to two minutes.
+  - Cis and trans ligands of a square-planar complex that is not quite flat are no longer merged, nor are the different hydrogens beside a nitrogen that is part of a cage (Tröger's base).
+  - The methyl groups of carbonates and boronates, and the hydrogens of dicarboxylic acids, are merged in every conformer, and so are those of ureas, which rotate fast.
+  - Saved merges that do not belong to the molecule no longer keep its atoms from being merged.
+  - An element that RDKit does not know gives a message instead of an error.
+
 ## 2.7.0 — 2026-12-26
 
 ### Added
