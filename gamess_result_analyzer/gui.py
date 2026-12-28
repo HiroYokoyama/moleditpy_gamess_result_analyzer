@@ -1101,6 +1101,10 @@ class GAMESSResultAnalyzerDialog(QDialog):
         """Open the loaded .out file in the OS's default text viewer."""
         if self.file_path and os.path.exists(self.file_path):
             QDesktopServices.openUrl(QUrl.fromLocalFile(self.file_path))
+        else:
+            QMessageBox.warning(
+                self, "Error", "No output file path available or file does not exist."
+            )
 
     def export_wavefunction(self):
         """Export the parsed wavefunction to an AIMPAC (.wfn) or AIMAll (.wfx) file."""
@@ -1168,10 +1172,6 @@ class GAMESSResultAnalyzerDialog(QDialog):
         except (OSError, ValueError, RuntimeError) as exc:
             QMessageBox.critical(
                 self, "Export Error", f"Failed to export wavefunction:\n{exc}"
-            )
-        else:
-            QMessageBox.warning(
-                self, "Error", "No output file path available or file does not exist."
             )
 
     def open_directory(self):
