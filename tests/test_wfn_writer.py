@@ -4,14 +4,20 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 import tempfile
 
 import numpy as np
 import pytest
 
-from gamess_result_analyzer import cli, density, wfn_writer
-from gamess_result_analyzer.mo_engine import BasisSetEngine
-from gamess_result_analyzer.parser import GAMESSParser
+sys.path.insert(0, os.path.dirname(__file__))
+import gui_harness
+
+cli = gui_harness.load_isolated("cli")
+density = gui_harness.load_isolated("density")
+wfn_writer = gui_harness.load_isolated("wfn_writer")
+mo_engine = gui_harness.load_isolated("mo_engine")
+parser_mod = gui_harness.load_isolated("parser")
 
 SAMPLES = os.path.join(os.path.dirname(__file__), "sample_outputs", "basic")
 
@@ -67,14 +73,14 @@ def _eval_wfx_density(wfx_text: str, points: np.ndarray) -> np.ndarray:
 )
 def test_gamess_wfn_wfx_roundtrip(fname: str, expected_e: int):
     path = os.path.join(SAMPLES, fname)
-    parser = GAMESSParser()
+    parser = parser_mod.GAMESSParser()
     with open(path, "r", encoding="utf-8", errors="replace") as fh:
         parser.load_from_memory(fh.read())
     parser.parse_all()
     data = parser.data
 
     engine = wfn_writer.build_engine_from_shells(
-        data["basis_set_shells"], BasisSetEngine
+        data["basis_set_shells"], mo_engine.BasisSetEngine
     )
     wf = wfn_writer.build_wavefunction_data(
         engine,
@@ -110,21 +116,24 @@ def test_gamess_wfn_wfx_roundtrip(fname: str, expected_e: int):
     assert rel_err < 1e-11
 
 
-def test_gamess_cli_wfn_export():
+def test_gamess_cli_wfn_export(monkeypatch):
+    pkg = cli.__package__
+    monkeypatch.setitem(sys.modules, f"{pkg}.mo_engine", mo_engine)
+    monkeypatch.setitem(sys.modules, f"{pkg}.wfn_writer", wfn_writer)
     path = os.path.join(SAMPLES, "h2co_cct_mo.out")
     with tempfile.TemporaryDirectory() as tmp:
         out_wfx = os.path.join(tmp, "h2co.wfx")
         out_wfn = os.path.join(tmp, "h2co.wfn")
         assert cli.main(["wfn", path, "-o", out_wfx]) == 0
         assert cli.main(["wfn", path, "-o", out_wfn]) == 0
-        assert "<Keywords>\n GTO\n</Keywords>" in open(out_wfx, encoding="utf-8").read()
-        assert "END DATA" in open(out_wfn, encoding="utf-8").read()
+        with open(out_wfx, encoding="utf-8") as fh:
+            assert "<Keywords>\n GTO\n</Keywords>" in fh.read()
+        with open(out_wfn, encoding="utf-8") as fh:
+            assert "END DATA" in fh.read()
 
 
 def test_wfn_writer_errors():
     with pytest.raises(wfn_writer.WfnExportError):
         wfn_writer.write_wavefunction("out.xyz", {})
     with pytest.raises(wfn_writer.WfnExportError):
-        wfn_writer.build_wavefunction_data(
-            None, [[0, 0, 0]], ["H"], {}, None
-        )
+        wfn_writer.build_wavefunction_data(None, [[0, 0, 0]], ["H"], {}, None)
