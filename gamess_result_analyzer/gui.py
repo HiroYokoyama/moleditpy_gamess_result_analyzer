@@ -1165,7 +1165,7 @@ class GAMESSResultAnalyzerDialog(QDialog):
             )
         except (WfnExportError, UnsupportedBasisError) as exc:
             QMessageBox.warning(self, "Export Wavefunction", str(exc))
-        except Exception as exc:  # pylint: disable=broad-exception-caught
+        except (OSError, ValueError, RuntimeError) as exc:
             QMessageBox.critical(
                 self, "Export Error", f"Failed to export wavefunction:\n{exc}"
             )
