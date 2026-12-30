@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.8.1 — 2026-12-30
+
+### Fixed
+
+- **Density / ESP window**, fixes that the ESP Analyzer plugin already has:
+  - **Electrostatic potential**: it was evaluated slightly outside of the isosurface that the window names, the more so the larger the molecule or the coarser the grid: single points were up to 2 kcal/mol off for a small molecule with the default 60 points, and up to about 11 kcal/mol on a grid as coarse as that of a 20 Å molecule. The points of the surface are now moved onto the isosurface first. Potentials saved by earlier versions are computed again.
+  - A surface that does not fit in the grid was drawn cut open without a word. The potential is no longer computed on one, and the density pictures say so: increase the margin.
+  - The picture disappeared when MoleditPy drew the structure again, for example with another 3D style, and was drawn over another structure opened meanwhile. It now comes back, and is hidden while another structure is shown.
+  - Around the heaviest atoms with a core potential, a small shell of the density inside the atom remained at isovalues from about 0.025, and widened the color range.
+  - The potential around a single closed-shell atom, which is the same everywhere on the surface, was not drawn.
+  - A large molecule on a fine grid needs less memory for the potential.
+- **MO Analysis**: when a job was run again under the same name while its old result was still open, an orbital computed then was later shown as one of the new output.
+
 ## 2.8.0 — 2026-12-28
 
 ### Added
