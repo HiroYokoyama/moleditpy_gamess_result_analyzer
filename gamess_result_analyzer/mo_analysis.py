@@ -128,6 +128,7 @@ class MODialog(QDialog):
         self._is_closing = False
         self.last_cube_path = None  # the cube on screen; set by show_cube only
         self._unreadable_cubes = set()  # calculated again when next asked for
+        self._dated_cubes = {}  # see _date_cube
         self.generation_queue = []  # Init queue
         self.generation_force = False  # Overwrite cached cubes for this batch
         self.generation_silent = False  # Batch generates files without redrawing
@@ -186,12 +187,44 @@ class MODialog(QDialog):
         """Path of the output file the orbitals were read from, or None."""
         return getattr(getattr(self.parent_dlg, "parser", None), "filename", None)
 
+    def _source_mtimes(self):
+        return getattr(getattr(self.parent_dlg, "parser", None), "source_mtimes", None)
+
+    def _date_cube(self, path):
+        """Give a new cube the age of the output that its orbital was read from.
+
+        A job run again under the same name while its old result is still open must not
+        find a cube of the old orbital that looks newer than the new output. In this
+        window, the cube stays current until the output is read again.
+        """
+        times = self._source_mtimes()
+        source = self._output_path()
+        read = times.get(source) if isinstance(times, dict) else None
+        if read is None:
+            return
+        try:
+            if os.path.getmtime(source) > read:
+                os.utime(path, (read, read))
+                self._dated_cubes[path] = (times, os.path.getmtime(path))
+        except (OSError, TypeError) as e:
+            logging.warning("MO: could not date the cube %s: %s", path, e)
+
+    def _is_current(self, path):
+        """Whether the cube at *path* belongs to the output as it was read."""
+        if cube_is_current(path, self._output_path()):
+            return True
+        times, dated = self._dated_cubes.get(path, (None, None))
+        return (
+            times is not None
+            and times is self._source_mtimes()
+            and os.path.exists(path)
+            and os.path.getmtime(path) == dated
+        )
+
     def cached_cube_path(self, display_id):
         """The up-to-date cube file already written for the row *display_id*, or None."""
         path = self.get_cube_path(display_id)
-        if path in self._unreadable_cubes or not cube_is_current(
-            path, self._output_path()
-        ):
+        if path in self._unreadable_cubes or not self._is_current(path):
             return None
         return None if self._stale_cube(path, display_id) else path
 
@@ -1025,7 +1058,7 @@ class MODialog(QDialog):
         return (
             not getattr(self, "generation_force", False)
             and out_path not in self._unreadable_cubes
-            and cube_is_current(out_path, self._output_path())
+            and self._is_current(out_path)
             and not self._stale_cube(out_path, display_id)
         )
 
@@ -1088,6 +1121,8 @@ class MODialog(QDialog):
         self._track_worker(worker)
 
         def on_finished(success, res):
+            if success:
+                self._date_cube(res)
             if getattr(self, "_is_closing", False) is True:
                 return
             if success:
@@ -1156,6 +1191,8 @@ class MODialog(QDialog):
         self._track_worker(worker)
 
         def on_orbital_finished(mo_key, success, res):
+            if success:
+                self._date_cube(res)
             if getattr(self, "_is_closing", False) is True:
                 return
             if success:

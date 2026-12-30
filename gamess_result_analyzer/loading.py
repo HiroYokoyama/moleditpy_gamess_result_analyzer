@@ -105,6 +105,17 @@ class LoadProgress:
             logging.debug("LoadProgress: hide/close/delete failed — %s", exc)
 
 
+def _modified(*paths):
+    """{path: modification time} of the files that can be read."""
+    times = {}
+    for path in filter(None, paths):
+        try:
+            times[path] = os.path.getmtime(path)
+        except OSError as exc:
+            logging.debug("No modification time of %s: %s", path, exc)
+    return times
+
+
 def load_gamess_parser(path, parent):
     """Read and parse *path* behind a progress dialog.
 
@@ -112,6 +123,8 @@ def load_gamess_parser(path, parent):
     I/O errors propagate to the caller, which owns the error reporting.
     """
     progress = LoadProgress(parent, path)
+    # Before reading, to notice a write meanwhile.
+    times = _modified(path)
     try:
         content = read_gamess_text(path)
         if progress.cancelled:
@@ -123,6 +136,7 @@ def load_gamess_parser(path, parent):
             parser.load_from_memory(content, path, progress=progress.on_parse_step)
         except ParseCancelled:
             return None
+        parser.source_mtimes = times
         return parser
     finally:
         progress.close()

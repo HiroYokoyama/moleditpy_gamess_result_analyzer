@@ -152,6 +152,13 @@ class TestLoadGAMESSParser(_LoadingCase):
         parser = M.load_gamess_parser(self._write("a.out", OUT_TEXT), parent=None)
         self.assertEqual(parser.data.get("version"), "GAMESS 15 JUL 2024 (R2 Patch 1)")
 
+    def test_the_date_of_the_file_that_was_read_is_kept(self):
+        path = self._write("a.out", OUT_TEXT)
+        os.utime(path, (1000.0, 1000.0))
+        parser = M.load_gamess_parser(path, parent=None)
+        os.utime(path, (2000.0, 2000.0))
+        self.assertEqual(parser.source_mtimes, {path: 1000.0})
+
     def test_a_progress_dialog_is_shown(self):
         M.load_gamess_parser(self._write("a.out", OUT_TEXT), parent=None)
         self.assertEqual(len(FakeProgressDialog.instances), 1)

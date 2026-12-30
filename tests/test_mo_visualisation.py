@@ -259,6 +259,74 @@ class TestCancelledGeneration(_MOCase):
         show.assert_not_called()
 
 
+class TestRewrittenOutput(_MOCase):
+    """A job run again while the window still shows its old orbitals."""
+
+    def setUp(self):
+        super().setUp()
+        with open(self.out, "w", encoding="utf-8") as fh:
+            fh.write("output")
+        os.utime(self.out, (1000.0, 1000.0))
+        self.host.parser.source_mtimes = {self.out: 1000.0}
+        self.host.parser.data = {"atoms": ["H"], "coords": [[0.0, 0.0, 0.0]]}
+
+    def _computed(self, batch):
+        """The path of a cube whose calculation has just ended."""
+        path = self.dlg.get_cube_path("1")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        if os.path.exists(path):
+            os.remove(path)
+        ready = ("1", "1", MagicMock(), [], path)
+        ends = []
+        with (
+            patch.object(
+                M,
+                "connect_queued",
+                side_effect=lambda _s, end, *_a, **_k: ends.append(end),
+            ),
+            patch.object(M, "CalcWorker"),
+            patch.object(M, "BatchCalcWorker"),
+            patch.object(self.dlg, "process_generation_queue"),
+            patch.object(self.dlg, "_display_cube"),
+        ):
+            if batch:
+                with patch.object(self.dlg, "_prepare_mo_task", return_value=ready[1:]):
+                    self.dlg._generate_batch_mos(["1", "2"])
+            else:
+                self.dlg._start_single_worker(*ready)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("cube")
+            for end in ends:
+                names = end.__code__.co_varnames[: end.__code__.co_argcount]
+                if names == ("success", "res") and not batch:
+                    end(True, path)
+                elif names == ("mo_key", "success", "res"):
+                    end("1", True, path)
+        return path
+
+    def test_its_cube_does_not_pass_for_one_of_the_new_output(self):
+        for batch in (False, True):
+            with self.subTest(batch=batch):
+                self.host.parser.source_mtimes = {self.out: 1000.0}
+                os.utime(self.out, (1000.0, 1000.0))
+                path = self._computed(batch)
+                self.assertEqual(self.dlg.cached_cube_path("1"), path)
+                os.utime(self.out, (2000.0, 2000.0))
+                path = self._computed(batch)
+                self.assertEqual(os.path.getmtime(path), 1000.0)
+                # Here it is the orbital of the output as it was read.
+                self.assertEqual(self.dlg.cached_cube_path("1"), path)
+                other = self._make(_restricted())
+                self.assertIsNone(other.cached_cube_path("1"))
+                self.host.parser.source_mtimes = {self.out: 2000.0}  # reloaded
+                self.assertIsNone(self.dlg.cached_cube_path("1"))
+
+    def test_an_output_that_is_gone_does_not_stop_the_picture(self):
+        os.remove(self.out)
+        with self.assertLogs(level="WARNING") as logs:
+            self.dlg._date_cube(self._cube())
+        self.assertIn("could not date the cube", logs.output[0])
+
 
 if __name__ == "__main__":
     unittest.main()
