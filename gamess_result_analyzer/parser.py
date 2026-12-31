@@ -74,6 +74,7 @@ class GAMESSParser(
             "termination_status": "Running",
             "nuclear_charges": [],  # per atom, reduced by an ECP
             "nuclear_properties": {},  # density, potential, field at the nuclei
+            "spin_density_source": None,  # calculation of the spin densities
             "rotational_constants": [],  # GHz
             "multipoles": [],  # moments beyond the dipole
             "polarizabilities": [],
