@@ -15,6 +15,7 @@ _AXIS_ROW = re.compile(rf"^\s*([XYZ]{{1,2}})\s*#\s*((?:{_NUMBER}\s*){{3}})$")
 _NUCLEAR_SPIN = re.compile(
     rf"^\s*(\d+)\s+(\S+)\s+{_NUMBER}" + rf"\s+({_NUMBER}|\*+)" * 3 + r"\s*$"
 )
+_CALCULATION = re.compile(r"^\s*SCFTYP=(\S+)\s+RUNTYP=(\S+)")
 _SOLVENT_ENERGY = re.compile(rf"^ (\S.*?)\s*=\s*({_NUMBER}) (A\.U\.|KCAL/MOL)\s*(.*)$")
 _SOLVENT_SETTING = re.compile(r"(SOLVNT|EPSINF|EPS|TEMP|RSOLV)\s*=\s*(\S+)")
 _EDA_TERM = re.compile(
@@ -81,6 +82,7 @@ class _ResultsParsingMixin:
     def parse_nuclear_properties(self):
         """Spin density, density, potential, field and its gradient at points."""
         self.data["nuclear_properties"] = {}
+        self.data["spin_density_source"] = None
         tables = self.data["nuclear_properties"]
         start = self._table_after("ATOMIC SPIN DENSITY AT THE NUCLEUS (A.U.)")
         rows = []
@@ -94,6 +96,7 @@ class _ResultsParsingMixin:
             )
         if rows:
             tables["spin_density"] = rows
+            self.data["spin_density_source"] = self._spin_density_source(start)
         for key, title, count in (
             ("density", "ELECTRON DENSITY", 1),
             ("potential", "ELECTROSTATIC POTENTIAL", 3),
@@ -114,6 +117,23 @@ class _ResultsParsingMixin:
         rows = self._field_rows()
         if rows:
             tables["efg"] = rows
+
+    def _spin_density_source(self, index):
+        """Calculation that printed the spin densities at *index*."""
+        match = next(
+            filter(None, (_CALCULATION.match(v) for v in reversed(self.lines[:index]))),
+            None,
+        )
+        return {
+            "reference": match.group(1) if match else None,
+            "run_type": match.group(2) if match else None,
+            "density": self._density_at(index),
+            "outdated": any(
+                "COORDINATES OF ALL ATOMS ARE" in line
+                or "BEGINNING GEOMETRY SEARCH POINT" in line
+                for line in self.lines[index:]
+            ),
+        }
 
     def _field_rows(self):
         """Electric field and field gradient at each point of the last table."""

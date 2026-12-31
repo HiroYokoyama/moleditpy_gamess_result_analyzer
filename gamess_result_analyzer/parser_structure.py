@@ -846,6 +846,7 @@ class _StructureParsingMixin:
             ("energy_components", []),
             ("nuclear_charges", []),
             ("nuclear_properties", {}),
+            ("spin_density_source", None),
             ("rotational_constants", []),
             ("multipoles", []),
             ("solvation", None),

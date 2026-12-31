@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.9.0 — 2027-01-01
+
+### Added
+
+- **Analysis > EPR Spectrum**, also from Properties at Nuclei: the lines of the isotropic (solution) spectrum of a radical.
+  - GAMESS prints the spin density at each nucleus but no coupling constant. A(iso) is converted from it with physical constants and the nuclear g factor of the isotope shown. The window, the picture and the CSV files say so.
+  - GAMESS calculates no g, so the axis is the offset from the centre in MHz and not a magnetic field.
+  - **Broadened curve** adds a first derivative or an absorption with a line width and shape of your choice. The picture and the CSV files say what is calculated and what was chosen.
+  - Nuclei can be left out or averaged. Those of elements whose magnetic isotopes are rare, such as 13C and 17O, are left out at first. Nuclei without a usable spin density are named.
+  - No spectrum is drawn, and the reason is given, for a state that is not a doublet, a calculation that is not spin-unrestricted, or spin densities of an earlier structure.
+
 ## 2.8.2 — 2026-12-30
 
 ### Fixed

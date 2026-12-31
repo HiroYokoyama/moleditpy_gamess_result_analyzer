@@ -126,6 +126,20 @@ class TestLaunchers(_LauncherCase):
             self.dlg.show_mo_analyzer()
         sub.assert_called_once()
 
+    def test_epr_spectrum_opens_or_says_why_not(self):
+        self.parser.data = {}
+        for reasons, opened in ((["The state has S = 1."], 0), ([], 1)):
+            with self.subTest(reasons=reasons):
+                self.dlg.epr_spectrum_dlg = None
+                with patch.object(G, "epr_values", return_value={"reasons": reasons}):
+                    with patch.object(G, "EprSpectrumDialog") as sub:
+                        with patch.object(G.QMessageBox, "information") as info:
+                            self.dlg.show_epr_spectrum()
+                self.assertEqual(sub.call_count, opened)
+                self.assertEqual(info.call_count, 1 - opened)
+                if reasons:
+                    self.assertIn(reasons[0], info.call_args.args[2])
+
     def test_opening_a_window_redraws_the_structure(self):
         self.parser.data = {"thermal": {"gibbs": -76.4}}
         self.dlg.thermal_dlg = None
@@ -150,6 +164,7 @@ class TestTeardown(_LauncherCase):
         "props_dlg",
         "bond_dlg",
         "energy_dlg",
+        "epr_spectrum_dlg",
     ]
 
     def test_every_tracked_window_is_closed(self):

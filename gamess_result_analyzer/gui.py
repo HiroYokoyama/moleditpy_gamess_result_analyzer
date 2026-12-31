@@ -22,6 +22,8 @@ from PySide6.QtGui import QAction, QIcon, QDesktopServices
 from PySide6.QtCore import QSize, Qt, QObject, QEvent, QTimer, QUrl
 from .curve_analysis import DosDialog
 from .density_analysis import DensityDialog
+from .epr_spectrum import EprSpectrumDialog
+from .epr_values import epr_values
 from .fixed_theme import FixedTheme
 from .loading import load_gamess_parser
 from .parser import classify_imaginary
@@ -411,6 +413,7 @@ class GAMESSResultAnalyzerDialog(QDialog):
             ("Electron Density / ESP", self.show_density),
             ("Density of States", self.show_dos),
             ("Properties at Nuclei", self.show_nuclei),
+            ("EPR Spectrum", self.show_epr_spectrum),
             ("Spin-Orbit Coupling", self.show_soc),
             ("Solvation", self.show_solvation),
             ("Interaction Energy (EDA)", self.show_interaction),
@@ -911,6 +914,7 @@ class GAMESSResultAnalyzerDialog(QDialog):
             "density_dlg",
             "dos_dlg",
             "nuclei_dlg",
+            "epr_spectrum_dlg",
             "soc_dlg",
             "solvation_dlg",
             "interaction_dlg",
@@ -1661,13 +1665,13 @@ class GAMESSResultAnalyzerDialog(QDialog):
         setattr(self, attr, dialog)
         dialog.show()
 
-    def _show_tables(self, attr, title, tabs):
+    def _show_tables(self, attr, title, tabs, action=None):
         """Open *tabs* in a table window, or say that there is no such data."""
         if not tabs:
             QMessageBox.information(self, title, "This output has no such data.")
             return
         self._replace_dialog(
-            attr, ResultTableDialog(self, title, tabs, self.parser.filename)
+            attr, ResultTableDialog(self, title, tabs, self.parser.filename, action)
         )
 
     def show_density(self):
@@ -1712,8 +1716,34 @@ class GAMESSResultAnalyzerDialog(QDialog):
 
     def show_nuclei(self):
         """Open the densities, potential and field gradient at the nuclei."""
+        tables = self.parser.data.get("nuclear_properties") or {}
         self._show_tables(
-            "nuclei_dlg", "Properties at Nuclei", nuclear_tabs(self.parser.data)
+            "nuclei_dlg",
+            "Properties at Nuclei",
+            nuclear_tabs(self.parser.data),
+            ("Show EPR Spectrum...", self.show_epr_spectrum)
+            if tables.get("spin_density")
+            else None,
+        )
+
+    def show_epr_spectrum(self, _checked=False):
+        """Open the isotropic EPR spectrum, or say why the output does not give one."""
+        values = epr_values(self.parser.data)
+        if values["reasons"]:
+            QMessageBox.information(
+                self,
+                "EPR Spectrum",
+                "No spectrum is drawn.\n\n" + "\n".join(values["reasons"]),
+            )
+            return
+        old = getattr(self, "epr_spectrum_dlg", None)
+        if old is not None:  # it saves its settings, which the new one reads
+            try:
+                old.close()
+            except RuntimeError as e:
+                logging.warning("Could not close the EPR spectrum window: %s", e)
+        self._replace_dialog(
+            "epr_spectrum_dlg", EprSpectrumDialog(self, values, self.parser.filename)
         )
 
     def show_soc(self):
