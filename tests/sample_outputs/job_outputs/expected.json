@@ -684,6 +684,12 @@
    "text": 1908785389
   },
   "scf_unconverged": false,
+  "spin_density_source": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 3222317300
+  },
   "spin_s2": {
    "abs_sum": 1.508,
    "entries": 3,
@@ -3081,6 +3087,12 @@
    "text": 1908785389
   },
   "scf_unconverged": false,
+  "spin_density_source": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 3644152785
+  },
   "spin_s2": {
    "abs_sum": 4.0,
    "entries": 3,
@@ -3795,6 +3807,12 @@
    "text": 2926951916
   },
   "scf_unconverged": false,
+  "spin_density_source": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 3644152785
+  },
   "spin_s2": {
    "abs_sum": 4.0,
    "entries": 3,
@@ -3897,6 +3915,12 @@
    "text": 2660119780
   },
   "scf_unconverged": false,
+  "spin_density_source": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 3644152785
+  },
   "spin_s2": {
    "abs_sum": 1.5,
    "entries": 3,
@@ -4131,6 +4155,12 @@
    "text": 1908785389
   },
   "scf_unconverged": false,
+  "spin_density_source": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 3644152785
+  },
   "spin_s2": {
    "abs_sum": 4.0,
    "entries": 3,
@@ -4269,6 +4299,12 @@
    "text": 2459683341
   },
   "scf_unconverged": false,
+  "spin_density_source": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 1726117140
+  },
   "spin_s2": {
    "abs_sum": 4.0,
    "entries": 3,
@@ -5305,6 +5341,12 @@
    "text": 667177612
   },
   "scf_unconverged": false,
+  "spin_density_source": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 2783318703
+  },
   "spin_s2": {
    "abs_sum": 1.508,
    "entries": 3,
@@ -5443,6 +5485,12 @@
    "text": 2674299230
   },
   "scf_unconverged": false,
+  "spin_density_source": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 2783318703
+  },
   "spin_s2": {
    "abs_sum": 1.508,
    "entries": 3,
@@ -5639,6 +5687,12 @@
    "text": 3609079455
   },
   "scf_unconverged": true,
+  "spin_density_source": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 2783318703
+  },
   "spin_s2": {
    "abs_sum": 4.024,
    "entries": 3,
@@ -5741,6 +5795,12 @@
    "text": 1796209689
   },
   "scf_unconverged": false,
+  "spin_density_source": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 3222317300
+  },
   "spin_s2": {
    "abs_sum": 1.508,
    "entries": 3,
