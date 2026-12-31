@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.9.1 — 2027-01-01
+
+### Changed
+
+- **EPR Spectrum: a g value of your own.** GAMESS calculates no g, so the window opens with the offset from the centre in MHz. Tick **Choose g** and enter a value, such as a measured one, to get the magnetic field axis in mT or G.
+  - It is off whenever the window opens. The entry starts at the value of the free electron, 2.00232.
+  - The picture and the CSV files list it under "Chosen, not calculated".
+
 ## 2.9.0 — 2027-01-01
 
 ### Added
