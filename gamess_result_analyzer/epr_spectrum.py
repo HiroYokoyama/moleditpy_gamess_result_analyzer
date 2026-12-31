@@ -1,8 +1,9 @@
 """Window of the isotropic EPR spectrum of the calculated g and A values.
 
-Positions and intensities of the lines come from the calculation alone: without a
-calculated g there is no field axis, only the offset from the centre in MHz. Everything
-that is chosen in the window is named in the picture and in the exported data.
+Splittings and intensities come from the calculation alone: without a
+calculated g the axis is the offset from the centre in MHz, until the user turns on
+a g of their own. Everything that is chosen in the window, such as that g, is named in
+the picture and in the exported data.
 """
 
 import os
@@ -30,10 +31,12 @@ from .utils import get_default_export_path, notify
 
 _SETTINGS_KEY = "epr_spectrum"
 _OFFSET = "MHz"
-#: Units of the axis with a calculated g, and their decimals.
+#: Units of the axis with a g value, and their decimals.
 _FIELD_UNITS = (("mT", 4), ("G", 3), (_OFFSET, 3))
 #: Line width of the first window: (setting, value) on a field and on an MHz axis.
 _FIELD_WIDTH, _OFFSET_WIDTH = ("width_mt", 0.05), ("width_mhz", 1.4)
+#: Start of the entry for a g of the user, which is off until it is ticked.
+_FREE_ELECTRON_G = 2.00232
 _SPLITTING_COLUMN = 4
 _AVERAGE_COLUMN = 5
 
@@ -72,10 +75,12 @@ class EprSpectrumDialog(_CurveDialog):
 
         self.controls.addWidget(QLabel("Axis:"))
         self.combo_unit = self._combo([u[0] for u in self.units], self.on_unit)
-        self.spin_frequency = self.combo_g = None
-        if self.g_values:
-            self.spin_frequency = self._spin("Microwave (GHz):", 9.5, 0.1, 2000.0, 4)
-            self.spin_frequency.setSingleStep(0.1)
+        self.combo_g = self.chk_g = self.spin_g = None
+        self.spin_frequency = self._spin("Microwave (GHz):", 9.5, 0.1, 2000.0, 4)
+        self.spin_frequency.setSingleStep(0.1)
+        if not self.g_values:
+            self.spin_frequency.setEnabled(False)
+            self._add_own_g()
         if len(self.g_values) > 1:
             self.controls.addWidget(QLabel("g-matrix:"))
             self.combo_g = self._combo(
@@ -128,6 +133,26 @@ class EprSpectrumDialog(_CurveDialog):
         spin.valueChanged.connect(self.redraw)
         self.controls.addWidget(spin)
         return spin
+
+    def _add_own_g(self):
+        """A g value of the user for an output without one, off at first."""
+        self.chk_g = QCheckBox("Choose g:")
+        self.chk_g.setToolTip(
+            "The output has no calculated g. Use the value entered here for a magnetic "
+            "field axis; it starts at that of the free electron. The picture names it "
+            "as chosen."
+        )
+        self.controls.addWidget(self.chk_g)
+        self.spin_g = QDoubleSpinBox()
+        self.spin_g.setKeyboardTracking(False)
+        self.spin_g.setDecimals(5)
+        self.spin_g.setRange(0.5, 20.0)
+        self.spin_g.setSingleStep(0.0001)
+        self.spin_g.setValue(_FREE_ELECTRON_G)
+        self.spin_g.setEnabled(False)
+        self.controls.addWidget(self.spin_g)
+        self.chk_g.toggled.connect(self.on_choose_g)
+        self.spin_g.valueChanged.connect(self.on_own_g)
 
     def _combo(self, names, slot=None, start=0):
         combo = QComboBox()
@@ -259,23 +284,39 @@ class EprSpectrumDialog(_CurveDialog):
             self.nuclei[r]["group"] = 0
         self.redraw()
 
-    def on_unit(self, index):
-        """Show the same line width and range in the other unit."""
+    def _change_axis(self, g, units, unit):
+        """Use another g or unit and keep the line width and range."""
         width = self.spin_width.value() / self._scale()
         ends = [self._offset(s.value()) for s in (self.spin_min, self.spin_max)]
-        self._unit = index
+        self._g, self.units, self._unit = g, units, unit
         self._show_width(width)
         self._show_range(*ends)
         self.redraw()
 
+    def on_unit(self, index):
+        """Show the same line width and range in the other unit."""
+        self._change_axis(self._g, self.units, index)
+
     def on_g(self, index):
         """Use another g-matrix of the output for the field axis."""
-        width = self.spin_width.value() / self._scale()
-        ends = [self._offset(s.value()) for s in (self.spin_min, self.spin_max)]
-        self._g = self.g_values[index][1]
-        self._show_width(width)
-        self._show_range(*ends)
-        self.redraw()
+        self._change_axis(self.g_values[index][1], self.units, self._unit)
+
+    def on_choose_g(self, checked):
+        """Offer the field axis for a g of the user, or only the offset."""
+        units = _FIELD_UNITS if checked else _FIELD_UNITS[-1:]
+        self.combo_unit.blockSignals(True)
+        self.combo_unit.clear()
+        self.combo_unit.addItems([u[0] for u in units])
+        self.combo_unit.setCurrentIndex(0)
+        self.combo_unit.blockSignals(False)
+        self.spin_g.setEnabled(checked)
+        self.spin_frequency.setEnabled(checked)
+        self._change_axis(self.spin_g.value() if checked else None, units, 0)
+
+    def on_own_g(self, value):
+        """Use another g of the user for the field axis."""
+        if self.chk_g.isChecked():
+            self._change_axis(value, self.units, self._unit)
 
     def on_curve(self, checked):
         """Show or hide the broadened curve."""
@@ -316,7 +357,7 @@ class EprSpectrumDialog(_CurveDialog):
     # -- units ---------------------------------------------------------------
 
     def _in_field(self):
-        """Whether the axis is a field, which needs a calculated g."""
+        """Whether the axis is a field, which needs a g value."""
         return self.units[self._unit][0] != _OFFSET
 
     def _scale(self):
@@ -348,8 +389,13 @@ class EprSpectrumDialog(_CurveDialog):
             value = saved.get(key)
             return value if isinstance(value, (int, float)) else default
 
-        controls = [self.combo_unit, self.combo_shape, self.combo_mode, self.chk_curve]
-        controls += [self.spin_frequency] if self.spin_frequency else []
+        controls = (
+            self.combo_unit,
+            self.combo_shape,
+            self.combo_mode,
+            self.chk_curve,
+            self.spin_frequency,
+        )
         for control in controls:
             control.blockSignals(True)
         for key, combo in (
@@ -362,8 +408,7 @@ class EprSpectrumDialog(_CurveDialog):
                 combo.setCurrentIndex(position)
         self._unit = self.combo_unit.currentIndex()
         self.chk_curve.setChecked(saved.get("curve") is True)
-        if self.spin_frequency:
-            self.spin_frequency.setValue(number("frequency_ghz", 9.5))
+        self.spin_frequency.setValue(number("frequency_ghz", 9.5))
         for control in controls:
             control.blockSignals(False)
         key, default = _FIELD_WIDTH if self._in_field() else _OFFSET_WIDTH
@@ -371,7 +416,7 @@ class EprSpectrumDialog(_CurveDialog):
         self._show_width(number(key, default) / to_mhz)
 
     def save_settings(self):
-        """Remember what does not depend on the molecule."""
+        """Remember what does not depend on the molecule, so not a chosen g."""
         saved = load_section(self.settings_file, _SETTINGS_KEY)
         saved.update(
             shape=self.combo_shape.currentText(),
@@ -383,9 +428,9 @@ class EprSpectrumDialog(_CurveDialog):
             saved["width_mt"] = width / (10.0 if self.combo_unit.currentIndex() else 1)
         else:
             saved["width_mhz"] = width
-        if self.g_values:  # else the window had no choice of these
+        saved["frequency_ghz"] = self.spin_frequency.value()
+        if self.g_values:  # else the window opened without this choice
             saved["axis"] = self.combo_unit.currentText()
-            saved["frequency_ghz"] = self.spin_frequency.value()
         save_section(self.settings_file, _SETTINGS_KEY, saved)
 
     def reject(self):
@@ -468,6 +513,8 @@ class EprSpectrumDialog(_CurveDialog):
             texts.append(f"Calculated: {self.coupling_label}; g not calculated")
         chosen = []
         if self._in_field():
+            if not self.g_values:
+                chosen.append(f"g = {self._g:.7g}")
             chosen.append(f"microwave frequency {self.spin_frequency.value():g} GHz")
         if curve:
             unit = self.units[self._unit][0]

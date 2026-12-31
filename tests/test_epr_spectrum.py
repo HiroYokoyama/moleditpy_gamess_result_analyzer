@@ -288,7 +288,8 @@ class TestWindow(unittest.TestCase):
     def test_without_g_there_is_no_field(self):
         dialog = self._open(with_g=False)
         self.assertEqual([u[0] for u in dialog.units], ["MHz"])
-        self.assertIsNone(dialog.spin_frequency)
+        self.assertFalse(dialog.spin_frequency.isEnabled())
+        self.assertFalse(dialog.chk_g.isChecked())
         self.assertEqual(dialog.axis_label(), "Offset from the centre (MHz)")
         lines, _heights = dialog.lines(0.01)
         np.testing.assert_allclose(lines[[0, -1]], [-97.7747, 97.7747], atol=1e-4)
@@ -296,6 +297,50 @@ class TestWindow(unittest.TestCase):
         self.assertIn("g not calculated", notes[0])
         self.assertNotIn("GHz", " ".join(notes))
         self.assertNotIn("second-order", dialog.lbl_values.text())
+
+    def _choose_g(self, dialog, checked=True):
+        dialog.chk_g.setChecked(checked)
+        dialog.on_choose_g(checked)
+
+    def test_a_chosen_g_gives_a_field_and_is_named_as_chosen(self):
+        dialog = self._open(with_g=False)
+        self._choose_g(dialog)
+        self.assertEqual(dialog.axis_label(), "Magnetic field (mT)")
+        self.assertTrue(dialog.spin_frequency.isEnabled())
+        self.assertIn("g = 2.00232, microwave", " ".join(dialog.notes(False)))
+        dialog.spin_g.setValue(2.00268)
+        dialog.on_own_g(2.00268)
+        self.assertAlmostEqual(dialog.lines(0.01)[0][0], 335.4344, 3)
+        title = dialog.canvas.axes.get_title(loc="left")
+        for text in (title, "\n".join(self._export(dialog, "save_lines")[0])):
+            self.assertIn("Calculated: A(iso); g not calculated", text)
+            self.assertIn(
+                "Chosen, not calculated: g = 2.00268, microwave frequency 9.5 GHz",
+                text,
+            )
+        dialog.combo_unit.setCurrentIndex(2)
+        dialog.on_unit(2)
+        self.assertNotIn("Chosen", " ".join(dialog.notes(False)))
+
+    def test_without_the_chosen_g_the_field_is_gone(self):
+        dialog = self._open(with_g=False)
+        self._choose_g(dialog)
+        self._choose_g(dialog, False)
+        self.assertEqual([u[0] for u in dialog.units], ["MHz"])
+        self.assertFalse(dialog.spin_frequency.isEnabled())
+        self.assertAlmostEqual(dialog.spin_width.value(), 1.4, 2)
+        self.assertNotIn("Chosen", " ".join(dialog.notes(False)))
+
+    def test_a_chosen_g_is_off_in_the_next_window(self):
+        dialog = self._open(with_g=False)
+        self._choose_g(dialog)
+        dialog.save_settings()
+        following = self._open(with_g=False)
+        self.assertFalse(following.chk_g.isChecked())
+        self.assertEqual(following.axis_label(), "Offset from the centre (MHz)")
+
+    def test_a_calculated_g_cannot_be_replaced(self):
+        self.assertIsNone(self._open().chk_g)
 
     def test_rare_isotopes_are_left_out_until_ticked(self):
         dialog = self._open(carbon=81.2111)
